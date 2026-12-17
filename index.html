@@ -1003,7 +1003,7 @@ function rebuildPins(plant){
   if (state.hotel){
     const L = LOC[state.hotel], el = document.createElement('div');
     el.className = `pin key ${plant ? 'plant' : ''}`; el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `Dein Hotel: ${stayName(L)}`);
-    el.innerHTML = `<span class="fx" style="--i:${i}">${KEY_SVG}<span class="lbl">Dein Bett</span></span>`;
+    el.innerHTML = `<span class="fx" style="--i:${i}">${KEY_SVG}<span class="lbl">Dein Hotel</span></span>`;
     el.onclick = e => { e.stopPropagation(); openHotel(); }; el.onkeydown = e => { if (e.key === 'Enter') openHotel(); };
     box.appendChild(el); pins.push({ el, key:state.hotel, pos:anchor(L), prio:4, w:0, hotel:true });
   }
@@ -1224,7 +1224,7 @@ function openPicker(first){
     <div class="pick-foot"><button id="skip">${first ? 'Später auswählen' : 'Abbrechen'}</button>${state.hotel ? '<button id="clear">Markierung entfernen</button>' : ''}</div>`;
   push({ label:'', run:closePicker });
   const bind = () => $('#hl').querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
-    state.hotel = b.dataset.k; store.set('hotel', state.hotel); back(); afterHotel(); toast(`Dein Bett: ${stayName(LOC[state.hotel])}`); flyLoc(LOC[state.hotel]);
+    state.hotel = b.dataset.k; store.set('hotel', state.hotel); back(); afterHotel(); toast(`Dein Hotel: ${stayName(LOC[state.hotel])}`); flyLoc(LOC[state.hotel]);
   });
   bind(); $('#hq').oninput = e => { $('#hl').innerHTML = list(e.target.value.trim().toLowerCase()); bind(); };
   $('#skip').onclick = back; $('#pickX').onclick = back;
