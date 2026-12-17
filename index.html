@@ -1213,7 +1213,7 @@ function snapshot(){
 function show(view, { sel = null, snapTo = 'mid', replace = false } = {}){
   if (!(replace && nav.length)) push(snapshot());
   state.view = view; state.sel = sel; markSel(); hlFor(view);
-  render('fwd'); snap(snapTo);
+  render('fwd'); snap(snapTo === 'mid' && sheetState === 'open' ? 'open' : snapTo);
 }
 const topLabel = () => nav.length ? nav[nav.length - 1].label : 'Programm';
 function hlFor(v){
@@ -1229,10 +1229,10 @@ function renderGates(){
 }
 function setDay(d){
   if (d === state.day && !state.view){ fit(dayLocs()); return; }
-  const prev = state.day, keepOpen = sheetState === 'open' && !state.view;
+  const prev = state.day, keep = sheetState;
   dropNav(); state.day = d; state.view = null; state.sel = null; showPast = false; markSel(); highlight(null);
   renderGates(); rebuildPins(true); render(d > prev ? 'fwd' : d < prev ? 'back' : 'none');
-  snap(keepOpen ? 'open' : 'peek'); fit(dayLocs());
+  snap(keep); fit(dayLocs());
 }
 function perf(){ requestAnimationFrame(() => pass.style.setProperty('--perf', ($('#grab').offsetHeight + head.offsetHeight + 1) + 'px')); }
 function render(dir = 'none', keep = false){
