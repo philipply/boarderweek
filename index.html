@@ -258,7 +258,7 @@ button.hl{min-height:32px}
 .photo h1{margin:0;color:#fff;font:800 italic clamp(32px,9vw,42px)/.95 var(--cond);text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .tagsign{display:inline-block;margin-bottom:8px;padding:4px 9px 3px;background:var(--c);color:var(--cf);font:800 italic 13px/1 var(--cond);text-transform:uppercase;transform:skewX(-11deg)}
 .when{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px}
-.when b{font:800 italic 34px/1 var(--cond)}
+.when b{font:800 italic 34px/1 var(--cond);white-space:nowrap}
 .when span{font:600 15px var(--body);color:var(--ink2)}
 .fact{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--rule);font:500 15.5px/1.4 var(--body)}
 .fact svg{flex:0 0 19px;width:19px;height:19px;margin-top:1px;color:var(--ink2)}
@@ -410,8 +410,70 @@ button.hl{min-height:32px}
 @keyframes pickOut{to{opacity:0;transform:translateY(48px)}}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes pop{to{opacity:1;transform:rotate(-4deg)}}
+/* Erinnerungen */
+.rem{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-top:1px solid var(--rule);text-align:left}
+.rem > svg{flex:0 0 22px;width:22px;height:22px;transform-origin:50% 10%}
+.rem div{flex:1;min-width:0}
+.rem b{display:block;font:700 15.5px/1.25 var(--body)}
+.rem small{display:block;font:500 13.5px/1.35 var(--body);color:var(--muted)}
+.sw{flex:0 0 52px;position:relative;width:52px;height:28px;margin-right:6px;border:2px solid var(--ink);background:#fff;transform:skewX(-11deg);transition:background .18s}
+.sw::after{content:'';position:absolute;left:2px;top:2px;width:22px;height:20px;background:var(--ink);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+.rem[aria-checked="true"] .sw{background:var(--yellow)}
+.rem[aria-checked="true"] .sw::after{transform:translateX(22px)}
+.rem.rang > svg{animation:ring .7s ease-out}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-20deg)}40%{transform:rotate(15deg)}60%{transform:rotate(-9deg)}80%{transform:rotate(5deg)}}
+.row.cal{border-top:1px dashed var(--rule);border-bottom:0;animation:calIn .3s ease-out}
+@keyframes calIn{from{opacity:0;transform:translateY(-8px)}}
+.ev .t .bl{display:inline-block;width:15px;height:15px;margin-left:7px;vertical-align:-1px;color:var(--ink)}
+.alert{position:absolute;left:10px;right:10px;top:calc(var(--st) + 66px);z-index:28;display:flex;align-items:stretch;background:var(--yellow);color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);transform:rotate(-1deg);animation:alertIn .5s cubic-bezier(.2,1.3,.4,1) both}
+.alert::before{content:'';position:absolute;left:-5px;right:-5px;top:-10px;height:15px;background:var(--snowcap) 0 0/100px 15px repeat-x;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(120,140,180,.35))}
+.alert.out{animation:alertOut .22s ease-in forwards}
+@keyframes alertIn{from{transform:translateY(-170%) rotate(-4deg)}}
+@keyframes alertOut{to{transform:translateY(-170%) rotate(-3deg);opacity:0}}
+.alert-go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:11px 6px 10px 12px;text-align:left}
+.alert-go svg{flex:0 0 26px;width:26px;height:26px;transform-origin:50% 10%;animation:ring .8s ease-out .4s 2}
+.alert-go span{min-width:0}
+.alert-go b{display:block;font:800 italic 21px/1.05 var(--cond);text-transform:uppercase;letter-spacing:.2px}
+.alert-go small{display:block;margin-top:3px;font:600 13.5px/1.3 var(--body)}
+.alert-x{flex:0 0 48px;display:grid;place-items:center;border-left:2px dashed rgba(17,17,17,.4)}
+.alert-x svg{width:20px;height:20px}
+/* Ankommen */
+.tabs{display:flex;gap:12px;margin:14px 6px 2px}
+.tab{flex:1;height:40px;background:#fff;border:2px solid var(--ink);transform:skewX(-11deg);font:800 italic 18px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;transition:background .15s,transform .15s,box-shadow .15s}
+.tab span{display:block;transform:skewX(11deg)}
+.tab.on{background:var(--yellow);box-shadow:3px 3px 0 var(--ink);transform:skewX(-11deg) translateY(-1px)}
+.go-sign.start{margin:8px 0 10px}
+.steps{list-style:none;margin:2px 0 0;padding:0;counter-reset:st}
+.steps li{counter-increment:st}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:13px;align-items:center;width:100%;padding:14px 0;border-bottom:1px dashed var(--rule);text-align:left;transition:background .15s}
+.step::before{content:counter(st);display:grid;place-items:center;width:32px;height:32px;background:var(--ink);color:#fff;font:800 italic 20px/1 var(--cond);transform:skewX(-11deg)}
+.step.main::before{background:var(--yellow);color:var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.step b{display:inline;font:800 italic 22px/1.1 var(--cond);letter-spacing:.1px}
+.step small{display:block;margin-top:3px;font:500 14px/1.38 var(--body);color:var(--ink2)}
+.step > svg{width:18px;height:18px;color:var(--muted)}
+.step:active{background:rgba(17,17,17,.05)}
+.chk-h{display:flex;align-items:center;gap:12px;margin:12px 0 2px;font:600 13.5px/1 var(--body);color:var(--ink2)}
+.chk-h b{font:800 italic 24px/1 var(--cond);color:var(--ink)}
+.chk-h i{flex:1;height:10px;margin-right:6px;border:2px solid var(--ink);background:linear-gradient(var(--yellow),var(--yellow)) 0 0/calc(var(--p) * 100%) 100% no-repeat #fff;transform:skewX(-11deg);transition:background-size .3s}
+.chk{display:grid;grid-template-columns:30px minmax(0,1fr);gap:13px;align-items:start;padding:13px 0;border-bottom:1px dashed var(--rule);cursor:pointer}
+.box{width:28px;height:28px;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;transition:background .15s}
+.box svg{width:18px;height:18px;opacity:0;transform:scale(.4);transition:opacity .12s,transform .22s cubic-bezier(.3,1.6,.5,1)}
+.chk.done .box{background:var(--yellow)}
+.chk.done .box svg{opacity:1;transform:none}
+.chk b{display:block;font:700 15.5px/1.3 var(--body)}
+.chk small{display:block;margin-top:2px;font:500 13.5px/1.4 var(--body);color:var(--muted)}
+.chk.done b{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1.5px}
+.chk .act{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;font:700 14px/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* WhatsApp-Kanal: Kugel über dem Pass, fährt mit ihm mit */
+.wa{position:absolute;right:8px;bottom:0;z-index:12;display:flex;align-items:center;transform:translateY(calc(-1 * var(--sv) - 13px));transition:opacity .3s}
+.passwrap.anim ~ .wa{transition:transform .42s cubic-bezier(.2,.9,.25,1),opacity .3s}
+.wa.hide,.booting .wa{opacity:0;pointer-events:none}
+.wa svg{position:relative;z-index:1;flex:none;width:56px;height:58px;filter:drop-shadow(3px 3px 0 rgba(17,17,17,.85));transition:transform .12s}
+.wa:active svg{transform:translate(2px,2px)}
+.wa-tag{position:absolute;right:36px;top:50%;margin-top:-13px;display:flex;align-items:center;height:32px;padding:0 28px 0 11px;pointer-events:none;background:#fff;color:var(--ink);border:2px solid var(--ink);font:800 italic 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;clip-path:inset(0 0 0 100%);opacity:0;transition:clip-path .45s cubic-bezier(.2,.9,.25,1),opacity .25s}
+.wa.say .wa-tag{clip-path:inset(0 0 0 0);opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-@media (min-width:760px){ .passwrap{right:auto;width:410px;left:16px;height:calc(100% - var(--st) - 170px)} .led{right:auto;width:440px} }
+@media (min-width:760px){ .passwrap{right:auto;width:410px;left:16px;height:calc(100% - var(--st) - 170px)} .led{right:auto;width:440px} .alert{right:auto;width:410px;left:16px} .wa{right:20px;bottom:20px;transform:none} }
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
@@ -438,6 +500,7 @@ button.hl{min-height:32px}
     <div class="perf"></div>
     <div class="pbody" id="pbody"></div>
   </section></div>
+  <a class="wa" id="wa" href="https://whatsapp.com/channel/0029VaBDeZG35fLu3v7jzl16" target="_blank" rel="noopener" aria-label="WhatsApp-Kanal öffnen: alle Neuigkeiten zur Woche"><svg viewBox="0 0 60 62" aria-hidden="true"><circle cx="30" cy="34" r="25" fill="#25D366" stroke="#111" stroke-width="2.4"/><path d="M18 27h24a4.5 4.5 0 0 1 4.5 4.5v9a4.5 4.5 0 0 1-4.5 4.5H31.5l-7 5.5v-5.5H18a4.5 4.5 0 0 1-4.5-4.5v-9A4.5 4.5 0 0 1 18 27z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/><circle cx="22.5" cy="36" r="2.1" fill="#111"/><circle cx="30" cy="36" r="2.1" fill="#111"/><circle cx="37.5" cy="36" r="2.1" fill="#111"/><path d="M8.6 17.5A27 27 0 0 1 51.4 17.5Q49.5 21.5 45 19.5Q41.5 18 38.5 20.5Q34.5 23.5 30.5 20.5Q26.5 17.5 22.5 20.5Q18 23.5 13.5 20.5Q10.5 18.5 8.6 17.5Z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="wa-tag">News im WhatsApp-Kanal</span></a>
   <div id="pick" hidden></div>
   <div class="scrim" id="scrim"></div>
   <nav class="post" id="menu" aria-label="Menü" inert>
@@ -457,6 +520,7 @@ button.hl{min-height:32px}
     </div>
   </div>
   <div id="inst" hidden></div>
+  <div id="alert" hidden role="alert"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -645,6 +709,12 @@ const ICON = {
   phoneapp:'<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
   chev:'<path d="m9 18 6-6-6-6"/>',
   menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9z"/><path d="M10.2 21a2 2 0 0 0 3.6 0"/>',
+  cal:'<rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  flagi:'<path d="M5 22V3"/><path d="M5 4h14l-3 4.5 3 4.5H5"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6.5V12l3.5 2"/>',
+  car:'<path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M3.5 12h17"/>',
 };
 const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 const home = (on, s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 4 L22.6 12 H20.8 V22.4 H5.2 V12 H3.4 Z" fill="${on ? '#E2231A' : '#fff'}" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.2 11.2 L13 3.8 L21.8 11.2" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 11.2 L13 3.8 L21.8 11.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="13.8" width="6" height="5.6" fill="${on ? '#FFC20E' : '#CFD3DB'}" stroke="#111" stroke-width="1.2"/></svg>`;
@@ -1442,7 +1512,7 @@ addEventListener('popstate', () => {
   if (nav.length) arm();
 });
 const camState = () => { if (!glOK) return null; const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); return { t:controls.target.clone(), r:s.radius, phi:s.phi, th:s.theta }; };
-const viewLabel = v => !v ? (state.mode === 'plan' ? 'Pistenplan' : 'Programm') : v.type === 'place' ? LOC[v.key].name : v.type === 'hotel' ? 'Mein Hotel' : v.type === 'info' ? 'Info' : v.type === 'weather' ? 'Wetter' : v.type === 'demo' ? 'Demo' : v.type === 'piste' ? (PLAN.g[v.g][0] || DIFN[PLAN.g[v.g][1]]) : v.type === 'lift' ? (GEO.l[v.i].n || 'Lift') : v.type === 'hut' ? PLAN.h[v.i][0] : 'Zurück';
+const viewLabel = v => !v ? (state.mode === 'plan' ? 'Pistenplan' : 'Programm') : v.type === 'place' ? LOC[v.key].name : v.type === 'hotel' ? 'Mein Hotel' : v.type === 'info' ? 'Info' : v.type === 'weather' ? 'Wetter' : v.type === 'demo' ? 'Demo' : v.type === 'start' ? 'Ankommen' : v.type === 'piste' ? (PLAN.g[v.g][0] || DIFN[PLAN.g[v.g][1]]) : v.type === 'lift' ? (GEO.l[v.i].n || 'Lift') : v.type === 'hut' ? PLAN.h[v.i][0] : 'Zurück';
 function snapshot(){
   const view = state.view, sel = state.sel, s = sheetState, scroll = body.scrollTop, cam = camState();
   return { label:viewLabel(view), run(){
@@ -1479,7 +1549,7 @@ function setDay(d){
 function perf(){ requestAnimationFrame(() => pass.style.setProperty('--perf', ($('#grab').offsetHeight + head.offsetHeight + 1) + 'px')); }
 function render(dir = 'none', keep = false){
   const st = body.scrollTop, v = state.view;
-  if (!v) (state.mode === 'plan' ? renderPlan : renderDay)(); else ({ event:renderEvent, place:renderPlace, info:renderInfo, weather:renderWeather, demo:renderDemo, hotel:renderHotel, piste:renderPiste, lift:renderLift, hut:renderHut })[v.type]();
+  if (!v) (state.mode === 'plan' ? renderPlan : renderDay)(); else ({ event:renderEvent, place:renderPlace, info:renderInfo, weather:renderWeather, demo:renderDemo, start:renderStart, hotel:renderHotel, piste:renderPiste, lift:renderLift, hut:renderHut })[v.type]();
   body.scrollTop = keep ? st : 0;
   if (dir !== 'none' && !reduce()) for (const el of [head, body]){ el.classList.remove('in-r', 'in-l'); void el.offsetWidth; el.classList.add(dir === 'back' ? 'in-l' : 'in-r'); }
   if (dir === 'fwd'){ const f = head.querySelector('#back'); if (f) f.focus({ preventScroll:true }); }
@@ -1489,7 +1559,7 @@ const fact = (i, t, s = '') => `<div class="fact">${ic(i)}<div>${t}${s ? `<small
 function rowHTML(e, { past = false, sub = null } = {}){
   const st = status(e), dt = e.s - now(), soon = st === 'next' && dt > 0 && dt < 120;
   const s2 = sub ?? [e.where, e.lineup.length ? e.lineup.join(', ') : ''].filter(Boolean).map(esc).join('<br>');
-  return `<button class="ev ${past ? 'past' : ''} ${st === 'live' ? 'live' : ''}" data-id="${e.id}"><time>${e.from ? '<small>ab</small>' : ''}${e.t}</time><i class="mk ${e.cat}"></i><span class="t"><b>${esc(e.title)}</b>${st === 'live' ? '<span class="stamp">Jetzt</span>' : soon ? `<span class="stamp soon">${inText(dt)}</span>` : ''}<small>${s2}</small></span></button>`;
+  return `<button class="ev ${past ? 'past' : ''} ${st === 'live' ? 'live' : ''}" data-id="${e.id}"><time>${e.from ? '<small>ab</small>' : ''}${e.t}</time><i class="mk ${e.cat}"></i><span class="t"><b>${esc(e.title)}</b>${st !== 'past' && remOn(e) ? BELL : ''}${st === 'live' ? '<span class="stamp">Jetzt</span>' : soon ? `<span class="stamp soon">${inText(dt)}</span>` : ''}<small>${s2}</small></span></button>`;
 }
 function renderDay(){
   const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d), top = byPrio(evs)[0];
@@ -1500,7 +1570,7 @@ function renderDay(){
   head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); { const c = $('#wxChip'); if (c) c.onclick = openWeather; }
   if (!evs.length){ body.innerHTML = `<div class="nothing"><p>Für diesen Tag steht noch nichts im Programm. Neuigkeiten kommen über den WhatsApp-Kanal.</p><a class="btn" href="${WA}" target="_blank" rel="noopener">${ic('chat')}WhatsApp-Kanal</a></div>`; return; }
   const past = d === td ? evs.filter(e => status(e) === 'past') : [], rest = evs.filter(e => !past.includes(e));
-  let html = '';
+  let html = d === 0 && (DEMO || now() < 1440) ? `<button class="go-sign start" id="toStart" aria-label="Ankommen: dein Anreisetag in vier Schritten">${ic('flagi')}So startest du</button>` : '';
   if (past.length) html += `<button class="pastbar" id="pastbar" aria-expanded="${showPast}"><span>${showPast ? 'Vorbei ausblenden' : `${past.length} ${past.length === 1 ? 'Programmpunkt ist' : 'Programmpunkte sind'} heute schon vorbei`}</span>${ic('down')}</button>`
     + (showPast ? past.map(e => rowHTML(e, { past:true })).join('') : '');
   if (rest.length) html += rest.map(e => rowHTML(e)).join('');
@@ -1509,6 +1579,7 @@ function renderDay(){
   body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
   const pb = $('#pastbar'); if (pb) pb.onclick = () => { showPast = !showPast; render('none', true); };
   const tm = $('#tmrw'); if (tm) tm.onclick = () => setDay(d + 1);
+  const ts = $('#toStart'); if (ts) ts.onclick = () => openStart();
 }
 function walkInfo(A, B){
   if (!A || !B) return null; if (A.key === B.key) return { same:true };
@@ -1550,6 +1621,7 @@ function renderEvent(){
   head.innerHTML = `<div class="photo" style="background-image:url(${IMG[photoFor(e)]})">${backBtn()}<div class="ptitle"><span class="tagsign" style="${cv(c)}">${c.label}</span><h1>${esc(e.title)}</h1></div></div>`;
   body.innerHTML = `<div class="when"><b>${e.from ? 'ab ' : ''}${e.t}${e.e ? `–${e.e}` : ''}</b><span>${DAY_LONG[e.d]}, ${12 + e.d}.12.${st === 'live' ? ', läuft gerade' : st === 'past' ? ', vorbei' : e.d === todayIdx() ? `, startet ${inText(e.s - now())}` : ''}</span></div>
     ${L ? routeBtn(L) : ''}
+    ${st === 'next' ? remHTML(e) : ''}
     ${fact('pin', esc(e.where), L && L.sub ? esc(L.sub) : '')}
     ${walkLine(L)}
     ${L && L.ski ? fact('ski', 'Mit Skiern erreichbar') : ''}
@@ -1559,6 +1631,14 @@ function renderEvent(){
     ${nx ? `<div class="sec">Danach</div>${rowHTML(nx)}` : ''}`;
   bindBack(); body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id, 'sibling'));
   const sh = $('#share'); if (sh) sh.onclick = () => shareEvent(e);
+  const rb = $('#rem'); if (rb) rb.onclick = () => {
+    const on = !remOn(e); setRem(e, on); rb.setAttribute('aria-checked', on); rb.querySelector('small').textContent = remSub(on);
+    rb.classList.remove('rang'); if (on){ void rb.offsetWidth; rb.classList.add('rang'); }
+    $('#calSlot').innerHTML = on ? calHTML(e) : ''; bindCal(e);
+    { const c = $('#cal'), over = c ? c.getBoundingClientRect().bottom + 14 - app.clientHeight : 0; if (over > 0) body.scrollTo({ top:body.scrollTop + over, behavior:reduce() ? 'auto' : 'smooth' }); }
+    toast(!on ? 'Erinnerung aus' : e.s - now() <= REM_MIN ? `Startet schon ${inText(e.s - now())}` : 'Erinnerung an');
+  };
+  bindCal(e);
 }
 function renderPlace(){
   const L = LOC[state.view.key], td = state.day === todayIdx(), evs = EVENTS.filter(e => e.L === L && e.d === state.day), top = byPrio(evs)[0];
@@ -1586,7 +1666,7 @@ function renderInfo(){
     <div class="sec">Farben auf der Karte</div>
     <div class="legend"><span>${home(true, 18)}Dein Hotel</span>${Object.entries(CAT).map(([k, c]) => `<span><i class="mk ${k}"></i>${c.label}</span>`).join('')}</div>
     <div class="sec">Service</div>
-    <button class="row" data-p="leboard">${ic('pin')}<div><b>Check-In & Gepäckdepot</b><small>Le Board (Sogevab), Samstag 9–19 Uhr</small></div></button>
+    <button class="row" id="toStart">${ic('flagi')}<div><b>Ankommen und Skipass</b><small>Anreisetag in 4 Schritten, Checkliste vor der Reise</small></div></button>
     <button class="row" data-p="forum">${ic('info')}<div><b>Eventoffice & Sprechstunde</b><small>Forum Joseph Fontanet, täglich ab 9 Uhr</small></div></button>
     <a class="row" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten zur Woche</small></div></a>
     ${STANDALONE() ? '' : `<button class="row" id="instRow">${ic('phoneapp')}<div><b>Als App aufs Handy</b><small>Eigenes Icon, Vollbild, klappt auch bei schlechtem Netz</small></div></button>`}
@@ -1603,6 +1683,7 @@ function renderInfo(){
   const ir = $('#instRow'); if (ir) ir.onclick = () => { instShown = false; openInstall(); };
   $('#toPlan').onclick = () => { setMode('plan'); snap('peek'); };
   { const td = $('#toDemo'); if (td) td.onclick = openDemo; }
+  $('#toStart').onclick = () => openStart();
   body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPlace(b.dataset.p));
 }
 
@@ -1645,7 +1726,7 @@ function led(){
   }
   el.classList.toggle('live', !!live); el.dataset.on = e ? '1' : ''; sync();
 }
-function sync(){ const open = sheetVis > app.clientHeight * .42, mini = sheetState === 'mini'; $('#led').classList.toggle('hide', !$('#led').dataset.on || open || mini); const tight = app.clientHeight - sheetVis < $('#btnCenter').offsetTop + 66; $('#btnCenter').classList.toggle('hide', tight || !userMoved); setOffset(false); }
+function sync(){ const open = sheetVis > app.clientHeight * .42, mini = sheetState === 'mini'; $('#led').classList.toggle('hide', !$('#led').dataset.on || open || mini); const tight = app.clientHeight - sheetVis < $('#btnCenter').offsetTop + 66; $('#btnCenter').classList.toggle('hide', tight || !userMoved); $('#wa').classList.toggle('hide', app.clientHeight - sheetVis < 260); setOffset(false); }
 let toastT; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
 
 /* Liftpass: vier Höhen (Mini nur mit Lasche, Kopf, halb, ganz). Ziehen am Kopf, oder in der Liste: nach oben wischen öffnet erst den Pass, ganz oben angekommen nach unten wischen schließt ihn wieder. */
@@ -1990,6 +2071,130 @@ function shareEvent(e){
   else toast('Teilen wird hier nicht unterstützt');
 }
 
+/* ================= Erinnerungen =================
+   Pro Termin ein Schalter. Solange die Seite offen ist, meldet sie sich 15 Minuten vorher mit einem Schild am oberen Rand.
+   Für den Wecker bei geschlossener App gibt es den Kalendereintrag mit Alarm. */
+const REM_MIN = 15, CAL_STATIC = true;
+const remKey = e => `${e.d}|${e.t}|${e.title}`;
+let rems = store.get('rem', []), remFired = DEMO ? {} : store.get('remFired', {}), alertQ = [], alertE = null;
+if (!Array.isArray(rems)) rems = [];
+const remOn = e => rems.includes(remKey(e));
+const BELL = '<svg class="bl" viewBox="0 0 24 24" role="img" aria-label="Erinnerung an"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9z" fill="currentColor"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const remSub = on => on ? `An: Meldung ${REM_MIN} Min. vorher` : `${REM_MIN} Min. vorher Bescheid bekommen`;
+const calHTML = e => `<a class="row cal" id="cal" href="${CAL_STATIC ? `cal/boarderweek-${e.id}.ics` : '#'}">${ic('cal')}<div><b>In den Kalender eintragen</b><small>Dann klingelt dein Handy auch, wenn die App zu ist</small></div></a>`;
+const remHTML = e => { const on = remOn(e); return `<button class="rem" id="rem" role="switch" aria-checked="${on}">${ic('bell')}<div><b>Erinnern</b><small>${remSub(on)}</small></div><i class="sw"></i></button><div id="calSlot">${on ? calHTML(e) : ''}</div>`; };
+function setRem(e, on){
+  const k = remKey(e); rems = rems.filter(x => x !== k); if (on) rems.push(k); store.set('rem', rems);
+  delete remFired[k]; if (on && e.s - now() <= REM_MIN) remFired[k] = 1;   // startet gleich: nicht sofort noch ein Schild zeigen
+  if (!DEMO) store.set('remFired', remFired);
+  if (!on){ alertQ = alertQ.filter(x => x !== e); if (alertE === e) closeAlert(); }
+}
+function alertText(e){ const m = Math.max(1, Math.round(e.s - now())), w = state.hotel && e.L && walkInfo(LOC[state.hotel], e.L); return { h:`In ${m} Min: ${e.title}`, s:`${e.where}${w && w.min ? `, ca. ${w.min} Min. zu Fuß ab deinem Hotel` : ''}` }; }
+function paintAlert(){ const el = $('#alertGo'); if (!alertE || !el) return; const t = alertText(alertE); el.querySelector('b').textContent = t.h; el.querySelector('small').textContent = t.s; }
+function showAlert(e){
+  alertE = e; const A = $('#alert'); A.hidden = false; A.className = 'alert';
+  A.innerHTML = `<button class="alert-go" id="alertGo">${ic('bell')}<span><b></b><small></small></span></button><button class="alert-x" id="alertX" aria-label="Erinnerung schließen">${ic('x')}</button>`;
+  paintAlert();
+  $('#alertGo').onclick = () => { closeAlert(); setMenu(false); if ($('#pick').hidden && $('#inst').hidden) openEvent(e.id); };
+  $('#alertX').onclick = closeAlert;
+  try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch(err){}
+}
+function closeAlert(){
+  const A = $('#alert'); if (!alertE) return; alertE = null; A.classList.add('out');
+  setTimeout(() => { if (alertE) return; A.hidden = true; A.innerHTML = ''; if (alertQ.length) showAlert(alertQ.shift()); }, reduce() ? 0 : 230);
+}
+function remCheck(){
+  if ($('#intro')) return;
+  const n = now(); let ch = false;
+  for (const e of EVENTS){ const k = remKey(e); if (remFired[k] || !rems.includes(k)) continue; const dt = e.s - n; if (dt > 0 && dt <= REM_MIN){ remFired[k] = 1; ch = true; alertQ.push(e); } }
+  if (ch && !DEMO) store.set('remFired', remFired);
+  if (alertE && n >= alertE.s) closeAlert(); else paintAlert();
+  if (!alertE && alertQ.length && $('#alert').hidden) showAlert(alertQ.shift());
+}
+function remReset(){ remFired = {}; alertQ = []; if (alertE) closeAlert(); }
+/* Kalenderdatei (iCalendar) mit Alarm. Zeiten in UTC, der Ort als Text und als Koordinate. */
+const icsT = ms => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+const icsEsc = t => String(t).replace(/\\/g, '\\\\').replace(/([;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
+function icsFold(line){ const enc = new TextEncoder(); let out = '', cur = '', len = 0; for (const ch of line){ const b = enc.encode(ch).length; if (len + b > 73){ out += cur + '\r\n '; cur = ''; len = 1; } cur += ch; len += b; } return out + cur; }
+function icsFor(list, base){
+  const url = base || (location.protocol.startsWith('http') ? location.origin + location.pathname : ''), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Ski und Boarderweek//Dorfplan//DE', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  for (const e of list){
+    const desc = [e.lineup.length ? 'Mit ' + e.lineup.join(', ') : '', ...e.info, 'Ski & Boarderweek Val Thorens'].filter(Boolean).join('\n');
+    L.push('BEGIN:VEVENT', `UID:sbw26-e${e.id}-${e.s}@dorfplan`, `DTSTAMP:${icsT(START_UTC - 30 * 864e5)}`, `DTSTART:${icsT(START_UTC + e.s * 6e4)}`, `DTEND:${icsT(START_UTC + e.en * 6e4)}`, `SUMMARY:${icsEsc(e.title)}`, `LOCATION:${icsEsc(e.L ? `${e.where}, Val Thorens` : 'Val Thorens')}`);
+    if (e.L && e.L.lat) L.push(`GEO:${e.L.lat};${e.L.lon}`);
+    L.push(`DESCRIPTION:${icsEsc(desc)}`); if (url) L.push(`URL:${url}#e${e.id}`);
+    L.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsEsc(`${e.title} startet in ${REM_MIN} Minuten`)}`, `TRIGGER:-PT${REM_MIN}M`, 'END:VALARM', 'END:VEVENT');
+  }
+  L.push('END:VCALENDAR'); return L.map(icsFold).join('\r\n') + '\r\n';
+}
+function saveIcs(text, name){
+  try { const url = URL.createObjectURL(new Blob([text], { type:'text/calendar;charset=utf-8' })), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000); }
+  catch(err){ toast('Kalender wird hier nicht unterstützt'); }
+}
+function bindCal(e){ const a = $('#cal'); if (a) a.onclick = ev => { if (CAL_STATIC && navigator.onLine !== false) return; ev.preventDefault(); saveIcs(icsFor([e]), `boarderweek-${e.id}.ics`); }; }
+
+/* ================= Ankommen =================
+   Der Anreisetag in vier Schritten und eine Checkliste für die Zeit davor. Zeiten und Preise der Schritte kommen aus dem Programm des Anreisetags. */
+const hr = t => t ? String(+t.slice(0, 2)) + (t.slice(3) === '00' ? '' : ':' + t.slice(3)) : '';
+const ev0 = t => EVENTS.find(e => e.d === 0 && e.title.includes(t));
+const CHK = [
+  { k:'hotel', t:'Hotel in der App markieren', s:'Dann siehst du alle Wege ab deiner Tür', auto:() => !!state.hotel, act:['Hotel wählen', () => openPicker()] },
+  { k:'app', t:'App aufs Handy holen', s:'Eigenes Icon, klappt auch bei schlechtem Netz', auto:() => STANDALONE() || store.get('installed', false), act:['So geht’s', () => { instShown = false; openInstall(); }], show:() => STANDALONE() || store.get('installed', false) || canInstall() },
+  { k:'wa', t:'WhatsApp-Kanal abonnieren', s:'Alle Neuigkeiten zur Woche direkt aufs Handy', link:[WA, 'Kanal öffnen'] },
+  { k:'docs', t:'Ausweis und Reiseunterlagen einpacken', s:'In den Unterlagen steht auch die Notfallnummer' },
+  { k:'extras', t:'Extras gebucht?', s:'Leihmaterial, Kurse und 3-Vallées-Erweiterung: bis 10 Tage vor Abreise in My E&P' },
+  { k:'linen', t:'Bettwäsche und Handtücher klären', s:'Ob du sie mitbringen musst, steht in deiner Buchungsbestätigung' },
+  { k:'ins', t:'Auslandskrankenversicherung', s:'Empfohlen, falls am Berg etwas passiert' },
+  { k:'car', t:'Mit dem Auto? Parkplatz reservieren', s:'Bis eine Woche vor Anreise auf valthoparc.fr, ab 79 € pro Woche. Schneeketten, Warnweste und Münzen für die Maut einpacken.' },
+];
+let chk = store.get('chk', {});
+const chkDone = c => c.auto ? !!c.auto() : !!chk[c.k];
+function openStart(tab){
+  const want = tab || (now() < 0 ? 'pre' : 'day');
+  if (state.view && state.view.type === 'start'){ if (tab && state.view.tab !== tab){ state.view.tab = tab; render('none'); } return; }
+  show({ type:'start', tab:want }, { snapTo:'open' });
+}
+function startDay(){
+  const H = state.hotel ? LOC[state.hotel] : null, n = now(), ci = ev0('Check-In | Event'), bag = ev0('Baggage'), rooms = ev0('Check-In | Unterk'), op = ev0('Opening'), wb = ev0('Welcome');
+  const open = ci && n >= ci.s && n < ci.en, w = H && walkInfo(LOC.leboard, H);
+  const step = (go, t, sub, key, stamp) => `<li><button class="step ${key ? 'main' : ''}" data-go="${go}"><span><b>${t}</b>${stamp ? `<span class="stamp">${stamp}</span>` : ''}<small>${sub}</small></span>${ic('chev')}</button></li>`;
+  return `<div class="sec">Samstag, 12.12.</div><ol class="steps">
+    ${step('bag', 'Gepäck abgeben', `Zimmer noch nicht fertig? Im Le Board ab ${hr(bag ? bag.t : '09:00')} Uhr, ${esc(bag && bag.info[0] || '5 € pro Gepäckstück')}.`)}
+    ${step('pass', 'Skipass abholen', `Check-In im Le Board, ${ci ? `${hr(ci.t)} bis ${hr(ci.e)}` : '9 bis 19'} Uhr. Dein Eventbändchen gibt es gleich dazu.`, true, open ? 'Jetzt offen' : '')}
+    ${step('room', 'Zimmer beziehen', H ? `${esc(stayName(H))}, meist ab ca. ${hr(rooms ? rooms.t : '17:00')} Uhr.${w && w.min ? ` ${w.min} Min. zu Fuß vom Check-In.` : ''}` : `Meist ab ca. ${hr(rooms ? rooms.t : '17:00')} Uhr. Tippen, um dein Hotel zu wählen.`)}
+    ${step('party', 'Opening Party', `Ab ${hr(op ? op.t : '23:00')} Uhr im ${esc(op && op.L ? op.L.name : 'Jackie')}.${wb ? ` Zum Warmwerden: Welcome Beats, ${hr(wb.t)} bis ${hr(wb.e)} Uhr am Forum.` : ''}`)}
+    </ol>
+    <div class="sec">Gut zu wissen</div>
+    ${fact('clock', 'Nach 19 Uhr da?', 'Bis 18 Uhr bei deiner Unterkunft anrufen.')}
+    ${fact('ski', 'Dein Skipass gilt 6 Tage in Val Thorens', '150 km Pisten. Für die 3 Vallées brauchst du eine Erweiterung. Tages-Skipässe und Nachbuchungen gibt es beim Check-In.')}
+    ${fact('car', 'Mit dem Auto', 'Kurz an der Unterkunft ausladen, dann ins Parkhaus. Im Ort fahren kostenlose Shuttlebusse.')}
+    <button class="row" data-go="office" style="border-top:1px solid var(--rule)">${ic('info')}<div><b>Fragen? Sprechstunde im Eventoffice</b><small>Forum Joseph Fontanet, jeden Morgen</small></div></button>
+    <a class="row" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten zur Woche</small></div></a>`;
+}
+function startPre(){
+  const items = CHK.filter(c => !c.show || c.show()), nd = items.filter(chkDone).length;
+  return `<div class="chk-h"><b>${nd} von ${items.length}</b><span>erledigt</span><i style="--p:${nd / items.length}"></i></div>`
+    + items.map(c => { const d = chkDone(c); return `<div class="chk ${d ? 'done' : ''}" data-k="${c.k}"><button class="box" role="checkbox" aria-checked="${d}" aria-label="${esc(c.t)}">${ic('check')}</button><div><b>${esc(c.t)}</b><small>${esc(c.s)}</small>${c.link ? `<a class="act" href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]}</a>` : c.act && !d ? `<button class="act" data-act="${c.k}">${c.act[0]}</button>` : ''}</div></div>`; }).join('')
+    + (nd === items.length ? '<p class="fine">Alles erledigt. Wir sehen uns am Berg!</p>' : '');
+}
+function renderStart(){
+  const v = state.view, n = now(), dd = Math.ceil(-n / 1440);
+  const sub = n < 0 ? (dd <= 1 ? 'Morgen geht’s los' : `Noch ${dd} Tage bis Val Thorens`) : dayOf(n) === 0 ? 'Heute geht’s los' : 'Vom Bus auf die Piste';
+  head.innerHTML = `<div class="ihead"><h2>Ankommen</h2><p>${sub}</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>
+    <div class="tabs" role="tablist">${[['day', 'Anreisetag'], ['pre', 'Vor der Reise']].map(([k, l]) => `<button class="tab ${v.tab === k ? 'on' : ''}" data-tab="${k}" role="tab" aria-selected="${v.tab === k}"><span>${l}</span></button>`).join('')}</div>`;
+  body.innerHTML = v.tab === 'day' ? startDay() : startPre();
+  bindBack();
+  head.querySelectorAll('.tab').forEach(b => b.onclick = () => { if (v.tab === b.dataset.tab) return; v.tab = b.dataset.tab; render('none'); });
+  const go = { bag:() => openPlace('leboard'), pass:() => openPlace('leboard'), room:() => state.hotel ? openHotel() : openPicker(), party:() => openPlace('jackie'), office:() => openPlace('forum') };
+  body.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { go[b.dataset.go](); if (state.view && state.view.type !== 'start') snap('mid'); });
+  body.querySelectorAll('.chk').forEach(el => el.onclick = ev => {
+    if (ev.target.closest('a.act')) return;
+    const c = CHK.find(x => x.k === el.dataset.k);
+    if (c.auto){ if (!chkDone(c)) c.act[1](); return; }
+    chk[c.k] = !chk[c.k]; store.set('chk', chk); render('none', true);
+  });
+}
+
 /* Sonnenschein als weicher, warmer Schein vom oberen Bildrand, aus der Richtung, in der die Sonne gerade steht */
 function sunGlow(tg){
   const el = $('#sunglow'); if (!el || !glOK) return;
@@ -2020,10 +2225,13 @@ function renderDemo(){
   const J = [[690, 'Vormittag', 'TestArea und Freestyle Coaching laufen'], [945, 'Nachmittag', 'Letzte Abfahrten, Einlass zum Konzert ab 16 Uhr'], [1110, 'Abend', 'Open Air Konzert auf dem Rooftop, das Dorf leuchtet'], [1410, 'Nacht', 'Afterparty im Jackie']];
   head.innerHTML = `<div class="ihead"><h2>Demo</h2><p>Beispielwoche 12.–19. Dezember, heute ist Mittwoch</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
   const cur = now(), d = clamp(dayOf(cur), 0, 7), v = Math.round((cur - d * 1440) / 15) * 15;
+  const mine = EVENTS.filter(remOn), rm = mine.find(e => e.d === d && e.s > cur + REM_MIN) || mine.find(e => e.d === d) || mine[0];
   body.innerHTML = `<div class="sec">Zeitsprung am Mittwoch</div>
+    ${rm ? `<button class="row" data-j="${rm.s - 14}"><span class="jt">${hhmm(rm.s - 14)}</span><div><b>Erinnerung zeigen</b><small>14 Min. vor ${esc(rm.title)}${rm.d !== 4 ? `, ${DAY_LONG[rm.d]}` : ''}</small></div>${ic('bell')}</button>` : ''}
     ${J.map(([m, t, sub]) => `<button class="row" data-j="${4 * 1440 + m}"><span class="jt">${hhmm(m)}</span><div><b>${t}</b><small>${sub}</small></div>${ic('chev')}</button>`).join('')}
     <div class="sec">Freie Uhrzeit</div>
     <div class="demo"><select id="dd" aria-label="Tag">${DAY_SHORT.map((sh, k) => `<option value="${k}"${k === d ? ' selected' : ''}>${sh} ${12 + k}.12.</option>`).join('')}</select><b id="dt">${hhmm(v)} Uhr</b><input type="range" id="dr" aria-label="Uhrzeit" min="0" max="1425" step="15" value="${clamp(v, 0, 1425)}"></div>
+    ${rm ? '' : '<p class="fine">Erinnerung vorführen: bei einem Event „Erinnern“ einschalten, dann steht hier ein Sprung kurz davor.</p>'}
     <p class="fine">In der Demo sind Uhrzeit, Wetter und Standort Beispielwerte, damit sich die Woche jederzeit zeigen lässt. Programm, Orte und Pistenplan sind die echten.</p>
     <a class="row" href="?live"><div><b>Live-Ansicht öffnen</b><small>Echte Uhrzeit, echte Wettervorhersage und echter Standort</small></div>${ic('chev')}</a>`;
   bindBack();
@@ -2254,10 +2462,11 @@ function start(){
     const i = $('#intro'); if (!i || i.classList.contains('out')) return;
     i.classList.add('out'); app.classList.remove('booting'); setTimeout(() => i.remove(), 800);
     snap('peek'); fit(dayLocs()); rebuildPins(true); setTimeout(nudge, 2600);
-    setTimeout(menuHint, 6000);
+    setTimeout(menuHint, 6000); setTimeout(remCheck, 1500); setTimeout(waSay, 9500);
     const dl = location.hash.match(/^#e(\d+)$/), toPlan = /^#pisten/.test(location.hash);
     if (toPlan) setTimeout(() => setMode('plan'), 700);
     else if (/^#wetter/.test(location.hash)) setTimeout(openWeather, 700);
+    else if (/^#start/.test(location.hash)) setTimeout(() => openStart(), 700);
     else if (dl && EVENTS.some(e => e.id === +dl[1])) setTimeout(() => openEvent(+dl[1]), 900);
     else if (!state.hotel && !store.get('asked', false)) setTimeout(() => openPicker(true), 650);
     else maybeInstall(6000);
@@ -2271,8 +2480,14 @@ function start(){
     simMin = null; demoBase = min; demoT0 = Date.now(); lastToday = todayIdx();
     const t = todayIdx(); if (t >= 0) state.day = t;
     if (leave){ if (state.mode === 'plan') setMode('village'); setDay(state.day); snap('peek'); const liveL = EVENTS.filter(e => e.d === state.day && e.L && status(e) === 'live').map(e => e.L); if (liveL.length) fit(liveL); } else { renderGates(); rebuildPins(true); }
-    led(); wxPaint(); listSig = sigNow();
+    led(); wxPaint(); listSig = sigNow(); remReset(); remCheck();
     if (reduce() || !glOK){ lightMin = null; applyTime(); } else lightAnim = true;
+  };
+  /* Die Kugel stellt sich bei den ersten Besuchen kurz vor */
+  const waSay = () => {
+    const w = $('#wa'), k = store.get('waSay', 0); if (k >= 3 || reduce()) return;
+    if ($('#intro') || !$('#pick').hidden || !$('#inst').hidden || menuOpen || w.classList.contains('hide')){ setTimeout(waSay, 2500); return; }
+    store.set('waSay', k + 1); w.classList.add('say'); setTimeout(() => w.classList.remove('say'), 5200);
   };
   let listSig = '', refreshT = 0;
   const sigNow = () => EVENTS.map(e => { const st = status(e), dt = e.s - now(); return st[0] + (st === 'next' && dt > 0 && dt < 120 ? inText(dt) : ''); }).join('');
@@ -2280,14 +2495,14 @@ function start(){
     clearTimeout(refreshT); if (inGesture()){ refreshT = setTimeout(refresh, 1200); return; }
     const td = todayIdx();
     if (td !== lastToday){ const was = lastToday; lastToday = td; renderGates(); if (td >= 0 && state.day === was && !state.view && state.mode !== 'plan'){ setDay(td); listSig = sigNow(); return; } }
-    led(); rebuildPins(false); wxLoad(); if (DEMO) menuPaint();
+    led(); rebuildPins(false); wxLoad(); remCheck(); if (DEMO) menuPaint();
     const sg = sigNow(); if (sg !== listSig && (!state.view || state.view.type === 'hotel')) render('none', true); listSig = sg;
   };
   listSig = sigNow();
   setInterval(refresh, 30000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopGeo(); else { refresh(); if (me && me.ok) startGeo(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (PL.length) measureLabels(); });
-  window.__bw = { state, nav, back, meshH, openInstall, refresh, jump:(m, l = true) => demoJump(m, l), get clock(){ return DAY_SHORT[clamp(dayOf(now()), 0, 7)] + ' ' + hhmm(now()); }, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, get people(){ return people; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, THREE,
+  window.__bw = { state, nav, back, meshH, openInstall, refresh, jump:(m, l = true) => demoJump(m, l), get clock(){ return DAY_SHORT[clamp(dayOf(now()), 0, 7)] + ' ' + hhmm(now()); }, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, get people(){ return people; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, openStart, setRem, remCheck, EVENTS, ics:(id, base) => icsFor([EVENTS.find(e => e.id === id)], base), get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, THREE,
     setSim:m => { simMin = m; const t = todayIdx(); if (t >= 0) state.day = t; renderGates(); rebuildPins(true); render(); led(); lightMin = null; applyTime(); listSig = sigNow(); } };
 }
 start();

@@ -1,7 +1,7 @@
 /* Offline-Cache für den Boarderweek-Dorfplan.
    Die Seite selbst wird zuerst frisch geladen (damit Programmänderungen sofort ankommen),
    bei schlechtem Netz am Berg kommt sie aus dem Cache. 3D-Bibliothek und Schriften vom CDN werden einmal gespeichert. */
-const CACHE = 'sbw26-v21';
+const CACHE = 'sbw26-v22';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -16,6 +16,9 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Kalenderdateien gehen direkt ans Netz, damit das Handy sie als Termin öffnet
+  if (url.origin === location.origin && url.pathname.includes('/cal/')) return;
 
   // Seite: erst Netz, bei Funkloch der Cache
   if (req.mode === 'navigate' || (url.origin === location.origin && url.pathname.endsWith('.html'))) {
