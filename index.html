@@ -872,12 +872,14 @@ function ribbons(){
   const road = { pos:[], col:[], idx:[] }, rc = new THREE.Color('#BECBDC');
   for (const r of GEO.r){ if (r[0] > 3) continue; strip(road, dense(r, 1), r[0] < 2 ? 6 : 4.5, .8, [rc.r, rc.g, rc.b, .9]); }
   roadMesh = stripMesh(road, 1);
-  const pis = { pos:[], col:[], idx:[] }, PC = ['#2DB36F','#3E83EA','#E8453C','#2B2E38'].map(c => new THREE.Color(c));
-  const fade = p => lerp(.22, .6, clamp((Math.hypot(p[0] + 80, (p[1] - 30) * 1.35) - 380) / 260, 0, 1));
+  /* Im Dorfplan sind die Pisten nur eine leise Andeutung (schmal, zum Schnee hin entfärbt). Die kräftige Darstellung gehört dem Pistenplan. */
+  const snowTint = new THREE.Color('#C3CEDF');
+  const pis = { pos:[], col:[], idx:[] }, PC = ['#2DB36F','#3E83EA','#E8453C','#2B2E38'].map(c => new THREE.Color(c).lerp(snowTint, .32));
+  const fade = p => lerp(.14, .38, clamp((Math.hypot(p[0] + 80, (p[1] - 30) * 1.35) - 380) / 260, 0, 1));
   for (const [gi, p] of GEO.p.entries()){
     let D = dense(p, 1); if (D.length < 2) continue;
     if (meshH(...D[0]) < meshH(...D[D.length - 1])) D = D.reverse();
-    const c = PC[p[0]]; strip(pis, D, 4.5, 1.6, [c.r, c.g, c.b, fade]);
+    const c = PC[p[0]]; strip(pis, D, 3.6, 1.6, [c.r, c.g, c.b, fade]);
     const path = D.map(q => new THREE.Vector3(q[0], meshH(q[0], q[1]) + 1.4, q[1])), cum = [0];
     for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + path[i].distanceTo(path[i - 1]));
     ALLP[gi] = { path, dif:p[0], g:PLAN.pg[gi] };
