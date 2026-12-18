@@ -291,8 +291,8 @@ button.hl{min-height:32px}
 @keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-4deg) scaleX(.94)}}
 @keyframes ringp{0%{box-shadow:0 0 0 0 var(--c)}100%{box-shadow:0 0 0 14px rgba(0,0,0,0)}}
 .key{pointer-events:auto}
-.key svg{position:absolute;left:-14px;top:-62px;width:44px;height:62px;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.3));transform-origin:14px 6px;animation:swing 3s ease-in-out infinite}
-.key .lbl{position:absolute;left:28px;top:-40px;white-space:nowrap;padding:3px 7px 2px;background:var(--ink);color:var(--yellow);font:800 italic 14px/1 var(--cond);text-transform:uppercase}
+.key svg{position:absolute;left:-9.5px;top:-42px;width:30px;height:42px;filter:drop-shadow(1.5px 2px 0 rgba(0,0,0,.3));transform-origin:9.5px 4px;animation:swing 3s ease-in-out infinite}
+.key .lbl{position:absolute;left:19px;top:-28px;white-space:nowrap;padding:2px 5px 1px;background:var(--ink);color:var(--yellow);font:800 italic 11.5px/1 var(--cond);text-transform:uppercase}
 .key.nolbl .lbl{display:none}
 @keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 
@@ -1253,7 +1253,7 @@ function rebuildPins(plant){
   for (const p of pins){ const c = p.el.querySelector('.cloth'); p.w = c ? c.offsetWidth : 0; }
   addMePin(); markSel();
 }
-const KEY_SVG = `<svg viewBox="0 0 44 62" aria-hidden="true"><line x1="14" y1="62" x2="14" y2="14" stroke="#111" stroke-width="2"/><circle cx="14" cy="8" r="6" fill="none" stroke="#111" stroke-width="2.6"/><path d="M14 14 L36 22 Q42 26 38 32 L30 44 Q25 50 20 45 L14 14Z" fill="#FFC20E" stroke="#111" stroke-width="2.4"/><circle cx="18.5" cy="22" r="2.6" fill="#F8F6F0" stroke="#111" stroke-width="1.4"/></svg>`;
+const KEY_SVG = `<svg viewBox="0 0 44 62" aria-hidden="true"><line x1="14" y1="62" x2="14" y2="14" stroke="#111" stroke-width="2.6"/><circle cx="14" cy="8" r="5.6" fill="none" stroke="#111" stroke-width="3.2"/><path d="M14 14 L36 22 Q42 26 38 32 L30 44 Q25 50 20 45 L14 14Z" fill="#FFC20E" stroke="#111" stroke-width="3"/><circle cx="18.8" cy="22.4" r="2.6" fill="#F8F6F0" stroke="#111" stroke-width="1.8"/></svg>`;
 const markSel = () => { pins.forEach(p => p.el.classList.toggle('sel', p.key === state.sel)); $('#pins').classList.toggle('focus', !!state.sel); };
 function placePins(){
   const W = app.clientWidth, H = app.clientHeight, taken = [], list = [];
@@ -1265,7 +1265,7 @@ function placePins(){
   list.sort((a, b) => (b.key === state.sel) - (a.key === state.sel) || b.prio - a.prio);
   for (const p of list){
     if (p.me){ /* nur Position */ }
-    else if (p.hotel){ const plan = state.mode === 'plan'; p.el.classList.toggle('nolbl', plan); taken.push([p.x - 16, p.y - 64, p.x + (plan ? 34 : 110), p.y]); }
+    else if (p.hotel){ const plan = state.mode === 'plan'; p.el.classList.toggle('nolbl', plan); taken.push([p.x - 11, p.y - 44, p.x + (plan ? 24 : 86), p.y]); }
     else {
       if (!p.w) p.w = p.el.querySelector('.cloth').offsetWidth;
       const box = [p.x, p.y - 52, p.x + p.w + 2, p.y - 20];
