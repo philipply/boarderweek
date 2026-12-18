@@ -680,7 +680,9 @@ function initScene(){
   scene.fog = new THREE.Fog('#DCE8F6', 2700, 7000);
   camera = new THREE.PerspectiveCamera(50, 1, 5, 26000);
   hemi = new THREE.HemisphereLight('#F4F8FF', '#A0ABC4', 1.4); scene.add(hemi);
-  sun = new THREE.DirectionalLight('#FFF4E2', 1.4); scene.add(sun);
+  sun = new THREE.DirectionalLight('#FFF4E2', 1.4); scene.add(sun); scene.add(sun.target);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0005; sun.shadow.normalBias = 1.1;
   sky = new THREE.Mesh(new THREE.SphereGeometry(9000, 32, 16), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, fog:false,
     uniforms:{ uTop:{ value:new THREE.Color() }, uHor:{ value:new THREE.Color() }, uBot:{ value:new THREE.Color() } },
     vertexShader:`varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
@@ -691,7 +693,7 @@ function initScene(){
   { const n = 700, p = new Float32Array(n * 3), r = rng(5); for (let i = 0; i < n; i++){ const th = r() * 6.283, y = .1 + Math.pow(r(), .7) * .9, rr = Math.sqrt(1 - y * y); p.set([Math.cos(th) * rr * 8500, y * 8500, Math.sin(th) * rr * 8500], i * 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
     stars = new THREE.Points(g, new THREE.PointsMaterial({ color:'#fff', size:1.5, sizeAttenuation:false, transparent:true, fog:false, depthWrite:false })); stars.renderOrder = -1; scene.add(stars); }
-  terrain(); buildings(); ribbons(); lifts(); skiers(); groomers(); snowfall(); planLayers();
+  terrain(); buildings(); ribbons(); villageLights(); lifts(); skiers(); groomers(); snowfall(); planLayers();
   controls = new MapControls(camera, renderer.domElement);
   Object.assign(controls, { enableDamping:true, dampingFactor:.09, screenSpacePanning:false, minDistance:140, maxDistance:3600, maxPolarAngle:1.22, minPolarAngle:.15, zoomToCursor:true, rotateSpeed:.5 });
   controls.addEventListener('start', () => { fly = null; grabFrom = camera.position.clone(); });
@@ -719,7 +721,7 @@ function terrain(){
     float c5 = vH / 250.; float fw5 = fwidth(c5); float l5 = (1. - clamp(abs(fract(c5 - .5) - .5) / (fw5 * 1.5), 0., 1.)) * (1. - smoothstep(.2, .6, fw5));
     gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * vec3(.64, .71, .86), uContour * max(ln * .5, l5 * .85)); }`);
   };
-  terrainMesh = new THREE.Mesh(g, mat); scene.add(terrainMesh);
+  terrainMesh = new THREE.Mesh(g, mat); terrainMesh.receiveShadow = true; scene.add(terrainMesh);
 }
 /* Le Board: Sport- und Eventzentrum in Snowboard-Form (abgerundete Enden, leichte Taille).
    Aufbau wie das Original: Glas im Sockel, umlaufende Holzlamellen, weißer Dachrand, begehbares Rooftop.
@@ -790,6 +792,7 @@ function leBoard(gTop, gLow){
     M.compose(p, q, s1); slats.setMatrixAt(k, M);
   }
   grp.add(slats);
+  grp.traverse(o => { if (o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
   // Die zwei Trennlinien auf dem Rooftop (wie im Luftbild)
   const lp = [], ln = [];
   for (const tt of [.24, .67]){
@@ -811,25 +814,26 @@ function buildings(){
   x.fillStyle = '#000'; x.fillRect(0, 0, W, W);
   for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++){ if ((i === 0 && j === 0) || wr() > .32) continue; x.fillStyle = wr() < .3 ? '#FFAE55' : '#FFD48A'; x.fillRect(i * 32 + 12, j * 32 + 10, 9, 12); }
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  const pos = [], nor = [], col = [], uv = [], walls = ['#C7AE8C','#B99A76','#D8C9B2','#A98667','#CDB89A'].map(h => new THREE.Color(h)), snowC = new THREE.Color('#FFFFFF'), r = rng(7);
+  const pos = [], nor = [], col = [], uv = [], C = a => a.map(h => new THREE.Color(h)), walls = C(['#8E6A4A','#775841','#A67E57','#63493A','#9B7150','#B48D64']), plaster = C(['#E6DCCB','#DACEBB','#D2C9BD','#ECE4D7']), rimC = new THREE.Color('#353946'), snowC = new THREE.Color('#FFFFFF'), r = rng(7);
   const tri = (a, b, d, n, cl, ua, ub, ud) => {
     const flip = ((b[1] - a[1]) * (d[2] - a[2]) - (b[2] - a[2]) * (d[1] - a[1])) * n[0] + ((b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2])) * n[1] + ((b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0])) * n[2] < 0;
     const P = flip ? [[a, ua], [d, ud], [b, ub]] : [[a, ua], [b, ub], [d, ud]];
     for (const [q, u] of P){ pos.push(...q); nor.push(...n); col.push(cl.r, cl.g, cl.b); uv.push(...u); }
   };
   const Z0 = [0.004, 0.996];
-  const prism = (pts, y0, y1, cl, cX, cZ, winU) => {
+  const prism = (pts, y0, y1, cl, cX, cZ, winU, topC = snowC, vb = y0) => {
     let acc = 0;
     for (let i = 0; i < pts.length; i++){
       const a = pts[i], b = pts[(i + 1) % pts.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < .05) continue;
       let nx = (b[1] - a[1]) / len, nz = -(b[0] - a[0]) / len; if (nx * ((a[0] + b[0]) / 2 - cX) + nz * ((a[1] + b[1]) / 2 - cZ) < 0){ nx = -nx; nz = -nz; }
-      const u0 = winU ? acc / 32 : Z0[0], u1 = winU ? (acc + len) / 32 : Z0[0], v1 = winU ? (y1 - y0) / 24 : Z0[1], v0 = winU ? 0 : Z0[1];
+      const u0 = winU ? acc / 32 : Z0[0], u1 = winU ? (acc + len) / 32 : Z0[0], v1 = winU ? (y1 - vb) / 24 : Z0[1], v0 = winU ? (y0 - vb) / 24 : Z0[1];
       tri([a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [nx, 0, nz], cl, [u0, v0], [u1, v0], [u1, v1]);
       tri([a[0], y0, a[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], [nx, 0, nz], cl, [u0, v0], [u1, v1], [u0, v1]);
       acc += len;
     }
-    for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts.map(q => new THREE.Vector2(q[0], q[1])), [])) tri([pts[i][0], y1, pts[i][1]], [pts[j][0], y1, pts[j][1]], [pts[k][0], y1, pts[k][1]], [0, 1, 0], snowC, Z0, Z0, Z0);
+    if (topC) for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts.map(q => new THREE.Vector2(q[0], q[1])), [])) tri([pts[i][0], y1, pts[i][1]], [pts[j][0], y1, pts[j][1]], [pts[k][0], y1, pts[k][1]], [0, 1, 0], topC, Z0, Z0, Z0);
   };
+  const inPoly = (x0, z0, P) => { let cc = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z0) !== (zj > z0) && x0 < (xj - xi) * (z0 - zi) / (zj - zi) + xi) cc = !cc; } return cc; };
   const grow = (pts, d, cX, cZ) => pts.map((p, i) => { const a = pts[(i - 1 + pts.length) % pts.length], b = pts[(i + 1) % pts.length]; let ex = b[0] - a[0], ez = b[1] - a[1]; const l = Math.hypot(ex, ez) || 1; let nx = ez / l, nz = -ex / l; if (nx * (p[0] - cX) + nz * (p[1] - cZ) < 0){ nx = -nx; nz = -nz; } return [p[0] + nx * d, p[1] + nz * d]; });
   for (const b of GEO.b){
     const real = [], pts = [];
@@ -843,15 +847,36 @@ function buildings(){
     const isBoard = Math.abs(A) / 2 > 4500 && Math.hypot(rx + 47, rz + 53) < 12;
     const base = mn - 3, top = isBoard ? mx + 1 : mx + b[0] * .82, start = pos.length / 3;
     if (isBoard) boardFoot = { real, mx, mn };
-    prism(pts, base, top, isBoard ? new THREE.Color('#D3CBBE') : walls[Math.floor(r() * walls.length)], cX, cZ, !isBoard);
-    prism(grow(pts, .9, cX, cZ), top - .2, top + 2.2, snowC, cX, cZ, false);
-    BLD.push({ start, count:pos.length / 3 - start, top:top + 2.2, real, cX, cZ });
+    let roofTop = top + 2.2;
+    if (isBoard){
+      prism(pts, base, top, new THREE.Color('#D3CBBE'), cX, cZ, false);
+      prism(grow(pts, .9, cX, cZ), top - .2, top + 2.2, snowC, cX, cZ, false);
+    } else {
+      /* Fassade: unten heller Putz, darüber dunkles Holz. Dach: dunkle Platte mit Überstand, darauf die Schneehaube leicht eingerückt,
+         so zeichnet sich jedes Haus auch von oben als Umriss ab. */
+      const wd = walls[Math.floor(r() * walls.length)], pl = plaster[Math.floor(r() * plaster.length)], mid = Math.min(top - 4, mx + Math.max(3.4, b[0] * .27));
+      prism(pts, base, mid, pl, cX, cZ, true, null, base);
+      prism(pts, mid, top, wd, cX, cZ, true, null, base);
+      prism(grow(pts, 2.1, cX, cZ), top - .7, top + .7, rimC, cX, cZ, false, rimC);
+      prism(grow(pts, .35, cX, cZ), top + .7, top + 3, snowC, cX, cZ, false);
+      roofTop = top + 3;
+      // Dachaufbauten auf größeren Häusern (Aufzug, Kamin), ebenfalls mit Schnee obendrauf
+      const area = Math.abs(A) / 2;
+      for (let k = 0, n = area > 1600 ? 2 : area > 380 ? 1 : 0; k < n; k++){
+        const bx = cX + (r() - .5) * Math.sqrt(area) * .45, bz = cZ + (r() - .5) * Math.sqrt(area) * .45, hw = 2.3 + r() * 1.4;
+        const box = [[bx - hw, bz - hw], [bx + hw, bz - hw], [bx + hw, bz + hw], [bx - hw, bz + hw]];
+        if (!box.every(q => inPoly(q[0], q[1], pts))) continue;
+        prism(box, roofTop - .4, roofTop + 3, rimC, bx, bz, false, rimC);
+        prism(grow(box, .45, bx, bz), roofTop + 3, roofTop + 4.2, snowC, bx, bz, false);
+      }
+    }
+    BLD.push({ start, count:pos.length / 3 - start, top:roofTop, real, disp:pts, cX, cZ, plinth:isBoard });
     if (isBoard) boardFoot.idx = BLD.length - 1;
   }
   const g = new THREE.BufferGeometry();
   for (const [k, a, s] of [['position', pos, 3], ['normal', nor, 3], ['color', col, 3], ['uv', uv, 2]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, s));
   bldMat = new THREE.MeshLambertMaterial({ vertexColors:true, emissive:'#ffffff', emissiveMap:tex, emissiveIntensity:0 });
-  const m = new THREE.Mesh(g, bldMat); m.name = 'bld'; scene.add(m);
+  const m = new THREE.Mesh(g, bldMat); m.name = 'bld'; m.castShadow = m.receiveShadow = true; scene.add(m);
   const inside = (x0, z0, P) => { let cc = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z0) !== (zj > z0) && x0 < (xj - xi) * (z0 - zi) / (zj - zi) + xi) cc = !cc; } return cc; };
   for (const L of Object.values(LOC)){
     if (L.open) continue; let best = -1, bd = 35;
@@ -880,6 +905,53 @@ function markHotel(){
   if (hotelMesh){ scene.remove(hotelMesh); hotelMesh.geometry.dispose(); hotelMesh = null; }
   const L = state.hotel && LOC[state.hotel]; if (L && L.bld != null) hotelMesh = overlay(L.bld, '#E2231A', .58);
 }
+/* Abendlicht im Dorf: Laternen an den Straßen (Mast, Lichtpunkt, warmer Kegel im Schnee) und der Schein aus den Fenstern rund ums Haus */
+let lampPools = null, lampHeads = null, spill = null;
+const VC = new THREE.Vector3(); let VR = 900;
+function villageLights(){
+  // Mitte und Ausdehnung des Dorfs: dort liegen die Schatten und die Laternen
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9, ys = 0, nb = 0;
+  for (const B of BLD){ if (!B.disp) continue; x0 = Math.min(x0, B.cX); x1 = Math.max(x1, B.cX); z0 = Math.min(z0, B.cZ); z1 = Math.max(z1, B.cZ); ys += B.top; nb++; }
+  VC.set((x0 + x1) / 2, ys / Math.max(nb, 1), (z0 + z1) / 2); VR = Math.max(x1 - x0, z1 - z0) / 2 + 90;
+  const sc = sun.shadow.camera; sc.left = -VR; sc.right = VR; sc.top = VR; sc.bottom = -VR; sc.near = 600; sc.far = 4600; sc.updateProjectionMatrix();
+  const glow = (pos, col, idx, x, z, rings, rgb) => {   // Lichtfleck, der sich ans Gelände legt
+    const base = pos.length / 3; pos.push(x, meshH(x, z) + .9, z); col.push(...rgb, rings[0][1]);
+    const N = 12;
+    for (let k = 1; k < rings.length; k++) for (let i = 0; i < N; i++){ const a = i / N * 6.2832, X = x + Math.cos(a) * rings[k][0], Z = z + Math.sin(a) * rings[k][0]; pos.push(X, meshH(X, Z) + .9, Z); col.push(...rgb, rings[k][1]); }
+    for (let i = 0; i < N; i++){ const j = (i + 1) % N; idx.push(base, base + 1 + j, base + 1 + i); for (let k = 1; k < rings.length - 1; k++){ const a = base + 1 + (k - 1) * N, b = a + N; idx.push(a + i, a + j, b + j, a + i, b + j, b + i); } }
+  };
+  const mk = (pos, col, idx) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4)); g.setIndex(idx);
+    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors:true, transparent:true, opacity:0, depthWrite:false, side:THREE.DoubleSide, fog:false, polygonOffset:true, polygonOffsetFactor:-3, polygonOffsetUnits:-6 })); m.renderOrder = 2; m.visible = false; scene.add(m); return m; };
+  // Laternen: alle rund 60 m am Straßenrand, nicht zu dicht beieinander
+  const pp = [], pc = [], pi = [], heads = [], posts = [], cell = new Map(), key = (x, z) => Math.round(x / 38) + ':' + Math.round(z / 38), warm = [1, .72, .36];
+  for (const rd of GEO.r){
+    if (rd[0] > 3) continue; const D = dense(rd, 1); let run = 30;
+    for (let i = 1; i < D.length; i++){
+      const a = D[i - 1], b = D[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); run += l; if (run < 62) continue;
+      if (Math.hypot(b[0] - VC.x, b[1] - VC.z) > VR * .97) continue;
+      const tx = (b[0] - a[0]) / (l || 1), tz = (b[1] - a[1]) / (l || 1), x = b[0] - tz * 4.6, z = b[1] + tx * 4.6, k = key(x, z);
+      if (cell.has(k) || BLD.some(B => B.disp && inside2(x, z, B.disp))) continue;
+      cell.set(k, 1); run = 0;
+      const y = meshH(x, z); posts.push(x, y, z, x, y + 7.2, z); heads.push(x, y + 7.6, z);
+      glow(pp, pc, pi, b[0] - tz * 1.5, b[1] + tx * 1.5, [[0, .78], [6, .5], [14, .18], [25, 0]], warm);
+    }
+  }
+  lampPools = mk(pp, pc, pi);
+  { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(posts, 3)); scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color:'#3B4050' })));
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,240,200,1)'); gr.addColorStop(.22, 'rgba(255,196,110,.8)'); gr.addColorStop(1, 'rgba(255,150,60,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
+    const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(heads, 3));
+    lampHeads = new THREE.Points(hg, new THREE.PointsMaterial({ map:new THREE.CanvasTexture(c), size:11, sizeAttenuation:true, transparent:true, opacity:0, blending:THREE.AdditiveBlending, depthWrite:false, fog:false })); lampHeads.visible = false; lampHeads.renderOrder = 4; scene.add(lampHeads); }
+  // Fensterschein: ein warmer Saum im Schnee rund um jedes Haus
+  const sp = [], sc2 = [], si = [], amber = [1, .66, .3];
+  for (const B of BLD){
+    if (!B.disp || B.plinth) continue; const P = B.disp, n = P.length, base = sp.length / 3;
+    const ring = (d, al) => P.forEach((q, i) => { const a = P[(i - 1 + n) % n], b = P[(i + 1) % n]; let ex = b[0] - a[0], ez = b[1] - a[1]; const l = Math.hypot(ex, ez) || 1; let nx = ez / l, nz = -ex / l; if (nx * (q[0] - B.cX) + nz * (q[1] - B.cZ) < 0){ nx = -nx; nz = -nz; } const X = q[0] + nx * d, Z = q[1] + nz * d; sp.push(X, meshH(X, Z) + .8, Z); sc2.push(...amber, al); });
+    ring(.4, .6); ring(4.5, .3); ring(12, 0);
+    for (let k = 0; k < 2; k++) for (let i = 0; i < n; i++){ const j = (i + 1) % n, a = base + k * n, b = a + n; si.push(a + i, a + j, b + j, a + i, b + j, b + i); }
+  }
+  spill = mk(sp, sc2, si);
+}
+function inside2(x0, z0, P){ let cc = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z0) !== (zj > z0) && x0 < (xj - xi) * (z0 - zi) / (zj - zi) + xi) cc = !cc; } return cc; }
 /* Wege und Pisten als feine Bänder */
 const PISTES = [];
 function strip(out, D, w, lift, rgba){
@@ -907,7 +979,7 @@ function stripMesh(out, order){
 }
 let roadMesh, pisteMesh;
 function ribbons(){
-  const road = { pos:[], col:[], idx:[] }, rc = new THREE.Color('#BECBDC');
+  const road = { pos:[], col:[], idx:[] }, rc = new THREE.Color('#B4C1D6');
   for (const r of GEO.r){ if (r[0] > 3) continue; strip(road, dense(r, 1), r[0] < 2 ? 6 : 4.5, .8, [rc.r, rc.g, rc.b, .9]); }
   roadMesh = stripMesh(road, 1);
   /* Im Dorfplan sind die Pisten nur eine leise Andeutung (schmal, zum Schnee hin entfärbt). Die kräftige Darstellung gehört dem Pistenplan. */
@@ -1191,8 +1263,8 @@ const KEYS = [
   [0,    { top:'#070B22', hor:'#262A63', bot:'#141A3D', fog:'#1C2150', hs:'#8C9DE0', hg:'#1C2246', hi:1.15, sc:'#AFC0FF', si:.6, win:1.15, st:1 }],
   [390,  { top:'#070B22', hor:'#262A63', bot:'#141A3D', fog:'#1C2150', hs:'#8C9DE0', hg:'#1C2246', hi:1.15, sc:'#AFC0FF', si:.6, win:1.15, st:1 }],
   [475,  { top:'#34508F', hor:'#F6B79A', bot:'#8E7FA6', fog:'#DAD0DA', hs:'#FFF1EA', hg:'#6C7AB6', hi:1.85, sc:'#FF9C66', si:1.5, win:.55, st:.15 }],
-  [580,  { top:'#3F8AE6', hor:'#DCEBFB', bot:'#CFDDEE', fog:'#E1ECF8', hs:'#FFFFFF', hg:'#8FA3CC', hi:2.15, sc:'#FFF6E8', si:1.5, win:0, st:0 }],
-  [900,  { top:'#4690E8', hor:'#E2EFFD', bot:'#D2DFF0', fog:'#E3EDF9', hs:'#FFFFFF', hg:'#8FA3CC', hi:2.15, sc:'#FFF4E2', si:1.5, win:0, st:0 }],
+  [580,  { top:'#3F8AE6', hor:'#DCEBFB', bot:'#CFDDEE', fog:'#E1ECF8', hs:'#DCE6FF', hg:'#8FA3CC', hi:2.05, sc:'#FFEFD2', si:2.1, win:0, st:0 }],
+  [900,  { top:'#4690E8', hor:'#E2EFFD', bot:'#D2DFF0', fog:'#E3EDF9', hs:'#DCE6FF', hg:'#8FA3CC', hi:2.05, sc:'#FFEDCC', si:2.1, win:0, st:0 }],
   [985,  { top:'#4E62B4', hor:'#FFB896', bot:'#A9A0C4', fog:'#D9D6E6', hs:'#EEF0FF', hg:'#5F6CBC', hi:1.8, sc:'#FF9A5E', si:1.15, win:.45, st:0 }],
   [1040, { top:'#1A2352', hor:'#7D5EA8', bot:'#3A3A6E', fog:'#46467C', hs:'#ABA2E6', hg:'#2A2853', hi:1.15, sc:'#C7A6FF', si:.65, win:.95, st:.5 }],
   [1100, { top:'#070B22', hor:'#262A63', bot:'#141A3D', fog:'#1C2150', hs:'#8C9DE0', hg:'#1C2246', hi:1.15, sc:'#AFC0FF', si:.6, win:1.15, st:1 }],
@@ -1212,8 +1284,13 @@ function applyTime(){
   const win = lerp(A.win, B.win, t); bldMat.emissiveIntensity = win;  if (boardMats){ boardMats.glass.emissiveIntensity = win * .8; boardMats.band.emissiveIntensity = win * .55; } stars.material.opacity = lerp(A.st, B.st, t); stars.visible = stars.material.opacity > .02;
   nightness = clamp(win, 0, 1); app.classList.toggle('night', nightness > .6);
   // Sonne wandert von Ost (morgens) nach West (abends), nachts Mondlicht aus Südwest
-  const day = clamp((m - 470) / (1040 - 470), 0, 1), az = lerp(1.75, -1.75, day), el = .12 + Math.sin(day * Math.PI) * .5;
-  if (m < 470 || m > 1040) sun.position.set(-1400, 1600, 1100); else sun.position.set(Math.sin(az) * Math.cos(el) * 3000, Math.sin(el) * 3000, Math.cos(az) * Math.cos(el) * 3000);
+  const day = clamp((m - 470) / (1040 - 470), 0, 1), az = lerp(1.75, -1.75, day), el = .27 + Math.sin(day * Math.PI) * .43;
+  if (m < 470 || m > 1040) sun.position.set(-1400, 1600, 1100).normalize().multiplyScalar(2600); else sun.position.set(Math.sin(az) * Math.cos(el) * 2600, Math.sin(el) * 2600, Math.cos(az) * Math.cos(el) * 2600);
+  sun.position.add(VC); sun.target.position.copy(VC); sun.target.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true;
+  // Laternen und Fensterschein gehen mit der Dämmerung an, Straßen und Pisten treten nachts zurück
+  const lit = clamp(win * 1.25, 0, 1);
+  if (lampPools){ lampPools.material.opacity = lit * .95; lampPools.visible = lit > .02; lampHeads.material.opacity = lit; lampHeads.visible = lit > .02; spill.material.opacity = lit * .9; spill.visible = lit > .02; }
+  if (roadMesh){ roadMesh.material.color.set('#FFFFFF').lerp(_ca.set('#5E6999'), nightness); pisteMesh.material.color.set('#FFFFFF').lerp(_cb.set('#8D97C6'), nightness); }
   // Auf der Piste ist zwischen 8:30 und 16:45 am meisten los, nachts nur ein paar Nachtschwärmer
   crowd = m >= 540 && m < 990 ? 1 : (m >= 505 && m < 1035 ? .35 : 0);
   liftGoal = m >= 520 && m < 1005 ? 1 : 0;
@@ -2117,7 +2194,7 @@ function start(){
   setInterval(refresh, 30000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopGeo(); else { refresh(); if (me && me.ok) startGeo(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (PL.length) measureLabels(); });
-  window.__bw = { state, nav, back, meshH, openInstall, refresh, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, get people(){ return people; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, THREE,
+  window.__bw = { state, nav, back, meshH, openInstall, refresh, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, get people(){ return people; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, THREE,
     setSim:m => { simMin = m; const t = todayIdx(); if (t >= 0) state.day = t; renderGates(); rebuildPins(true); render(); led(); lightMin = null; applyTime(); listSig = sigNow(); } };
 }
 start();
