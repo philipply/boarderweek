@@ -1957,7 +1957,9 @@ function wxCalc(ts, d){
     snow += /snow/.test(sym) ? p : /sleet/.test(sym) ? p * .5 : 0;
   }
   const at = h => E.find(e => e.t === a + h * 3600e3), m = at(7), n = at(13), f = E.find(e => e.t >= a + 9 * 3600e3) || E[0];
-  return { tmax, tmin, snow, wind, sym:(m && m.s12) || (n && n.s6) || f.s6 || f.s1 || f.s12 || 'cloudy', full:E[0].t <= a + 7 * 3600e3 };
+  let sym = (m && m.s12) || (n && n.s6) || f.s6 || f.s1 || f.s12 || 'cloudy';
+  if (/snow/.test(sym) && !/showers|thunder/.test(sym)) sym = snow >= 15 ? 'heavysnow' : snow >= 5 ? 'snow' : 'lightsnow';
+  return { tmax, tmin, snow, wind, sym, full:E[0].t <= a + 7 * 3600e3 };
 }
 function wxBoth(d){ const v = wx && wxCalc(wx.v, d); if (!v) return null; const s = wxCalc(wx.s, d); return { ...v, st:s ? s.tmax : null, sw:s ? s.wind : null }; }
 function wxRemember(){ let ch = false; for (let d = 0; d < 8; d++){ const w = wxBoth(d); if (w && w.full){ wxDays[d] = w; ch = true; } } if (ch) store.set('wxDays', wxDays); }
@@ -2010,16 +2012,16 @@ function renderWeather(){
   head.innerHTML = `<div class="ihead"><h2>Bergwetter</h2><p>Val Thorens, 12.–19. Dezember</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
   let html = '';
   if (cur){
-    const code = cur.v.s1 || cur.v.s6, top = cur.s || cur.v, cm = tw ? Math.round(tw.snow) : 0;
+    const code = cur.v.s1 || cur.v.s6, cm = tw ? Math.round(tw.snow) : 0;
     html += `<div class="wxnow">${wxIcon(code)}<div><div class="t">${fmtT(cur.v.T)}</div><p>Jetzt im Dorf: ${wxText(code)}${cur.v.F != null ? `, gefühlt ${fmtT(cur.v.F)}` : ''}</p></div></div>
-      <div class="stats"><div><b>${cur.s ? fmtT(cur.s.T) : '–'}</b><small>Gipfel, 3 200 m</small></div><div><b>${kmh(top.w)} km/h</b><small>Wind ${cur.s ? 'am Gipfel' : 'im Dorf'}, aus ${WIND[Math.round(top.wd / 45) % 8]}</small></div><div><b>${cm >= 1 ? `ca. ${cm} cm` : '0 cm'}</b><small>Neuschnee heute</small></div></div>`;
+      <div class="stats"><div><b>${cur.s ? fmtT(cur.s.T) : '–'}</b><small>Gipfel, 3 200 m</small></div><div><b>${kmh(cur.v.w)} km/h</b><small>Wind im Dorf, aus ${WIND[Math.round(cur.v.wd / 45) % 8]}</small></div><div><b>${cm >= 1 ? `ca. ${cm} cm` : '0 cm'}</b><small>Neuschnee heute</small></div></div>`;
   }
   const rows = DAY_SHORT.map((sh, d) => {
     const w = wxDay(d), lab = `<div class="d">${sh}<small>${12 + d}.12.</small></div>`;
     if (!w) return td > d || (td < 0 && now() > 0) ? '' : `<div class="wxrow gone">${lab}<span></span><div class="c"><b>Noch keine Vorhersage</b></div><div class="tt"></div></div>`;
     const cm = Math.round(w.snow), bits = w.part ? ['Rest des Tages'] : [];
     if (w.st != null) bits.push(`Gipfel ${fmtT(w.st)}`);
-    bits.push(`Wind bis ${kmh(Math.max(w.wind, w.sw || 0))} km/h`);
+    bits.push(`Wind bis ${kmh(w.wind)} km/h`);
     if (cm >= 1) bits.push(`ca. ${cm} cm Neuschnee`);
     return `<div class="wxrow ${d === td ? 'today' : ''}">${lab}${wxIcon(w.sym)}<div class="c"><b>${wxText(w.sym)}</b><small>${bits.join(', ')}</small></div><div class="tt">${fmtT(w.tmax)}<i> / ${fmtT(w.tmin)}</i></div></div>`;
   });
@@ -2030,7 +2032,7 @@ function renderWeather(){
   } else {
     html += `<div class="sec">Die Woche im Dorf</div>${rows.join('')}`;
     const stand = wx ? new Date(wx.t).toLocaleString('de-DE', { timeZone:'Europe/Paris', weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
-    html += `<p class="fine">${stand ? `Stand: ${stand} Uhr. ` : ''}Werte für das Dorf auf 2 300 m, der Gipfel liegt auf 3 200 m. Die Neuschneemenge ist aus dem Niederschlag geschätzt. Am Berg kann das Wetter schnell umschlagen.</p>
+    html += `<p class="fine">${stand ? `Stand: ${stand} Uhr. ` : ''}Werte für das Dorf auf 2 300 m, der Gipfel liegt auf 3 200 m. Die Neuschneemenge ist aus dem Niederschlag geschätzt. Oben am Berg ist es meist deutlich windiger, und das Wetter kann schnell umschlagen.</p>
       <p class="fine credit">Wetterdaten: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>, für diese Ansicht zusammengefasst</p>`;
   }
   body.innerHTML = html; bindBack();
