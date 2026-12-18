@@ -2,7 +2,7 @@
 
 Interaktiver Dorfplan mit Programm und Event-Orten für die Ski & Boarderweek (12.–19.12.2026).
 Dazu ein 3D-Pistenplan mit Pisten, Liften und Hütten rund um Val Thorens und das Bergwetter für die Woche.
-Die Seite ist eine Demo: Sie zeigt die Beispielwoche so, als wäre gerade Mittwoch, 16.12., mit Beispielwetter und Beispielstandort. Über das Schild „Demo“ neben dem Logo lässt sich die Uhrzeit ändern. Mit `?live` in der Adresse gelten echte Uhrzeit, echte Wettervorhersage und echter Standort.
+Die Seite ist eine Demo: Sie zeigt die Beispielwoche so, als wäre gerade Mittwoch, 16.12., mit Beispielwetter und Beispielstandort. Unter Menü, Info, „Demo-Uhrzeit“ lässt sich die Uhrzeit ändern. Mit `?live` in der Adresse gelten echte Uhrzeit, echte Wettervorhersage und echter Standort.
 
 Läuft als Web-App: auf dem iPhone in Safari über „Zum Home-Bildschirm“ installierbar.
 
