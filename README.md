@@ -8,8 +8,14 @@ Für Gäste: Erinnerungen pro Event (Meldung in der App 15 Minuten vorher, dazu 
 
 Beim ersten Öffnen führen drei kurze Schritte durch den Start: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren, wenn separat gebucht wurde), „Zum ersten Mal dabei?“ und der WhatsApp-Kanal. Der Hauptact jedes Tages ist in der Liste gelb markiert, im Kopf des Programms steht, was gerade läuft. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
 
+## Programm pflegen
+
+Programm, Après-Ski-Deals und Einstellungen stehen als Tabellen im Ordner `daten/` und lassen sich auf github.com im Browser ändern, ohne den Code anzufassen. Die Anleitung mit allen Spalten steht in [`daten/ANLEITUNG.md`](daten/ANLEITUNG.md). Die Demo liest `daten/demo-2026/`.
+
+Nutzungszahlen (GoatCounter, ohne Cookies) und die Feedback-Karte am Abreisetag schalten sich ein, sobald in `daten/einstellungen.csv` ein Statistik-Code steht.
+
 Läuft als Web-App: auf dem iPhone in Safari über „Zum Home-Bildschirm“ installierbar.
 
 Kartengrundlage: Höhendaten (Terrain Tiles) und © OpenStreetMap-Mitwirkende. Pisten, Lifte und Hütten sind Näherungen, am Berg gelten Beschilderung und offizieller Pistenplan.
 Bergwetter: Vorhersage von MET Norway (api.met.no), Lizenz CC BY 4.0, in der App zusammengefasst.
-Fotos: Ski & Boarderweek / E&P Reisen und Events.
+Fotos (Ordner `img/`): Ski & Boarderweek / E&P Reisen und Events.
