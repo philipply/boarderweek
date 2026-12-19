@@ -94,6 +94,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .psign svg{width:20px;height:20px;flex:none}
 .psign b{font:inherit;color:var(--ink2)}
 .psign.gold{background:var(--yellow)}.psign.gold::after{border-right-color:var(--yellow)}
+.psign.dark{background:var(--ink);color:#fff}.psign.dark::after{border-right-color:var(--ink)}
 .psign.on{background:var(--blue);color:#fff}.psign.on::after{border-right-color:var(--blue)}
 #btnLoc.busy svg{animation:spin 1s linear infinite}
 @keyframes signNudge{0%,80%,100%{transform:rotate(var(--r))}85%{transform:rotate(calc(var(--r) - 6deg))}90%{transform:rotate(calc(var(--r) + 4deg))}95%{transform:rotate(calc(var(--r) - 2deg))}}
@@ -152,14 +153,13 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 /* ---------- LED-Laufband ---------- */
 @keyframes blink{50%{opacity:.35}}
 .wafoot{border-bottom:0}
-.nowl{display:flex;align-items:center;gap:7px;max-width:100%;margin-top:9px;padding:0;min-height:26px;font:600 13.5px/1.3 var(--body);color:var(--ink2);text-align:left}
-.nowl i{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--ink2)}
+.nowl{display:flex;align-items:flex-start;gap:7px;max-width:100%;margin-top:9px;padding:3px 0;min-height:26px;font:600 13.5px/1.3 var(--body);color:var(--ink2);text-align:left}
+.nowl i{flex:0 0 8px;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--ink2)}
 .nowl.live i{background:var(--red);animation:nowp 2.6s ease-out infinite}
 @keyframes nowp{0%{box-shadow:0 0 0 0 rgba(226,35,26,.45)}70%,100%{box-shadow:0 0 0 7px rgba(226,35,26,0)}}
-.nowl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nowl span{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .nowl b{font-weight:700;color:var(--ink)}
-.nowl svg{flex:0 0 14px;width:14px;height:14px;margin-left:-2px}
-.day-h .nowl + .hl{margin-top:1px}
+.nowl svg{flex:0 0 14px;width:14px;height:14px;margin:2px 0 0 -2px}
 
 /* ---------- Liftpass (Programm) ---------- */
 .passwrap{position:absolute;left:8px;right:8px;bottom:0;z-index:20;height:calc(100% - var(--st) - 134px);filter:drop-shadow(0 -4px 16px rgba(0,0,0,.28));will-change:transform;transform:translateY(100%)}
@@ -211,10 +211,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .wxrow .tt{font:800 italic 21px/1 var(--cond);white-space:nowrap;text-align:right}
 .wxrow.today{box-shadow:inset 4px 0 0 var(--yellow);padding-left:10px}
 .wxrow.gone{opacity:.5}
-.day-h .hl{display:flex;align-items:center;max-width:100%;margin-top:8px;padding:0;font:600 13.5px/1.3 var(--body);color:var(--ink2);text-align:left}
-.day-h .hl span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-button.hl{min-height:32px}
-.day-h .hl svg{flex:0 0 14px;width:14px;height:14px;margin-left:5px}
+.day-h .hl{display:block;margin-top:8px;padding:0;font:600 13.5px/1.3 var(--body);color:var(--ink2);text-align:left}
 .day-h .hl b{font-weight:700;color:var(--ink)}
 .polaroid{display:block;padding:0;transition:transform .15s;width:96px;height:78px;background:#fff center/cover no-repeat;border:4px solid #fff;box-shadow:2px 3px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.08);transform:rotate(4deg);margin-bottom:4px}
 .polaroid:active{transform:rotate(1deg) scale(.95)}
@@ -223,9 +220,10 @@ button.hl{min-height:32px}
 .ev:last-child{border-bottom:0}
 .ev time{font:800 italic 22px/1.05 var(--cond)}
 .ev time small{display:block;font:600 11.5px/1.3 var(--body);color:var(--muted);font-style:normal}
-.mk{width:12px;height:12px;margin-top:5px;background:var(--c)}
-.mk.party{background:var(--party)} .mk.sport{background:var(--blue)} .mk.action{background:var(--yellow);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.mk.chill{background:var(--green);border-radius:50%} .mk.orga{background:var(--ink);transform:rotate(45deg) scale(.8)}
+.mk{width:10px;height:10px;margin:7px 1px 0;background:var(--c)}
+.mk.party{background:var(--party)} .mk.sport{background:var(--blue)} .mk.action{background:var(--yellow)}
+.mk.chill{background:var(--green)} .mk.orga{background:var(--ink)}
+.mk.now{background:var(--red);border-radius:50%}
 .ev .t b{display:inline;font:800 italic 20px/1.15 var(--cond);letter-spacing:.1px}
 .ev .t small{display:block;margin-top:2px;font:500 14px/1.35 var(--body);color:var(--ink2)}
 .ev:active{background:rgba(17,17,17,.06)}
@@ -233,7 +231,8 @@ button.hl{min-height:32px}
 .pastbar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:6px 0;border-bottom:1px dashed var(--rule);font:600 13.5px/1.3 var(--body);color:var(--muted);text-align:left}
 .pastbar svg{flex:0 0 18px;width:18px;height:18px;transition:transform .2s}
 .pastbar[aria-expanded="true"] svg{transform:rotate(180deg)}
-.ev.live .t b{background:linear-gradient(transparent 52%,var(--yellow) 52%,var(--yellow) 92%,transparent 92%)}
+.ev.hi .t b{background:linear-gradient(transparent 54%,var(--yellow) 54%,var(--yellow) 92%,transparent 92%)}
+.ev .t .soon{margin-left:8px;font:600 12.5px/1 var(--body);font-style:normal;color:var(--muted);white-space:nowrap}
 .stamp{display:inline-block;margin-left:8px;padding:2px 6px 1px;border:2px solid var(--red);color:var(--red);font:800 italic 13px/1 var(--cond);text-transform:uppercase;transform:rotate(-3deg);vertical-align:3px}
 .stamp.soon{border-color:var(--ink2);color:var(--ink2)}
 .nothing{padding:6px 0 10px}
@@ -282,7 +281,7 @@ button.hl{min-height:32px}
 .sec{margin:20px 0 6px;font:800 italic 15px/1 var(--cond);text-transform:uppercase;color:var(--ink2);letter-spacing:.4px}
 .sec.mine{color:var(--red)}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:8px 0 14px;border-bottom:1px solid var(--rule);font:600 14px/1 var(--body)}
-.legend span{display:inline-flex;align-items:center;gap:7px}.legend .mk{margin:0;flex:0 0 12px}.legend svg{flex:0 0 18px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend .mk{margin:0;flex:0 0 10px}.legend svg{flex:0 0 18px}
 .row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--rule);text-align:left}
 .row svg{flex:0 0 20px;width:20px;height:20px}
 .row{transition:background .15s}.row:active{background:rgba(17,17,17,.05)}
@@ -455,9 +454,7 @@ button.hl{min-height:32px}
 .placing #pins .flag{opacity:.6}
 .placing #pins .pin{pointer-events:none}
 /* Highlight des Tages: Stern statt Farbmarke, Stern an der Fahne */
-.mk.star{width:20px;height:20px;margin:0 -4px;background:none;transform:none;border-radius:0;clip-path:none}
 .ev.hi .t b{font-size:21.5px}
-.day-h .hl svg.star{flex:0 0 15px;width:15px;height:15px;margin:0 5px 0 -3px}
 .flag .topstar{position:absolute;left:-9px;top:-61px;width:18px;height:18px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}
 /* Erinnerungen */
 .rem{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-top:1px solid var(--rule);text-align:left}
@@ -541,7 +538,7 @@ button.hl{min-height:32px}
   <div id="pick" hidden></div>
   <div class="scrim" id="scrim"></div>
   <nav class="post" id="menu" aria-label="Menü" inert>
-    <button class="psign gold" id="btnMode" style="--i:0"></button>
+    <button class="psign dark" id="btnMode" style="--i:0"></button>
     <button class="psign" id="btnWx" style="--i:1"></button>
     <button class="psign" id="btnHotel" style="--i:2"></button>
     <button class="psign" id="btnLoc" style="--i:3"></button>
@@ -1604,17 +1601,16 @@ const fact = (i, t, s = '') => `<div class="fact">${ic(i)}<div>${t}${s ? `<small
 function rowHTML(e, { past = false, sub = null } = {}){
   const st = status(e), dt = e.s - now(), soon = st === 'next' && dt > 0 && dt < 120;
   const s2 = sub ?? [e.where, e.lineup.length ? e.lineup.join(', ') : ''].filter(Boolean).map(esc).join('<br>');
-  const hi = !past && dayTop(e.d) === e && e.d !== 7;
-  return `<button class="ev ${past ? 'past' : ''} ${st === 'live' ? 'live' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${hi ? ' aria-description="Highlight des Tages"' : ''}><time>${e.from ? '<small>ab</small>' : ''}${e.t}</time>${hi ? STAR('mk star') : `<i class="mk ${e.cat}"></i>`}<span class="t"><b>${esc(e.title)}</b>${st !== 'past' && remOn(e) ? BELL : ''}${st === 'live' ? '<span class="stamp">Jetzt</span>' : soon ? `<span class="stamp soon">${inText(dt)}</span>` : ''}<small>${s2}</small></span></button>`;
+  const hi = !past && dayTop(e.d) === e && e.d !== 7, live = st === 'live' && !past, note = [live ? 'Läuft gerade' : '', hi ? 'Hauptact des Tages' : ''].filter(Boolean).join(', ');
+  return `<button class="ev ${past ? 'past' : ''} ${live ? 'live' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''}><time>${e.from ? '<small>ab</small>' : ''}${e.t}</time><i class="mk ${live ? 'now' : e.cat}"></i><span class="t"><b>${esc(e.title)}</b>${st !== 'past' && remOn(e) ? BELL : ''}${soon ? `<em class="soon">${inText(dt)}</em>` : ''}<small>${s2}</small></span></button>`;
 }
 function dayHead(){
-  const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d), top = byPrio(evs)[0];
-  const hl = !top ? '<div class="hl">Noch kein Programm eingetragen</div>' : d === 7 ? '<div class="hl"><b>Abreisetag.</b> Gute Heimfahrt!</div>'
-    : `<button class="hl" data-id="${top.id}" aria-label="Highlight: ${esc(top.title)}${top.L ? `, ${esc(top.L.name)}` : ''}">${STAR('star')}<span>Highlight: <b>${esc(top.title)}</b></span>${ic('chev')}</button>`;
-  head.innerHTML = `<div class="day-h"><div><div class="dname">${d === td ? 'Heute, ' : ''}${DAY_LONG[d]}</div><div class="drow"><div class="ddate">${12 + d}.12.</div><span id="wxSlot" data-d="${d}">${wxChip(d)}</span></div>${nowLine()}${hl}</div>
-    ${top ? `<button class="polaroid" data-id="${top.id}" style="background-image:url(${IMG[photoFor(top)]})" aria-label="Highlight ansehen: ${esc(top.title)}"></button>` : ''}</div>`;
+  const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d), top = byPrio(evs)[0], lives = d === td ? liveNow() : [], pic = lives[0] || top;
+  const note = !top ? '<div class="hl">Noch kein Programm eingetragen</div>' : d === 7 ? '<div class="hl"><b>Abreisetag.</b> Gute Heimfahrt!</div>' : '';
+  head.innerHTML = `<div class="day-h"><div><div class="dname">${d === td ? 'Heute, ' : ''}${DAY_LONG[d]}</div><div class="drow"><div class="ddate">${12 + d}.12.</div><span id="wxSlot" data-d="${d}">${wxChip(d)}</span></div>${nowLine(lives)}${note}</div>
+    ${pic ? `<button class="polaroid" data-id="${pic.id}" style="background-image:url(${IMG[photoFor(pic)]})" aria-label="${lives[0] ? 'Läuft gerade' : 'Hauptact'}: ${esc(pic.title)}"></button>` : ''}</div>`;
   head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); { const c = $('#wxChip'); if (c) c.onclick = openWeather; }
-  { const nl = $('#led'); if (nl) nl.onclick = () => ledId != null && openEvent(ledId); }
+  { const nl = $('#led'); if (nl) nl.onclick = () => { if (lives.length === 1) return openEvent(lives[0].id); if (sheetState === 'peek' || sheetState === 'mini') snap('mid'); body.scrollTo({ top:0, behavior:reduce() ? 'auto' : 'smooth' }); }; }
 }
 function renderDay(){
   const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d);
@@ -1877,21 +1873,18 @@ function afterHotel(){
 }
 
 /* LED-Laufband */
-let ledId = null, ledKey = '';
-/* Was gerade läuft oder gleich beginnt: eine Zeile im Kopf des Programms */
-function nowInfo(){
-  const n = now(), lives = byPrio(EVENTS.filter(e => e.s <= n && n < e.en)), next = EVENTS.find(e => e.s > n && e.cat !== 'orga' && e.s - n < 10 * 60), e = lives[0] || next;
-  return e ? { e, live:!!lives.length, more:Math.max(0, lives.length - 1), lead:lives.length ? 'Jetzt' : inText(e.s - n).replace(/^in/, 'In').replace(/\.$/, '') } : null;
-}
-const nowKey = i => i ? `${i.e.id}|${i.lead}|${i.more}` : '';
-function nowLine(){
-  const i = nowInfo(); ledId = i ? i.e.id : null; ledKey = nowKey(i);
-  return i ? `<button class="nowl ${i.live ? 'live' : ''}" id="led" aria-label="${i.live ? 'Jetzt' : 'Als Nächstes'}: ${esc(i.e.title)}, ${esc(i.e.where)}. Antippen für Details"><i></i><span><b>${i.lead}:</b> ${esc(i.e.title)}${i.more ? ` +${i.more}` : ''}</span>${ic('chev')}</button>` : '';
+let ledKey = '\n';
+/* Was gerade läuft: eine Zeile im Kopf des heutigen Programms */
+const liveNow = () => { const n = now(); return byPrio(EVENTS.filter(e => e.s <= n && n < e.en)); };
+const nowKey = L => L.map(e => e.id).join(',');
+function nowLine(lives){
+  ledKey = nowKey(liveNow());
+  return lives.length ? `<button class="nowl live" id="led" aria-label="Läuft gerade: ${esc(lives.map(e => e.title).join(', '))}. Antippen für Details"><i></i><span><b>Jetzt:</b> ${esc(lives.map(e => e.title).join(', '))}</span>${ic('chev')}</button>` : '';
 }
 function led(){
-  if (nowKey(nowInfo()) === ledKey) return;
-  if (state.view || !$('.day-h')){ ledKey = ''; return; }
-  const had = !!$('#led'); dayHead(); if (had !== !!$('#led') && sheetState === 'peek' && !inGesture()) snap('peek');
+  if (nowKey(liveNow()) === ledKey) return;
+  if (state.view || !$('.day-h')){ ledKey = '\n'; return; }
+  const h0 = head.offsetHeight; dayHead(); if (head.offsetHeight !== h0 && sheetState === 'peek' && !inGesture()) snap('peek');
 }
 function sync(){ const tight = app.clientHeight - sheetVis < $('#btnCenter').offsetTop + 66; $('#btnCenter').classList.toggle('hide', tight || !userMoved); setOffset(false); }
 let toastT; function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2400); }
@@ -2637,6 +2630,7 @@ function start(){
     if (toPlan) setTimeout(() => setMode('plan'), 700);
     else if (/^#wetter/.test(location.hash)) setTimeout(openWeather, 700);
     else if (/^#start/.test(location.hash)) setTimeout(() => openStart(), 700);
+    else if (/^#assistent/.test(location.hash)) setTimeout(openWizard, 750);
     else if (dl && EVENTS.some(e => e.id === +dl[1])) setTimeout(() => openEvent(+dl[1]), 900);
     else if (!state.hotel && !store.get('asked', false)) setTimeout(openWizard, 750);
     else maybeInstall(6000);
@@ -2650,7 +2644,7 @@ function start(){
     simMin = null; demoBase = min; demoT0 = Date.now(); lastToday = todayIdx();
     const t = todayIdx(); if (t >= 0) state.day = t;
     if (leave){ if (state.mode === 'plan') setMode('village'); setDay(state.day); snap('peek'); const liveL = EVENTS.filter(e => e.d === state.day && e.L && status(e) === 'live').map(e => e.L); if (liveL.length) fit(liveL); } else { renderGates(); rebuildPins(true); }
-    led(); wxPaint(); listSig = sigNow(); remReset(); remCheck();
+    led(); wxPaint(); if (!leave && !state.view) render('none', true); listSig = sigNow(); remReset(); remCheck();
     if (reduce() || !glOK){ lightMin = null; applyTime(); } else lightAnim = true;
   };
   let listSig = '', refreshT = 0;

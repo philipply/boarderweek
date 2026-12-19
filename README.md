@@ -6,7 +6,7 @@ Die Seite ist eine Demo: Sie zeigt die Beispielwoche so, als wäre gerade Mittwo
 
 Für Gäste: Erinnerungen pro Event (Meldung in der App 15 Minuten vorher, dazu ein Kalendereintrag mit Alarm aus dem Ordner `cal/`), der Einstieg „Ankommen“ mit dem Anreisetag in vier Schritten samt Skipass-Abholung und einer Checkliste vor der Reise (direkt erreichbar über `#start`), und der WhatsApp-Kanal im Menü und am Ende jedes Tagesprogramms.
 
-Beim ersten Öffnen führen drei kurze Schritte durch den Start: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren, wenn separat gebucht wurde), „Zum ersten Mal dabei?“ und der WhatsApp-Kanal. Das Highlight jedes Tages trägt in Liste und Karte einen Stern.
+Beim ersten Öffnen führen drei kurze Schritte durch den Start: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren, wenn separat gebucht wurde), „Zum ersten Mal dabei?“ und der WhatsApp-Kanal. Der Hauptact jedes Tages ist in der Liste gelb markiert, im Kopf des Programms steht, was gerade läuft. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
 
 Läuft als Web-App: auf dem iPhone in Safari über „Zum Home-Bildschirm“ installierbar.
 
