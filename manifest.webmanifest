@@ -1,7 +1,7 @@
 {
-  "name": "Ski & Boarderweek 2026 – Dorfplan",
+  "name": "Ski & Boarderweek – Val Thorens",
   "short_name": "Boarderweek",
-  "description": "Programm, Partys und Wege der Ski & Boarderweek in Val Thorens als 3D-Dorfplan.",
+  "description": "Programm, Partys, Wege und Pistenplan der Ski & Boarderweek in Val Thorens.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

@@ -1,8 +1,8 @@
-# Ski & Boarderweek 2026 – 3D-Dorfplan Val Thorens
+# Ski & Boarderweek 2026 – Boarderweek-App Val Thorens
 
-Interaktiver Dorfplan mit Programm und Event-Orten für die Ski & Boarderweek (12.–19.12.2026).
+Interaktive 3D-Karte mit Programm und Event-Orten für die Ski & Boarderweek (12.–19.12.2026).
 Dazu ein 3D-Pistenplan mit Pisten, Liften und Hütten rund um Val Thorens und das Bergwetter für die Woche.
-Die Seite ist eine Demo: Sie zeigt die Beispielwoche so, als wäre gerade Mittwoch, 16.12., mit Beispielwetter und Beispielstandort. Unter Menü, Info, „Demo-Uhrzeit“ lässt sich die Uhrzeit ändern. Mit `?live` in der Adresse gelten echte Uhrzeit, echte Wettervorhersage und echter Standort.
+Die Seite läuft mit echter Uhrzeit, echter Wettervorhersage und echtem Standort. Nach der Woche zeigt sie den nächsten Termin (11.–18.12.2027), „Jetzt buchen“, Instagram, den WhatsApp-Kanal und eine Demo. Mit `?demo` in der Adresse läuft die Woche 2026 als Vorführung, so als wäre gerade Mittwoch, 16.12., mit Beispielwetter und Beispielstandort; unter Info, „Demo-Uhrzeit“ lässt sich die Uhrzeit ändern.
 
 Für Gäste: Erinnerungen pro Event (Meldung in der App 15 Minuten vorher, dazu ein Kalendereintrag mit Alarm aus dem Ordner `cal/`), der Einstieg „Ankommen“ mit dem Anreisetag in vier Schritten samt Skipass-Abholung und einer Checkliste vor der Reise (direkt erreichbar über `#start`), und der WhatsApp-Kanal im Menü und am Ende jedes Tagesprogramms.
 
