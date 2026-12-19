@@ -692,6 +692,7 @@ const NEXT = (() => {
   return { url, start:parisMid(a), year:String(b[0]), short:a[1] === b[1] ? `${a[2]}.–${b[2]}.${b[1]}.` : `${a[2]}.${a[1]}.–${b[2]}.${b[1]}.`, label:a[1] === b[1] ? `${a[2]}.–${b[2]}. ${M[b[1] - 1]} ${b[0]}` : `${a[2]}. ${M[a[1] - 1]} – ${b[2]}. ${M[b[1] - 1]} ${b[0]}` };
 })();
 const STATS = /^[a-z0-9-]{2,50}$/i.test(SET['statistik-code'] || '') ? SET['statistik-code'] : '';
+const PUSH = /^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(SET['push-dienst'] || '') ? SET['push-dienst'] : '';
 /* Tage aus dem Datum statt fester Werte */
 const MONTHS = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const dayD = d => new Date(START_UTC + d * 864e5 + 12 * 3600e3);
@@ -1688,10 +1689,11 @@ function renderSeason(){
     ${fresh ? fbHTML() : ''}
     <a class="row" href="?demo">${ic('play')}<div><b>Demo ansehen</b><small>So lief die Woche 2026: Programm, Karte, Erinnerungen</small></div>${ic('chev')}</a>
     <a class="row" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Neuigkeiten zur nächsten Woche</small></div>${ic('chev')}</a>
+    ${pushRowHTML()}
     <a class="row" href="${IG}" target="_blank" rel="noopener">${ic('camera')}<div><b>Instagram</b><small>Fotos und Videos von @ski_boarderweek</small></div>${ic('chev')}</a>
     <button class="row" id="toPlan">${ic('mtn')}<div><b>3D-Pistenplan</b><small>Pisten, Lifte und Hütten rund um Val Thorens</small></div>${ic('chev')}</button>
     <p class="fine">Das Programm${NEXT.start ? ` für ${NEXT.year}` : ''} erscheint hier, sobald es feststeht.${NEXT.start ? ` Termin laut ski-boarderweek.de: ${NEXT.label}.` : ''}</p>`;
-  $('#toPlan').onclick = () => { setMode('plan'); snap('peek'); }; bindFb();
+  $('#toPlan').onclick = () => { setMode('plan'); snap('peek'); }; bindFb(); bindPushRow();
 }
 /* ================= Feedback =================
    Drei kurze Fragen am Abreisetag und in den drei Wochen danach. Die Antworten gehen anonym als Zählung an die Statistik.
@@ -1726,6 +1728,76 @@ function track(path, once = false){
   const p = (DEMO ? 'demo/' : '') + path; if (once && trackSeen.has(p)) return; trackSeen.add(p);
   try { const u = `https://${STATS}.goatcounter.com/count?p=${encodeURIComponent('/' + p)}&e=true&rnd=${Math.random().toString(36).slice(2)}`; new Image().src = u; } catch(err){}
 }
+/* ================= Mitteilungen =================
+   Web Push über den eigenen Dienst bei Cloudflare (Quellcode in push/). Auf dem iPhone nur in der installierten App (ab iOS 16.4).
+   Erinnerungen gehen zusätzlich an den Dienst, damit sie auch bei geschlossener App ankommen. In der Demo nicht. */
+const bytesB64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const b64uBytes = v => Uint8Array.from(atob(v.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((v.length + 3) % 4)), c => c.charCodeAt(0));
+const PUSH_API = () => !!PUSH && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+let pushSub = store.get('push', null);
+function pushState(){
+  if (!PUSH) return 'none';
+  if (IS_IOS && !STANDALONE()) return 'install';
+  if (!PUSH_API()) return 'none';
+  if (Notification.permission === 'denied') return 'denied';
+  return pushSub && Notification.permission === 'granted' ? 'on' : 'off';
+}
+async function pushKey(){ try { const r = await fetch(PUSH + '/key', { cache:'no-store' }); if (r.ok){ const k = (await r.json()).key; store.set('pushKey', k); return k; } } catch(err){} return store.get('pushKey', null); }
+const pushPost = (path, data) => fetch(PUSH + path, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(data) });
+async function enablePush(){
+  const st = pushState();
+  if (st === 'install'){ instShown = false; openInstall(); toast('Mitteilungen gehen auf dem iPhone nur in der installierten App'); return false; }
+  if (st === 'none' || st === 'on') return st === 'on';
+  let perm = 'denied'; try { perm = await Notification.requestPermission(); } catch(err){}
+  if (perm !== 'granted'){ toast(perm === 'denied' ? 'Mitteilungen sind blockiert. Du kannst sie in den Einstellungen erlauben.' : 'Mitteilungen bleiben aus'); refreshPushUI(); return false; }
+  try {
+    toast('Mitteilungen werden eingeschaltet …');
+    const limit = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error('Zeit')), ms))]);
+    const reg = await limit(navigator.serviceWorker.ready, 8000), key = await pushKey(); if (!key) throw new Error('kein Schlüssel');
+    let sub = await reg.pushManager.getSubscription();
+    if (sub && sub.options && sub.options.applicationServerKey && bytesB64u(sub.options.applicationServerKey) !== key){ await sub.unsubscribe(); sub = null; }
+    if (!sub) sub = await limit(reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64uBytes(key) }), 20000);
+    const r = await pushPost('/subscribe', { sub:sub.toJSON(), hello:true });
+    if (!r.ok) throw new Error('Anmeldung ' + r.status);
+    pushSub = { endpoint:sub.endpoint }; store.set('push', pushSub); remSyncSig = ''; syncReminders();
+    track('aktion/mitteilungen', true); toast('Mitteilungen sind an'); refreshPushUI(); return true;
+  } catch(err){ toast('Mitteilungen gehen gerade nicht. Bitte später noch einmal versuchen.'); refreshPushUI(); return false; }
+}
+async function disablePush(){
+  const ep = pushSub && pushSub.endpoint; pushSub = null; store.set('push', null); remSyncSig = ''; store.set('remSyncSig', '');
+  try { const reg = await navigator.serviceWorker.ready, sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch(err){}
+  if (ep) pushPost('/unsubscribe', { endpoint:ep }).catch(() => {});
+  toast('Mitteilungen sind aus'); refreshPushUI();
+}
+let remSyncT = 0, remSyncSig = store.get('remSyncSig', '');
+function syncReminders(){
+  clearTimeout(remSyncT);
+  remSyncT = setTimeout(() => {
+    if (DEMO || pushState() !== 'on' || !EVENTS.length) return;
+    const n = now(), H = state.hotel && LOC[state.hotel];
+    const items = EVENTS.filter(e => remOn(e) && e.s - REM_MIN > n).map(e => { const w = H && e.L && walkInfo(H, e.L); return { k:`${START_UTC}|${remKey(e)}`, at:START_UTC + (e.s - REM_MIN) * 6e4, title:`In ${REM_MIN} Min.: ${e.title}`, body:`${e.t} Uhr · ${e.where}${w && w.min ? ` · ${w.min} Min. zu Fuß` : ''}`, url:`./#e${e.id}` }; });
+    const sig = pushSub.endpoint.slice(-24) + JSON.stringify(items);
+    if (sig === remSyncSig) return;
+    pushPost('/reminders', { endpoint:pushSub.endpoint, items })
+      .then(r => { if (r.ok){ remSyncSig = sig; store.set('remSyncSig', sig); } else if (r.status === 404){ pushSub = null; store.set('push', null); } }).catch(() => {});
+  }, 900);
+}
+function pushCheck(){
+  if (!pushSub || !PUSH_API()) return;
+  navigator.serviceWorker.ready.then(reg => reg.pushManager.getSubscription()).then(sb => {
+    if (!sb || Notification.permission !== 'granted'){ pushSub = null; store.set('push', null); return; }
+    if (sb.endpoint !== pushSub.endpoint){ pushSub = { endpoint:sb.endpoint }; store.set('push', pushSub); pushPost('/subscribe', { sub:sb.toJSON() }).catch(() => {}); }
+    syncReminders();
+  }).catch(() => {});
+}
+function refreshPushUI(){ if (state.view && ['info', 'start', 'event'].includes(state.view.type)) render('none', true); else if (!state.view && offSeason()) render('none', true); }
+const pushRowHTML = () => {
+  const st = pushState(); if (st === 'none') return '';
+  const t = { on:['Mitteilungen an', 'Erinnerungen und wichtige Änderungen, auch wenn die App zu ist. Tippen zum Ausschalten.'], off:['Mitteilungen erlauben', 'Erinnerungen und wichtige Änderungen, auch wenn die App zu ist'], install:['Mitteilungen erlauben', 'Auf dem iPhone zuerst die App installieren, dann hier einschalten'], denied:['Mitteilungen blockiert', 'In den Einstellungen des Handys für diese App erlauben'] }[st];
+  return `<button class="row" id="pushRow" aria-pressed="${st === 'on'}">${ic('bell')}<div><b>${t[0]}</b><small>${t[1]}</small></div>${st === 'on' ? ic('check') : ic('chev')}</button>`;
+};
+const pushNudgeHTML = () => !DEMO && ['off', 'install'].includes(pushState()) ? `<button class="row cal" id="pushRow">${ic('bell')}<div><b>Auch bei geschlossener App erinnern</b><small>${pushState() === 'install' ? 'Dafür die App installieren und Mitteilungen erlauben' : 'Mitteilungen erlauben'}</small></div>${ic('chev')}</button>` : '';
+function bindPushRow(){ const b = $('#pushRow'); if (b) b.onclick = () => { const st = pushState(); if (st === 'on') disablePush(); else if (st === 'denied') toast('Erlaube Mitteilungen in den Einstellungen des Handys'); else enablePush(); }; }
 const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 function applySeason(){ app.classList.toggle('offseason', offSeason()); menuPaint(); }
 function walkInfo(A, B){
@@ -1784,11 +1856,11 @@ function renderEvent(){
   const rb = $('#rem'); if (rb) rb.onclick = () => {
     const on = !remOn(e); setRem(e, on); if (on) track('aktion/erinnerung'); rb.setAttribute('aria-checked', on); rb.querySelector('b').textContent = on ? 'Erinnerung an' : 'Erinnern'; rb.querySelector('small').textContent = remSub(on);
     rb.classList.remove('rang'); if (on){ void rb.offsetWidth; rb.classList.add('rang'); }
-    $('#calSlot').innerHTML = on ? calHTML(e) : ''; bindCal(e);
+    $('#calSlot').innerHTML = on ? pushNudgeHTML() + calHTML(e) : ''; bindCal(e); bindPushRow();
     { const c = $('#cal'), over = c ? c.getBoundingClientRect().bottom + 14 - app.clientHeight : 0; if (over > 0) body.scrollTo({ top:body.scrollTop + over, behavior:reduce() ? 'auto' : 'smooth' }); }
     toast(!on ? 'Erinnerung aus' : e.s - now() <= REM_MIN ? `Startet schon ${inText(e.s - now())}` : 'Erinnerung an');
   };
-  bindCal(e);
+  bindCal(e); bindPushRow();
 }
 function renderPlace(){
   const L = LOC[state.view.key], td = state.day === todayIdx(), evs = EVENTS.filter(e => e.L === L && e.d === state.day), top = byPrio(evs)[0];
@@ -1825,6 +1897,7 @@ function renderInfo(){
     <button class="row" id="toStart">${ic('flagi')}<div><b>Ankommen und Skipass</b><small>Anreisetag in 4 Schritten, Checkliste vor der Reise</small></div></button>
     <button class="row" data-p="forum">${ic('info')}<div><b>Eventoffice & Sprechstunde</b><small>Forum Joseph Fontanet, täglich ab 9 Uhr</small></div></button>
     <a class="row" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten zur Woche</small></div></a>
+    ${pushRowHTML()}
     ${STANDALONE() ? '' : `<button class="row" id="instRow">${ic('phoneapp')}<div><b>App installieren</b><small>Eigenes Icon, Vollbild, klappt auch bei schlechtem Netz</small></div></button>`}
     <div class="sec">Hilfe</div>
     <a class="row" href="tel:112">${ic('sos')}<div><b>Notruf 112</b><small>Auch für die Pistenrettung</small></div></a>
@@ -1838,6 +1911,7 @@ function renderInfo(){
     ${DEMO ? `<button class="row" id="toDemo">${ic('sun')}<div><b>Demo-Uhrzeit</b><small>Zeitsprünge für die Vorführung, gerade ${DAY_SHORT[clamp(dayOf(now()), 0, 7)]} ${hhmm(now())} Uhr</small></div></button>
     <a class="row" href="./">${ic('x')}<div><b>Demo beenden</b><small>Zurück zur echten Uhrzeit</small></div></a>` : `<a class="row" href="?demo">${ic('play')}<div><b>Demo ansehen</b><small>So lief die Woche 2026, mit Beispiel-Uhrzeit</small></div></a>`}
     ${standTxt() ? `<p class="fine">${standTxt()}</p>` : ''}
+    ${PUSH ? '<p class="fine">Mitteilungen: Der Push-Dienst (Cloudflare, Datenbank in der EU) speichert nur die anonyme Empfangsadresse deines Geräts und deine Erinnerungen. Ausschalten löscht beides.</p>' : ''}
     ${STATS ? '<p class="fine">Anonyme Nutzungszahlen: Die App zählt ohne Cookies und ohne persönliche Daten, welche Ansichten und Knöpfe genutzt werden (GoatCounter).</p>' : ''}
     <p class="fine">Fotos: Ski & Boarderweek / E&P Reisen. Am Berg gilt der offizielle Pistenplan.</p>
     <p class="fine credit">Kartendaten © OpenStreetMap, Höhendaten Terrain Tiles, Wetter MET Norway</p>`;
@@ -1845,7 +1919,7 @@ function renderInfo(){
   const ir = $('#instRow'); if (ir) ir.onclick = () => { instShown = false; openInstall(); };
   $('#toPlan').onclick = () => { setMode('plan'); snap('peek'); };
   { const td = $('#toDemo'); if (td) td.onclick = openDemo; }
-  $('#toStart').onclick = () => openStart();
+  $('#toStart').onclick = () => openStart(); bindPushRow();
   body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPlace(b.dataset.p));
 }
 
@@ -1906,10 +1980,12 @@ function wizStep(k){
   }
   pickShell(2, 'Nichts verpassen', 'Neuigkeiten zur Woche kommen über den WhatsApp-Kanal.',
     `<div class="wz-body"><a class="choice" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<span><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten direkt aufs Handy</small></span></a>
+    ${['off', 'install'].includes(pushState()) ? `<button class="choice" id="wzPush">${ic('bell')}<span><b>Mitteilungen erlauben</b><small>${pushState() === 'install' ? 'Erst die App installieren, dann einschalten' : 'Erinnerungen auch bei geschlossener App'}</small></span></button>` : ''}
     ${canInstall() ? `<button class="choice" id="wzInst">${ic('phoneapp')}<span><b>App installieren</b><small>Eigenes Icon, klappt auch bei schlechtem Netz</small></span></button>` : ''}
     <button class="go-sign" id="wzDone">Los geht’s</button></div>
     <div class="pick-foot"><button id="wzBack">Zurück</button></div>`);
   { const b = $('#wzInst'); if (b) b.onclick = () => { instShown = false; openInstall(); }; }
+  { const b = $('#wzPush'); if (b) b.onclick = async () => { if (await enablePush()){ b.querySelector('b').textContent = 'Mitteilungen sind an'; b.disabled = true; } }; }
   $('#wzBack').onclick = () => wizStep(1);
   $('#wzDone').onclick = () => { const nb = wiz.newbie, H = state.hotel && LOC[state.hotel]; back(); if (nb) setTimeout(() => openStart(), 450); else if (H) flyLoc(H); };
 }
@@ -2362,14 +2438,15 @@ let rems = store.get('rem', []), remFired = DEMO ? {} : store.get('remFired', {}
 if (!Array.isArray(rems)) rems = [];
 const remOn = e => rems.includes(remKey(e));
 const BELL = '<svg class="bl" viewBox="0 0 24 24" role="img" aria-label="Erinnerung an"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9z" fill="currentColor"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-const remSub = on => on ? `An: Meldung ${REM_MIN} Min. vorher` : `${REM_MIN} Min. vorher Bescheid bekommen`;
+const remSub = on => on ? (!DEMO && pushState() === 'on' ? `An: Mitteilung ${REM_MIN} Min. vorher, auch bei geschlossener App` : `An: Meldung ${REM_MIN} Min. vorher`) : `${REM_MIN} Min. vorher Bescheid bekommen`;
 const calHTML = e => `<a class="row cal" id="cal" href="${CAL_STATIC ? `cal/boarderweek-${e.id}.ics` : '#'}">${ic('cal')}<div><b>In den Kalender eintragen</b><small>Dann klingelt dein Handy auch, wenn die App zu ist</small></div></a>`;
-const remHTML = e => { const on = remOn(e); return `<button class="rem" id="rem" role="switch" aria-checked="${on}">${ic('bell')}<div><b>${on ? 'Erinnerung an' : 'Erinnern'}</b><small>${remSub(on)}</small></div><i class="sw"></i></button><div id="calSlot">${on ? calHTML(e) : ''}</div>`; };
+const remHTML = e => { const on = remOn(e); return `<button class="rem" id="rem" role="switch" aria-checked="${on}">${ic('bell')}<div><b>${on ? 'Erinnerung an' : 'Erinnern'}</b><small>${remSub(on)}</small></div><i class="sw"></i></button><div id="calSlot">${on ? pushNudgeHTML() + calHTML(e) : ''}</div>`; };
 function setRem(e, on){
   const k = remKey(e); rems = rems.filter(x => x !== k); if (on) rems.push(k); store.set('rem', rems);
   delete remFired[k]; if (on && e.s - now() <= REM_MIN) remFired[k] = 1;   // startet gleich: nicht sofort noch ein Schild zeigen
   if (!DEMO) store.set('remFired', remFired);
   if (!on){ alertQ = alertQ.filter(x => x !== e); if (alertE === e) closeAlert(); }
+  syncReminders();
 }
 function alertText(e){ const m = Math.max(1, Math.round(e.s - now())), w = state.hotel && e.L && walkInfo(LOC[state.hotel], e.L); return { h:`In ${m} Min: ${e.title}`, s:`${e.where}${w && w.min ? `, ca. ${w.min} Min. zu Fuß ab deinem Hotel` : ''}` }; }
 function paintAlert(){ const el = $('#alertGo'); if (!alertE || !el) return; const t = alertText(alertE); el.querySelector('b').textContent = t.h; el.querySelector('small').textContent = t.s; }
@@ -2422,6 +2499,7 @@ const ev0 = t => EVENTS.find(e => e.d === 0 && e.title.includes(t));
 const CHK = [
   { k:'hotel', t:'Hotel in der App markieren', s:'Dann siehst du alle Wege ab deiner Tür', auto:() => !!state.hotel, act:['Hotel wählen', () => openPicker()] },
   { k:'app', t:'App installieren', s:'Eigenes Icon, klappt auch bei schlechtem Netz', auto:() => STANDALONE() || store.get('installed', false), act:['So geht’s', () => { instShown = false; openInstall(); }], show:() => STANDALONE() || store.get('installed', false) || canInstall() },
+  { k:'push', t:'Mitteilungen erlauben', s:'Erinnerungen und Änderungen auch bei geschlossener App', auto:() => pushState() === 'on', act:['Einschalten', () => enablePush()], show:() => pushState() !== 'none' },
   { k:'wa', t:'WhatsApp-Kanal abonnieren', s:'Alle Neuigkeiten zur Woche direkt aufs Handy', link:[WA, 'WhatsApp-Kanal'] },
   { k:'docs', t:'Ausweis und Reiseunterlagen einpacken', s:'In den Unterlagen steht auch die Notfallnummer' },
   { k:'extras', t:'Extras gebucht?', s:'Leihmaterial, Kurse und 3-Vallées-Erweiterung: bis 10 Tage vor Abreise in My E&P' },
@@ -2732,7 +2810,8 @@ function start(){
   $('#introPhoto').style.backgroundImage = `url(${IMG.vtsnow})`;
   $('#intro .dates').textContent = DEMO ? `Demo · Val Thorens, ${WEEK_LABEL} ${WEEK_YEAR}` : offSeason() ? (NEXT.start ? `Nächste Woche: ${NEXT.label}` : 'Val Thorens') : `Val Thorens, ${WEEK_LABEL} ${WEEK_YEAR}`;
   if (DEMO) $('.top').insertAdjacentHTML('beforeend', '<span class="demo-tag" role="note" aria-label="Demo-Modus: Woche 2026">Demo 2026</span>');
-  applySeason();
+  applySeason(); pushCheck();
+  addEventListener('hashchange', () => { const m = location.hash.match(/^#e(\d+)$/); if (m && EVENTS.some(e => e.id === +m[1])) openEvent(+m[1]); });
   track(`start/${STANDALONE() ? 'app' : 'browser'}${offSeason() ? '/saison' : ''}`, true);
   document.addEventListener('click', ev => { const a = ev.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href') || '';
     const k = /whatsapp/.test(h) ? 'whatsapp' : /google\.com\/maps/.test(h) ? 'route' : /instagram/.test(h) ? 'instagram' : /slopes-opening/.test(h) ? 'livestatus' : /webcams/.test(h) ? 'webcams' : /ski-boarderweek\.de/.test(h) ? 'buchen' : /^\?demo/.test(h) ? 'demo' : /^cal\//.test(h) || a.id === 'cal' ? 'kalender' : /^tel:/.test(h) ? 'telefon' : /calameo/.test(h) ? 'pistenplan-pdf' : '';

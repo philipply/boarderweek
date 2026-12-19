@@ -64,6 +64,22 @@ Ist die Bar ein bekannter Ort, erscheinen ihre Deals auch auf der Ortsseite und 
 | Statistik-Code | Name der Seite bei GoatCounter (z. B. `boarderweek` für boarderweek.goatcounter.com). Leer: keine Zählung, kein Feedback. |
 | Programm-Link / Deals-Link | Optional: Link auf eine als CSV veröffentlichte Google-Tabelle mit denselben Spalten (in Google Tabellen: Datei, Teilen, Im Web veröffentlichen, CSV). Dann gilt die Google-Tabelle statt der Datei hier. Noch nicht mit einer echten Google-Tabelle ausprobiert: vor dem Einsatz einmal testen. |
 
+## Mitteilungen senden
+
+Wer in der App Mitteilungen erlaubt hat, bekommt Erinnerungen 15 Minuten vor seinen Events und Nachrichten vom Team, auch bei geschlossener App. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4).
+
+**Einmalig: Team-Passwort festlegen.** Auf dash.cloudflare.com: Workers & Pages, `boarderweek-push`, Einstellungen, Variablen und Secrets, Hinzufügen. Typ „Secret“, Name `ADMIN_TOKEN`, Wert ein selbst gewähltes Passwort mit mindestens 12 Zeichen, dann bereitstellen.
+
+**Senden:**
+
+1. https://philipply.github.io/boarderweek/team.html öffnen und mit dem Team-Passwort anmelden.
+2. Titel und Text schreiben, optional das Event wählen, das sich beim Antippen öffnet.
+3. „Test an dieses Gerät“ tippen (klappt, wenn auf diesem Gerät in der App Mitteilungen an sind), dann „An alle senden“.
+
+Für alles, was alle wissen müssen, bleibt der WhatsApp-Kanal der Weg, der alle erreicht. Mitteilungen ergänzen ihn für Kurzfristiges.
+
+Technik und Datenschutz: `push/README.md`.
+
 ## Neue Saison anlegen
 
 1. In `programm.csv` alle alten Zeilen löschen und das neue Programm eintragen. Solange keine Zeile drinsteht, zeigt die App „Nächste Boarderweek“ mit Termin aus `einstellungen.csv`.

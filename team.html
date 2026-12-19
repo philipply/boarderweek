@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Boarderweek · Mitteilungen senden</title>
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/latin-800-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-700.css">
+<style>
+:root{--ink:#111;--ink2:#46464A;--muted:#8B8A86;--paper:#F8F6F0;--rule:#D9D3C4;--yellow:#FFC20E;--red:#E2231A;--green:#1C9C57;--cond:'Barlow Condensed',system-ui,sans-serif;--body:'Barlow',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.45 var(--body);-webkit-font-smoothing:antialiased}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) 18px 48px}
+h1{margin:0;font:800 italic 34px/1 var(--cond);text-transform:uppercase}
+h2{margin:28px 0 10px;font:800 italic 18px/1 var(--cond);text-transform:uppercase;color:var(--ink2);letter-spacing:.4px}
+p.lead{margin:8px 0 0;color:var(--ink2)}
+label{display:block;margin:14px 0 6px;font-weight:700}
+input,textarea,select{width:100%;padding:12px;border:1.5px solid var(--ink);background:#fff;font:500 16px/1.4 var(--body);color:var(--ink);border-radius:0}
+textarea{min-height:96px;resize:vertical}
+.count{float:right;font-weight:500;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+button{height:50px;padding:0 18px;border:0;background:var(--ink);color:#fff;font:800 italic 19px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;cursor:pointer}
+button.go{background:var(--yellow);color:var(--ink)}
+button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:500}
+.check input{width:20px;height:20px}
+.stats{display:flex;gap:14px;margin-top:6px}
+.stats div{flex:1;padding:12px;background:#fff;border:1px solid var(--rule)}
+.stats b{display:block;font:800 italic 32px/1 var(--cond)}
+.stats small{color:var(--muted)}
+.msg{margin-top:14px;padding:12px 14px;border-left:4px solid var(--ink);background:#fff;display:none}
+.msg.ok{border-color:var(--green)}.msg.err{border-color:var(--red)}
+.hist{margin:0;padding:0;list-style:none}
+.hist li{padding:10px 0;border-bottom:1px solid var(--rule)}
+.hist small{display:block;color:var(--muted)}
+.fine{margin-top:22px;font-size:13.5px;color:var(--muted)}
+#app[hidden],#login[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mitteilungen senden</h1>
+  <p class="lead">Nachricht an alle, die in der Boarderweek-App Mitteilungen erlaubt haben. Für kurzfristige Änderungen, Wetter und Hinweise.</p>
+
+  <section id="login">
+    <label for="pw">Team-Passwort</label>
+    <input id="pw" type="password" autocomplete="current-password">
+    <label class="check"><input id="keep" type="checkbox" checked> Auf diesem Gerät merken</label>
+    <div class="row"><button id="loginBtn">Anmelden</button></div>
+    <div class="msg" id="loginMsg"></div>
+  </section>
+
+  <section id="app" hidden>
+    <div class="stats"><div><b id="nSubs">–</b><small>Geräte angemeldet</small></div><div><b id="nRem">–</b><small>Erinnerungen geplant</small></div></div>
+
+    <h2>Neue Mitteilung</h2>
+    <label for="title">Titel <span class="count" id="cTitle">0/60</span></label>
+    <input id="title" maxlength="60" placeholder="Open Air Konzert verschoben">
+    <label for="text">Text <span class="count" id="cText">0/200</span></label>
+    <textarea id="text" maxlength="200" placeholder="Wegen Wind startet das Konzert erst um 18 Uhr. Einlass ab 17:30."></textarea>
+    <label for="link">Beim Antippen öffnen</label>
+    <select id="link"><option value="./">Die App (Programm von heute)</option></select>
+    <div class="row">
+      <button class="ghost" id="testBtn">Test an dieses Gerät</button>
+      <button class="go" id="sendBtn">An alle senden</button>
+    </div>
+    <div class="msg" id="sendMsg"></div>
+
+    <h2>Zuletzt gesendet</h2>
+    <ul class="hist" id="hist"><li><small>Noch nichts gesendet.</small></li></ul>
+    <div class="row"><button class="ghost" id="logout">Abmelden</button></div>
+  </section>
+
+  <p class="fine">Das Team-Passwort legt ihr im Cloudflare-Dashboard fest (Worker „boarderweek-push“, Secret „ADMIN_TOKEN“). Der Test geht an dieses Gerät, wenn hier in der Boarderweek-App Mitteilungen eingeschaltet sind.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+let PUSH = '', TOKEN = localStorage.getItem('sbwTeam.token') || sessionStorage.getItem('sbwTeam.token') || '';
+function parseCSV(text){
+  text = String(text).replace(/^\uFEFF/, '');
+  const first = text.split(/\r?\n/, 1)[0] || '', sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
+  const rows = []; let row = [], cell = '', q = false;
+  for (let k = 0; k < text.length; k++){
+    const ch = text[k];
+    if (q){ if (ch === '"'){ if (text[k + 1] === '"'){ cell += '"'; k++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true; else if (ch === sep){ row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && text[k + 1] === '\n') k++; row.push(cell); rows.push(row); row = []; cell = ''; } else cell += ch;
+  }
+  if (cell !== '' || row.length){ row.push(cell); rows.push(row); }
+  const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(c => c.trim())).map(r => Object.fromEntries(head.map((h, k) => [h, (r[k] || '').trim()])));
+}
+const pDate = v => { let m = String(v || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return [+m[1], +m[2], +m[3]]; m = String(v || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/); return m ? [m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2], +m[1]] : null; };
+const dayNo = d => Date.UTC(d[0], d[1] - 1, d[2]) / 864e5;
+const DAYS = ['So','Mo','Di','Mi','Do','Fr','Sa'];
+async function csv(f){ const r = await fetch('daten/' + f, { cache:'no-cache' }); return r.ok ? parseCSV(await r.text()) : []; }
+function show(id, text, ok){ const m = $(id); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); m.style.display = 'block'; }
+async function api(path, opt = {}){
+  const r = await fetch(PUSH + path, { ...opt, headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + TOKEN, ...(opt.headers || {}) } });
+  let d = {}; try { d = await r.json(); } catch(e){}
+  return { ok:r.ok && d.ok !== false, status:r.status, d };
+}
+async function loadStatus(){
+  const r = await api('/status');
+  if (!r.ok){ return r; }
+  $('#nSubs').textContent = r.d.subs; $('#nRem').textContent = r.d.reminders;
+  $('#hist').innerHTML = r.d.broadcasts.length ? r.d.broadcasts.map(b => `<li><b>${esc(b.title)}</b><br>${esc(b.body)}<small>${new Date(b.created).toLocaleString('de-DE', { weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' })} · an ${b.targets} ${b.targets == 1 ? 'Gerät' : 'Geräten'} · zugestellt ${b.delivered}${b.failed ? `, nicht zugestellt ${b.failed}` : ''}</small></li>`).join('') : '<li><small>Noch nichts gesendet.</small></li>';
+  return r;
+}
+async function enter(){
+  const r = await loadStatus();
+  if (!r.ok){ show('#loginMsg', r.d.error || 'Anmelden ging nicht', false); localStorage.removeItem('sbwTeam.token'); sessionStorage.removeItem('sbwTeam.token'); $('#login').hidden = false; $('#app').hidden = true; return; }
+  $('#login').hidden = true; $('#app').hidden = false;
+}
+(async () => {
+  const set = {}; for (const r of await csv('einstellungen.csv')) set[(r.eintrag || '').toLowerCase()] = r.wert || '';
+  PUSH = set['push-dienst'] || '';
+  if (!PUSH){ show('#loginMsg', 'In daten/einstellungen.csv ist kein Push-Dienst eingetragen.', false); return; }
+  // Events für den Link: gleiche Reihenfolge und Nummern wie in der App
+  const rows = (await csv('programm.csv')).map(r => ({ r, dt:pDate(r.datum) })).filter(x => x.dt && /^\d{1,2}:\d{2}$/.test(x.r.start || '') && x.r.titel);
+  if (rows.length){
+    const start = Math.min(...rows.map(x => dayNo(x.dt))); let id = 0; const opts = [];
+    for (const { r, dt } of rows){ const d = dayNo(dt) - start; if (d < 0 || d > 7) continue; opts.push(`<option value="./#e${id}">${DAYS[new Date(Date.UTC(dt[0], dt[1] - 1, dt[2])).getUTCDay()]} ${dt[2]}.${dt[1]}. ${esc(r.start)} · ${esc(r.titel)}</option>`); id++; }
+    $('#link').insertAdjacentHTML('beforeend', opts.join(''));
+  }
+  if (TOKEN) enter();
+})();
+$('#loginBtn').onclick = () => { TOKEN = $('#pw').value.trim(); if (!TOKEN) return; ($('#keep').checked ? localStorage : sessionStorage).setItem('sbwTeam.token', TOKEN); enter(); };
+$('#pw').onkeydown = e => { if (e.key === 'Enter') $('#loginBtn').click(); };
+$('#logout').onclick = () => { localStorage.removeItem('sbwTeam.token'); sessionStorage.removeItem('sbwTeam.token'); TOKEN = ''; $('#pw').value = ''; $('#app').hidden = true; $('#login').hidden = false; };
+for (const [f, c, n] of [['#title', '#cTitle', 60], ['#text', '#cText', 200]]) $(f).oninput = () => { $(c).textContent = `${$(f).value.length}/${n}`; };
+const payload = () => ({ title:$('#title').value.trim(), body:$('#text').value.trim(), url:$('#link').value });
+$('#testBtn').onclick = async () => {
+  const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
+  let me = null; try { me = JSON.parse(localStorage.getItem('sbw26.push') || 'null'); } catch(e){}
+  if (!me || !me.endpoint) return show('#sendMsg', 'Auf diesem Gerät sind keine Mitteilungen eingeschaltet. Öffne die Boarderweek-App hier im selben Browser und schalte unter Info die Mitteilungen ein.', false);
+  const r = await api('/send', { method:'POST', body:JSON.stringify({ ...p, test:me.endpoint }) });
+  show('#sendMsg', r.ok ? 'Test gesendet. Er sollte gleich auf diesem Gerät erscheinen.' : (r.d.error || 'Test ging nicht'), r.ok);
+};
+$('#sendBtn').onclick = async () => {
+  const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
+  const n = $('#nSubs').textContent;
+  if (!confirm(`Diese Mitteilung geht an ${n} ${n == 1 ? 'Gerät' : 'Geräte'} und lässt sich nicht zurückholen:\n\n${p.title}\n${p.body}\n\nJetzt senden?`)) return;
+  $('#sendBtn').disabled = true;
+  const r = await api('/send', { method:'POST', body:JSON.stringify(p) });
+  $('#sendBtn').disabled = false;
+  if (r.ok){ show('#sendMsg', `Gesendet an ${r.d.targets} ${r.d.targets == 1 ? 'Gerät' : 'Geräte'}. Die Zustellung läuft in kleinen Paketen und dauert meist unter einer Minute.`, true); $('#title').value = ''; $('#text').value = ''; setTimeout(loadStatus, 4000); setTimeout(loadStatus, 30000); }
+  else show('#sendMsg', r.d.error || 'Senden ging nicht', false);
+};
+</script>
+</body>
+</html>

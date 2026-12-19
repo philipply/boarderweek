@@ -14,6 +14,10 @@ Programm, Après-Ski-Deals und Einstellungen stehen als Tabellen im Ordner `date
 
 Nutzungszahlen (GoatCounter, ohne Cookies) und die Feedback-Karte am Abreisetag schalten sich ein, sobald in `daten/einstellungen.csv` ein Statistik-Code steht.
 
+## Mitteilungen
+
+Wer in der App Mitteilungen erlaubt, bekommt Erinnerungen 15 Minuten vor seinen Events und Nachrichten vom Team, auch bei geschlossener App (iPhone: installierte App, ab iOS 16.4). Dahinter steht ein kleiner Push-Dienst bei Cloudflare, Quellcode und Aufbau in [`push/`](push/README.md). Das Team sendet über `team.html`; das Passwort dafür wird einmal im Cloudflare-Dashboard festgelegt (siehe [`daten/ANLEITUNG.md`](daten/ANLEITUNG.md)).
+
 Läuft als Web-App: auf dem iPhone in Safari über „Zum Home-Bildschirm“ installierbar.
 
 Kartengrundlage: Höhendaten (Terrain Tiles) und © OpenStreetMap-Mitwirkende. Pisten, Lifte und Hütten sind Näherungen, am Berg gelten Beschilderung und offizieller Pistenplan.
