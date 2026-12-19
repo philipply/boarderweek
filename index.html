@@ -337,10 +337,10 @@ button.hl{min-height:32px}
 
 /* ---------- Startbild & Hotelfrage ---------- */
 /* Startbild: Logo oben, Slogan als drei schräge Schilder unten, live was als Nächstes läuft */
-.intro{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--st) + 20px) 22px calc(var(--sb) + 30px);background:#0B0E24 center 62%/cover no-repeat;transition:opacity .6s,transform .6s;overflow:hidden}
+.intro{position:absolute;inset:0;z-index:80;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--st) + 20px) 22px calc(var(--sb) + 30px);background:#0B0E24 center 62%/cover no-repeat;transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .95s cubic-bezier(.3,0,.15,1);overflow:hidden}
 .intro::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(8,10,28,.7),rgba(8,10,28,.08) 30%,rgba(8,10,28,.04) 44%,rgba(8,10,28,.8) 70%,rgba(8,10,28,.95))}
 .intro > *{position:relative}
-.intro.out{opacity:0;transform:scale(1.04);pointer-events:none}
+.intro.out{opacity:0;transform:scale(1.08);pointer-events:none}
 .intro-logo{display:block;align-self:center;width:min(80vw,360px);height:auto;filter:drop-shadow(0 12px 22px rgba(0,0,0,.55));opacity:0;transform:translateY(-30px) scale(.8) rotate(-9deg);animation:slap .75s cubic-bezier(.2,1.4,.35,1) .15s forwards}
 @keyframes slap{to{opacity:1;transform:rotate(-3deg)}}
 .intro-foot{width:100%;max-width:440px;align-self:center}
@@ -354,7 +354,17 @@ button.hl{min-height:32px}
 .intro .teaser{display:flex;align-items:center;gap:9px;margin:0 0 22px;font:600 14.5px/1.35 var(--body);color:#D6DAE8;opacity:0;animation:fade .5s 1.05s forwards}
 .intro .teaser:empty{display:none}
 .intro .teaser i{flex:0 0 9px;height:9px;border-radius:50%;background:var(--c,var(--yellow));box-shadow:0 0 10px var(--c,var(--yellow))}
-.intro .go-sign{width:calc(100% - 18px);margin:0;opacity:0;animation:fade .5s 1.15s forwards}
+/* Ladebild: eine Gondel fährt am Seil nach oben, dann öffnet sich das Dorf */
+.ride{position:relative;display:block;width:calc(100% - 20px);height:58px;margin:2px 10px 0;opacity:0;animation:fade .5s 1.05s forwards;transform:rotate(-3deg);transform-origin:0 50%}
+.ride .cable{position:absolute;left:0;right:0;top:9px;height:2px;background:rgba(255,255,255,.4)}
+.ride .cable::after{content:'';position:absolute;inset:0;background:var(--yellow);transform:scaleX(0);transform-origin:0 50%}
+.ride .car{position:absolute;left:0;top:0;width:calc(100% - 36px);height:100%}
+.ride .car svg{position:absolute;left:0;top:4px;width:36px;height:46px;transform-origin:50% 5px;animation:sway 1.5s ease-in-out infinite alternate}
+.intro.go .ride .car{animation:rideX 1.55s cubic-bezier(.5,0,.25,1) forwards}
+.intro.go .ride .cable::after{animation:rideFill 1.55s cubic-bezier(.5,0,.25,1) forwards}
+@keyframes rideX{to{transform:translateX(100%)}}
+@keyframes rideFill{to{transform:scaleX(1)}}
+@keyframes sway{from{transform:rotate(-1deg)}to{transform:rotate(7deg)}}
 
 /* Hinweis: Als App installieren */
 .inst{position:absolute;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(var(--sb) + 14px);background:rgba(8,10,28,.55);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:fade .25s forwards;opacity:0}
@@ -410,6 +420,46 @@ button.hl{min-height:32px}
 @keyframes pickOut{to{opacity:0;transform:translateY(48px)}}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes pop{to{opacity:1;transform:rotate(-4deg)}}
+/* Start in drei Schritten */
+.pick.swap{animation:none}
+.wz{position:relative;display:flex;gap:9px;margin:0 0 14px}
+.wz i{display:grid;place-items:center;width:28px;height:28px;border:2px solid #fff;color:#fff;font:800 italic 17px/1 var(--cond);transform:skewX(-11deg);opacity:.55}
+.wz i.on{background:var(--yellow);border-color:var(--yellow);color:var(--ink);opacity:1}
+.wz i.done{background:#fff;color:var(--ink);opacity:.9}
+.wz-pane{flex:1;min-height:0;display:flex;flex-direction:column;animation:wzIn .36s cubic-bezier(.2,.9,.25,1)}
+@keyframes wzIn{from{opacity:0;transform:translateX(28px)}}
+.wz-body{flex:1;overflow-y:auto;padding:22px 20px 10px}
+.choice{display:flex;align-items:center;gap:13px;width:calc(100% - 4px);min-height:66px;margin:0 0 16px;padding:10px 16px;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);text-align:left;transition:transform .12s,box-shadow .12s}
+.choice.yes{background:var(--yellow)}
+.choice:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.choice svg{flex:0 0 24px;width:24px;height:24px}
+.choice b{display:block;font:800 italic 22px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
+.choice small{display:block;margin-top:2px;font:500 13.5px/1.35 var(--body);color:var(--ink2)}
+.wz-body .go-sign{margin-top:8px}
+.own{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-bottom:1px solid var(--rule);text-align:left;transition:background .15s}
+.own:active{background:rgba(17,17,17,.05)}
+.own svg{flex:0 0 18px;width:18px;height:18px;color:var(--muted)}
+.own svg:first-child{flex:0 0 26px;width:24px;height:24px;color:var(--ink)}
+.own span{flex:1;min-width:0}
+.own b{display:block;font:700 16px/1.25 var(--body)}
+.own small{display:block;font:500 13.5px/1.35 var(--body);color:var(--muted)}
+/* Eigene Unterkunft auf der Karte markieren */
+.placecard{position:absolute;left:10px;right:10px;top:calc(var(--st) + 10px);z-index:60;padding:14px 14px 14px 16px;background:#fff;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);animation:alertIn .45s cubic-bezier(.2,1.2,.4,1) both}
+.placecard h3{margin:0 50px 0 0;font:800 italic 25px/1.05 var(--cond);text-transform:uppercase;letter-spacing:.2px}
+.placecard p{margin:5px 50px 0 0;font:500 14px/1.35 var(--body);color:var(--ink2)}
+.placecard .x{position:absolute;right:10px;top:10px}
+.pform{display:flex;gap:10px;margin-top:12px;animation:calIn .3s ease-out}
+.pform input{flex:1;min-width:0;height:46px;padding:0 12px;border:2px solid var(--ink);border-radius:0;background:#fff;font:600 16px var(--body);color:var(--ink);outline-offset:2px;-webkit-user-select:text;user-select:text}
+.pform .btn{flex:none}
+.placing .passwrap{transform:translateY(110%)!important}
+.placing .top,.placing .gates,.placing .led,.placing .wa,.placing .centre,.placing .alert{opacity:0;pointer-events:none}
+.placing #pins .flag{opacity:.6}
+.placing #pins .pin{pointer-events:none}
+/* Highlight des Tages: Stern statt Farbmarke, Stern an der Fahne */
+.mk.star{width:20px;height:20px;margin:0 -4px;background:none;transform:none;border-radius:0;clip-path:none}
+.ev.hi .t b{font-size:21.5px}
+.day-h .hl svg.star{width:15px;height:15px;margin:0 5px 0 0;vertical-align:-2px}
+.flag .topstar{position:absolute;left:-10px;top:-67px;width:20px;height:20px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}
 /* Erinnerungen */
 .rem{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-top:1px solid var(--rule);text-align:left}
 .rem > svg{flex:0 0 22px;width:22px;height:22px;transform-origin:50% 10%}
@@ -473,7 +523,7 @@ button.hl{min-height:32px}
 .wa-tag{position:absolute;right:36px;top:50%;margin-top:-13px;display:flex;align-items:center;height:32px;padding:0 28px 0 11px;pointer-events:none;background:#fff;color:var(--ink);border:2px solid var(--ink);font:800 italic 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;clip-path:inset(0 0 0 100%);opacity:0;transition:clip-path .45s cubic-bezier(.2,.9,.25,1),opacity .25s}
 .wa.say .wa-tag{clip-path:inset(0 0 0 0);opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-@media (min-width:760px){ .passwrap{right:auto;width:410px;left:16px;height:calc(100% - var(--st) - 170px)} .led{right:auto;width:440px} .alert{right:auto;width:410px;left:16px} .wa{right:20px;bottom:20px;transform:none} }
+@media (min-width:760px){ .passwrap{right:auto;width:410px;left:16px;height:calc(100% - var(--st) - 170px)} .led{right:auto;width:440px} .alert,.placecard{right:auto;width:410px;left:16px} .wa{right:20px;bottom:20px;transform:none} }
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
@@ -516,11 +566,12 @@ button.hl{min-height:32px}
     <div class="intro-foot">
       <div class="slogan" aria-label="Snow. Party. Event."><span class="s1">Snow.</span><span class="s2">Party.</span><span class="s3">Event.</span></div>
       <p class="dates">Val Thorens, 12.–19. Dezember 2026</p>
-      <button class="go-sign" id="introGo">Rein ins Dorf</button>
+      <button class="ride" id="introGo" aria-label="Weiter zum Dorfplan"><i class="cable"></i><i class="car"><svg viewBox="0 0 30 38" aria-hidden="true"><rect x="10.5" y="1" width="9" height="5" rx="2" fill="#fff"/><path d="M15 5v9" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><rect x="3" y="13" width="24" height="23" rx="6.5" fill="#FFC20E" stroke="#111" stroke-width="2.2"/><rect x="6.5" y="17.5" width="17" height="8" rx="2.5" fill="#111"/><path d="M15 17.5v8" stroke="#FFC20E" stroke-width="1.6"/></svg></i></button>
     </div>
   </div>
   <div id="inst" hidden></div>
   <div id="alert" hidden role="alert"></div>
+  <div id="place" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -733,7 +784,11 @@ const PRIO = ['party','sport','action','chill','orga'];
 const byPrio = a => a.slice().sort((x, y) => PRIO.indexOf(x.cat) - PRIO.indexOf(y.cat) || (y.lineup.length - x.lineup.length) || y.s - x.s);
 
 const state = { day:0, view:null, sel:null, mode:'village', hotel:store.get('hotel', null) };
+const OWN_STAY = 'Eigene Unterkunft';
+{ const m = store.get('myStay', null); if (m && isFinite(m.lat) && isFinite(m.lon)){ const [x, z] = toXZ(+m.lat, +m.lon); LOC.custom = { key:'custom', name:String(m.name || 'Meine Unterkunft').slice(0, 40), stay:OWN_STAY, custom:true, lat:+m.lat, lon:+m.lon, x, z }; } }
 if (state.hotel && !LOC[state.hotel]) state.hotel = null;
+const dayTop = (() => { const m = {}; return d => (d in m ? m[d] : (m[d] = byPrio(EVENTS.filter(e => e.d === d))[0] || null)); })();
+const STAR = cls => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.53 9.02 21.51 9.41 16.09 13.83 17.88 20.59 12 16.8 6.12 20.59 7.91 13.83 2.49 9.41 9.47 9.02Z" fill="#FFC20E" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>`;
 { const t = todayIdx(); state.day = t >= 0 ? t : (now() < 0 ? 0 : 7); }
 
 /* ================= Karte ================= */
@@ -1449,9 +1504,10 @@ function rebuildPins(plant){
     const L = LOC[key], st = evs.map(status), live = byPrio(evs.filter((e, k) => st[k] === 'live'))[0];
     const lead = live || evs.find((e, k) => st[k] === 'next') || byPrio(evs)[0], c = CAT[lead.cat];
     const el = document.createElement('div');
+    const hi = state.day !== 7 && evs.includes(dayTop(state.day));
     el.className = `pin flag ${plant ? 'plant' : ''} ${live ? 'live' : ''} ${st.every(s => s === 'past') ? 'past' : ''}`; el.style.cssText = cv(c);
-    el.innerHTML = `<span class="fx" style="--i:${i++}"><i class="base"></i><i class="pole"></i><span class="cloth">${ic(c.icon)}<b>${esc(L.name)}</b><small>${evs.length > 1 ? `${evs.length}×` : lead.t}</small></span></span>`;
-    el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `${L.name}: ${evs.map(e => e.title).join(', ')}`);
+    el.innerHTML = `<span class="fx" style="--i:${i++}"><i class="base"></i><i class="pole"></i>${hi ? STAR('topstar') : ''}<span class="cloth">${ic(c.icon)}<b>${esc(L.name)}</b><small>${evs.length > 1 ? `${evs.length}×` : lead.t}</small></span></span>`;
+    el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `${L.name}: ${evs.map(e => e.title).join(', ')}${hi ? ', Highlight des Tages' : ''}`);
     const go = () => evs.length === 1 ? openEvent(evs[0].id, 'pin') : openPlace(key, 'pin');
     el.onclick = e => { e.stopPropagation(); go(); }; el.onkeydown = e => { if (e.key === 'Enter') go(); };
     box.appendChild(el); pins.push({ el, key, pos:anchor(L), prio:live ? 3 : 2, w:0 });
@@ -1559,12 +1615,13 @@ const fact = (i, t, s = '') => `<div class="fact">${ic(i)}<div>${t}${s ? `<small
 function rowHTML(e, { past = false, sub = null } = {}){
   const st = status(e), dt = e.s - now(), soon = st === 'next' && dt > 0 && dt < 120;
   const s2 = sub ?? [e.where, e.lineup.length ? e.lineup.join(', ') : ''].filter(Boolean).map(esc).join('<br>');
-  return `<button class="ev ${past ? 'past' : ''} ${st === 'live' ? 'live' : ''}" data-id="${e.id}"><time>${e.from ? '<small>ab</small>' : ''}${e.t}</time><i class="mk ${e.cat}"></i><span class="t"><b>${esc(e.title)}</b>${st !== 'past' && remOn(e) ? BELL : ''}${st === 'live' ? '<span class="stamp">Jetzt</span>' : soon ? `<span class="stamp soon">${inText(dt)}</span>` : ''}<small>${s2}</small></span></button>`;
+  const hi = !past && dayTop(e.d) === e && e.d !== 7;
+  return `<button class="ev ${past ? 'past' : ''} ${st === 'live' ? 'live' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${hi ? ' aria-description="Highlight des Tages"' : ''}><time>${e.from ? '<small>ab</small>' : ''}${e.t}</time>${hi ? STAR('mk star') : `<i class="mk ${e.cat}"></i>`}<span class="t"><b>${esc(e.title)}</b>${st !== 'past' && remOn(e) ? BELL : ''}${st === 'live' ? '<span class="stamp">Jetzt</span>' : soon ? `<span class="stamp soon">${inText(dt)}</span>` : ''}<small>${s2}</small></span></button>`;
 }
 function renderDay(){
   const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d), top = byPrio(evs)[0];
   const hl = !top ? '<div class="hl">Noch kein Programm eingetragen</div>' : d === 7 ? '<div class="hl"><b>Abreisetag.</b> Gute Heimfahrt!</div>'
-    : `<button class="hl" data-id="${top.id}">Highlight: <b>${esc(top.title)}</b>${top.L ? `, ${esc(top.L.name)}` : ''}${ic('chev')}</button>`;
+    : `<button class="hl" data-id="${top.id}">${STAR('star')}Highlight: <b>${esc(top.title)}</b>${top.L ? `, ${esc(top.L.name)}` : ''}${ic('chev')}</button>`;
   head.innerHTML = `<div class="day-h"><div><div class="dname">${d === td ? 'Heute, ' : ''}${DAY_LONG[d]}</div><div class="drow"><div class="ddate">${12 + d}.12.</div><span id="wxSlot" data-d="${d}">${wxChip(d)}</span></div>${hl}</div>
     ${top ? `<button class="polaroid" data-id="${top.id}" style="background-image:url(${IMG[photoFor(top)]})" aria-label="Highlight ansehen: ${esc(top.title)}"></button>` : ''}</div>`;
   head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); { const c = $('#wxChip'); if (c) c.onclick = openWeather; }
@@ -1650,7 +1707,7 @@ function renderHotel(){
   const H = state.hotel && LOC[state.hotel];
   if (!H){ state.view = null; return renderDay(); }
   const td = state.day === todayIdx(), evs = EVENTS.filter(e => e.d === state.day && e.L && !(td && status(e) === 'past'));
-  head.innerHTML = `<div class="hhead">${backBtn(true)}<div class="hfob">${HOME_PIN}</div><div><div class="dname">${H.stay}</div><h2>${esc(stayName(H))}</h2></div></div>`;
+  head.innerHTML = `<div class="hhead">${backBtn(true)}<div class="hfob">${HOME_PIN}</div><div><div class="dname">${esc(H.stay)}</div><h2>${esc(stayName(H))}</h2></div></div>`;
   body.innerHTML = `${routeBtn(H, 'Heimweg', 'bed')}
     <div class="sec">${td ? 'Heute' : DAY_LONG[state.day]} von hier aus</div>
     ${evs.length ? evs.map(e => { const w = walkInfo(H, e.L); return rowHTML(e, { sub:`${esc(e.where)}<br>${w.same ? 'In deinem Hotel' : w.ski ? `Am Berg, ca. ${w.km} km` : `${w.min} Min. zu Fuß`}` }); }).join('') : '<p class="fine">Für heute steht nichts mehr an.</p>'}
@@ -1688,25 +1745,137 @@ function renderInfo(){
 }
 
 /* Hotelfrage */
-function openPicker(first){
-  const P = $('#pick'); if (!P.hidden) return;
-  if (first) store.set('asked', true);
-  const tiers = ['Standard','Komfort','Deluxe','Superdeluxe'], stays = Object.values(LOC).filter(L => L.stay);
-  const list = q => tiers.map(t => { const it = stays.filter(L => L.stay === t && stayName(L).toLowerCase().includes(q)); return it.length ? `<div class="tier">${t}</div>` + it.map(L => `<button class="hotel ${state.hotel === L.key ? 'on' : ''}" data-k="${L.key}">${home(state.hotel === L.key)}${esc(stayName(L))}</button>`).join('') : ''; }).join('') || '<p class="fine">Nichts gefunden. Probier einen Teil des Namens.</p>';
-  P.className = 'pick'; P.hidden = false;
-  P.innerHTML = `<div class="pick-top" style="background-image:url(${IMG.vtnight})"><button class="x light" id="pickX" aria-label="Schließen">${ic('x')}</button><h2>In welchem Hotel schläfst du?</h2><p>Dann markieren wir dein Hotel auf der Karte und zeigen dir die Wege zu allen Partys.</p></div>
-    <label class="pick-search">${ic('search')}<input id="hq" placeholder="Hotel oder Residenz suchen" autocomplete="off" enterkeyhint="search"></label>
-    <div class="pick-list" id="hl">${list('')}</div>
-    <div class="pick-foot"><button id="skip">${first ? 'Später auswählen' : 'Abbrechen'}</button>${state.hotel ? '<button id="clear">Markierung entfernen</button>' : ''}</div>`;
-  push({ label:'', run:closePicker });
-  const bind = () => $('#hl').querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
-    state.hotel = b.dataset.k; store.set('hotel', state.hotel); back(); afterHotel(); toast(`Dein Hotel: ${stayName(LOC[state.hotel])}`); flyLoc(LOC[state.hotel]);
-  });
-  bind(); $('#hq').oninput = e => { $('#hl').innerHTML = list(e.target.value.trim().toLowerCase()); bind(); };
-  $('#skip').onclick = back; $('#pickX').onclick = back;
-  const c = $('#clear'); if (c) c.onclick = () => { state.hotel = null; store.set('hotel', null); back(); afterHotel(); toast('Hotel-Markierung entfernt'); };
+/* ================= Hotelwahl und Start in drei Schritten =================
+   Beim ersten Öffnen: 1. Hotel (oder eigener Ort), 2. zum ersten Mal dabei?, 3. WhatsApp-Kanal und App. Jeder Schritt ist ein Tipp und lässt sich überspringen. */
+const TIERS = ['Standard','Komfort','Deluxe','Superdeluxe'];
+let wiz = null, wizRan = false;
+const wzDots = k => `<div class="wz" role="img" aria-label="Schritt ${k + 1} von 3">${[0, 1, 2].map(n => `<i class="${n === k ? 'on' : n < k ? 'done' : ''}">${n + 1}</i>`).join('')}</div>`;
+function pickShell(k, title, sub, pane){
+  const P = $('#pick'), fresh = P.hidden || P.classList.contains('closing');
+  P.className = fresh ? 'pick' : 'pick swap'; P.hidden = false;
+  P.innerHTML = `<div class="pick-top" style="background-image:url(${IMG.vtnight})"><button class="x light" id="pickX" aria-label="${wiz ? 'Überspringen' : 'Schließen'}">${ic('x')}</button>${wiz ? wzDots(k) : ''}<h2>${title}</h2><p>${sub}</p></div><div class="wz-pane">${pane}</div>`;
+  if (fresh) push({ label:'', run:closePicker });
+  $('#pickX').onclick = back;
 }
-function closePicker(){ const P = $('#pick'); if (P.hidden || P.classList.contains('closing')) return; maybeInstall(4000); setTimeout(menuHint, 1500); P.classList.add('closing'); setTimeout(() => { P.hidden = true; P.className = ''; P.innerHTML = ''; }, reduce() ? 0 : 230); }
+function chooseHotel(k){
+  state.hotel = k; store.set('hotel', k);
+  if (wiz){ afterHotel(); wizStep(1); } else { back(); afterHotel(); toast(`Dein Hotel: ${stayName(LOC[k])}`); flyLoc(LOC[k]); }
+}
+function pickHotel(first){
+  const stays = Object.values(LOC).filter(L => L.stay && !L.custom), own = LOC.custom;
+  const ownRow = () => own
+    ? `<div class="tier">Selbst markiert</div><button class="hotel ${state.hotel === 'custom' ? 'on' : ''}" data-k="custom">${home(state.hotel === 'custom')}${esc(own.name)}</button><button class="own" id="ownSet">${ic('pin')}<span><b>Ort neu markieren</b><small>Auf der Karte auf deine Unterkunft tippen</small></span>${ic('chev')}</button>`
+    : `<button class="own" id="ownSet">${ic('pin')}<span><b>Woanders gebucht?</b><small>Markiere deine Unterkunft selbst auf der Karte</small></span>${ic('chev')}</button>`;
+  const list = q => { const res = TIERS.map(t => { const it = stays.filter(L => L.stay === t && stayName(L).toLowerCase().includes(q)); return it.length ? `<div class="tier">${t}</div>` + it.map(L => `<button class="hotel ${state.hotel === L.key ? 'on' : ''}" data-k="${L.key}">${home(state.hotel === L.key)}${esc(stayName(L))}</button>`).join('') : ''; }).join('');
+    return q ? (res || '<p class="fine">Nichts gefunden. Probier einen Teil des Namens oder markiere den Ort selbst.</p>' + ownRow()) : ownRow() + res; };
+  pickShell(0, 'In welchem Hotel schläfst du?', 'Dann markieren wir dein Hotel auf der Karte und zeigen dir die Wege zu allen Partys.',
+    `<label class="pick-search">${ic('search')}<input id="hq" placeholder="Hotel oder Residenz suchen" autocomplete="off" enterkeyhint="search"></label>
+    <div class="pick-list" id="hl">${list('')}</div>
+    <div class="pick-foot"><button id="skip">${wiz ? 'Überspringen' : first ? 'Später auswählen' : 'Abbrechen'}</button>${state.hotel ? '<button id="clear">Markierung entfernen</button>' : ''}</div>`);
+  const bind = () => { $('#hl').querySelectorAll('[data-k]').forEach(b => b.onclick = () => chooseHotel(b.dataset.k)); const o = $('#ownSet'); if (o) o.onclick = startPlace; };
+  bind(); $('#hq').oninput = e => { $('#hl').innerHTML = list(e.target.value.trim().toLowerCase()); bind(); };
+  $('#skip').onclick = () => wiz ? wizStep(1) : back();
+  const c = $('#clear'); if (c) c.onclick = () => { state.hotel = null; store.set('hotel', null); if (wiz){ afterHotel(); wizStep(1); } else { back(); afterHotel(); toast('Hotel-Markierung entfernt'); } };
+}
+function openPicker(first){
+  if (!$('#pick').hidden) return;
+  if (first) store.set('asked', true);
+  wiz = null; pickHotel(!!first);
+}
+function openWizard(){
+  if (!$('#pick').hidden) return;
+  store.set('asked', true); wiz = { newbie:false }; wizRan = true; wizStep(0);
+}
+function wizStep(k){
+  if (!wiz) return;
+  if (k === 0) return pickHotel(true);
+  if (k === 1){
+    pickShell(1, 'Zum ersten Mal dabei?', 'Dann zeigen wir dir gleich, wie dein Start in Val Thorens läuft.',
+      `<div class="wz-body"><button class="choice yes" id="wzYes">${ic('flagi')}<span><b>Ja, erstes Mal</b><small>Skipass, Check-In und Zimmer in vier Schritten</small></span></button>
+      <button class="choice" id="wzNo">${ic('mtn')}<span><b>Nein, kenn ich schon</b><small>Direkt ins Dorf</small></span></button></div>
+      <div class="pick-foot"><button id="wzBack">Zurück</button></div>`);
+    $('#wzYes').onclick = () => { wiz.newbie = true; store.set('newbie', true); wizStep(2); };
+    $('#wzNo').onclick = () => { wiz.newbie = false; store.set('newbie', false); wizStep(2); };
+    $('#wzBack').onclick = () => wizStep(0);
+    return;
+  }
+  pickShell(2, 'Nichts verpassen', 'Neuigkeiten zur Woche kommen über den WhatsApp-Kanal.',
+    `<div class="wz-body"><a class="choice" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<span><b>WhatsApp-Kanal öffnen</b><small>Alle Neuigkeiten direkt aufs Handy</small></span></a>
+    ${canInstall() ? `<button class="choice" id="wzInst">${ic('phoneapp')}<span><b>App aufs Handy holen</b><small>Eigenes Icon, klappt auch bei schlechtem Netz</small></span></button>` : ''}
+    <button class="go-sign" id="wzDone">Los geht’s</button></div>
+    <div class="pick-foot"><button id="wzBack">Zurück</button></div>`);
+  { const b = $('#wzInst'); if (b) b.onclick = () => { instShown = false; openInstall(); }; }
+  $('#wzBack').onclick = () => wizStep(1);
+  $('#wzDone').onclick = () => { const nb = wiz.newbie, H = state.hotel && LOC[state.hotel]; back(); if (nb) setTimeout(() => openStart(), 450); else if (H) flyLoc(H); };
+}
+function closePicker(){
+  const P = $('#pick'); if (P.hidden || P.classList.contains('closing')) return;
+  if (!wizRan && !placing) maybeInstall(4000);
+  wiz = null; wizRan = false; setTimeout(menuHint, 1500);
+  P.classList.add('closing'); setTimeout(() => { if (!P.classList.contains('closing')) return; P.hidden = true; P.className = ''; P.innerHTML = ''; }, reduce() ? 0 : 230);
+}
+/* Eigene Unterkunft: wer separat gebucht hat, tippt auf der Karte auf sein Haus. Der Ort verhält sich danach wie jedes Hotel (Markierung, Wege, Heimweg). */
+let placing = null;
+function fromDisp(X, Z){
+  const dx = X - CX, dz = Z - CZ, rd = Math.hypot(dx, dz); if (rd <= R0 || rd < 1e-6) return [X, Z];
+  let lo = R0, hi = R0 + (rd - R0) / KK + SS; for (let n = 0; n < 44; n++){ const m = (lo + hi) / 2; if (fr(m) < rd) lo = m; else hi = m; }
+  const k = lo / rd; return [CX + dx * k, CZ + dz * k];
+}
+function bldAt(x, z){
+  let best = null, bd = 35;
+  BLD.forEach((B, n) => {
+    if (!B.real || bd < 0) return; const R = B.real; let c = false, cx = 0, cz = 0;
+    for (let a = 0, b = R.length - 1; a < R.length; b = a++){ const [xa, za] = R[a], [xb, zb] = R[b]; if ((za > z) !== (zb > z) && x < (xb - xa) * (z - za) / (zb - za) + xa) c = !c; cx += xa; cz += za; }
+    if (c){ best = n; bd = -1; return; }
+    const d = Math.hypot(cx / R.length - x, cz / R.length - z); if (d < bd){ bd = d; best = n; }
+  });
+  return best;
+}
+function ownAt(X, Z){   // Punkt in Kartenkoordinaten -> eigene Unterkunft
+  const [x, z] = fromDisp(X, Z), b = bldAt(x, z), old = LOC.custom;
+  LOC.custom = { key:'custom', name:old ? old.name : 'Meine Unterkunft', stay:OWN_STAY, custom:true, lat:+(LAT0 - z / 111320).toFixed(6), lon:+(LON0 + x / MLON).toFixed(6), x, z };
+  if (b != null) LOC.custom.bld = b;
+}
+function startPlace(){
+  if (!glOK){ toast('Dafür braucht es die 3D-Karte'); return; }
+  placing = { resume:!!wiz, prevHotel:state.hotel, prevOwn:LOC.custom ? { ...LOC.custom } : null, set:false, ok:false };
+  back();                                              // Auswahl zu, der Assistent macht danach weiter
+  if (state.mode === 'plan') setMode('village');
+  app.classList.add('placing'); push({ label:'', run:endPlace }); paintPlace();
+  // von schräg oben aufs Dorf, damit sich die Häuser gut treffen lassen; mit bestehender Markierung dort starten
+  const H = state.hotel && LOC[state.hotel], [X, Z] = H ? toDisp(H.x, H.z) : [VC.x, VC.z];
+  flyTo(new THREE.Vector3(X, meshH(X, Z), Z), H ? 640 : clamp(VR * 1.7, 900, 1500), .5);
+}
+function paintPlace(){
+  const C = $('#place'), set = placing.set; C.hidden = false; C.className = 'placecard';
+  C.innerHTML = `<button class="x" id="placeX" aria-label="Abbrechen">${ic('x')}</button><h3>${set ? 'Passt der Ort?' : 'Tippe auf deine Unterkunft'}</h3><p>${set ? 'Sonst einfach neu tippen. Der Name ist freiwillig.' : 'Karte verschieben und zoomen wie gewohnt.'}</p>${set ? `<div class="pform"><input id="placeName" maxlength="40" placeholder="z. B. Unser Chalet" autocomplete="off" enterkeyhint="done" aria-label="Name der Unterkunft"><button class="btn" id="placeOk">Übernehmen</button></div>` : ''}`;
+  $('#placeX').onclick = back;
+  if (set){
+    const inp = $('#placeName'); if (placing.prevOwn) inp.value = placing.prevOwn.name;
+    const ok = () => { const name = inp.value.trim().slice(0, 40) || 'Meine Unterkunft'; LOC.custom.name = name; store.set('myStay', { name, lat:LOC.custom.lat, lon:LOC.custom.lon }); state.hotel = 'custom'; store.set('hotel', 'custom'); placing.ok = true; back(); };
+    $('#placeOk').onclick = ok; inp.onkeydown = e => { if (e.key === 'Enter'){ e.preventDefault(); inp.blur(); ok(); } };
+  }
+}
+function placeTap(cx, cy){
+  _nd.set(cx / app.clientWidth * 2 - 1, -(cy / app.clientHeight) * 2 + 1); _ray.setFromCamera(_nd, camera);
+  const hit = _ray.intersectObjects([terrainMesh, scene.getObjectByName('bld')].filter(Boolean), false)[0]; if (!hit) return;
+  let X = hit.point.x, Z = hit.point.z, n = -1;
+  if (hit.object.name === 'bld' && hit.face){   // Haus getroffen: genau dieses Haus nehmen, Punkt ein Stück ins Haus rücken
+    n = BLD.findIndex(B => B.start != null && hit.face.a >= B.start && hit.face.a < B.start + B.count);
+    if (n >= 0 && BLD[n].cX != null){ const dx = BLD[n].cX - X, dz = BLD[n].cZ - Z, d = Math.hypot(dx, dz) || 1, k = Math.min(2.5, d) / d; X += dx * k; Z += dz * k; }
+  }
+  ownAt(X, Z); if (n >= 0) LOC.custom.bld = n;
+  state.hotel = 'custom'; markHotel(); rebuildPins(true);
+  if (!placing.set){ placing.set = true; paintPlace(); }
+}
+function endPlace(){
+  const p = placing; if (!p) return; placing = null;
+  if (!p.ok){ if (p.prevOwn) LOC.custom = p.prevOwn; else delete LOC.custom; state.hotel = p.prevHotel && LOC[p.prevHotel] ? p.prevHotel : null; }
+  app.classList.remove('placing'); const C = $('#place'); C.hidden = true; C.innerHTML = '';
+  afterHotel(); if (p.ok && !p.resume) toast(`Dein Hotel: ${LOC.custom.name}`);
+  if (p.resume){ wiz = { newbie:false }; wizRan = true; wizStep(p.ok ? 1 : 0); }
+  else if (p.ok) flyLoc(LOC.custom); else fit(dayLocs());
+}
 function afterHotel(){
   menuPaint();
   markHotel(); rebuildPins(true); if (state.view) render('none', true);
@@ -1779,6 +1948,7 @@ const inGesture = () => gestureT > 0 && performance.now() - gestureT < 12000;
   let sx = 0, sy = 0; canvas.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
   canvas.addEventListener('pointerup', e => {
     if (Math.hypot(e.clientX - sx, e.clientY - sy) >= 6) return;
+    if (placing){ placeTap(e.clientX, e.clientY); return; }
     if (state.mode === 'plan'){ if (planTap(e.clientX, e.clientY)) return; if (planView()){ back(); return; } }
     if (sheetState === 'mid' || sheetState === 'open') snap('peek');
   });
@@ -2233,11 +2403,13 @@ function renderDemo(){
     <div class="demo"><select id="dd" aria-label="Tag">${DAY_SHORT.map((sh, k) => `<option value="${k}"${k === d ? ' selected' : ''}>${sh} ${12 + k}.12.</option>`).join('')}</select><b id="dt">${hhmm(v)} Uhr</b><input type="range" id="dr" aria-label="Uhrzeit" min="0" max="1425" step="15" value="${clamp(v, 0, 1425)}"></div>
     ${rm ? '' : '<p class="fine">Erinnerung vorführen: bei einem Event „Erinnern“ einschalten, dann steht hier ein Sprung kurz davor.</p>'}
     <p class="fine">In der Demo sind Uhrzeit, Wetter und Standort Beispielwerte, damit sich die Woche jederzeit zeigen lässt. Programm, Orte und Pistenplan sind die echten.</p>
+    <button class="row" id="toWiz">${ic('flagi')}<div><b>Start-Assistent zeigen</b><small>Die drei Schritte vom ersten Öffnen</small></div></button>
     <a class="row" href="?live"><div><b>Live-Ansicht öffnen</b><small>Echte Uhrzeit, echte Wettervorhersage und echter Standort</small></div>${ic('chev')}</a>`;
   bindBack();
   body.querySelectorAll('[data-j]').forEach(b => b.onclick = () => demoJump(+b.dataset.j, true));
   const dd = $('#dd'), dr = $('#dr'), ap = () => { $('#dt').textContent = hhmm(+dr.value) + ' Uhr'; demoJump(+dd.value * 1440 + +dr.value, false); };
   dd.onchange = ap; dr.oninput = ap;
+  $('#toWiz').onclick = () => { dropNav(); state.view = null; render('none'); snap('peek'); openWizard(); };
 }
 
 /* ================= Menü: der Wegweiser oben rechts ================= */
@@ -2460,7 +2632,7 @@ function start(){
   }
   const enter = () => {
     const i = $('#intro'); if (!i || i.classList.contains('out')) return;
-    i.classList.add('out'); app.classList.remove('booting'); setTimeout(() => i.remove(), 800);
+    i.classList.add('out'); app.classList.remove('booting'); setTimeout(() => i.remove(), 1000);
     snap('peek'); fit(dayLocs()); rebuildPins(true); setTimeout(nudge, 2600);
     setTimeout(menuHint, 6000); setTimeout(remCheck, 1500); setTimeout(waSay, 9500);
     const dl = location.hash.match(/^#e(\d+)$/), toPlan = /^#pisten/.test(location.hash);
@@ -2468,11 +2640,11 @@ function start(){
     else if (/^#wetter/.test(location.hash)) setTimeout(openWeather, 700);
     else if (/^#start/.test(location.hash)) setTimeout(() => openStart(), 700);
     else if (dl && EVENTS.some(e => e.id === +dl[1])) setTimeout(() => openEvent(+dl[1]), 900);
-    else if (!state.hotel && !store.get('asked', false)) setTimeout(() => openPicker(true), 650);
+    else if (!state.hotel && !store.get('asked', false)) setTimeout(openWizard, 750);
     else maybeInstall(6000);
   };
-  $('#introGo').onclick = enter;
-  if (state.hotel || reduce()) setTimeout(enter, reduce() ? 0 : 2800);
+  $('#intro').onclick = enter;                       // Tippen überspringt die Fahrt
+  if (reduce()) setTimeout(enter, 0); else { setTimeout(() => { const i = $('#intro'); if (i) i.classList.add('go'); }, 850); setTimeout(enter, 850 + 1700); }
   addEventListener('resize', () => { resize(); if (!inGesture()) snap(sheetState); });
   /* Alle 30 s: Status der Termine nachziehen. Nie mitten in einer Geste (sonst verliert der Finger sein Ziel), und die Liste nur neu bauen, wenn sich wirklich etwas geändert hat. */
   /* Zeitsprung der Demo: Uhr neu setzen, alles nachziehen. Das Licht läuft als kurzer Zeitraffer zur neuen Uhrzeit. */
@@ -2502,7 +2674,7 @@ function start(){
   setInterval(refresh, 30000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopGeo(); else { refresh(); if (me && me.ok) startGeo(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (PL.length) measureLabels(); });
-  window.__bw = { state, nav, back, meshH, openInstall, refresh, jump:(m, l = true) => demoJump(m, l), get clock(){ return DAY_SHORT[clamp(dayOf(now()), 0, 7)] + ' ' + hhmm(now()); }, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, get people(){ return people; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, openStart, setRem, remCheck, EVENTS, ics:(id, base) => icsFor([EVENTS.find(e => e.id === id)], base), get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, THREE,
+  window.__bw = { state, nav, back, meshH, openInstall, refresh, jump:(m, l = true) => demoJump(m, l), get clock(){ return DAY_SHORT[clamp(dayOf(now()), 0, 7)] + ' ' + hhmm(now()); }, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, get people(){ return people; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, openStart, setRem, remCheck, EVENTS, openWizard, placeTap, fromDisp, toDisp, LOC, dayTop, BLD, ics:(id, base) => icsFor([EVENTS.find(e => e.id === id)], base), get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, THREE,
     setSim:m => { simMin = m; const t = todayIdx(); if (t >= 0) state.day = t; renderGates(); rebuildPins(true); render(); led(); lightMin = null; applyTime(); listSig = sigNow(); } };
 }
 start();
