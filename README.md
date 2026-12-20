@@ -10,7 +10,7 @@ Beim ersten Öffnen führen drei kurze Schritte durch den Start: Hotel wählen (
 
 ## Adresse und Veröffentlichung
 
-Die App läuft unter https://boarderweek-app.pages.dev (Cloudflare Pages, verbunden mit diesem Repository: jeder Commit auf `main` wird in etwa einer Minute veröffentlicht). Der Build schreibt nur `daten/stand.txt` (Zeitpunkt der letzten Programmänderung, für den „Programm-Stand“), sonst wird nichts gebaut. `_headers` setzt dort `noindex` und Sicherheits-Header. Die alte Adresse https://philipply.github.io/boarderweek/ läuft vorerst parallel.
+Die App läuft unter https://boarderweek-app.pages.dev (Cloudflare Pages, verbunden mit diesem Repository: jeder Commit auf `main` wird in etwa einer Minute veröffentlicht). Der Build schreibt nur `daten/stand.txt` (Zeitpunkt der Veröffentlichung, für den „Programm-Stand“ unter dem Programm), sonst wird nichts gebaut. `_headers` setzt dort `noindex` und Sicherheits-Header. Die alte Adresse https://philipply.github.io/boarderweek/ läuft vorerst parallel.
 
 ## Programm pflegen
 
