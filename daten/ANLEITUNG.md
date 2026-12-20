@@ -39,6 +39,7 @@ Eine Zeile pro Programmpunkt.
 | Infos | nein | `Welcome Shots \| Einlass ab 22 Uhr` | Mehrere Punkte mit `\|` trennen. |
 | Line-up | nein | `Apéro \| Udo West \| PA69` | Mehrere Acts mit `\|` trennen. |
 | Hinweis | nein | `Wegen Wind auf 13 Uhr verschoben` | Erscheint fett in Liste und Event. |
+| Emoji | nein | `🎤` | Steht in der Liste vor dem Titel. Leer lassen: die App wählt selbst eins nach Titel und Kategorie (z. B. 🍻 Snowbase, 🪩 Club, 🏂 Freestyle, 🎿 TestArea, 🚌 Bus). Die Spalte muss es nicht geben. |
 
 **Bekannte Orte:** Le Board, Rooftop Le Board, Le Rooftop, Forum Joseph Fontanet, Place de Caron, Place des Arolles, Easy Funpark, 360° Bar, Jackie, Saloon, Club Malaysia, Fahrenheit 7. Auch alle Hotels und Residenzen aus der Hotelwahl gehen. Neue Orte müssen einmal in die App eingebaut werden.
 
