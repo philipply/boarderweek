@@ -471,6 +471,9 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .perks{list-style:none;margin:0 0 6px;padding:0}
 .perks li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font:600 15px/1.3 var(--body)}
 .perks i{flex:0 0 28px;font-style:normal;font-size:22px;text-align:center}
+.wz-body.wz-inst{display:flex;flex-direction:column}
+.wz-inst .isteps{flex:none}
+.wz-body.wz-inst .go-sign{flex:none;margin:auto 0 4px}
 .isteps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px;padding:0}
 .isteps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;padding:20px 6px 14px;background:#fff;box-shadow:var(--sh);text-align:center;font:500 13.5px/1.25 var(--body)}
 .isteps em{position:absolute;left:8px;top:-10px;display:grid;place-items:center;width:25px;height:25px;background:var(--ink);color:#fff;font:800 italic 15px/1 var(--cond);transform:skewX(-8deg)}
@@ -2165,7 +2168,7 @@ function wizStep(k){
   }
   const steps = instShort(), prompt = installPrompt && !IS_IOS;
   pickShell(1, 'App installieren', `Eigenes Icon, startet auch bei schlechtem Netz${PUSH ? ' und erinnert dich an deine Events' : ''}.`,
-    `<div class="wz-body">${steps ? `<ol class="isteps">${steps.map(([k, t], i) => `<li><em>${i + 1}</em><span class="ik">${k}</span><span>${t}</span></li>`).join('')}</ol>` : ''}
+    `<div class="wz-body wz-inst">${steps ? `<ol class="isteps">${steps.map(([k, t], i) => `<li><em>${i + 1}</em><span class="ik">${k}</span><span>${t}</span></li>`).join('')}</ol>` : ''}
       <button class="go-sign" id="wzInst">${prompt ? 'Jetzt installieren' : 'Erledigt'}</button></div>
     <div class="pick-foot"><button id="wzBack">Zurück</button><button id="wzLater">Später</button></div>`);
   const snooze = days => store.set('instSnooze', Date.now() + days * 864e5);
