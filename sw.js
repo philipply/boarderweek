@@ -1,9 +1,9 @@
 /* Offline-Cache für die Boarderweek-App.
    Die Seite selbst wird zuerst frisch geladen (damit Programmänderungen sofort ankommen),
    bei schlechtem Netz am Berg kommt sie aus dem Cache. 3D-Bibliothek und Schriften vom CDN werden einmal gespeichert. */
-const CACHE = 'sbw26-v29';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
-  './daten/programm.csv', './daten/deals.csv', './daten/einstellungen.csv', './daten/demo-2026/programm.csv', './daten/demo-2026/deals.csv', './daten/demo-2026/einstellungen.csv',
+const CACHE = 'sbw26-v30';
+const CORE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
+  './daten/programm.csv', './daten/deals.csv', './daten/einstellungen.csv', './daten/neuigkeiten.csv', './daten/demo-2026/programm.csv', './daten/demo-2026/deals.csv', './daten/demo-2026/einstellungen.csv', './daten/demo-2026/neuigkeiten.csv',
   './img/apres.webp', './img/club.webp', './img/contest.webp', './img/fcontest.webp', './img/freestyle.webp', './img/hobby.webp', './img/huette.webp', './img/konzert.webp', './img/neon.webp', './img/snowbase.webp', './img/testarea.webp', './img/volley.webp', './img/vtday.webp', './img/vtnight.webp', './img/vtsnow.webp'];
 
 self.addEventListener('install', e => {
@@ -24,10 +24,14 @@ self.addEventListener('fetch', e => {
 
   // Seite und Programm-Tabellen: erst Netz. Antwortet das Netz nicht binnen 3 Sekunden (ein Balken am Berg) oder gar nicht,
   // kommt die gespeicherte Version. Die frische Fassung wird im Hintergrund trotzdem geholt und gilt beim nächsten Öffnen.
-  const page = req.mode === 'navigate' || (url.origin === location.origin && url.pathname.endsWith('.html'));
-  const table = url.pathname.endsWith('.csv') || url.searchParams.get('output') === 'csv';
+  // Die App selbst (./ oder ./index.html) bekommt einen festen Platz im Cache. Andere Seiten wie die Team-Seite gehen immer ans Netz.
+  const app = new URL('./', self.registration.scope);
+  const isApp = url.origin === location.origin && (url.pathname === app.pathname || url.pathname === app.pathname + 'index.html');
+  if (req.mode === 'navigate' && !isApp) return;
+  const page = isApp;
+  const table = url.pathname.endsWith('.csv') || url.pathname.endsWith('/daten/stand.txt') || url.searchParams.get('output') === 'csv';
   if (page || table) {
-    const key = page ? './index.html' : url.origin + url.pathname + (url.origin === location.origin ? '' : url.search);
+    const key = page ? app.href : url.origin + url.pathname + (url.origin === location.origin ? '' : url.search);
     const net = fetch(req, { cache:'no-cache' }).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
       return res;

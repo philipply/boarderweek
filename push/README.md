@@ -19,10 +19,12 @@ Die App findet den Dienst über `daten/einstellungen.csv` (Eintrag „Push-Diens
 | `POST /subscribe` | App | Gerät anmelden (mit `hello:true` kommt eine Bestätigung aufs Gerät) |
 | `POST /unsubscribe` | App | Gerät und seine Erinnerungen löschen |
 | `POST /reminders` | App | Erinnerungen eines Geräts abgleichen |
+| `GET /news` | App | Neuigkeiten (Team-Nachrichten mit Haken „In der App zeigen“), 60 s zwischengespeichert |
 | `GET /status` | Team-Seite, mit Passwort | Anzahl Geräte, Erinnerungen, letzte Nachrichten |
-| `POST /send` | Team-Seite, mit Passwort | Nachricht an alle oder Test an ein Gerät |
+| `POST /send` | Team-Seite, mit Passwort | Nachricht an alle, nur als Neuigkeit (`push:false`) oder Test an ein Gerät |
+| `POST /news/remove` | Team-Seite, mit Passwort | Neuigkeit aus der App nehmen |
 
-Erlaubte Absender-Seiten (CORS): `https://philipply.github.io` und `localhost` zum Testen. Ändert sich die Adresse der App, muss `ORIGINS` in `worker.js` angepasst werden.
+Erlaubte Absender-Seiten (CORS): `https://boarderweek-app.pages.dev`, `https://philipply.github.io` und `localhost` zum Testen. Ändert sich die Adresse der App, muss `ORIGINS` in `worker.js` angepasst werden.
 
 ## Team-Passwort
 

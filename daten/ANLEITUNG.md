@@ -2,6 +2,8 @@
 
 Die App liest ihr Programm aus Tabellen in diesem Ordner. Wer eine Tabelle ändert, ändert die App. Neue Inhalte sind etwa eine Minute nach dem Speichern online und kommen beim nächsten Öffnen der App an.
 
+Die App liegt unter https://boarderweek-app.pages.dev (Cloudflare Pages). Jede Änderung hier im Repository wird dort automatisch neu veröffentlicht. Die alte Adresse https://philipply.github.io/boarderweek/ läuft vorerst parallel weiter.
+
 ## So änderst du eine Tabelle auf github.com
 
 1. Datei anklicken, zum Beispiel `programm.csv`.
@@ -18,7 +20,8 @@ Lieber in Excel oder Google Tabellen arbeiten? Datei herunterladen, bearbeiten, 
 | `programm.csv` | Programm der aktuellen bzw. nächsten Woche |
 | `deals.csv` | Après-Ski-Deals |
 | `einstellungen.csv` | Nächster Termin, Buchungslink, Statistik, optionale Links auf Google-Tabellen |
-| `demo-2026/` | Die Woche 2026 für die Demo (`?demo`). Nicht ändern. |
+| `neuigkeiten.csv` | Optional: Neuigkeiten, die in der App stehen sollen (meist einfacher über die Team-Seite, siehe unten) |
+| `demo-2026/` | Die Woche 2026 für die Demo (`?demo` in der Woche, `?demo=vorher` 17 Tage davor). Nicht ändern. |
 
 ## programm.csv
 
@@ -64,17 +67,36 @@ Ist die Bar ein bekannter Ort, erscheinen ihre Deals auch auf der Ortsseite und 
 | Statistik-Code | Name der Seite bei GoatCounter (z. B. `boarderweek` für boarderweek.goatcounter.com). Leer: keine Zählung, kein Feedback. |
 | Programm-Link / Deals-Link | Optional: Link auf eine als CSV veröffentlichte Google-Tabelle mit denselben Spalten (in Google Tabellen: Datei, Teilen, Im Web veröffentlichen, CSV). Dann gilt die Google-Tabelle statt der Datei hier. Noch nicht mit einer echten Google-Tabelle ausprobiert: vor dem Einsatz einmal testen. |
 
-## Mitteilungen senden
+## Vor der Woche
 
-Wer in der App Mitteilungen erlaubt hat, bekommt Erinnerungen 15 Minuten vor seinen Events und Nachrichten vom Team, auch bei geschlossener App. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4).
+Sobald das neue Programm in `programm.csv` steht, zeigt die App bis zur Anreise eine eigene Ansicht hinter dem ersten Tor „Noch“: Countdown, Neuigkeiten, die nächsten offenen Punkte der Checkliste, den Hauptact jedes Tages, WhatsApp-Kanal und Instagram. Am Anreisetag um 0 Uhr springt sie von selbst auf das Programm. Vorführen lässt sich das mit `?demo=vorher`.
+
+## neuigkeiten.csv
+
+Eine Zeile pro Meldung. Neuere stehen oben, Meldungen mit einem Datum in der Zukunft erscheinen erst ab dann.
+
+| Spalte | Pflicht | Beispiel |
+|---|---|---|
+| Datum | ja | `2027-11-20` oder `20.11.2027` |
+| Uhrzeit | nein | `18:00` (leer: 12 Uhr) |
+| Titel | ja | `Line-up fürs Open Air steht` |
+| Text | nein | `Mittwoch auf dem Rooftop Le Board, Einlass ab 16 Uhr.` |
+| Link | nein | `./#e29` öffnet das Event mit dieser Nummer (Reihenfolge in `programm.csv`, ab 0 gezählt), `https://…` eine Webseite |
+
+## Neuigkeiten und Mitteilungen senden
+
+Wer in der App Mitteilungen erlaubt hat, bekommt Erinnerungen 15 Minuten vor seinen Events und Nachrichten vom Team, auch bei geschlossener App. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Meldungen vom Team können zusätzlich in der App unter „Neuigkeiten“ stehen, vor der Woche auf der Startansicht und in der Woche unter Info.
 
 **Einmalig: Team-Passwort festlegen.** Auf dash.cloudflare.com: Workers & Pages, `boarderweek-push`, Einstellungen, Variablen und Secrets, Hinzufügen. Typ „Secret“, Name `ADMIN_TOKEN`, Wert ein selbst gewähltes Passwort mit mindestens 12 Zeichen, dann bereitstellen.
 
 **Senden:**
 
-1. https://philipply.github.io/boarderweek/team.html öffnen und mit dem Team-Passwort anmelden.
+1. https://boarderweek-app.pages.dev/team.html öffnen und mit dem Team-Passwort anmelden.
 2. Titel und Text schreiben, optional das Event wählen, das sich beim Antippen öffnet.
-3. „Test an dieses Gerät“ tippen (klappt, wenn auf diesem Gerät in der App Mitteilungen an sind), dann „An alle senden“.
+3. Haken setzen: „Als Mitteilung aufs Handy senden“ und/oder „In der App unter Neuigkeiten zeigen“. Nur Neuigkeit ohne Mitteilung passt gut für Infos vor der Reise.
+4. „Test an dieses Gerät“ tippen (klappt, wenn auf diesem Gerät in der App Mitteilungen an sind), dann „An alle senden“ bzw. „In der App veröffentlichen“.
+
+Unter „Zuletzt veröffentlicht“ lässt sich eine Neuigkeit mit „Aus der App nehmen“ wieder entfernen.
 
 Für alles, was alle wissen müssen, bleibt der WhatsApp-Kanal der Weg, der alle erreicht. Mitteilungen ergänzen ihn für Kurzfristiges.
 

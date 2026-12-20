@@ -4,8 +4,8 @@
    Die VAPID-Schlüssel erzeugt der Worker beim ersten Aufruf selbst und legt sie in D1 ab; der private Schlüssel verlässt Cloudflare nie.
    Senden an alle geht nur mit dem Team-Passwort (Secret ADMIN_TOKEN, im Cloudflare-Dashboard zu setzen). */
 
-const ORIGINS = ['https://philipply.github.io', 'http://localhost:8766', 'http://localhost:8767', 'http://localhost:8768'];
-const CONTACT = 'https://philipply.github.io/boarderweek/';
+const ORIGINS = ['https://boarderweek-app.pages.dev', 'https://philipply.github.io', 'http://localhost:8766', 'http://localhost:8767', 'http://localhost:8768'];
+const CONTACT = 'https://boarderweek-app.pages.dev/';
 const PUSH_HOSTS = [/(^|\.)push\.apple\.com$/, /^fcm\.googleapis\.com$/, /^jmt\d*\.google\.com$/, /^android\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/, /\.notify\.windows\.com$/];
 const CHUNK = 8;            // Geräte pro Queue-Nachricht: bleibt unter 10 ms CPU und 50 Subrequests im Gratis-Tarif
 const MAX_REMINDERS = 80;   // pro Gerät
@@ -94,6 +94,10 @@ async function handle(req, env, ctx){
   if (req.method === 'OPTIONS') return new Response(null, { status:204, headers:cors(req) });
   if (p === '/' ) return json(req, { ok:true, name:'Boarderweek Push' });
   if (p === '/key') return json(req, { key:(await vapidKeys(env)).pub });
+  if (p === '/news'){
+    const r = await env.DB.prepare('SELECT id, created, title, body, url FROM broadcasts WHERE news = 1 ORDER BY id DESC LIMIT 30').all();
+    return new Response(JSON.stringify({ ok:true, items:r.results }), { headers:{ 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'public, max-age=60', ...cors(req) } });
+  }
 
   if (p === '/subscribe' && req.method === 'POST'){
     const b = await body(req), s = b.sub || {}, k = s.keys || {};
@@ -121,13 +125,14 @@ async function handle(req, env, ctx){
   }
   if (p === '/status'){
     if (!isAdmin(req, env)) return json(req, { ok:false, error:env.ADMIN_TOKEN ? 'Falsches Passwort' : 'Team-Passwort noch nicht eingerichtet' }, 403);
-    const [s, r, b] = await env.DB.batch([env.DB.prepare('SELECT count(*) AS n FROM subs'), env.DB.prepare('SELECT count(*) AS n FROM reminders WHERE sent = 0'), env.DB.prepare('SELECT id, created, title, body, url, targets, delivered, failed FROM broadcasts ORDER BY id DESC LIMIT 10')]);
+    const [s, r, b] = await env.DB.batch([env.DB.prepare('SELECT count(*) AS n FROM subs'), env.DB.prepare('SELECT count(*) AS n FROM reminders WHERE sent = 0'), env.DB.prepare('SELECT id, created, title, body, url, targets, delivered, failed, news, push FROM broadcasts ORDER BY id DESC LIMIT 15')]);
     return json(req, { ok:true, subs:s.results[0].n, reminders:r.results[0].n, broadcasts:b.results });
   }
   if (p === '/send' && req.method === 'POST'){
     if (!isAdmin(req, env)) return json(req, { ok:false, error:env.ADMIN_TOKEN ? 'Falsches Passwort' : 'Team-Passwort noch nicht eingerichtet' }, 403);
-    const b = await body(req), title = clip(b.title, 80).trim(), text = clip(b.body, 240).trim();
+    const b = await body(req), title = clip(b.title, 80).trim(), text = clip(b.body, 240).trim(), push = b.push !== false, news = b.news !== false;
     if (!title || !text) return json(req, { ok:false, error:'Titel und Text fehlen' }, 400);
+    if (!push && !news && !b.test) return json(req, { ok:false, error:'Bitte „Mitteilung“ oder „In der App zeigen“ wählen' }, 400);
     const payload = { title, body:text, url:safeUrl(b.url), tag:'team-' + Date.now() };
     if (b.test){
       const s = okEndpoint(b.test) && await env.DB.prepare('SELECT endpoint, p256dh, auth FROM subs WHERE endpoint = ?').bind(b.test).first();
@@ -135,10 +140,15 @@ async function handle(req, env, ctx){
       const status = await sendPush(env, s, { ...payload, title:'Test: ' + title }, 600);
       return json(req, { ok:status >= 200 && status < 300, status });
     }
-    const subs = (await env.DB.prepare('SELECT endpoint, p256dh, auth FROM subs WHERE fails < 5').all()).results;
-    const r = await env.DB.prepare('INSERT INTO broadcasts (created, title, body, url, targets) VALUES (?, ?, ?, ?, ?) RETURNING id').bind(Date.now(), payload.title, payload.body, payload.url, subs.length).first();
-    await enqueue(env, subs.map(s => ({ sub:s, payload, ttl:12 * 3600 })), r.id);
-    return json(req, { ok:true, id:r.id, targets:subs.length });
+    const subs = push ? (await env.DB.prepare('SELECT endpoint, p256dh, auth FROM subs WHERE fails < 5').all()).results : [];
+    const r = await env.DB.prepare('INSERT INTO broadcasts (created, title, body, url, targets, news, push) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id').bind(Date.now(), payload.title, payload.body, payload.url, subs.length, news ? 1 : 0, push ? 1 : 0).first();
+    if (subs.length) await enqueue(env, subs.map(s => ({ sub:s, payload, ttl:12 * 3600 })), r.id);
+    return json(req, { ok:true, id:r.id, targets:subs.length, news, push });
+  }
+  if (p === '/news/remove' && req.method === 'POST'){
+    if (!isAdmin(req, env)) return json(req, { ok:false, error:env.ADMIN_TOKEN ? 'Falsches Passwort' : 'Team-Passwort noch nicht eingerichtet' }, 403);
+    const b = await body(req); await env.DB.prepare('UPDATE broadcasts SET news = 0 WHERE id = ?').bind(Math.round(+b.id) || 0).run();
+    return json(req, { ok:true });
   }
   return json(req, { ok:false, error:'Nicht gefunden' }, 404);
 }

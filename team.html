@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Boarderweek · Mitteilungen senden</title>
+<title>Boarderweek · Neuigkeiten und Mitteilungen</title>
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/latin-800-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-500.css">
@@ -37,14 +37,16 @@ button:disabled{opacity:.45;cursor:default}
 .hist{margin:0;padding:0;list-style:none}
 .hist li{padding:10px 0;border-bottom:1px solid var(--rule)}
 .hist small{display:block;color:var(--muted)}
+.hist .rm{height:36px;margin-top:8px;padding:0 12px;font-size:15px}
+.tag{display:inline-block;margin-right:6px;padding:2px 6px 1px;background:var(--ink);color:#fff;font:800 italic 12px/1.2 var(--cond);text-transform:uppercase}
 .fine{margin-top:22px;font-size:13.5px;color:var(--muted)}
 #app[hidden],#login[hidden]{display:none}
 </style>
 </head>
 <body>
 <main>
-  <h1>Mitteilungen senden</h1>
-  <p class="lead">Nachricht an alle, die in der Boarderweek-App Mitteilungen erlaubt haben. Für kurzfristige Änderungen, Wetter und Hinweise.</p>
+  <h1>Neuigkeiten senden</h1>
+  <p class="lead">Eine Meldung für alle: als Mitteilung aufs Handy (an alle, die in der App Mitteilungen erlaubt haben) und als Neuigkeit in der App. Für Line-ups, Erinnerungen vor der Reise, kurzfristige Änderungen und Wetter.</p>
 
   <section id="login">
     <label for="pw">Team-Passwort</label>
@@ -57,25 +59,27 @@ button:disabled{opacity:.45;cursor:default}
   <section id="app" hidden>
     <div class="stats"><div><b id="nSubs">–</b><small>Geräte angemeldet</small></div><div><b id="nRem">–</b><small>Erinnerungen geplant</small></div></div>
 
-    <h2>Neue Mitteilung</h2>
+    <h2>Neue Meldung</h2>
     <label for="title">Titel <span class="count" id="cTitle">0/60</span></label>
     <input id="title" maxlength="60" placeholder="Open Air Konzert verschoben">
     <label for="text">Text <span class="count" id="cText">0/200</span></label>
     <textarea id="text" maxlength="200" placeholder="Wegen Wind startet das Konzert erst um 18 Uhr. Einlass ab 17:30."></textarea>
     <label for="link">Beim Antippen öffnen</label>
-    <select id="link"><option value="./">Die App (Programm von heute)</option></select>
+    <select id="link"><option value="./">Die App (Startansicht)</option></select>
+    <label class="check"><input id="optPush" type="checkbox" checked> Als Mitteilung aufs Handy senden</label>
+    <label class="check"><input id="optNews" type="checkbox" checked> In der App unter „Neuigkeiten“ zeigen</label>
     <div class="row">
       <button class="ghost" id="testBtn">Test an dieses Gerät</button>
       <button class="go" id="sendBtn">An alle senden</button>
     </div>
     <div class="msg" id="sendMsg"></div>
 
-    <h2>Zuletzt gesendet</h2>
+    <h2>Zuletzt veröffentlicht</h2>
     <ul class="hist" id="hist"><li><small>Noch nichts gesendet.</small></li></ul>
     <div class="row"><button class="ghost" id="logout">Abmelden</button></div>
   </section>
 
-  <p class="fine">Das Team-Passwort legt ihr im Cloudflare-Dashboard fest (Worker „boarderweek-push“, Secret „ADMIN_TOKEN“). Der Test geht an dieses Gerät, wenn hier in der Boarderweek-App Mitteilungen eingeschaltet sind.</p>
+  <p class="fine">Das Team-Passwort legt ihr im Cloudflare-Dashboard fest (Worker „boarderweek-push“, Secret „ADMIN_TOKEN“). Der Test geht nur an dieses Gerät, wenn hier in der Boarderweek-App Mitteilungen eingeschaltet sind, und erscheint nicht unter Neuigkeiten. Neuigkeiten stehen in der App, bis ihr sie hier herausnehmt.</p>
 </main>
 <script>
 const $ = s => document.querySelector(s);
@@ -109,7 +113,7 @@ async function loadStatus(){
   const r = await api('/status');
   if (!r.ok){ return r; }
   $('#nSubs').textContent = r.d.subs; $('#nRem').textContent = r.d.reminders;
-  $('#hist').innerHTML = r.d.broadcasts.length ? r.d.broadcasts.map(b => `<li><b>${esc(b.title)}</b><br>${esc(b.body)}<small>${new Date(b.created).toLocaleString('de-DE', { weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' })} · an ${b.targets} ${b.targets == 1 ? 'Gerät' : 'Geräten'} · zugestellt ${b.delivered}${b.failed ? `, nicht zugestellt ${b.failed}` : ''}</small></li>`).join('') : '<li><small>Noch nichts gesendet.</small></li>';
+  $('#hist').innerHTML = r.d.broadcasts.length ? r.d.broadcasts.map(b => `<li>${b.news ? '<span class="tag">In der App</span>' : ''}<b>${esc(b.title)}</b><br>${esc(b.body)}<small>${new Date(b.created).toLocaleString('de-DE', { weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' })} · ${b.push === 0 ? 'ohne Mitteilung' : `an ${b.targets} ${b.targets == 1 ? 'Gerät' : 'Geräten'} · zugestellt ${b.delivered}${b.failed ? `, nicht zugestellt ${b.failed}` : ''}`}</small>${b.news ? `<button class="ghost rm" data-rm="${b.id}">Aus der App nehmen</button>` : ''}</li>`).join('') : '<li><small>Noch nichts veröffentlicht.</small></li>';
   return r;
 }
 async function enter(){
@@ -134,7 +138,15 @@ $('#loginBtn').onclick = () => { TOKEN = $('#pw').value.trim(); if (!TOKEN) retu
 $('#pw').onkeydown = e => { if (e.key === 'Enter') $('#loginBtn').click(); };
 $('#logout').onclick = () => { localStorage.removeItem('sbwTeam.token'); sessionStorage.removeItem('sbwTeam.token'); TOKEN = ''; $('#pw').value = ''; $('#app').hidden = true; $('#login').hidden = false; };
 for (const [f, c, n] of [['#title', '#cTitle', 60], ['#text', '#cText', 200]]) $(f).oninput = () => { $(c).textContent = `${$(f).value.length}/${n}`; };
-const payload = () => ({ title:$('#title').value.trim(), body:$('#text').value.trim(), url:$('#link').value });
+const payload = () => ({ title:$('#title').value.trim(), body:$('#text').value.trim(), url:$('#link').value, push:$('#optPush').checked, news:$('#optNews').checked });
+const sendLabel = () => { const p = $('#optPush').checked, n = $('#optNews').checked; $('#sendBtn').textContent = p ? 'An alle senden' : 'In der App veröffentlichen'; $('#sendBtn').disabled = !p && !n; $('#testBtn').disabled = !p; };
+$('#optPush').onchange = $('#optNews').onchange = sendLabel;
+$('#hist').onclick = async e => {
+  const b = e.target.closest('[data-rm]'); if (!b) return;
+  if (!confirm('Diese Neuigkeit aus der App nehmen? Bereits zugestellte Mitteilungen bleiben auf den Handys.')) return;
+  b.disabled = true; const r = await api('/news/remove', { method:'POST', body:JSON.stringify({ id:+b.dataset.rm }) });
+  if (!r.ok){ b.disabled = false; show('#sendMsg', r.d.error || 'Herausnehmen ging nicht', false); } else loadStatus();
+};
 $('#testBtn').onclick = async () => {
   const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
   let me = null; try { me = JSON.parse(localStorage.getItem('sbw26.push') || 'null'); } catch(e){}
@@ -145,11 +157,12 @@ $('#testBtn').onclick = async () => {
 $('#sendBtn').onclick = async () => {
   const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
   const n = $('#nSubs').textContent;
-  if (!confirm(`Diese Mitteilung geht an ${n} ${n == 1 ? 'Gerät' : 'Geräte'} und lässt sich nicht zurückholen:\n\n${p.title}\n${p.body}\n\nJetzt senden?`)) return;
+  const what = p.push ? `Diese Mitteilung geht an ${n} ${n == 1 ? 'Gerät' : 'Geräte'} und lässt sich nicht zurückholen.${p.news ? ' Sie erscheint außerdem in der App unter Neuigkeiten.' : ''}` : 'Diese Meldung erscheint in der App unter Neuigkeiten, ohne Mitteilung aufs Handy.';
+  if (!confirm(`${what}\n\n${p.title}\n${p.body}\n\n${p.push ? 'Jetzt senden?' : 'Jetzt veröffentlichen?'}`)) return;
   $('#sendBtn').disabled = true;
   const r = await api('/send', { method:'POST', body:JSON.stringify(p) });
-  $('#sendBtn').disabled = false;
-  if (r.ok){ show('#sendMsg', `Gesendet an ${r.d.targets} ${r.d.targets == 1 ? 'Gerät' : 'Geräte'}. Die Zustellung läuft in kleinen Paketen und dauert meist unter einer Minute.`, true); $('#title').value = ''; $('#text').value = ''; setTimeout(loadStatus, 4000); setTimeout(loadStatus, 30000); }
+  sendLabel();
+  if (r.ok){ show('#sendMsg', p.push ? `Gesendet an ${r.d.targets} ${r.d.targets == 1 ? 'Gerät' : 'Geräte'}. Die Zustellung läuft in kleinen Paketen und dauert meist unter einer Minute.${p.news ? ' In der App steht die Meldung unter Neuigkeiten.' : ''}` : 'Veröffentlicht. In der App steht die Meldung jetzt unter Neuigkeiten.', true); $('#title').value = ''; $('#text').value = ''; $('#cTitle').textContent = '0/60'; $('#cText').textContent = '0/200'; setTimeout(loadStatus, 4000); setTimeout(loadStatus, 30000); }
   else show('#sendMsg', r.d.error || 'Senden ging nicht', false);
 };
 </script>

@@ -1,0 +1,7 @@
+# Nur für Cloudflare Pages (boarderweek-app.pages.dev). GitHub Pages ignoriert die Datei.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Robots-Tag: noindex
+/sw.js
+  Cache-Control: no-cache

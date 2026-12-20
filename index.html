@@ -79,6 +79,27 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes locb{50%{opacity:.35}}
 #app.offseason #days{display:none}
 .day-h .yr{font:800 italic 24px/1 var(--cond);color:var(--ink2);padding-bottom:2px}
+/* Vor der Woche: Countdown-Tor, Countdown, Neuigkeiten, Woche auf einen Blick */
+.gates.has-pre{gap:4px;padding-left:10px;padding-right:10px}
+.gates.has-pre .gate{min-width:36px}
+.gate.pre{background:var(--ink);color:#fff}
+.gate.pre small{color:rgba(255,255,255,.72)}
+.gate.pre.on{background:var(--yellow);color:var(--ink)}
+.gate.pre.on small{color:var(--ink2)}
+.cd{display:flex;align-items:flex-start;gap:16px;margin-top:6px}
+.cd b{display:block;font:800 italic 50px/.86 var(--cond);letter-spacing:-.5px}
+.cd small{display:block;margin-top:5px;font:700 11px/1 var(--body);text-transform:uppercase;letter-spacing:.4px;color:var(--ink2)}
+@media (max-width:365px){ .cd b{font-size:44px} .cd{gap:11px} }
+button.chk-h{width:100%;text-align:left}
+.ev.wk{grid-template-columns:52px 14px minmax(0,1fr) 56px}
+.ev.wk .th{width:56px;height:42px;margin-top:2px;border-radius:3px;background:#ccc center/cover no-repeat;box-shadow:0 1px 2px rgba(17,24,39,.14)}
+.news{padding:12px 0 13px;border-bottom:1px solid var(--rule)}
+.news > small{display:block;font:600 12.5px/1.2 var(--body);color:var(--muted)}
+.news .chg{display:inline-block;margin-left:8px;padding:3px 5px 2px;background:var(--ink);color:#fff;font:800 italic 11.5px/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;vertical-align:1px}
+.news b{display:block;margin-top:5px;font:800 italic 20px/1.15 var(--cond)}
+.news p{margin:4px 0 0;font:500 14.5px/1.4 var(--body);color:var(--ink2)}
+.news .act{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;font:700 14px/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.more{display:block;width:100%;padding:13px 0;border-bottom:1px solid var(--rule);font:700 14px/1 var(--body);text-align:left;text-decoration:underline;text-underline-offset:3px}
 .demo-tag{position:absolute;left:104px;top:calc(var(--st) + 19px);z-index:11;padding:4px 7px 3px;background:var(--ink);color:#fff;font:800 italic 12px/1 var(--cond);text-transform:uppercase;letter-spacing:.5px;pointer-events:none}
 .ev .t .soon.run{display:block;margin:3px 0 0;color:var(--red);font-weight:700}
 .ev .t .chg,.when .chg{display:inline-block;margin-left:8px;padding:3px 5px 2px;background:var(--ink);color:#fff;font:800 italic 11.5px/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;vertical-align:3px}
@@ -668,7 +689,8 @@ function parseCSV(text){
 async function getCSV(url){ try { const r = await fetch(url, { cache:'no-cache' }); if (!r.ok) return null; return { rows:parseCSV(await r.text()), mod:r.headers.get('last-modified') }; } catch(err){ return null; } }
 const pDate = v => { let m = String(v || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return [+m[1], +m[2], +m[3]]; m = String(v || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/); return m ? [m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2], +m[1]] : null; };
 const parisMid = ([y, mo, d]) => { let t = Date.UTC(y, mo - 1, d) - 3600e3; for (let k = 0; k < 2; k++){ const h = +new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Paris', hour:'2-digit', hourCycle:'h23' }).format(new Date(t)); if (h) t -= (h > 12 ? h - 24 : h) * 3600e3; } return t; };
-const [SETDATA, PROG0, DEALS0] = await Promise.all(['einstellungen.csv', 'programm.csv', 'deals.csv'].map(f => getCSV(DATA_DIR + f)));
+const [SETDATA, PROG0, DEALS0, NEWS0, STAND0] = await Promise.all([...['einstellungen.csv', 'programm.csv', 'deals.csv', 'neuigkeiten.csv'].map(f => getCSV(DATA_DIR + f)),
+  DATA_DIR === 'daten/' ? fetch('daten/stand.txt', { cache:'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '') : '']);   // stand.txt schreibt der Build bei Cloudflare Pages
 const SET = {}; for (const r of SETDATA ? SETDATA.rows : []) SET[(r.eintrag || '').toLowerCase()] = r.wert || '';
 const PROG = SET['programm-link'] && DATA_DIR === 'daten/' ? (await getCSV(SET['programm-link'])) || PROG0 : PROG0;
 const DEALDATA = SET['deals-link'] && DATA_DIR === 'daten/' ? (await getCSV(SET['deals-link'])) || DEALS0 : DEALS0;
@@ -684,7 +706,7 @@ for (const { r, dt } of progRows){
   const ort = (r.ort || '').trim(), key = ort ? LOCBY[ort.toLowerCase()] || null : null, pad = t => t ? t.padStart(5, '0') : null;
   RAW.push([d, pad(r.start), /^\d{1,2}:\d{2}$/.test(r.ende || '') ? pad(r.ende) : null, r.titel, CATBY[(r.kategorie || '').toLowerCase()] || 'orga', key, splitList(r.infos), splitList(r['line-up'] || r.lineup), YES(r.ab), { note:r.hinweis || '', where:!key && ort ? ort : '' }]);
 }
-const PROG_STAND = PROG && PROG.mod && !isNaN(Date.parse(PROG.mod)) ? Date.parse(PROG.mod) : null;
+const PROG_STAND = PROG && PROG.mod && !isNaN(Date.parse(PROG.mod)) ? Date.parse(PROG.mod) : PROG && PROG === PROG0 && /^\d{9,11}$/.test(String(STAND0).trim()) ? +String(STAND0).trim() * 1000 : null;
 const NEXT = (() => {
   const a = pDate(SET['nächste woche von']), b = pDate(SET['nächste woche bis']), url = SET['buchungslink'] || 'https://www.ski-boarderweek.de';
   if (!a || !b) return { url, start:null };
@@ -787,9 +809,9 @@ const ic = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const home = (on, s = 26) => `<svg width="${s}" height="${s}" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 4 L22.6 12 H20.8 V22.4 H5.2 V12 H3.4 Z" fill="${on ? '#E2231A' : '#fff'}" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M4.2 11.2 L13 3.8 L21.8 11.2" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.2 11.2 L13 3.8 L21.8 11.2" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="13.8" width="6" height="5.6" fill="${on ? '#FFC20E' : '#CFD3DB'}" stroke="#111" stroke-width="1.2"/></svg>`;
 
 /* Normalbetrieb: echte Uhrzeit, echte Wettervorhersage, echter Standort.
-   Demo: Mit ?demo in der Adresse zeigt die Seite die Woche 2026 so, als wäre gerade Mittwoch. Die Uhr läuft ab dem Startpunkt
-   in Echtzeit weiter und bleibt im gewählten Tag. So lassen sich alle Funktionen vorführen. */
-const DEMO = /[?&]demo\b/.test(location.search), DEMO_START = 4 * 1440 + 11 * 60 + 30;
+   Demo: Mit ?demo in der Adresse zeigt die Seite die Woche 2026 so, als wäre gerade Mittwoch, mit ?demo=vorher den Stand 17 Tage davor
+   (Countdown, Neuigkeiten, Checkliste). Die Uhr läuft ab dem Startpunkt in Echtzeit weiter und bleibt im gewählten Tag. */
+const DEMO = /[?&]demo\b/.test(location.search), DEMO_PRE = /[?&]demo=vorher\b/.test(location.search), DEMO_WEEK = 4 * 1440 + 11 * 60 + 30, DEMO_BEFORE = -18 * 1440 + 14 * 60 + 30, DEMO_START = DEMO_PRE ? DEMO_BEFORE : DEMO_WEEK;
 let simMin = null, demoBase = DEMO_START, demoT0 = Date.now(), demoJump = () => {};
 const dayOf = m => Math.floor(m / 1440);
 const now = () => simMin ?? (DEMO ? Math.min(demoBase + (Date.now() - demoT0) / 60000, (dayOf(demoBase) + 1) * 1440 - 1) : (Date.now() - START_UTC) / 60000);
@@ -798,6 +820,8 @@ const todayIdx = () => { const d = dayOf(now()); return d >= 0 && d <= 7 ? d : -
 const WEEK_END = 8 * 1440;
 const IG = 'https://www.instagram.com/ski_boarderweek', LIVE3V = 'https://www.les3vallees.com/en/live/slopes-opening-val-thorens', CAMS3V = 'https://www.les3vallees.com/en/live/webcams-val-thorens';
 const offSeason = () => !DEMO && simMin == null && (!EVENTS.length || now() >= WEEK_END);
+/* Vor der Woche: eigene Ansicht hinter dem ersten Tor „Noch“ (Countdown, Neuigkeiten, Checkliste, die Woche auf einen Blick). */
+const PRE = -1, isPre = () => !offSeason() && EVENTS.length > 0 && now() < 0;
 const restText = m => inText(Math.max(5, Math.ceil(m / 5) * 5)).replace(/^in /, '');
 const status = e => { const n = now(); return n >= e.en ? 'past' : n >= e.s ? 'live' : 'next'; };
 const inText = m => { m = Math.round(m); if (m < 60) return `in ${Math.max(1, m)} Min.`; const h = Math.floor(m / 60), r = m % 60; return r ? `in ${h} Std. ${r} Min.` : `in ${h} Std.`; };
@@ -810,8 +834,10 @@ const OWN_STAY = 'Eigene Unterkunft';
 { const m = store.get('myStay', null); if (m && isFinite(m.lat) && isFinite(m.lon)){ const [x, z] = toXZ(+m.lat, +m.lon); LOC.custom = { key:'custom', name:String(m.name || 'Meine Unterkunft').slice(0, 40), stay:OWN_STAY, custom:true, lat:+m.lat, lon:+m.lon, x, z }; } }
 if (state.hotel && !LOC[state.hotel]) state.hotel = null;
 const dayTop = (() => { const m = {}; return d => (d in m ? m[d] : (m[d] = byPrio(EVENTS.filter(e => e.d === d))[0] || null)); })();
+const preTops = () => [0, 1, 2, 3, 4, 5, 6].map(dayTop).filter(Boolean);
+const dayEvs = () => state.day === PRE ? preTops() : EVENTS.filter(e => e.d === state.day);
 const STAR = cls => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.53 9.02 21.51 9.41 16.09 13.83 17.88 20.59 12 16.8 6.12 20.59 7.91 13.83 2.49 9.41 9.47 9.02Z" fill="#FFC20E" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>`;
-{ const t = todayIdx(); state.day = t >= 0 ? t : (now() < 0 ? 0 : 7); }
+{ const t = todayIdx(); state.day = t >= 0 ? t : isPre() ? PRE : (now() < 0 ? 0 : 7); }
 /* Was sich seit dem letzten Öffnen geändert hat, bekommt 48 Stunden lang „geändert“ oder „neu“. Beim ersten Öffnen ist alles neu, ohne Markierung. */
 if (!DEMO && PROG && EVENTS.length){
   const old = store.get('prog', null), base = old && old.start === START_UTC ? old.ev : null, ev = {}, t = Date.now();
@@ -821,6 +847,28 @@ if (!DEMO && PROG && EVENTS.length){
   store.set('prog', { start:START_UTC, ev });
 }
 const standTxt = () => PROG_STAND && !DEMO ? `Programm-Stand: ${new Date(PROG_STAND).toLocaleString('de-DE', { timeZone:'Europe/Paris', weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' })} Uhr` : '';
+
+/* ================= Neuigkeiten =================
+   Kurze Meldungen vom Team, vor allem für die Zeit vor der Woche. Zwei Quellen: daten/neuigkeiten.csv (Datum, Uhrzeit, Titel, Text, Link)
+   und im Live-Betrieb der Push-Dienst (Team-Seite, Haken „In der App zeigen“). Ohne Netz gilt der zuletzt geladene Stand. */
+const nowAbs = () => START_UTC + now() * 6e4;
+const NEWS_CSV = (NEWS0 ? NEWS0.rows : []).map((r, i) => { const dt = pDate(r.datum), t = /^\d{1,2}:\d{2}$/.test(r.uhrzeit || '') ? hm(r.uhrzeit) : 12 * 60; return dt && r.titel ? { id:'c' + i, at:parisMid(dt) + t * 6e4, title:r.titel, body:r.text || '', url:r.link || '' } : null; }).filter(Boolean);
+let newsLive = DEMO ? [] : store.get('news', []), newsT = 0, newsAll = false;
+async function loadNews(){
+  if (DEMO || !PUSH) return false; newsT = Date.now();
+  try {
+    const r = await fetch(PUSH + '/news', { cache:'no-cache' }); if (!r.ok) return false;
+    const items = ((await r.json()).items || []).slice(0, 30).map(x => ({ id:'p' + x.id, at:+x.created, title:String(x.title || ''), body:String(x.body || ''), url:String(x.url || '') }));
+    const ch = JSON.stringify(items) !== JSON.stringify(newsLive); newsLive = items; store.set('news', items); return ch;
+  } catch(err){ return false; }
+}
+const newsList = () => { const n = nowAbs() + 6e4; return [...NEWS_CSV, ...newsLive].filter(x => x.at <= n).sort((a, b) => b.at - a.at); };
+function newsHTML(x){
+  const fresh = nowAbs() - x.at < 48 * 3600e3, m = x.url.match(/#e(\d+)$/), ev = m && EVENTS.find(e => e.id === +m[1]);
+  const when = new Date(x.at).toLocaleDateString('de-DE', { timeZone:'Europe/Paris', weekday:'short', day:'numeric', month:'numeric' });
+  return `<div class="news"><small>${when}${fresh ? '<em class="chg">neu</em>' : ''}</small><b>${esc(x.title)}</b>${x.body ? `<p>${esc(x.body)}</p>` : ''}${ev ? `<button class="act" data-id="${ev.id}">Zum Event</button>` : /^https:\/\//.test(x.url) ? `<a class="act" href="${esc(x.url)}" target="_blank" rel="noopener">Mehr dazu</a>` : ''}</div>`;
+}
+function newsRefresh(){ if (state.view ? state.view.type === 'info' : state.day === PRE && isPre()) render('none', true); }
 
 /* ================= Karte ================= */
 const app = $('#app'), canvas = $('#scene');
@@ -1508,7 +1556,7 @@ function fit(locs){
   const span = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...zs) - Math.min(...zs)) * 1.2) + 440;
   flyTo(new THREE.Vector3(cx, meshH(cx, cz), cz), clamp(span / 2 / Math.tan(hfov() / 2), 700, 2600));
 }
-const dayLocs = () => { const s = offSeason() ? [] : EVENTS.filter(e => e.d === state.day && e.L).map(e => e.L); if (state.hotel) s.push(LOC[state.hotel]); return s; };
+const dayLocs = () => { const s = offSeason() ? [] : dayEvs().filter(e => e.L).map(e => e.L); if (state.hotel) s.push(LOC[state.hotel]); return s; };
 function resize(){
   if (!glOK) return;
   const W = app.clientWidth, H = app.clientHeight;
@@ -1526,12 +1574,12 @@ let pins = [], pinSig = '';
 const _v = new THREE.Vector3();
 function anchor(L){ const [X, Z] = toDisp(L.px ?? L.x, L.pz ?? L.z), g = meshH(X, Z); return new THREE.Vector3(X, Math.max(g, L.bld != null ? BLD[L.bld].top : g) + 1, Z); }
 function rebuildPins(plant){
-  const sig = [state.mode, state.day, state.hotel, offSeason(), ...EVENTS.filter(e => e.d === state.day).map(status)].join('|');
+  const sig = [state.mode, state.day, state.hotel, offSeason(), ...dayEvs().map(status)].join('|');
   if (!plant && sig === pinSig) return; pinSig = sig;
   const box = $('#pins'); box.innerHTML = ''; pins = [];
   if (!glOK) return;
   const groups = new Map();
-  for (const e of offSeason() ? [] : EVENTS.filter(e => e.d === state.day && e.L && (state.mode !== 'plan' || e.L.ski))){ if (!groups.has(e.L.key)) groups.set(e.L.key, []); groups.get(e.L.key).push(e); }
+  for (const e of offSeason() ? [] : dayEvs().filter(e => e.L && (state.mode !== 'plan' || e.L.ski))){ if (!groups.has(e.L.key)) groups.set(e.L.key, []); groups.get(e.L.key).push(e); }
   let i = 0;
   for (const [key, evs] of groups){
     const L = LOC[key], st = evs.map(status), live = byPrio(evs.filter((e, k) => st[k] === 'live'))[0];
@@ -1539,7 +1587,7 @@ function rebuildPins(plant){
     const el = document.createElement('div');
     const hi = state.day !== 7 && evs.includes(dayTop(state.day));
     el.className = `pin flag ${plant ? 'plant' : ''} ${live ? 'live' : ''} ${st.every(s => s === 'past') ? 'past' : ''}`; el.style.cssText = cv(c);
-    el.innerHTML = `<span class="fx" style="--i:${i++}"><i class="base"></i><i class="pole"></i>${hi ? STAR('topstar') : ''}<span class="cloth">${ic(c.icon)}<b>${esc(L.name)}</b><small>${evs.length > 1 ? `${evs.length}×` : lead.t}</small></span></span>`;
+    el.innerHTML = `<span class="fx" style="--i:${i++}"><i class="base"></i><i class="pole"></i>${hi ? STAR('topstar') : ''}<span class="cloth">${ic(c.icon)}<b>${esc(L.name)}</b><small>${evs.length > 1 ? `${evs.length}×` : state.day === PRE ? DAY_SHORT[lead.d] : lead.t}</small></span></span>`;
     el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `${L.name}: ${evs.map(e => e.title).join(', ')}${hi ? ', Highlight des Tages' : ''}`);
     const go = () => evs.length === 1 ? openEvent(evs[0].id, 'pin') : openPlace(key, 'pin');
     el.onclick = e => { e.stopPropagation(); go(); }; el.onkeydown = e => { if (e.key === 'Enter') go(); };
@@ -1601,7 +1649,7 @@ addEventListener('popstate', () => {
   if (nav.length) arm();
 });
 const camState = () => { if (!glOK) return null; const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); return { t:controls.target.clone(), r:s.radius, phi:s.phi, th:s.theta }; };
-const viewLabel = v => !v ? (state.mode === 'plan' ? 'Pistenplan' : 'Programm') : v.type === 'place' ? LOC[v.key].name : v.type === 'hotel' ? 'Mein Hotel' : v.type === 'info' ? 'Info' : v.type === 'weather' ? 'Wetter' : v.type === 'demo' ? 'Demo' : v.type === 'start' ? 'Ankommen' : v.type === 'piste' ? (PLAN.g[v.g][0] || DIFN[PLAN.g[v.g][1]]) : v.type === 'lift' ? (GEO.l[v.i].n || 'Lift') : v.type === 'hut' ? PLAN.h[v.i][0] : 'Zurück';
+const viewLabel = v => !v ? (state.mode === 'plan' ? 'Pistenplan' : state.day === PRE ? 'Countdown' : 'Programm') : v.type === 'place' ? LOC[v.key].name : v.type === 'hotel' ? 'Mein Hotel' : v.type === 'info' ? 'Info' : v.type === 'weather' ? 'Wetter' : v.type === 'demo' ? 'Demo' : v.type === 'start' ? 'Ankommen' : v.type === 'piste' ? (PLAN.g[v.g][0] || DIFN[PLAN.g[v.g][1]]) : v.type === 'lift' ? (GEO.l[v.i].n || 'Lift') : v.type === 'hut' ? PLAN.h[v.i][0] : 'Zurück';
 function snapshot(){
   const view = state.view, sel = state.sel, s = sheetState, scroll = body.scrollTop, cam = camState();
   return { label:viewLabel(view), run(){
@@ -1616,7 +1664,7 @@ function show(view, { sel = null, snapTo = 'mid', replace = false } = {}){
   state.view = view; state.sel = sel; markSel(); hlFor(view);
   render('fwd'); snap(snapTo === 'mid' && sheetState === 'open' ? 'open' : snapTo);
 }
-const topLabel = () => nav.length ? nav[nav.length - 1].label : (state.mode === 'plan' ? 'Pistenplan' : 'Programm');
+const topLabel = () => nav.length ? nav[nav.length - 1].label : (state.mode === 'plan' ? 'Pistenplan' : state.day === PRE ? 'Countdown' : 'Programm');
 function hlFor(v){
   selectFeature(v && (v.type === 'piste' || v.type === 'lift' || v.type === 'hut') ? v : null);
   if (v && v.type === 'event'){ const e = EVENTS.find(x => x.id === v.id); return highlight(e && e.L, e ? CAT[e.cat].color : '#111'); }
@@ -1624,9 +1672,16 @@ function hlFor(v){
   highlight(null);
 }
 
+const cdDays = () => Math.floor(Math.max(0, -now()) / 1440);
+const preGate = () => {
+  if (!isPre()) return '';
+  const m = Math.max(0, -now()), d = Math.floor(m / 1440), h = Math.max(1, Math.ceil(m / 60));
+  return `<button class="gate pre ${state.day === PRE ? 'on' : ''}" data-d="${PRE}" aria-pressed="${state.day === PRE}" aria-label="Vor der Woche: Countdown, Neuigkeiten, Checkliste. Noch ${d >= 1 ? `${d} ${d === 1 ? 'Tag' : 'Tage'}` : `${h} Stunden`}"><span><small>Noch</small><b>${d >= 1 ? d : h + 'h'}</b></span></button>`;
+};
 function renderGates(){
   const td = todayIdx();
-  $('#days').innerHTML = DAY_SHORT.map((s, d) => `<button class="gate ${d === state.day ? 'on' : ''} ${d === td ? 'today' : ''} ${EVENTS.some(e => e.d === d) ? '' : 'empty'}" data-d="${d}" aria-pressed="${d === state.day}" aria-label="${DAY_LONG[d]}, ${dNum(d)}. ${MONTHS[dMon(d)]}${d === td ? ', heute' : ''}"><span><small>${s}</small><b>${dNum(d)}</b></span></button>`).join('');
+  $('#days').classList.toggle('has-pre', isPre());
+  $('#days').innerHTML = preGate() + DAY_SHORT.map((s, d) => `<button class="gate ${d === state.day ? 'on' : ''} ${d === td ? 'today' : ''} ${EVENTS.some(e => e.d === d) ? '' : 'empty'}" data-d="${d}" aria-pressed="${d === state.day}" aria-label="${DAY_LONG[d]}, ${dNum(d)}. ${MONTHS[dMon(d)]}${d === td ? ', heute' : ''}"><span><small>${s}</small><b>${dNum(d)}</b></span></button>`).join('');
   const on = $('#days .gate.on'), n = $('#days'); if (on && n.scrollWidth > n.clientWidth) n.scrollTo({ left:on.offsetLeft - n.clientWidth / 2 + on.offsetWidth / 2, behavior:'smooth' });
 }
 function setDay(d){
@@ -1654,7 +1709,7 @@ function rowHTML(e, { past = false, sub = null } = {}){
 }
 function dayHead(){
   const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d), top = byPrio(evs)[0], lives = d === td ? liveNow() : [], pic = lives[0] || top;
-  const pre = !DEMO && now() < 0 && d === 0 && teaser();
+  const pre = isPre() && d === 0 && teaser();
   const note = pre ? `<div class="hl"><b>${pre.t}</b></div>` : !top ? '<div class="hl">Noch kein Programm eingetragen</div>' : d === 7 ? '<div class="hl"><b>Abreisetag.</b> Gute Heimfahrt!</div>' : '';
   head.innerHTML = `<div class="day-h"><div><div class="dname">${d === td ? 'Heute, ' : ''}${DAY_LONG[d]}</div><div class="drow"><div class="ddate">${dm(d)}</div><span id="wxSlot" data-d="${d}">${wxChip(d)}</span></div>${nowLine(lives)}${note}</div>
     ${pic ? `<button class="polaroid" data-id="${pic.id}" style="background-image:url(${IMG[photoFor(pic)]})" aria-label="${lives[0] ? 'Läuft gerade' : 'Hauptact'}: ${esc(pic.title)}"></button>` : ''}</div>`;
@@ -1663,6 +1718,7 @@ function dayHead(){
 }
 function renderDay(){
   if (offSeason()) return renderSeason();
+  if (state.day === PRE){ if (isPre()) return renderPre(); state.day = 0; renderGates(); }
   const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d);
   dayHead();
   if (!evs.length){ body.innerHTML = `<div class="nothing"><p>Für diesen Tag steht noch nichts im Programm. Neuigkeiten kommen über den WhatsApp-Kanal.</p><a class="btn" href="${WA}" target="_blank" rel="noopener">${ic('chat')}WhatsApp-Kanal</a></div>`; return; }
@@ -1694,6 +1750,35 @@ function renderSeason(){
     <button class="row" id="toPlan">${ic('mtn')}<div><b>3D-Pistenplan</b><small>Pisten, Lifte und Hütten rund um Val Thorens</small></div>${ic('chev')}</button>
     <p class="fine">Das Programm${NEXT.start ? ` für ${NEXT.year}` : ''} erscheint hier, sobald es feststeht.${NEXT.start ? ` Termin laut ski-boarderweek.de: ${NEXT.label}.` : ''}</p>`;
   $('#toPlan').onclick = () => { setMode('plan'); snap('peek'); }; bindFb(); bindPushRow();
+}
+/* ================= Vor der Woche =================
+   Countdown bis zur Anreise, Neuigkeiten vom Team, die nächsten offenen Punkte der Checkliste und der Hauptact jedes Tages. */
+const cdParts = () => { const m = Math.max(0, Math.floor(-now())); return [Math.floor(m / 1440), Math.floor(m % 1440 / 60), m % 60]; };
+const cdHTML = () => { const [d, h, m] = cdParts(); return [[d, d === 1 ? 'Tag' : 'Tage'], [h, 'Std.'], [m, 'Min.']].map(([v, l], i) => `<span><b>${i ? String(v).padStart(2, '0') : v}</b><small>${l}</small></span>`).join(''); };
+const cdLabel = () => { const [d, h, m] = cdParts(); return `Noch ${d} ${d === 1 ? 'Tag' : 'Tage'}, ${h} Stunden und ${m} Minuten bis zur Anreise`; };
+const wkHTML = e => `<button class="ev wk" data-id="${e.id}"><time><small>${DAY_SHORT[e.d]}</small>${dNum(e.d)}.</time><i class="mk ${e.cat}"></i><span class="t"><b>${esc(e.title)}</b><small>${e.from ? 'ab ' : ''}${e.t} Uhr · ${esc(e.where)}${e.lineup.length ? `<br>${e.lineup.map(esc).join(', ')}` : ''}</small></span><i class="th" style="background-image:url(${IMG[photoFor(e)]})"></i></button>`;
+function renderPre(){
+  const hl = byPrio(EVENTS.filter(e => e.d < 7))[0], ci = ev0('Check-In | Event');
+  head.innerHTML = `<div class="day-h"><div><div class="dname">Noch bis Val Thorens</div><div class="cd" id="cd" role="timer" aria-label="${cdLabel()}">${cdHTML()}</div>
+    <div class="hl"><b>${DAY_LONG[0]}, ${dm(0)}:</b> Anreise${ci ? `, Check-In ab ${hr(ci.t)} Uhr${ci.L ? ` im ${esc(ci.L.name)}` : ''}` : ''}</div></div>
+    ${hl ? `<button class="polaroid" data-id="${hl.id}" style="background-image:url(${IMG[photoFor(hl)]})" aria-label="Highlight der Woche: ${esc(hl.title)}"></button>` : ''}</div>`;
+  head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
+  const news = newsList(), items = CHK.filter(c => !c.show || c.show()), open = items.filter(c => !chkDone(c)), nd = items.length - open.length;
+  let html = '';
+  if (news.length) html += `<div class="sec">Neuigkeiten</div>${news.slice(0, newsAll ? 20 : 2).map(newsHTML).join('')}${news.length > 2 && !newsAll ? `<button class="more" id="newsAll">Alle ${news.length} Neuigkeiten</button>` : ''}`;
+  html += `<div class="sec">Vor der Reise</div><button class="chk-h" id="toChk" aria-label="Checkliste: ${nd} von ${items.length} erledigt"><b>${nd} von ${items.length}</b><span>erledigt</span><i style="--p:${nd / items.length}"></i></button>`
+    + open.slice(0, 3).map(chkHTML).join('')
+    + `<button class="row" id="toChk2">${ic('flagi')}<div><b>${open.length > 3 ? `Alle ${items.length} Punkte und der Anreisetag` : 'Checkliste und Anreisetag'}</b><small>${open.length ? 'Dazu dein Anreisetag in vier Schritten: Gepäck, Skipass, Zimmer, Party' : 'Alles erledigt. Hier steht dein Anreisetag in vier Schritten.'}</small></div>${ic('chev')}</button>`;
+  html += `<div class="sec">Die Woche auf einen Blick</div>${preTops().map(wkHTML).join('')}`;
+  html += `<a class="row" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten zur Woche direkt aufs Handy</small></div>${ic('chev')}</a>
+    <a class="row" href="${IG}" target="_blank" rel="noopener">${ic('camera')}<div><b>Instagram</b><small>Fotos und Videos von @ski_boarderweek</small></div>${ic('chev')}</a>
+    <button class="row wafoot" id="toPlan">${ic('mtn')}<div><b>3D-Pistenplan</b><small>Schon mal die Pisten rund um Val Thorens erkunden</small></div>${ic('chev')}</button>`;
+  html += DEMO ? '<p class="fine">Beispiel-Neuigkeiten für die Demo. Im Live-Betrieb schreibt das Team sie auf der Team-Seite, auf Wunsch zusätzlich als Mitteilung aufs Handy.</p>' : standTxt() ? `<p class="fine stand">${standTxt()}</p>` : '';
+  body.innerHTML = html; bindChk();
+  body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
+  { const na = $('#newsAll'); if (na) na.onclick = () => { newsAll = true; render('none', true); }; }
+  $('#toChk').onclick = $('#toChk2').onclick = () => openStart('pre');
+  $('#toPlan').onclick = () => { setMode('plan'); snap('peek'); };
 }
 /* ================= Feedback =================
    Drei kurze Fragen am Abreisetag und in den drei Wochen danach. Die Antworten gehen anonym als Zählung an die Statistik.
@@ -1790,7 +1875,7 @@ function pushCheck(){
     syncReminders();
   }).catch(() => {});
 }
-function refreshPushUI(){ if (state.view && ['info', 'start', 'event'].includes(state.view.type)) render('none', true); else if (!state.view && offSeason()) render('none', true); }
+function refreshPushUI(){ if (state.view && ['info', 'start', 'event'].includes(state.view.type)) render('none', true); else if (!state.view && (offSeason() || state.day === PRE)) render('none', true); }
 const pushRowHTML = () => {
   const st = pushState(); if (st === 'none') return '';
   const t = { on:['Mitteilungen an', 'Erinnerungen und wichtige Änderungen, auch wenn die App zu ist. Tippen zum Ausschalten.'], off:['Mitteilungen erlauben', 'Erinnerungen und wichtige Änderungen, auch wenn die App zu ist'], install:['Mitteilungen erlauben', 'Auf dem iPhone zuerst die App installieren, dann hier einschalten'], denied:['Mitteilungen blockiert', 'In den Einstellungen des Handys für diese App erlauben'] }[st];
@@ -1819,7 +1904,7 @@ const sibling = () => state.view && (state.view.type === 'event' || state.view.t
 function openEvent(id, how = 'list'){
   const e = EVENTS.find(x => x.id === id); if (!e) return;
   if (state.view && state.view.type === 'event' && state.view.id === id){ if (e.L) flyLoc(e.L); return; }
-  if (e.d !== state.day){ dropNav(); state.day = e.d; state.view = null; showPast = false; renderGates(); rebuildPins(true); }
+  if (e.d !== state.day && state.day !== PRE){ dropNav(); state.day = e.d; state.view = null; showPast = false; renderGates(); rebuildPins(true); }
   show({ type:'event', id }, { sel:e.L ? e.L.key : null, replace:(how === 'pin' || how === 'sibling') && sibling() });
   if (e.L) flyLoc(e.L);
 }
@@ -1863,20 +1948,20 @@ function renderEvent(){
   bindCal(e); bindPushRow();
 }
 function renderPlace(){
-  const L = LOC[state.view.key], td = state.day === todayIdx(), evs = EVENTS.filter(e => e.L === L && e.d === state.day), top = byPrio(evs)[0];
+  const L = LOC[state.view.key], pre = state.day === PRE, td = state.day === todayIdx(), evs = EVENTS.filter(e => e.L === L && (pre ? e.d < 7 : e.d === state.day)), top = byPrio(evs)[0];
   head.innerHTML = `<div class="photo" style="background-image:url(${IMG[top ? photoFor(top) : 'vtday']})">${backBtn()}<div class="ptitle">${L.sub ? `<span class="tagsign" style="--c:#fff;--cf:#111">${esc(L.sub)}</span>` : ''}<h1>${esc(L.name)}</h1></div></div>`;
   const dl = DEAL_AT[L.key];
-  body.innerHTML = `${routeBtn(L)}${walkLine(L)}${dl ? dealBoard([[dl.bar, dl.items]], 'Après-Ski-Deals hier', 'here') : ''}${evs.length ? `<div class="sec">${td ? 'Heute hier' : `${DAY_LONG[state.day]} hier`}</div>` + evs.map(e => rowHTML(e, { past:td && status(e) === 'past', sub:CAT[e.cat].label })).join('') : ''}`;
+  body.innerHTML = `${routeBtn(L)}${walkLine(L)}${dl ? dealBoard([[dl.bar, dl.items]], 'Après-Ski-Deals hier', 'here') : ''}${evs.length ? `<div class="sec">${pre ? 'In der Woche hier' : td ? 'Heute hier' : `${DAY_LONG[state.day]} hier`}</div>` + evs.map(e => rowHTML(e, { past:td && status(e) === 'past', sub:pre ? `${DAY_LONG[e.d]}, ${dm(e.d)} · ${CAT[e.cat].label}` : CAT[e.cat].label })).join('') : ''}`;
   bindBack(); body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
 }
 function renderHotel(){
   const H = state.hotel && LOC[state.hotel];
   if (!H){ state.view = null; return renderDay(); }
-  const td = state.day === todayIdx(), evs = EVENTS.filter(e => e.d === state.day && e.L && !(td && status(e) === 'past'));
+  const pre = state.day === PRE, td = state.day === todayIdx(), evs = pre ? preTops().filter(e => e.L) : EVENTS.filter(e => e.d === state.day && e.L && !(td && status(e) === 'past'));
   head.innerHTML = `<div class="hhead">${backBtn(true)}<div class="hfob">${HOME_PIN}</div><div><div class="dname">${esc(H.stay)}</div><h2>${esc(stayName(H))}</h2></div></div>`;
   body.innerHTML = `${routeBtn(H, 'Heimweg', 'bed')}
-    ${offSeason() ? '' : `<div class="sec">${td ? 'Heute' : DAY_LONG[state.day]} von hier aus</div>
-    ${evs.length ? evs.map(e => { const w = walkInfo(H, e.L); return rowHTML(e, { sub:`${esc(e.where)}<br>${w.same ? 'In deinem Hotel' : w.ski ? `Am Berg, ca. ${w.km} km` : `${w.min} Min. zu Fuß`}` }); }).join('') : '<p class="fine">Für heute steht nichts mehr an.</p>'}`}
+    ${offSeason() ? '' : `<div class="sec">${pre ? 'Highlights' : td ? 'Heute' : DAY_LONG[state.day]} von hier aus</div>
+    ${evs.length ? evs.map(e => { const w = walkInfo(H, e.L); return rowHTML(e, { sub:`${pre ? `${DAY_LONG[e.d]} · ` : ''}${esc(e.where)}<br>${w.same ? 'In deinem Hotel' : w.ski ? `Am Berg, ca. ${w.km} km` : `${w.min} Min. zu Fuß`}` }); }).join('') : '<p class="fine">Für heute steht nichts mehr an.</p>'}`}
     <button class="row" id="chHotel">${ic('bed')}<div><b>Hotel ändern</b><small>Falsches Hotel markiert? Hier neu auswählen.</small></div></button>`;
   bindBack(); body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); $('#chHotel').onclick = () => openPicker();
 }
@@ -1888,7 +1973,8 @@ function renderInfo(){
   const LIVE_ROWS = LIVE_ROWS_HTML();
   const H = state.hotel ? LOC[state.hotel] : null;
   head.innerHTML = `<div class="ihead"><h2>Info & Service</h2><p>Alles Wichtige für deine Woche</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
-  body.innerHTML = `
+  const nws = newsList().slice(0, 3);
+  body.innerHTML = `${nws.length ? `<div class="sec">Neuigkeiten</div>${nws.map(newsHTML).join('')}` : ''}
     <div class="sec mine">Dein Hotel</div>
     <button class="row" id="chHotel">${home(!!H, 24)}<div><b>${H ? esc(stayName(H)) : 'Noch nicht ausgewählt'}</b><small>${H ? 'Auf der Karte rot markiert. Tippen zum Ändern.' : 'Tippen, um dein Hotel auf der Karte zu markieren'}</small></div></button>
     <div class="sec">Farben auf der Karte</div>
@@ -1908,7 +1994,7 @@ function renderInfo(){
     ${LIVE_ROWS}
     <a class="row" href="https://www.calameo.com/read/00579896154165242f754" target="_blank" rel="noopener">${ic('map')}<div><b>Offizieller Pistenplan</b><small>Zum Nachschlagen, öffnet in neuem Fenster</small></div></a>
     <div class="sec">Demo</div>
-    ${DEMO ? `<button class="row" id="toDemo">${ic('sun')}<div><b>Demo-Uhrzeit</b><small>Zeitsprünge für die Vorführung, gerade ${DAY_SHORT[clamp(dayOf(now()), 0, 7)]} ${hhmm(now())} Uhr</small></div></button>
+    ${DEMO ? `<button class="row" id="toDemo">${ic('sun')}<div><b>Demo-Uhrzeit</b><small>Zeitsprünge für die Vorführung, gerade ${clockTxt()} Uhr</small></div></button>
     <a class="row" href="./">${ic('x')}<div><b>Demo beenden</b><small>Zurück zur echten Uhrzeit</small></div></a>` : `<a class="row" href="?demo">${ic('play')}<div><b>Demo ansehen</b><small>So lief die Woche 2026, mit Beispiel-Uhrzeit</small></div></a>`}
     ${standTxt() ? `<p class="fine">${standTxt()}</p>` : ''}
     ${PUSH ? '<p class="fine">Mitteilungen: Der Push-Dienst (Cloudflare, Datenbank in der EU) speichert nur die anonyme Empfangsadresse deines Geräts und deine Erinnerungen. Ausschalten löscht beides.</p>' : ''}
@@ -1921,6 +2007,7 @@ function renderInfo(){
   { const td = $('#toDemo'); if (td) td.onclick = openDemo; }
   $('#toStart').onclick = () => openStart(); bindPushRow();
   body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPlace(b.dataset.p));
+  body.querySelectorAll('.news [data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
 }
 
 /* Hotelfrage */
@@ -2072,7 +2159,7 @@ function nowLine(lives){
   return lives.length ? `<button class="nowl live" id="led" aria-label="Läuft gerade: ${esc(lives.map(e => e.title).join(', '))}. Antippen für Details"><i></i><span><b>Jetzt:</b> ${esc(lives.map(e => e.title).join(', '))}</span>${ic('chev')}</button>` : '';
 }
 function led(){
-  if (offSeason() || nowKey(liveNow()) === ledKey) return;
+  if (offSeason() || state.day === PRE || nowKey(liveNow()) === ledKey) return;
   if (state.view || !$('.day-h')){ ledKey = '\n'; return; }
   const h0 = head.offsetHeight; dayHead(); if (head.offsetHeight !== h0 && sheetState === 'peek' && !inGesture()) snap('peek');
 }
@@ -2189,7 +2276,7 @@ function openInstall(){
 function closeInstall(){ const P = $('#inst'); if (P.hidden || P.classList.contains('closing')) return; P.classList.add('closing'); setTimeout(menuHint, 1200); setTimeout(() => { P.hidden = true; P.className = ''; P.innerHTML = ''; }, reduce() ? 0 : 220); }
 function teaser(){
   const n = now();
-  if (n < 0){ const d = Math.ceil(-n / 1440); return { t:d <= 1 ? 'Morgen geht’s los!' : `Noch ${d} Tage bis zur Anreise` }; }
+  if (n < 0){ const d = Math.floor(-n / 1440); return { t:d < 1 ? 'Morgen geht’s los!' : `Noch ${d} ${d === 1 ? 'Tag' : 'Tage'} bis zur Anreise` }; }
   if (n >= 8 * 1440) return { t:'Danke für eine legendäre Woche!' };
   const live = byPrio(EVENTS.filter(e => e.s <= n && n < e.en && e.cat !== 'orga'))[0];
   if (live) return { t:`Jetzt live: ${live.title}${live.L ? `, ${live.L.name}` : ''}`, c:CAT[live.cat].color };
@@ -2509,6 +2596,15 @@ const CHK = [
 ];
 let chk = store.get('chk', {});
 const chkDone = c => c.auto ? !!c.auto() : !!chk[c.k];
+const chkHTML = c => { const d = chkDone(c); return `<div class="chk ${d ? 'done' : ''}" data-k="${c.k}"><button class="box" role="checkbox" aria-checked="${d}" aria-label="${esc(c.t)}">${ic('check')}</button><div><b>${esc(c.t)}</b><small>${esc(c.s)}</small>${c.link ? `<a class="act" href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]}</a>` : c.act && !d ? `<button class="act" data-act="${c.k}">${c.act[0]}</button>` : ''}</div></div>`; };
+function bindChk(){
+  body.querySelectorAll('.chk').forEach(el => el.onclick = ev => {
+    if (ev.target.closest('a.act')) return;
+    const c = CHK.find(x => x.k === el.dataset.k);
+    if (c.auto){ if (!chkDone(c)) c.act[1](); return; }
+    chk[c.k] = !chk[c.k]; store.set('chk', chk); render('none', true);
+  });
+}
 function openStart(tab){
   const want = tab || (now() < 0 ? 'pre' : 'day');
   if (state.view && state.view.type === 'start'){ if (tab && state.view.tab !== tab){ state.view.tab = tab; render('none'); } return; }
@@ -2534,12 +2630,12 @@ function startDay(){
 function startPre(){
   const items = CHK.filter(c => !c.show || c.show()), nd = items.filter(chkDone).length;
   return `<div class="chk-h"><b>${nd} von ${items.length}</b><span>erledigt</span><i style="--p:${nd / items.length}"></i></div>`
-    + items.map(c => { const d = chkDone(c); return `<div class="chk ${d ? 'done' : ''}" data-k="${c.k}"><button class="box" role="checkbox" aria-checked="${d}" aria-label="${esc(c.t)}">${ic('check')}</button><div><b>${esc(c.t)}</b><small>${esc(c.s)}</small>${c.link ? `<a class="act" href="${c.link[0]}" target="_blank" rel="noopener">${c.link[1]}</a>` : c.act && !d ? `<button class="act" data-act="${c.k}">${c.act[0]}</button>` : ''}</div></div>`; }).join('')
+    + items.map(chkHTML).join('')
     + (nd === items.length ? '<p class="fine">Alles erledigt. Wir sehen uns am Berg!</p>' : '');
 }
 function renderStart(){
-  const v = state.view, n = now(), dd = Math.ceil(-n / 1440);
-  const sub = n < 0 ? (dd <= 1 ? 'Morgen geht’s los' : `Noch ${dd} Tage bis Val Thorens`) : dayOf(n) === 0 ? 'Heute geht’s los' : 'Vom Bus auf die Piste';
+  const v = state.view, n = now(), dd = Math.floor(-n / 1440);
+  const sub = n < 0 ? (dd < 1 ? 'Morgen geht’s los' : `Noch ${dd} ${dd === 1 ? 'Tag' : 'Tage'} bis Val Thorens`) : dayOf(n) === 0 ? 'Heute geht’s los' : 'Vom Bus auf die Piste';
   head.innerHTML = `<div class="ihead"><h2>Ankommen</h2><p>${sub}</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>
     <div class="tabs" role="tablist">${[['day', 'Anreisetag'], ['pre', 'Vor der Reise']].map(([k, l]) => `<button class="tab ${v.tab === k ? 'on' : ''}" data-tab="${k}" role="tab" aria-selected="${v.tab === k}"><span>${l}</span></button>`).join('')}</div>`;
   body.innerHTML = v.tab === 'day' ? startDay() : startPre();
@@ -2547,12 +2643,7 @@ function renderStart(){
   head.querySelectorAll('.tab').forEach(b => b.onclick = () => { if (v.tab === b.dataset.tab) return; v.tab = b.dataset.tab; render('none'); });
   const go = { bag:() => openPlace('leboard'), pass:() => openPlace('leboard'), room:() => state.hotel ? openHotel() : openPicker(), party:() => openPlace('jackie'), office:() => openPlace('forum') };
   body.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { go[b.dataset.go](); if (state.view && state.view.type !== 'start') snap('mid'); });
-  body.querySelectorAll('.chk').forEach(el => el.onclick = ev => {
-    if (ev.target.closest('a.act')) return;
-    const c = CHK.find(x => x.k === el.dataset.k);
-    if (c.auto){ if (!chkDone(c)) c.act[1](); return; }
-    chk[c.k] = !chk[c.k]; store.set('chk', chk); render('none', true);
-  });
+  bindChk();
 }
 
 /* Sonnenschein als weicher, warmer Schein vom oberen Bildrand, aus der Richtung, in der die Sonne gerade steht */
@@ -2579,14 +2670,19 @@ function quality(dt){
   qWait = 5; qStep++;
 }
 /* ================= Demo: Zeitsprünge ================= */
+const clockTxt = () => now() < 0 ? `${new Date(nowAbs()).toLocaleDateString('de-DE', { timeZone:'Europe/Paris', weekday:'short', day:'numeric', month:'numeric' })} ${hhmm(now())}` : `${DAY_SHORT[clamp(dayOf(now()), 0, 7)]} ${hhmm(now())}`;
 const hhmm = m => { const v = ((Math.floor(m) % 1440) + 1440) % 1440; return `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`; };
 function openDemo(){ if (state.view && state.view.type === 'demo') return; show({ type:'demo' }, { snapTo:'mid', replace:!!state.view }); }
 function renderDemo(){
   const J = [[690, 'Vormittag', 'TestArea und Freestyle Coaching laufen'], [945, 'Nachmittag', 'Letzte Abfahrten, Einlass zum Konzert ab 16 Uhr'], [1110, 'Abend', 'Open Air Konzert auf dem Rooftop, das Dorf leuchtet'], [1410, 'Nacht', 'Afterparty im Jackie']];
-  head.innerHTML = `<div class="ihead"><h2>Demo</h2><p>Beispielwoche 12.–19. Dezember, heute ist Mittwoch</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
+  head.innerHTML = `<div class="ihead"><h2>Demo</h2><p>Beispielwoche 12.–19. Dezember, gerade ${clockTxt()} Uhr</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
   const cur = now(), d = clamp(dayOf(cur), 0, 7), v = Math.round((cur - d * 1440) / 15) * 15;
   const mine = EVENTS.filter(remOn), rm = mine.find(e => e.d === d && e.s > cur + REM_MIN) || mine.find(e => e.d === d) || mine[0];
-  body.innerHTML = `<div class="sec">Zeitsprung am Mittwoch</div>
+  const pre = isPre(), ago = Math.floor(-DEMO_BEFORE / 1440);
+  body.innerHTML = `<div class="sec">Phase</div>
+    <button class="row" data-j="${DEMO_BEFORE}" aria-pressed="${pre}">${ic('flagi')}<div><b>Vor der Woche</b><small>${ago} Tage vorher: Countdown, Neuigkeiten, Checkliste</small></div>${pre ? ic('check') : ic('chev')}</button>
+    <button class="row" data-j="${DEMO_WEEK}" aria-pressed="${!pre}">${ic('sun')}<div><b>In der Woche</b><small>Mittwoch, 11:30 Uhr: Programm, Erinnerungen, Wetter</small></div>${!pre ? ic('check') : ic('chev')}</button>
+    <div class="sec">Zeitsprung am Mittwoch</div>
     ${rm ? `<button class="row" data-j="${rm.s - 14}"><span class="jt">${hhmm(rm.s - 14)}</span><div><b>Erinnerung zeigen</b><small>14 Min. vor ${esc(rm.title)}${rm.d !== 4 ? `, ${DAY_LONG[rm.d]}` : ''}</small></div>${ic('bell')}</button>` : ''}
     ${J.map(([m, t, sub]) => `<button class="row" data-j="${4 * 1440 + m}"><span class="jt">${hhmm(m)}</span><div><b>${t}</b><small>${sub}</small></div>${ic('chev')}</button>`).join('')}
     <div class="sec">Freie Uhrzeit</div>
@@ -2838,6 +2934,7 @@ function start(){
     const i = $('#intro'); if (!i || i.classList.contains('out')) return;
     i.classList.add('out'); app.classList.remove('booting'); setTimeout(() => i.remove(), 1000);
     snap('peek'); fit(dayLocs()); rebuildPins(true); setTimeout(nudge, 2600);
+    loadNews().then(ch => { if (ch) newsRefresh(); });
     setTimeout(menuHint, 6000); setTimeout(remCheck, 1500);
     const dl = location.hash.match(/^#e(\d+)$/), toPlan = /^#pisten/.test(location.hash);
     if (toPlan) setTimeout(() => setMode('plan'), 700);
@@ -2856,7 +2953,7 @@ function start(){
   /* Zeitsprung der Demo: Uhr neu setzen, alles nachziehen. Das Licht läuft als kurzer Zeitraffer zur neuen Uhrzeit. */
   demoJump = (min, leave) => {
     simMin = null; demoBase = min; demoT0 = Date.now(); lastToday = todayIdx();
-    const t = todayIdx(); if (t >= 0) state.day = t;
+    const t = todayIdx(); state.day = t >= 0 ? t : isPre() ? PRE : state.day;
     if (leave){ if (state.mode === 'plan') setMode('village'); setDay(state.day); snap('peek'); const liveL = EVENTS.filter(e => e.d === state.day && e.L && status(e) === 'live').map(e => e.L); if (liveL.length) fit(liveL); } else { renderGates(); rebuildPins(true); }
     led(); wxPaint(); if (!leave && !state.view) render('none', true); listSig = sigNow(); remReset(); remCheck();
     if (reduce() || !glOK){ lightMin = null; applyTime(); } else lightAnim = true;
@@ -2869,10 +2966,18 @@ function start(){
     const td = todayIdx();
     if (td !== lastToday){ const was = lastToday; lastToday = td; renderGates(); if (td >= 0 && state.day === was && !state.view && state.mode !== 'plan'){ setDay(td); listSig = sigNow(); return; } }
     led(); rebuildPins(false); wxLoad(); remCheck(); if (DEMO) menuPaint();
+    if (!DEMO && Date.now() - newsT > 10 * 60e3) loadNews().then(ch => { if (ch) newsRefresh(); });
     const sg = sigNow(); if (sg !== listSig && (!state.view || state.view.type === 'hotel')) render('none', true); listSig = sg;
   };
   listSig = sigNow();
   setInterval(refresh, 30000);
+  /* Countdown vor der Woche: Minuten im Kopf, Tage im ersten Tor. Endet der Countdown, schaltet refresh() auf den Anreisetag. */
+  let cdGate = cdDays();
+  setInterval(() => {
+    if (document.hidden || !isPre()) return;
+    const c = $('#cd'), k = cdParts().join(':'); if (c && c.dataset.k !== k){ c.dataset.k = k; c.innerHTML = cdHTML(); c.setAttribute('aria-label', cdLabel()); }
+    if (cdDays() !== cdGate){ cdGate = cdDays(); renderGates(); }
+  }, 5000);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopGeo(); else { refresh(); if (me && me.ok) startGeo(); } });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (PL.length) measureLabels(); });
   window.__bw = { state, nav, back, meshH, openInstall, refresh, jump:(m, l = true) => demoJump(m, l), get clock(){ return DAY_SHORT[clamp(dayOf(now()), 0, 7)] + ' ' + hhmm(now()); }, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, get people(){ return people; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, openStart, setRem, remCheck, EVENTS, openWizard, placeTap, fromDisp, toDisp, LOC, dayTop, BLD, ics:(id, base) => icsFor([EVENTS.find(e => e.id === id)], base), get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, THREE,
