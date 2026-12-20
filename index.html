@@ -464,6 +464,22 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .wz-pane{flex:1;min-height:0;display:flex;flex-direction:column;animation:wzIn .36s cubic-bezier(.2,.9,.25,1)}
 @keyframes wzIn{from{opacity:0;transform:translateX(28px)}}
 .wz-body{flex:1;overflow-y:auto;padding:22px 20px 10px}
+.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 4px}
+.htile{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:98px;padding:12px 12px 11px;background:#fff;box-shadow:var(--sh);text-align:left;transition:transform .12s,background .15s}
+.htile:active{transform:scale(.97)}
+.htile svg{width:24px;height:24px;flex:none}
+.htile b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:700 15px/1.22 var(--body);overflow-wrap:break-word}
+.htile small{margin-top:auto;font:600 12.5px/1.2 var(--body);color:var(--muted)}
+.htile.on{background:var(--yellow)}
+.htile.on small{color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:172px;padding:16px 14px 15px;background:#fff;box-shadow:var(--sh);text-align:left;transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile svg{width:30px;height:30px;flex:none}
+.tile span{margin-top:auto}
+.tile b{display:block;font:800 italic 25px/1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
+.tile small{display:block;margin-top:6px;font:500 13px/1.3 var(--body);color:var(--ink2)}
+.tile.yes{background:var(--yellow)}
 .choice{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;margin:0 0 12px;padding:10px 16px;background:#fff;color:var(--ink);border:var(--line);text-align:left;transition:transform .12s,background .15s}
 .choice.yes{background:var(--yellow);border-color:var(--yellow)}
 .choice:active{transform:scale(.985)}
@@ -2012,10 +2028,14 @@ function renderInfo(){
 
 /* Hotelfrage */
 /* ================= Hotelwahl und Start in drei Schritten =================
-   Beim ersten Öffnen: 1. Hotel (oder eigener Ort), 2. zum ersten Mal dabei?, 3. WhatsApp-Kanal und App. Jeder Schritt ist ein Tipp und lässt sich überspringen. */
+   Beim ersten Öffnen: 1. Hotel (oder eigener Ort), 2. zum ersten Mal dabei?, 3. nur wenn sinnvoll: Mitteilungen erlauben bzw. auf dem iPhone die App installieren.
+   Jeder Schritt ist eine Frage mit zwei Kacheln und lässt sich überspringen. Der WhatsApp-Kanal steht im Menü, in der Checkliste und unter jedem Tag. */
 const TIERS = ['Standard','Komfort','Deluxe','Superdeluxe'];
 let wiz = null, wizRan = false;
-const wzDots = k => `<div class="wz" role="img" aria-label="Schritt ${k + 1} von 3">${[0, 1, 2].map(n => `<i class="${n === k ? 'on' : n < k ? 'done' : ''}">${n + 1}</i>`).join('')}</div>`;
+/* Dritter Schritt nur, wenn es etwas Wichtiges gibt: Mitteilungen erlauben oder (iPhone im Browser) die App installieren. */
+const wizKind = () => { const st = pushState(); return st === 'off' ? 'push' : st === 'install' || (st === 'none' && canInstall()) ? 'install' : null; };
+const wizN = () => wizKind() ? 3 : 2;
+const wzDots = k => { const n = wizN(); return `<div class="wz" role="img" aria-label="Schritt ${k + 1} von ${n}">${[...Array(n).keys()].map(i => `<i class="${i === k ? 'on' : i < k ? 'done' : ''}">${i + 1}</i>`).join('')}</div>`; };
 function pickShell(k, title, sub, pane){
   const P = $('#pick'), fresh = P.hidden || P.classList.contains('closing');
   P.className = fresh ? 'pick' : 'pick swap'; P.hidden = false;
@@ -2029,10 +2049,15 @@ function chooseHotel(k){
 }
 function pickHotel(first){
   const stays = Object.values(LOC).filter(L => L.stay && !L.custom), own = LOC.custom;
+  const tile = L => {
+    const on = state.hotel === L.key, w = L.custom ? null : walkInfo(LOC.leboard, L);
+    const sub = L.custom ? 'Selbst markiert' : !w ? '' : w.same ? 'Direkt am Check-In' : w.ski ? 'An der Piste' : `${w.min} Min. zum Check-In`;
+    return `<button class="htile ${on ? 'on' : ''}" data-k="${L.key}" aria-pressed="${on}">${home(on, 24)}<b>${esc(stayName(L))}</b><small>${sub}</small></button>`;
+  };
   const ownRow = () => own
-    ? `<div class="tier">Selbst markiert</div><button class="hotel ${state.hotel === 'custom' ? 'on' : ''}" data-k="custom">${home(state.hotel === 'custom')}${esc(own.name)}</button><button class="own" id="ownSet">${ic('pin')}<span><b>Ort neu markieren</b><small>Auf der Karte auf deine Unterkunft tippen</small></span>${ic('chev')}</button>`
+    ? `<div class="tier">Selbst markiert</div><div class="hgrid">${tile(own)}</div><button class="own" id="ownSet">${ic('pin')}<span><b>Ort neu markieren</b><small>Auf der Karte auf deine Unterkunft tippen</small></span>${ic('chev')}</button>`
     : `<button class="own" id="ownSet">${ic('pin')}<span><b>Woanders gebucht?</b><small>Markiere deine Unterkunft selbst auf der Karte</small></span>${ic('chev')}</button>`;
-  const list = q => { const res = TIERS.map(t => { const it = stays.filter(L => L.stay === t && stayName(L).toLowerCase().includes(q)); return it.length ? `<div class="tier">${t}</div>` + it.map(L => `<button class="hotel ${state.hotel === L.key ? 'on' : ''}" data-k="${L.key}">${home(state.hotel === L.key)}${esc(stayName(L))}</button>`).join('') : ''; }).join('');
+  const list = q => { const res = TIERS.map(t => { const it = stays.filter(L => L.stay === t && stayName(L).toLowerCase().includes(q)); return it.length ? `<div class="tier">${t}</div><div class="hgrid">${it.map(tile).join('')}</div>` : ''; }).join('');
     return q ? (res || '<p class="fine">Nichts gefunden. Probier einen Teil des Namens oder markiere den Ort selbst.</p>' + ownRow()) : ownRow() + res; };
   pickShell(0, 'In welchem Hotel schläfst du?', 'Dann markieren wir dein Hotel auf der Karte und zeigen dir die Wege zu allen Partys.',
     `<label class="pick-search">${ic('search')}<input id="hq" placeholder="Hotel oder Residenz suchen" autocomplete="off" enterkeyhint="search"></label>
@@ -2040,6 +2065,7 @@ function pickHotel(first){
     <div class="pick-foot"><button id="skip">${wiz ? 'Überspringen' : first ? 'Später auswählen' : 'Abbrechen'}</button>${state.hotel ? '<button id="clear">Markierung entfernen</button>' : ''}</div>`);
   const bind = () => { $('#hl').querySelectorAll('[data-k]').forEach(b => b.onclick = () => chooseHotel(b.dataset.k)); const o = $('#ownSet'); if (o) o.onclick = startPlace; };
   bind(); $('#hq').oninput = e => { $('#hl').innerHTML = list(e.target.value.trim().toLowerCase()); bind(); };
+  requestAnimationFrame(() => { const hl = $('#hl'), sel = hl && hl.querySelector('.htile.on'); if (sel) hl.scrollTop += sel.getBoundingClientRect().top - hl.getBoundingClientRect().top - hl.clientHeight / 2 + sel.offsetHeight / 2; });   // gewähltes Hotel sichtbar
   $('#skip').onclick = () => wiz ? wizStep(1) : back();
   const c = $('#clear'); if (c) c.onclick = () => { state.hotel = null; store.set('hotel', null); if (wiz){ afterHotel(); wizStep(1); } else { back(); afterHotel(); toast('Hotel-Markierung entfernt'); } };
 }
@@ -2052,29 +2078,31 @@ function openWizard(){
   if (!$('#pick').hidden) return;
   store.set('asked', true); wiz = { newbie:false }; wizRan = true; wizStep(0);
 }
+function wizDone(act){
+  const nb = wiz && wiz.newbie, H = state.hotel && LOC[state.hotel]; back();
+  if (act) setTimeout(act, 450); else if (nb) setTimeout(() => openStart(), 450); else if (H) flyLoc(H);
+}
+const tileHTML = (id, yes, icon, t, sub) => `<button class="tile ${yes ? 'yes' : ''}" id="${id}">${ic(icon)}<span><b>${t}</b><small>${sub}</small></span></button>`;
 function wizStep(k){
   if (!wiz) return;
   if (k === 0) return pickHotel(true);
   if (k === 1){
     pickShell(1, 'Zum ersten Mal dabei?', 'Dann zeigen wir dir gleich, wie dein Start in Val Thorens läuft.',
-      `<div class="wz-body"><button class="choice yes" id="wzYes">${ic('flagi')}<span><b>Ja, erstes Mal</b><small>Skipass, Check-In und Zimmer in vier Schritten</small></span></button>
-      <button class="choice" id="wzNo">${ic('mtn')}<span><b>Nein, kenn ich schon</b><small>Direkt ins Dorf</small></span></button></div>
+      `<div class="wz-body"><div class="tiles">${tileHTML('wzYes', true, 'flagi', 'Ja, erstes Mal', 'Skipass, Check-In und Zimmer in vier Schritten')}${tileHTML('wzNo', false, 'mtn', 'Kenn ich schon', 'Direkt ins Dorf')}</div></div>
       <div class="pick-foot"><button id="wzBack">Zurück</button></div>`);
-    $('#wzYes').onclick = () => { wiz.newbie = true; store.set('newbie', true); wizStep(2); };
-    $('#wzNo').onclick = () => { wiz.newbie = false; store.set('newbie', false); wizStep(2); };
+    const next = nb => { wiz.newbie = nb; store.set('newbie', nb); if (wizKind()) wizStep(2); else wizDone(); };
+    $('#wzYes').onclick = () => next(true); $('#wzNo').onclick = () => next(false);
     $('#wzBack').onclick = () => wizStep(0);
     return;
   }
-  pickShell(2, 'Nichts verpassen', 'Neuigkeiten zur Woche kommen über den WhatsApp-Kanal.',
-    `<div class="wz-body"><a class="choice" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<span><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten direkt aufs Handy</small></span></a>
-    ${['off', 'install'].includes(pushState()) ? `<button class="choice" id="wzPush">${ic('bell')}<span><b>Mitteilungen erlauben</b><small>${pushState() === 'install' ? 'Erst die App installieren, dann einschalten' : 'Erinnerungen auch bei geschlossener App'}</small></span></button>` : ''}
-    ${canInstall() ? `<button class="choice" id="wzInst">${ic('phoneapp')}<span><b>App installieren</b><small>Eigenes Icon, klappt auch bei schlechtem Netz</small></span></button>` : ''}
-    <button class="go-sign" id="wzDone">Los geht’s</button></div>
+  const kind = wizKind(); if (!kind) return wizDone();
+  const push = kind === 'push';
+  pickShell(2, push ? 'Nichts verpassen' : 'App aufs Handy', push ? 'Wir erinnern dich 15 Minuten vor deinen Events und melden Änderungen, auch wenn die App zu ist.' : `Mit eigenem Icon auf dem Home-Bildschirm klappt die App auch bei schlechtem Netz${pushState() === 'install' ? ' und kann dich an Events erinnern' : ''}.`,
+    `<div class="wz-body"><div class="tiles">${push ? tileHTML('wzYes', true, 'bell', 'Ja, erinnern', 'Mitteilungen erlauben') : tileHTML('wzYes', true, 'phoneapp', 'Installieren', 'Kurze Anleitung für dein Handy')}${tileHTML('wzNo', false, 'clock', 'Später', 'Geht jederzeit unter Info')}</div></div>
     <div class="pick-foot"><button id="wzBack">Zurück</button></div>`);
-  { const b = $('#wzInst'); if (b) b.onclick = () => { instShown = false; openInstall(); }; }
-  { const b = $('#wzPush'); if (b) b.onclick = async () => { if (await enablePush()){ b.querySelector('b').textContent = 'Mitteilungen sind an'; b.disabled = true; } }; }
+  $('#wzYes').onclick = () => { if (push){ enablePush(); wizDone(); } else wizDone(() => { instShown = false; openInstall(); }); };
+  $('#wzNo').onclick = () => wizDone();
   $('#wzBack').onclick = () => wizStep(1);
-  $('#wzDone').onclick = () => { const nb = wiz.newbie, H = state.hotel && LOC[state.hotel]; back(); if (nb) setTimeout(() => openStart(), 450); else if (H) flyLoc(H); };
 }
 function closePicker(){
   const P = $('#pick'); if (P.hidden || P.classList.contains('closing')) return;
