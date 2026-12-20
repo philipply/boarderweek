@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Boarderweek · Neuigkeiten und Mitteilungen</title>
+<title>Ski- &amp; Boarderweek · Neuigkeiten und Mitteilungen</title>
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/latin-800-italic.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-500.css">
@@ -46,7 +46,7 @@ button:disabled{opacity:.45;cursor:default}
 </head>
 <body>
 <main>
-  <img class="logo" src="img/logo.webp" alt="Ski & Boarderweek">
+  <img class="logo" src="img/logo.webp" alt="Ski- &amp; Boarderweek">
   <h1>Neuigkeiten senden</h1>
   <p class="lead">Eine Meldung für alle: als Mitteilung aufs Handy (an alle, die in der App Mitteilungen erlaubt haben) und als Neuigkeit in der App. Für Line-ups, Erinnerungen vor der Reise, kurzfristige Änderungen und Wetter.</p>
 
@@ -152,7 +152,7 @@ $('#hist').onclick = async e => {
 $('#testBtn').onclick = async () => {
   const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
   let me = null; try { me = JSON.parse(localStorage.getItem('sbw26.push') || 'null'); } catch(e){}
-  if (!me || !me.endpoint) return show('#sendMsg', 'Auf diesem Gerät sind keine Mitteilungen eingeschaltet. Öffne die Boarderweek-App hier im selben Browser und schalte unter Info die Mitteilungen ein.', false);
+  if (!me || !me.endpoint) return show('#sendMsg', 'Auf diesem Gerät sind keine Mitteilungen eingeschaltet. Öffne die Ski- & Boarderweek-App hier im selben Browser und schalte unter Info die Mitteilungen ein.', false);
   const r = await api('/send', { method:'POST', body:JSON.stringify({ ...p, test:me.endpoint }) });
   show('#sendMsg', r.ok ? 'Test gesendet. Er sollte gleich auf diesem Gerät erscheinen.' : (r.d.error || 'Test ging nicht'), r.ok);
 };

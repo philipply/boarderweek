@@ -1,7 +1,7 @@
 {
-  "name": "Ski & Boarderweek – Val Thorens",
-  "short_name": "Boarderweek",
-  "description": "Programm, Partys, Wege und Pistenplan der Ski & Boarderweek in Val Thorens.",
+  "name": "Ski- & Boarderweek",
+  "short_name": "Ski- & Boarderweek",
+  "description": "Programm, Partys, Wege und Pistenplan der Ski- & Boarderweek in Val Thorens.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",

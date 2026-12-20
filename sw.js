@@ -1,7 +1,7 @@
-/* Offline-Cache für die Boarderweek-App.
+/* Offline-Cache für die Ski- & Boarderweek-App.
    Die Seite selbst wird zuerst frisch geladen (damit Programmänderungen sofort ankommen),
    bei schlechtem Netz am Berg kommt sie aus dem Cache. 3D-Bibliothek und Schriften vom CDN werden einmal gespeichert. */
-const CACHE = 'sbw26-v31';
+const CACHE = 'sbw26-v32';
 const CORE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
   './daten/programm.csv', './daten/deals.csv', './daten/einstellungen.csv', './daten/neuigkeiten.csv', './daten/demo-2026/programm.csv', './daten/demo-2026/deals.csv', './daten/demo-2026/einstellungen.csv', './daten/demo-2026/neuigkeiten.csv',
   './img/apres.webp', './img/club.webp', './img/contest.webp', './img/fcontest.webp', './img/freestyle.webp', './img/hobby.webp', './img/huette.webp', './img/konzert.webp', './img/neon.webp', './img/snowbase.webp', './img/testarea.webp', './img/volley.webp', './img/vtday.webp', './img/vtnight.webp', './img/vtsnow.webp'];
@@ -63,7 +63,7 @@ self.addEventListener('fetch', e => {
 self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch(err){ d = { body:e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'Boarderweek', { body:d.body || '', icon:'icon-192.png', badge:'icon-192.png', tag:d.tag || undefined, data:{ url:d.url || './' } }));
+  e.waitUntil(self.registration.showNotification(d.title || 'Ski- & Boarderweek', { body:d.body || '', icon:'icon-192.png', badge:'icon-192.png', tag:d.tag || undefined, data:{ url:d.url || './' } }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();

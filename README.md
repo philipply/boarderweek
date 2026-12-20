@@ -1,4 +1,4 @@
-# Ski & Boarderweek 2026 – Boarderweek-App Val Thorens
+# Ski- & Boarderweek 2026 – App Val Thorens
 
 Interaktive 3D-Karte mit Programm und Event-Orten für die Ski & Boarderweek (12.–19.12.2026).
 Dazu ein 3D-Pistenplan mit Pisten, Liften und Hütten rund um Val Thorens und das Bergwetter für die Woche.
