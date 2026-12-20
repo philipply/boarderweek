@@ -471,7 +471,13 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .perks{list-style:none;margin:0 0 6px;padding:0}
 .perks li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font:600 15px/1.3 var(--body)}
 .perks i{flex:0 0 28px;font-style:normal;font-size:22px;text-align:center}
-.wz-body .inst-steps{margin-top:6px}
+.isteps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px;padding:0}
+.isteps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;padding:20px 6px 14px;background:#fff;box-shadow:var(--sh);text-align:center;font:500 13.5px/1.25 var(--body)}
+.isteps em{position:absolute;left:8px;top:-10px;display:grid;place-items:center;width:25px;height:25px;background:var(--ink);color:#fff;font:800 italic 15px/1 var(--cond);transform:skewX(-8deg)}
+.isteps .ik{display:flex;gap:5px}
+.isteps .k{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;padding:0 6px;border:1.5px solid var(--ink);border-radius:8px;background:#fff}
+.isteps .k svg{width:20px;height:20px}
+.isteps b{font-weight:700}
 .pick-foot{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px calc(14px + var(--sb));border-top:1px solid var(--rule)}
 .pick-foot button{min-height:44px;padding:0 4px;font:700 15px var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 .hotel{transition:background .15s}.hotel:active{background:rgba(17,17,17,.05)}
@@ -967,7 +973,7 @@ function initScene(){
   controls.addEventListener('start', () => wake()); controls.addEventListener('change', () => wake());
   renderer.domElement.addEventListener('pointerdown', () => wake(), { passive:true });
   Object.assign(controls, { enableDamping:true, dampingFactor:.09, screenSpacePanning:false, minDistance:140, maxDistance:3600, maxPolarAngle:1.22, minPolarAngle:.15, zoomToCursor:true, rotateSpeed:.5 });
-  controls.addEventListener('start', () => { fly = null; grabFrom = camera.position.clone(); });
+  controls.addEventListener('start', () => { fly = null; flyEnd(); grabFrom = camera.position.clone(); });
   controls.addEventListener('end', () => { if (grabFrom && camera.position.distanceTo(grabFrom) > 30 && !userMoved){ userMoved = true; sync(); } grabFrom = null; });
 }
 function terrain(){
@@ -1586,7 +1592,7 @@ function applyTime(){
 }
 
 /* Kamera */
-let fly = null, vOff = 0, vOffGoal = 0, userMoved = false, grabFrom = null;
+let fly = null, flyQ = [], flyMax = 0, vOff = 0, vOffGoal = 0, userMoved = false, grabFrom = null;
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const AZ = Math.PI + .28;
@@ -1603,9 +1609,20 @@ function stepFly(){
   const k = ease(clamp((performance.now() - fly.start) / fly.dur, 0, 1));
   controls.target.lerpVectors(fly.t0, fly.t1, k);
   camera.position.setFromSpherical(_sp.set(lerp(fly.r0, fly.r1, k), lerp(fly.p0, fly.p1, k), fly.th0 + fly.dth * k)).add(controls.target);
-  camera.lookAt(controls.target); if (k >= 1) fly = null;
+  camera.lookAt(controls.target);
+  if (k >= 1){ fly = null; const nx = flyQ.shift(); if (nx) nx(); else flyEnd(); }
 }
+function flyEnd(){ flyQ = []; if (flyMax){ controls.maxDistance = flyMax; flyMax = 0; } }
 const flyLoc = L => { const [X, Z] = toDisp(L.x, L.z); flyTo(new THREE.Vector3(X, meshH(X, Z), Z), L.slope ? 820 : 460); };
+/* Nach dem Start-Assistenten: Anflug aus der Ferne über die Berge aufs Dorf, dann hinunter zum eigenen Hotel (ohne Hotel: Übersicht des Tages). */
+function introFlight(){
+  if (!glOK || reduce() || state.mode !== 'village') return fit(dayLocs());
+  const H = state.hotel && LOC[state.hotel], c = new THREE.Vector3(VC.x, meshH(VC.x, VC.z), VC.z);
+  if (!flyMax) flyMax = controls.maxDistance; controls.maxDistance = 9000; userMoved = false;
+  controls.target.copy(c); camera.position.setFromSpherical(new THREE.Spherical(7000, .5, AZ - 1.1)).add(c); camera.lookAt(c);
+  flyTo(c, 2200, .78, 2800, AZ - .12);
+  flyQ = [() => { if (!H) return fit(dayLocs()); const [X, Z] = toDisp(H.x, H.z); flyTo(new THREE.Vector3(X, meshH(X, Z), Z), H.slope ? 820 : 460, .82, 2000, AZ); }];
+}
 function fit(locs){
   if (!glOK) return;
   const P = locs.length ? locs.map(L => toDisp(L.x, L.z)) : [[-300, -100], [240, 150]];
@@ -2121,8 +2138,8 @@ function openWizard(){
   store.set('asked', true); wiz = { newbie:false }; wizRan = true; wizWelcome();
 }
 function wizDone(act){
-  const nb = wiz && wiz.newbie, H = state.hotel && LOC[state.hotel]; back();
-  if (act) setTimeout(act, 450); else if (nb) setTimeout(() => openStart(), 450); else if (H) flyLoc(H);
+  const nb = wiz && wiz.newbie; back();   // back() schließt den Assistenten und startet die Kamerafahrt
+  if (act) setTimeout(act, 450); else if (nb) setTimeout(() => openStart(), 450);
 }
 const tileHTML = (id, yes, icon, t, sub) => `<button class="tile ${yes ? 'yes' : ''}" id="${id}">${ic(icon)}<span><b>${t}</b><small>${sub}</small></span></button>`;
 function wizWelcome(){
@@ -2146,10 +2163,9 @@ function wizStep(k){
     $('#wzBack').onclick = () => wizStep(0);
     return;
   }
-  const steps = instSteps(), prompt = installPrompt && !IS_IOS;
-  pickShell(1, 'App installieren', 'Dauert keine Minute und lohnt sich am Berg.',
-    `<div class="wz-body"><ul class="perks"><li><i aria-hidden="true">📲</i>Eigenes Icon auf dem Home-Bildschirm</li><li><i aria-hidden="true">📶</i>Startet auch bei schlechtem Netz</li>${PUSH ? '<li><i aria-hidden="true">🔔</i>Erinnert dich an deine Events</li>' : ''}</ul>
-      ${steps ? `<ol class="inst-steps">${steps.map(t => `<li><span>${t}</span></li>`).join('')}</ol>` : ''}
+  const steps = instShort(), prompt = installPrompt && !IS_IOS;
+  pickShell(1, 'App installieren', `Eigenes Icon, startet auch bei schlechtem Netz${PUSH ? ' und erinnert dich an deine Events' : ''}.`,
+    `<div class="wz-body">${steps ? `<ol class="isteps">${steps.map(([k, t], i) => `<li><em>${i + 1}</em><span class="ik">${k}</span><span>${t}</span></li>`).join('')}</ol>` : ''}
       <button class="go-sign" id="wzInst">${prompt ? 'Jetzt installieren' : 'Erledigt'}</button></div>
     <div class="pick-foot"><button id="wzBack">Zurück</button><button id="wzLater">Später</button></div>`);
   const snooze = days => store.set('instSnooze', Date.now() + days * 864e5);
@@ -2165,6 +2181,7 @@ function wizStep(k){
 function closePicker(){
   const P = $('#pick'); if (P.hidden || P.classList.contains('closing')) return;
   if (!wizRan && !placing) maybeInstall(4000);
+  if (wiz && !placing) setTimeout(introFlight, 80);   // erster Weg auf die Karte: Kamerafahrt
   wiz = null; wizRan = false; setTimeout(menuHint, 1500);
   P.classList.add('closing'); setTimeout(() => { if (!P.classList.contains('closing')) return; P.hidden = true; P.className = ''; P.innerHTML = ''; }, reduce() ? 0 : 230);
 }
@@ -2333,6 +2350,13 @@ function maybeInstall(delay = 0, tries = 0){
     if (!mayHint('inst')) return;
     store.set('instAuto', true); openInstall();
   }, delay);
+}
+function instShort(){
+  const k = n => `<span class="k">${ic(n)}</span>`;
+  if (IS_IOS && IN_APP) return [[k('more'), 'In <b>Safari</b> öffnen'], [k('share'), '<b>Teilen</b> tippen'], [k('addsq'), '<b>Zum Home-Bildschirm</b>']];
+  if (IS_IOS) return [[k('more') + k('share'), 'Unten <b>Teilen</b> tippen'], [k('addsq'), '<b>Zum Home-Bildschirm</b>'], [k('check'), '<b>Hinzufügen</b>']];
+  if (installPrompt) return null;
+  return [[k('dots'), 'Browser-Menü öffnen'], [k('phoneapp'), '<b>App installieren</b>'], [k('check'), 'Bestätigen']];
 }
 function instSteps(){
   const k = n => `<span class="k">${ic(n)}</span>`;
