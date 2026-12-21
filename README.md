@@ -6,7 +6,9 @@ Die Seite läuft mit echter Uhrzeit, echter Wettervorhersage und echtem Standort
 
 Für Gäste: Erinnerungen pro Event (Meldung in der App 15 Minuten vorher, dazu ein Kalendereintrag mit Alarm aus dem Ordner `cal/`), der Einstieg „Ankommen“ mit dem Anreisetag in vier Schritten samt Skipass-Abholung und einer Checkliste vor der Reise (direkt erreichbar über `#start`), und der WhatsApp-Kanal im Menü und am Ende jedes Tagesprogramms.
 
-Beim ersten Öffnen führen drei kurze Schritte durch den Start: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren, wenn separat gebucht wurde), „Zum ersten Mal dabei?“ und der WhatsApp-Kanal. Der Hauptact jedes Tages ist in der Liste gelb markiert, im Kopf des Programms steht, was gerade läuft. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
+Vorgemerkte Events stehen gesammelt unter „Deine Erinnerungen“, alle Bar-Angebote unter „Après-Ski-Deals“ (beides am Ende des Tagesprogramms und unter Info).
+
+Beim ersten Öffnen führen kurze Schritte durch den Start: Willkommen, Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren, wenn separat gebucht wurde) und App installieren. Der Hauptact jedes Tages ist in der Liste gelb markiert, im Kopf des Programms steht, was gerade läuft. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
 
 ## Adresse und Veröffentlichung
 

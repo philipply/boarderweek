@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5.3.1/latin-700.css">
 <style>
 :root{
-  --ink:#111; --ink2:#46464A; --muted:#8B8A86; --paper:#F8F6F0; --paper2:#EFEBE1; --rule:#D9D3C4;
+  --ink:#111; --ink2:#46464A; --muted:#6A6965; --paper:#F8F6F0; --paper2:#EFEBE1; --rule:#D9D3C4;
   --yellow:#FFC20E; --orange:#FF7A1A; --red:#E2231A; --blue:#1F6FD1; --green:#1C9C57; --party:#8E2DE2;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
   --cond:'Barlow Condensed',system-ui,sans-serif; --body:'Barlow',system-ui,-apple-system,sans-serif;
@@ -32,6 +32,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0E1330;color:var(--in
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 a{color:inherit;text-decoration:none}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+/* Der gelbe Rahmen hilft bei Tastaturbedienung. Beim Antippen (letzte Eingabe war Finger oder Maus) bleibt er weg. */
+html.touch button:focus-visible,html.touch a:focus-visible{outline:none}
 [hidden]{display:none!important}
 #app{position:fixed;inset:0;overflow:hidden}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -101,7 +103,7 @@ button.chk-h{width:100%;text-align:left}
 .news .act{display:inline-flex;align-items:center;min-height:32px;margin-top:4px;font:700 14px/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .more{display:block;width:100%;padding:13px 0;border-bottom:1px solid var(--rule);font:700 14px/1 var(--body);text-align:left;text-decoration:underline;text-underline-offset:3px}
 .demo-tag{position:absolute;left:104px;top:calc(var(--st) + 19px);z-index:11;padding:4px 7px 3px;background:var(--ink);color:#fff;font:800 italic 12px/1 var(--cond);text-transform:uppercase;letter-spacing:.5px;pointer-events:none}
-.ev .t .soon.run{color:var(--red);font-weight:700}
+.ev .t .soon.run{color:#C41C14;font-weight:700}
 .ev .t .soon.run::before{content:'';display:inline-block;width:7px;height:7px;margin:0 5px 0 0;border-radius:50%;background:var(--red);vertical-align:1px}
 .ev .t .chg,.when .chg{display:inline-block;margin-left:8px;padding:3px 5px 2px;background:var(--ink);color:#fff;font:800 italic 11.5px/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;vertical-align:3px}
 .ev .t small b.note{display:block;font:700 14px/1.35 var(--body);font-style:normal;color:var(--ink)}.fact b.note{font-weight:700;color:var(--ink)}
@@ -138,7 +140,8 @@ button.chk-h{width:100%;text-align:left}
 #btnLoc.busy svg{animation:spin 1s linear infinite}
 @keyframes signNudge{0%,80%,100%{transform:none}86%{transform:translateX(-5px)}93%{transform:translateX(2px)}}
 #btnMenu.hint{animation:signNudge 4.4s ease-in-out 2}
-.fgate.back{background:var(--yellow)}
+.fgate.tovil{background:var(--yellow)}
+@media (max-width:379px){ .gates{gap:4px;padding-left:9px;padding-right:9px} .gate{min-width:34px} .gates.has-pre .gate{min-width:32px} .gate b{font-size:22px} .gate.fgate small{font-size:10.5px;letter-spacing:-.35px} }
 
 #filters{opacity:0;pointer-events:none;transform:translateY(-12px)}
 #app.plan:not(.booting) #filters{opacity:1;pointer-events:auto;transform:none}
@@ -147,7 +150,7 @@ button.chk-h{width:100%;text-align:left}
 .fgate i{display:block;width:15px;height:15px;margin:9px auto 6px;background:var(--c)}
 i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{transform:rotate(45deg) scale(.8)}
 .fgate svg{display:block;width:20px;height:20px;margin:6px auto 4px}
-.gate.fgate small{margin-top:0;font:700 9.5px/1 var(--body);letter-spacing:-.2px;color:var(--ink)}
+.gate.fgate small{margin-top:0;font:700 11px/1 var(--body);letter-spacing:-.2px;text-transform:none;color:var(--ink)}
 .fgate.off{background:rgba(255,255,255,.62);box-shadow:none;border-color:rgba(17,17,17,.5)}
 .fgate.off i,.fgate.off svg{opacity:.3}
 .gate.fgate.off small{opacity:.6;text-decoration:line-through}
@@ -297,7 +300,8 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .tagsign{display:inline-block;margin-bottom:8px;padding:4px 9px 3px;background:var(--c);color:var(--cf);font:800 italic 13px/1 var(--cond);text-transform:uppercase;transform:skewX(-8deg)}
 .when{display:flex;align-items:baseline;gap:10px;margin:14px 0 2px}
 .when b{font:800 italic 34px/1 var(--cond);white-space:nowrap}
-.when span{font:600 15px var(--body);color:var(--ink2)}
+.when span{font:600 15px/1.3 var(--body);color:var(--ink2)}
+.when i{display:block;font-style:normal;color:var(--ink)}
 .fact{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--rule);font:500 15.5px/1.4 var(--body)}
 .fact svg{flex:0 0 19px;width:19px;height:19px;margin-top:1px;color:var(--ink2)}
 .fact small{display:block;color:var(--muted);font-size:13.5px}
@@ -313,7 +317,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .btn:active{transform:scale(.97)}
 
 /* Infos */
-.ihead h2{margin:0;font:800 italic 44px/.9 var(--cond)}
+.ihead h2{margin:0;font:800 italic min(44px,11.2vw)/.95 var(--cond)}
 .ihead p{margin:6px 0 0;font:600 13.5px var(--body);color:var(--ink2)}
 .x{display:grid;place-items:center;width:44px;height:44px;border:var(--line)}
 .x svg{width:20px;height:20px}
@@ -321,6 +325,10 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .x.light{position:absolute;right:14px;top:calc(var(--st) + 14px);z-index:2;background:#fff}
 .sec{margin:20px 0 6px;font:800 italic 15px/1 var(--cond);text-transform:uppercase;color:var(--ink2);letter-spacing:.4px}
 .sec.mine{color:var(--ink2)}
+.help{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 0}
+.help .btn{justify-content:center;padding:0 8px;white-space:nowrap}
+.help .btn.ghost{background:#fff;color:var(--ink);border:var(--line)}
+.help + .fine{margin-top:9px}
 .legend{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:8px 0 14px;border-bottom:1px solid var(--rule);font:600 14px/1 var(--body)}
 .legend span{display:inline-flex;align-items:center;gap:7px}.legend .mk{margin:0;flex:0 0 10px}.legend svg{flex:0 0 18px}
 .row{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--rule);text-align:left}
@@ -336,7 +344,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .board li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font:500 14.5px/1.35 var(--body);color:rgba(244,241,232,.88)}
 .board li span:last-child{font:700 14.5px/1.35 var(--body);color:#fff;white-space:nowrap}
 .fine{margin:16px 0 0;font:500 12.5px/1.45 var(--body);color:var(--muted)}
-.fine.credit{margin-top:6px;font-size:10.5px;opacity:.75}
+.fine.credit{margin-top:6px;font-size:11.5px}
 .row .jt{flex:0 0 54px;font:800 italic 21px/1 var(--cond)}
 .demo{margin-top:10px;padding:12px;border:1px solid var(--rule)}
 .demo select{font:700 15px var(--body);padding:4px 6px;margin-right:8px}
@@ -450,7 +458,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 /* Willkommen */
 .pick.welcome{background:var(--paper)}
 .wel-hero{position:relative;flex:1 1 230px;min-height:96px;max-height:58vh;padding:calc(var(--st) + 12px) 20px 0;background:#111 50% 55%/cover no-repeat}
-.wel-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 34%,rgba(248,246,240,0) 58%,var(--paper))}
+.wel-hero::after{content:'';position:absolute;inset:0 0 -1px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 34%,rgba(248,246,240,0) 58%,var(--paper))}
 .wel-hero .pick-bar{z-index:1}
 .wel-body{position:relative;flex:0 .01 auto;min-height:0;overflow-y:auto;margin-top:-24px;padding:0 20px 4px}
 .wel-eye{margin:0;font:800 italic 17px/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;color:var(--red)}
@@ -487,6 +495,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 
 .toast{position:absolute;left:50%;top:calc(var(--st) + 188px);z-index:90;max-width:86%;transform:translate(-50%,-8px);opacity:0;pointer-events:none;padding:11px 16px 10px;background:var(--ink);color:#fff;font:800 italic 18px/1.15 var(--cond);text-transform:uppercase;letter-spacing:.3px;box-shadow:var(--sh2);transition:opacity .25s,transform .25s;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.passwrap.is-open ~ .toast{top:auto;bottom:calc(var(--sb) + 26px)}
 .nogl{position:absolute;left:18px;right:18px;top:calc(var(--st) + 170px);z-index:5;font:500 15px/1.4 var(--body);color:#fff}
 
 @keyframes fade{to{opacity:1}}
@@ -1726,11 +1735,13 @@ addEventListener('popstate', () => {
   if (nav.length) arm();
 });
 const camState = () => { if (!glOK) return null; const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)); return { t:controls.target.clone(), r:s.radius, phi:s.phi, th:s.theta }; };
-const viewLabel = v => !v ? (state.mode === 'plan' ? 'Pistenplan' : state.day === PRE ? 'Countdown' : 'Programm') : v.type === 'place' ? LOC[v.key].name : v.type === 'hotel' ? 'Mein Hotel' : v.type === 'info' ? 'Info' : v.type === 'weather' ? 'Wetter' : v.type === 'demo' ? 'Demo' : v.type === 'start' ? 'Ankommen' : v.type === 'piste' ? (PLAN.g[v.g][0] || DIFN[PLAN.g[v.g][1]]) : v.type === 'lift' ? (GEO.l[v.i].n || 'Lift') : v.type === 'hut' ? PLAN.h[v.i][0] : 'Zurück';
+const viewLabel = v => !v ? (state.mode === 'plan' ? 'Pistenplan' : state.day === PRE ? 'Countdown' : 'Programm') : v.type === 'place' ? LOC[v.key].name : v.type === 'hotel' ? 'Mein Hotel' : v.type === 'info' ? 'Info' : v.type === 'weather' ? 'Wetter' : v.type === 'mine' ? 'Erinnerungen' : v.type === 'deals' ? 'Deals' : v.type === 'demo' ? 'Demo' : v.type === 'start' ? 'Ankommen' : v.type === 'piste' ? (PLAN.g[v.g][0] || DIFN[PLAN.g[v.g][1]]) : v.type === 'lift' ? (GEO.l[v.i].n || 'Lift') : v.type === 'hut' ? PLAN.h[v.i][0] : 'Zurück';
 function snapshot(){
-  const view = state.view, sel = state.sel, s = sheetState, scroll = body.scrollTop, cam = camState();
+  const view = state.view, day = view && view.type === 'mine' ? state.day : null, sel = state.sel, s = sheetState, scroll = body.scrollTop, cam = camState();
   return { label:viewLabel(view), run(){
-    state.view = view; state.sel = sel; markSel(); hlFor(view);
+    state.view = view; state.sel = sel;
+    if (day != null && day !== state.day){ state.day = day; renderGates(); rebuildPins(true); }
+    markSel(); hlFor(view);
     render('back'); body.scrollTop = scroll; snap(s);
     if (cam) flyTo(cam.t, cam.r, cam.phi, 850, cam.th);
   } };
@@ -1771,7 +1782,7 @@ function setDay(d){
 function perf(){ requestAnimationFrame(() => pass.style.setProperty('--perf', ($('#grab').offsetHeight + head.offsetHeight + 1) + 'px')); }
 function render(dir = 'none', keep = false){
   const st = body.scrollTop, v = state.view;
-  if (!v) (state.mode === 'plan' ? renderPlan : renderDay)(); else ({ event:renderEvent, place:renderPlace, info:renderInfo, weather:renderWeather, demo:renderDemo, start:renderStart, hotel:renderHotel, piste:renderPiste, lift:renderLift, hut:renderHut })[v.type]();
+  if (!v) (state.mode === 'plan' ? renderPlan : renderDay)(); else ({ event:renderEvent, place:renderPlace, info:renderInfo, mine:renderMine, deals:renderDeals, weather:renderWeather, demo:renderDemo, start:renderStart, hotel:renderHotel, piste:renderPiste, lift:renderLift, hut:renderHut })[v.type]();
   body.scrollTop = keep ? st : 0;
   if (dir !== 'none' && !reduce()) for (const el of [head, body]){ el.classList.remove('in-r', 'in-l'); void el.offsetWidth; el.classList.add(dir === 'back' ? 'in-l' : 'in-r'); }
   if (dir === 'fwd'){ const f = head.querySelector('#back'); if (f) f.focus({ preventScroll:true }); }
@@ -1806,9 +1817,11 @@ function renderDay(){
   if (rest.length) html += rest.map(e => rowHTML(e)).join('');
   else { const nx = EVENTS.find(e => e.d === d + 1); html += `<div class="nothing"><p>Für heute ist alles gelaufen.${nx ? ` Morgen geht es um ${nx.t} Uhr weiter.` : ''}</p>${nx ? '<button class="btn" id="tmrw">Programm für morgen</button>' : ''}</div>`; }
   if (d === 7 && (d === td || DEMO)) html += fbHTML();
+  if (d < 7 && mineNext().length) html += mineRowHTML();
+  if (d < 7) html += dealsRowHTML();
   html += `<a class="row wafoot" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten zur Woche</small></div>${ic('chev')}</a>`;
   if (standTxt()) html += `<p class="fine stand">${standTxt()}</p>`;
-  body.innerHTML = html; bindFb();
+  body.innerHTML = html; bindFb(); bindMore();
   body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
   const pb = $('#pastbar'); if (pb) pb.onclick = () => { showPast = !showPast; render('none', true); };
   const tm = $('#tmrw'); if (tm) tm.onclick = () => setDay(d + 1);
@@ -1981,6 +1994,12 @@ const sibling = () => state.view && (state.view.type === 'event' || state.view.t
 function openEvent(id, how = 'list'){
   const e = EVENTS.find(x => x.id === id); if (!e) return;
   if (state.view && state.view.type === 'event' && state.view.id === id){ if (e.L) flyLoc(e.L); return; }
+  if (state.view && state.view.type === 'mine'){   // aus der Übersicht: Tag mitnehmen, „Zurück“ führt wieder in die Übersicht
+    show({ type:'event', id }, { sel:e.L ? e.L.key : null });
+    if (e.d !== state.day && state.day !== PRE){ state.day = e.d; renderGates(); rebuildPins(true); markSel(); }
+    if (e.L) flyLoc(e.L);
+    return;
+  }
   if (e.d !== state.day && state.day !== PRE){ dropNav(); state.day = e.d; state.view = null; showPast = false; renderGates(); rebuildPins(true); }
   show({ type:'event', id }, { sel:e.L ? e.L.key : null, replace:(how === 'pin' || how === 'sibling') && sibling() });
   if (e.L) flyLoc(e.L);
@@ -2000,7 +2019,7 @@ function openWeather(){ if (state.view && state.view.type === 'weather') return;
 function renderEvent(){
   const e = EVENTS.find(x => x.id === state.view.id), c = CAT[e.cat], st = status(e), L = e.L, i = EVENTS.indexOf(e), nx = EVENTS[i + 1] && EVENTS[i + 1].d === e.d ? EVENTS[i + 1] : null;
   head.innerHTML = `<div class="photo" style="background-image:url(${IMG[photoFor(e)]})">${backBtn()}<div class="ptitle"><span class="tagsign" style="${cv(c)}">${c.label}</span><h1>${esc(e.title)}</h1></div></div>`;
-  body.innerHTML = `<div class="when"><b>${e.from ? 'ab ' : ''}${e.t}${e.e ? `–${e.e}` : ''}</b><span>${DAY_LONG[e.d]}, ${dm(e.d)}${st === 'live' ? ', läuft gerade' : st === 'past' ? ', vorbei' : e.d === todayIdx() ? `, startet ${inText(e.s - now())}` : ''}${e.chg ? `<em class="chg">${e.chg}</em>` : ''}</span></div>
+  body.innerHTML = `<div class="when"><b>${e.from ? 'ab ' : ''}${e.t}${e.e ? `–${e.e}` : ''}</b><span>${DAY_LONG[e.d]}, ${dm(e.d)}${e.chg ? `<em class="chg">${e.chg}</em>` : ''}${st === 'live' ? '<i>Läuft gerade</i>' : st === 'past' ? '<i>Schon vorbei</i>' : e.d === todayIdx() ? `<i>Startet ${inText(e.s - now())}</i>` : ''}</span></div>
     ${L ? routeBtn(L) : ''}
     ${st === 'next' ? remHTML(e) : ''}
     ${e.note ? fact('info', `<b class="note">${esc(e.note)}</b>`) : ''}
@@ -2044,32 +2063,57 @@ function renderHotel(){
 }
 const dealTxt = v => /^[−-]\s*[\d,]+\s*€$/.test(v) ? v.replace(/^[−-]\s*/, '') + ' günstiger' : /^[−-]\s*\d+\s*%$/.test(v) ? v.replace(/^[−-]\s*/, '') + ' Rabatt' : v;
 const dealBoard = (list, h, cls = '') => `<div class="board ${cls}"><h3>${h}</h3>${list.map(([n, items]) => `<div class="bar">${esc(n)}</div><ul>${items.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(dealTxt(b))}</span></li>`).join('')}</ul>`).join('')}<div class="fine" style="color:rgba(244,241,232,.6)">Mit Eventbändchen</div></div>`;
-const LIVE_ROWS_HTML = () => `<a class="row" href="${LIVE3V}" target="_blank" rel="noopener">${ic('gondola')}<div><b>Lifte und Pisten live</b><small>Offizielle Seite von Les 3 Vallées, öffnet in neuem Fenster</small></div></a>
-    <a class="row" href="${CAMS3V}" target="_blank" rel="noopener">${ic('video')}<div><b>Webcams</b><small>Live-Bilder aus Val Thorens</small></div></a>`;
+const LIVE_ROWS_HTML = () => `<a class="row" href="${LIVE3V}" target="_blank" rel="noopener">${ic('gondola')}<div><b>Lifte und Pisten live</b><small>Offizielle Seite von Les 3 Vallées</small></div>${ic('chev')}</a>
+    <a class="row" href="${CAMS3V}" target="_blank" rel="noopener">${ic('video')}<div><b>Webcams</b><small>Live-Bilder aus Val Thorens</small></div>${ic('chev')}</a>
+    <a class="row" href="https://www.calameo.com/read/00579896154165242f754" target="_blank" rel="noopener">${ic('map')}<div><b>Offizieller Pistenplan</b><small>Zum Nachschlagen, öffnet in neuem Fenster</small></div>${ic('chev')}</a>`;
+/* Deine Erinnerungen: alle vorgemerkten Events der Woche auf einen Blick */
+const mineNext = () => EVENTS.filter(e => remOn(e) && status(e) !== 'past');
+const mineRowHTML = () => { const m = mineNext(), n = m[0]; return `<button class="row" id="toMine">${ic('bell')}<div><b>Deine Erinnerungen</b><small>${n ? `${m.length} ${m.length === 1 ? 'Event' : 'Events'}, als Nächstes: ${esc(n.title)}, ${DAY_SHORT[n.d]} ${n.t} Uhr` : 'Alle vorgemerkten Events auf einen Blick'}</small></div>${ic('chev')}</button>`; };
+const dealsRowHTML = () => DEALS.length ? `<button class="row" id="toDealsAll">${ic('ticket')}<div><b>Après-Ski-Deals</b><small>Mit Eventbändchen: ${esc(DEALS.map(d => d[0]).join(', '))}</small></div>${ic('chev')}</button>` : '';
+function bindMore(){
+  const m = $('#toMine'), d = $('#toDealsAll');
+  if (m) m.onclick = () => show({ type:'mine' }, { snapTo:'open' });
+  if (d) d.onclick = () => show({ type:'deals' }, { snapTo:'open' });
+}
+function renderMine(){
+  const list = mineNext(), days = [...new Set(list.map(e => e.d))];
+  head.innerHTML = `<div class="ihead"><h2>Erinnerungen</h2><p>${list.length ? `${list.length} ${list.length === 1 ? 'Event' : 'Events'} vorgemerkt, Meldung ${REM_MIN} Min. vorher` : 'Noch nichts vorgemerkt'}</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
+  body.innerHTML = list.length ? days.map(d => `<div class="sec">${d === todayIdx() ? 'Heute, ' : ''}${DAY_LONG[d]}, ${dm(d)}</div>${list.filter(e => e.d === d).map(e => rowHTML(e)).join('')}`).join('') + pushNudgeHTML()
+    : '<div class="nothing"><p>Tippe im Programm auf ein Event und schalte „Erinnern“ ein. Dann steht es hier, und die App meldet sich rechtzeitig.</p><button class="btn" id="toProg">Zum Programm</button></div>';
+  bindBack(); bindPushRow(); body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
+  const tp = $('#toProg'); if (tp) tp.onclick = () => { dropNav(); state.view = null; state.sel = null; markSel(); hlFor(null); if (state.mode === 'plan') setMode('village'); else render('back'); snap('open'); };
+}
+function renderDeals(){
+  head.innerHTML = `<div class="ihead"><h2>Après-Ski-Deals</h2><p>Einfach dein Eventbändchen zeigen</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
+  const at = DEALS.map(([n]) => [n, LOCBY[n.toLowerCase()]]).filter(x => x[1]);
+  body.innerHTML = dealBoard(DEALS, 'Alle Angebote') + (at.length ? `<div class="sec">Auf der Karte zeigen</div>${at.map(([n, k]) => `<button class="row" data-p="${k}">${ic('pin')}<div><b>${esc(n)}</b></div>${ic('chev')}</button>`).join('')}` : '');
+  bindBack(); body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { openPlace(b.dataset.p); snap('mid'); });
+}
+/* Sprechstunde: die nächste aus dem Programm statt einer festen Uhrzeit */
+const officeTxt = () => { const e = EVENTS.find(x => /sprechstunde/i.test(x.title) && status(x) !== 'past'); return `Forum Joseph Fontanet${e ? `, ${status(e) === 'live' ? `gerade offen${e.e ? ` bis ${hr(e.e)} Uhr` : ''}` : `${e.d === todayIdx() ? 'heute' : DAY_LONG[e.d]} ${hr(e.t)}${e.e ? ` bis ${hr(e.e)}` : ''} Uhr`}` : ''}`; };
+let infoNews = false;
 function renderInfo(){
   const LIVE_ROWS = LIVE_ROWS_HTML();
   const H = state.hotel ? LOC[state.hotel] : null;
-  head.innerHTML = `<div class="ihead"><h2>Info & Service</h2><p>Alles Wichtige für deine Woche</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
-  const nws = newsList().slice(0, 3);
-  body.innerHTML = `${nws.length ? `<div class="sec">Neuigkeiten</div>${nws.map(newsHTML).join('')}` : ''}
-    <div class="sec mine">Dein Hotel</div>
-    <button class="row" id="chHotel">${home(!!H, 24)}<div><b>${H ? esc(stayName(H)) : 'Noch nicht ausgewählt'}</b><small>${H ? 'Auf der Karte rot markiert. Tippen zum Ändern.' : 'Tippen, um dein Hotel auf der Karte zu markieren'}</small></div></button>
-    <div class="sec">Farben auf der Karte</div>
-    <div class="legend"><span>${home(true, 18)}Dein Hotel</span>${Object.entries(CAT).map(([k, c]) => `<span><i class="mk ${k}"></i>${c.label}</span>`).join('')}</div>
-    <div class="sec">Service</div>
-    <button class="row" id="toStart">${ic('flagi')}<div><b>Ankommen und Skipass</b><small>Anreisetag in 4 Schritten, Checkliste vor der Reise</small></div></button>
-    <button class="row" data-p="forum">${ic('info')}<div><b>Eventoffice & Sprechstunde</b><small>Forum Joseph Fontanet, täglich ab 9 Uhr</small></div></button>
-    <a class="row" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten zur Woche</small></div></a>
-    ${pushRowHTML()}
-    ${STANDALONE() ? '' : `<button class="row" id="instRow">${ic('phoneapp')}<div><b>App installieren</b><small>Eigenes Icon, Vollbild, klappt auch bei schlechtem Netz</small></div></button>`}
-    <div class="sec">Hilfe</div>
-    <a class="row" href="tel:112">${ic('sos')}<div><b>Notruf 112</b><small>Auch für die Pistenrettung</small></div></a>
-    <a class="row" href="tel:+4922127227647">${ic('phone')}<div><b>Service-Telefon</b><small>0221 272 276 47, Mo–Fr</small></div></a>
-    ${DEALS.length ? dealBoard(DEALS, 'Après-Ski Deals') : ''}
+  head.innerHTML = `<div class="ihead"><h2>Info & Service</h2><p>${offSeason() ? 'Kontakt, Pistenplan und App' : 'Alles Wichtige für deine Woche'}</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
+  const nws = newsList(), off = offSeason();
+  body.innerHTML = `<div class="help"><a class="btn" href="tel:112">${ic('sos')}Notruf 112</a><a class="btn ghost" href="tel:+4922127227647">${ic('phone')}Service</a></div>
+    <p class="fine">112 gilt auch für die Pistenrettung. Service-Telefon: 0221 272 276 47, Mo–Fr.</p>
+    ${nws.length ? `<div class="sec">Neuigkeiten</div>${nws.slice(0, infoNews ? 20 : 1).map(newsHTML).join('')}${nws.length > 1 && !infoNews ? `<button class="more" id="infoNews">Alle ${nws.length} Neuigkeiten</button>` : ''}` : ''}
+    <div class="sec">${off ? 'Bis zur nächsten Woche' : 'Für deine Woche'}</div>
+    ${off ? '' : `${mineRowHTML()}${dealsRowHTML()}
+    <button class="row" id="toStart">${ic('flagi')}<div><b>Ankommen und Skipass</b><small>Anreisetag in 4 Schritten, Checkliste vor der Reise</small></div>${ic('chev')}</button>
+    <button class="row" data-p="forum">${ic('info')}<div><b>Eventoffice & Sprechstunde</b><small>${officeTxt()}</small></div>${ic('chev')}</button>`}
+    <a class="row" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Alle Neuigkeiten zur Woche</small></div>${ic('chev')}</a>
     <div class="sec">Am Berg</div>
-    <button class="row" id="toPlan">${ic('mtn')}<div><b>3D-Pistenplan</b><small>Alle Pisten, Lifte und Hütten auf der Karte</small></div></button>
+    <button class="row" id="toPlan">${ic('mtn')}<div><b>3D-Pistenplan</b><small>Alle Pisten, Lifte und Hütten auf der Karte</small></div>${ic('chev')}</button>
     ${LIVE_ROWS}
-    <a class="row" href="https://www.calameo.com/read/00579896154165242f754" target="_blank" rel="noopener">${ic('map')}<div><b>Offizieller Pistenplan</b><small>Zum Nachschlagen, öffnet in neuem Fenster</small></div></a>
+    <div class="sec">Deine App</div>
+    ${off ? '' : `<button class="row" id="chHotel">${home(!!H, 24)}<div><b>${H ? esc(stayName(H)) : 'Hotel wählen'}</b><small>${H ? 'Dein Hotel, auf der Karte rot markiert. Tippen zum Ändern.' : 'Dann siehst du alle Wege ab deiner Tür'}</small></div>${ic('chev')}</button>`}
+    ${pushRowHTML()}
+    ${STANDALONE() ? '' : `<button class="row" id="instRow">${ic('phoneapp')}<div><b>App installieren</b><small>Eigenes Icon, Vollbild, klappt auch bei schlechtem Netz</small></div>${ic('chev')}</button>`}
+    ${off ? '' : `<div class="sec">Farben auf der Karte</div>
+    <div class="legend"><span>${home(true, 18)}Dein Hotel</span>${Object.entries(CAT).map(([k, c]) => `<span><i class="mk ${k}"></i>${c.label}</span>`).join('')}</div>`}
     <div class="sec">Demo</div>
     ${DEMO ? `<button class="row" id="toDemo">${ic('sun')}<div><b>Demo-Uhrzeit</b><small>Zeitsprünge für die Vorführung, gerade ${clockTxt()} Uhr</small></div></button>
     <a class="row" href="./">${ic('x')}<div><b>Demo beenden</b><small>Zurück zur echten Uhrzeit</small></div></a>` : `<a class="row" href="?demo">${ic('play')}<div><b>Demo ansehen</b><small>So lief die Woche 2026, mit Beispiel-Uhrzeit</small></div></a>`}
@@ -2078,11 +2122,12 @@ function renderInfo(){
     ${STATS ? '<p class="fine">Anonyme Nutzungszahlen: Die App zählt ohne Cookies und ohne persönliche Daten, welche Ansichten und Knöpfe genutzt werden (GoatCounter).</p>' : ''}
     <p class="fine">Fotos: Ski- & Boarderweek / E&P Reisen. Am Berg gilt der offizielle Pistenplan.</p>
     <p class="fine credit">Kartendaten © OpenStreetMap, Höhendaten Terrain Tiles, Wetter MET Norway</p>`;
-  bindBack(); $('#chHotel').onclick = () => openPicker();
+  bindBack(); bindMore(); { const ch = $('#chHotel'); if (ch) ch.onclick = () => openPicker(); }
+  { const n = $('#infoNews'); if (n) n.onclick = () => { infoNews = true; render('none', true); }; }
   const ir = $('#instRow'); if (ir) ir.onclick = () => { instShown = false; openInstall(); };
   $('#toPlan').onclick = () => { setMode('plan'); snap('peek'); };
   { const td = $('#toDemo'); if (td) td.onclick = openDemo; }
-  $('#toStart').onclick = () => openStart(); bindPushRow();
+  { const ts = $('#toStart'); if (ts) ts.onclick = () => openStart(); } bindPushRow();
   body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => openPlace(b.dataset.p));
   body.querySelectorAll('.news [data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
 }
@@ -2275,10 +2320,13 @@ let toastT; function toast(m){ const t = $('#toast'); t.textContent = m; t.class
 /* Liftpass: vier Höhen (Mini nur mit Lasche, Kopf, halb, ganz). Ziehen am Kopf, oder in der Liste: nach oben wischen öffnet erst den Pass, ganz oben angekommen nach unten wischen schließt ihn wieder. */
 const safeB = (() => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;padding-bottom:env(safe-area-inset-bottom,0px)'; document.body.appendChild(d); const v = parseFloat(getComputedStyle(d).paddingBottom) || 0; d.remove(); return v; })();
 const heights = () => ({ mini:$('#grab').offsetHeight + 2 + safeB, peek:Math.min($('#grab').offsetHeight + head.offsetHeight + 14 + safeB, app.clientHeight * .42), mid:Math.round(app.clientHeight * .56), open:wrap.offsetHeight });
+/* Ab 760 px steht das Programm neben der Karte und verdeckt sie nicht. Ruhelage: dort offen, nach der Woche halb offen (mit „Jetzt buchen“), sonst nur der Kopf. */
+const wide = () => app.clientWidth >= 760;
+const rest = () => wide() ? 'open' : offSeason() ? 'mid' : 'peek';
 function setVis(v, anim){ const full = wrap.offsetHeight; v = clamp(v, 40, full); sheetVis = v; wrap.classList.toggle('anim', !!anim); wrap.style.transform = `translateY(${full - v}px)`; app.style.setProperty('--sv', v + 'px'); if (anim) app.style.setProperty('--hid', Math.round(full - v) + 'px'); sync(); }
 function snap(s){
   sheetState = s; wrap.classList.toggle('is-low', s === 'peek' || s === 'mini'); wrap.classList.toggle('is-mini', s === 'mini'); wrap.classList.toggle('is-open', s === 'open'); app.classList.toggle('mini', s === 'mini');
-  if (s !== 'peek') app.classList.remove('nudge'); if (s === 'mid' || s === 'open'){ store.set('pulled', true); app.classList.add('pulled'); }
+  if (s !== 'peek') app.classList.remove('nudge'); if ((s === 'mid' || s === 'open') && s !== rest()){ store.set('pulled', true); app.classList.add('pulled'); }
   menuPaint();
   setVis(heights()[s], true);
 }
@@ -2327,7 +2375,7 @@ const inGesture = () => gestureT > 0 && performance.now() - gestureT < 12000;
     if (Math.hypot(e.clientX - sx, e.clientY - sy) >= 6) return;
     if (placing){ placeTap(e.clientX, e.clientY); return; }
     if (state.mode === 'plan'){ if (planTap(e.clientX, e.clientY)) return; if (planView()){ back(); return; } }
-    if (sheetState === 'mid' || sheetState === 'open') snap('peek');
+    if (!wide() && (sheetState === 'mid' || sheetState === 'open')) snap('peek');
   });
   addEventListener('keydown', e => { if (e.key === 'Escape'){ if (menuOpen) setMenu(false); else back(); } });
 })();
@@ -2486,7 +2534,7 @@ function placeLabels(){
 }
 function renderFilters(){
   const g = (k, on, inner, label) => `<button class="gate fgate ${on ? '' : 'off'}" data-f="${k}" aria-pressed="${on}" aria-label="${label} ${on ? 'ausblenden' : 'einblenden'}"><span>${inner}</span></button>`;
-  $('#filters').innerHTML = `<button class="gate fgate back" data-back="1" aria-label="Zurück zum Dorfplan"><span>${ic('village')}<small>Dorf</small></span></button>` + [['Grün', 'Grüne Pisten'], ['Blau', 'Blaue Pisten'], ['Rot', 'Rote Pisten'], ['Schwarz', 'Schwarze Pisten']].map(([n, l], d) => g(d, flt[d], `<i class="s${d}" style="--c:${PCOL[d]}"></i><small>${n}</small>`, l)).join('')
+  $('#filters').innerHTML = `<button class="gate fgate tovil" data-back="1" aria-label="Zurück zum Dorfplan"><span>${ic('village')}<small>Dorf</small></span></button>` + [['Grün', 'Grüne Pisten'], ['Blau', 'Blaue Pisten'], ['Rot', 'Rote Pisten'], ['Schwarz', 'Schwarze Pisten']].map(([n, l], d) => g(d, flt[d], `<i class="s${d}" style="--c:${PCOL[d]}"></i><small>${n}</small>`, l)).join('')
     + g('lift', flt.lift, `${ic('gondola')}<small>Lifte</small>`, 'Lifte') + g('hut', flt.hut, `${ic('hut')}<small>Hütten</small>`, 'Hütten');
 }
 /* Antippen auf der Karte: erst Lifte (im Bild gemessen), dann die nächste Piste am getroffenen Geländepunkt */
@@ -2545,13 +2593,14 @@ function openHut(i){
 }
 const stat = (v, l) => `<div><b>${v}</b><small>${l}</small></div>`;
 const OSM_NOTE = '<p class="fine">Alle Angaben sind Näherungen. Am Berg gelten die Beschilderung und der offizielle Pistenplan.</p>';
+let allLifts = false;   // erst die sechs dorfnächsten Lifte, der Rest auf Wunsch
 function renderPlan(){
   head.innerHTML = `<div class="day-h"><div><div class="dname">Val Thorens</div><div class="ddate">Pistenplan</div><div class="hl">Tippe auf eine Piste, einen Lift oder eine Hütte.</div></div></div>`;
   const today = offSeason() ? [] : EVENTS.filter(e => e.d === state.day);
   const huts = PLAN.h.map((h, i) => { const L = HUTLOC[i], ev = L && today.find(e => e.L === L); return `<button class="row" data-hut="${i}">${ic('hut')}<div><b>${esc(h[0])}</b><small>${h[3]} m${ev ? `, ${state.day === todayIdx() ? 'heute' : DAY_LONG[state.day]} ${ev.t} Uhr ${esc(ev.title)}` : ''}</small></div></button>`; }).join('');
-  const lifts = LIFTS.filter(l => l.name).sort((a, b) => a.far - b.far).map(l => { const s = PLAN.ls[l.src]; return `<button class="row" data-lift="${l.src}">${ic(LICON[l.t])}<div><b>${esc(l.name)}</b><small>${LTYPE[l.t]}, ${fmtLen(s[0])}, ${s[2] - s[1]} Höhenmeter</small></div></button>`; }).join('');
-  body.innerHTML = `<div class="sec">Live am Berg</div>${LIVE_ROWS_HTML()}<div class="sec">Hütten und Bars am Berg</div>${huts}<div class="sec">Lifte</div>${lifts}
-    <a class="row" href="https://www.calameo.com/read/00579896154165242f754" target="_blank" rel="noopener">${ic('map')}<div><b>Offizieller Pistenplan</b><small>Zum Nachschlagen, öffnet in neuem Fenster</small></div></a>${OSM_NOTE}`;
+  const liftRows = LIFTS.filter(l => l.name).sort((a, b) => a.far - b.far).map(l => { const s = PLAN.ls[l.src]; return `<button class="row" data-lift="${l.src}">${ic(LICON[l.t])}<div><b>${esc(l.name)}</b><small>${LTYPE[l.t]}, ${fmtLen(s[0])}, ${s[2] - s[1]} Höhenmeter</small></div></button>`; }), lifts = liftRows.slice(0, allLifts ? 99 : 6).join('');
+  body.innerHTML = `<div class="sec">Live am Berg</div>${LIVE_ROWS_HTML()}<div class="sec">Hütten und Bars am Berg</div>${huts}<div class="sec">Lifte</div>${lifts}${liftRows.length > 6 && !allLifts ? `<button class="more" id="allLifts">Alle ${liftRows.length} Lifte</button>` : ''}${OSM_NOTE}`;
+  { const al = $('#allLifts'); if (al) al.onclick = () => { allLifts = true; render('none', true); }; }
   body.querySelectorAll('[data-hut]').forEach(b => b.onclick = () => openHut(+b.dataset.hut));
   body.querySelectorAll('[data-lift]').forEach(b => b.onclick = () => openLift(+b.dataset.lift));
 }
@@ -2625,7 +2674,7 @@ function onGeoErr(e){
   toast(e && e.code === 1 ? 'Standort nicht freigegeben. Erlaube ihn in den Einstellungen deines Browsers.' : 'Standort gerade nicht verfügbar');
 }
 function shareEvent(e){
-  const text = `${e.title}, ${DAY_LONG[e.d]} ${12 + e.d}.12. ${e.from ? 'ab ' : 'um '}${e.t} Uhr, ${e.where}`, url = location.protocol.startsWith('http') ? `${location.origin}${location.pathname}#e${e.id}` : '';
+  const text = `${e.title}, ${DAY_LONG[e.d]} ${dm(e.d)} ${e.from ? 'ab ' : 'um '}${e.t} Uhr, ${e.where}`, url = location.protocol.startsWith('http') ? `${location.origin}${location.pathname}#e${e.id}` : '';
   if (navigator.share) navigator.share({ title:`Ski- & Boarderweek: ${e.title}`, text, url:url || undefined }).catch(() => {});
   else if (navigator.clipboard) navigator.clipboard.writeText(`${text} ${url}`.trim()).then(() => toast('In die Zwischenablage kopiert'), () => toast('Teilen wird hier nicht unterstützt'));
   else toast('Teilen wird hier nicht unterstützt');
@@ -2801,7 +2850,7 @@ function renderDemo(){
     ${rm ? `<button class="row" data-j="${rm.s - 14}"><span class="jt">${hhmm(rm.s - 14)}</span><div><b>Erinnerung zeigen</b><small>14 Min. vor ${esc(rm.title)}${rm.d !== 4 ? `, ${DAY_LONG[rm.d]}` : ''}</small></div>${ic('bell')}</button>` : ''}
     ${J.map(([m, t, sub]) => `<button class="row" data-j="${4 * 1440 + m}"><span class="jt">${hhmm(m)}</span><div><b>${t}</b><small>${sub}</small></div>${ic('chev')}</button>`).join('')}
     <div class="sec">Freie Uhrzeit</div>
-    <div class="demo"><select id="dd" aria-label="Tag">${DAY_SHORT.map((sh, k) => `<option value="${k}"${k === d ? ' selected' : ''}>${sh} ${12 + k}.12.</option>`).join('')}</select><b id="dt">${hhmm(v)} Uhr</b><input type="range" id="dr" aria-label="Uhrzeit" min="0" max="1425" step="15" value="${clamp(v, 0, 1425)}"></div>
+    <div class="demo"><select id="dd" aria-label="Tag">${DAY_SHORT.map((sh, k) => `<option value="${k}"${k === d ? ' selected' : ''}>${sh} ${dm(k)}</option>`).join('')}</select><b id="dt">${hhmm(v)} Uhr</b><input type="range" id="dr" aria-label="Uhrzeit" min="0" max="1425" step="15" value="${clamp(v, 0, 1425)}"></div>
     ${rm ? '' : '<p class="fine">Erinnerung vorführen: bei einem Event „Erinnern“ einschalten, dann steht hier ein Sprung kurz davor.</p>'}
     <p class="fine">In der Demo sind Uhrzeit, Wetter und Standort Beispielwerte, damit sich die Woche jederzeit zeigen lässt. Programm, Orte und Pistenplan sind die echten.</p>
     <button class="row" id="toWiz">${ic('flagi')}<div><b>Start-Assistent zeigen</b><small>Die drei Schritte vom ersten Öffnen</small></div></button>
@@ -2822,7 +2871,7 @@ function menuPaint(){
   $('#btnMenu').setAttribute('aria-label', menuOpen ? 'Menü schließen' : 'Menü öffnen');
   $('#btnMode').innerHTML = `${ic(plan ? 'village' : 'mtn')}${plan ? 'Dorfplan' : 'Pistenplan'}`;
   $('#btnWx').innerHTML = `${ic('sun')}Wetter${cur ? `<b>${fmtT(cur.v.T)}</b>` : ''}`; $('#btnWx').hidden = offSeason();
-  $('#btnHotel').innerHTML = `${H ? home(true, 21) : ic('bed')}${H ? 'Dein Hotel' : 'Hotel wählen'}`;
+  $('#btnHotel').hidden = offSeason(); $('#btnHotel').innerHTML = `${H ? home(true, 21) : ic('bed')}${H ? 'Dein Hotel' : 'Hotel wählen'}`;
   $('#btnWa').innerHTML = `${ic('chat')}WhatsApp-Kanal`;
   $('#btnInfo').innerHTML = `${ic('info')}Info`;
 }
@@ -2962,12 +3011,13 @@ function renderWeather(){
     if (cm >= 1) bits.push(`ca. ${cm} cm Neuschnee`);
     return `<div class="wxrow ${d === td ? 'today' : ''}">${lab}${wxIcon(w.sym)}<div class="c"><b>${wxText(w.sym)}</b><small>${bits.join(', ')}</small></div><div class="tt">${fmtT(w.tmax)}<i> / ${fmtT(w.tmin)}</i></div></div>`;
   });
+  const ahead = td > 0 ? rows.slice(td) : rows, gone = td > 0 ? rows.slice(0, td).join('') : '';
   const any = rows.some(r => r && !r.includes('gone'));
   if (!any && !cur){
     const early = Date.now() < START_UTC - 9.5 * 864e5;
     html += `<div class="nothing"><p>${wxBusy ? 'Das Wetter wird geladen.' : early ? 'Die Vorhersage reicht etwa neun Tage voraus. Kurz vor der Woche steht hier das Wetter für jeden Tag.' : navigator.onLine === false ? 'Gerade kein Netz. Sobald du wieder Empfang hast, erscheint hier die Vorhersage.' : 'Die Vorhersage ist gerade nicht erreichbar.'}</p>${wxBusy || early ? '' : '<button class="btn" id="wxRetry">Nochmal laden</button>'}</div>`;
   } else {
-    html += `<div class="sec">Die Woche im Dorf</div>${rows.join('')}`;
+    html += `<div class="sec">${td > 0 ? 'Heute und die nächsten Tage' : 'Die Woche im Dorf'}</div>${ahead.join('')}${gone ? `<div class="sec">Bisher in der Woche</div>${gone}` : ''}`;
     const stand = wx && !DEMO ? new Date(wx.t).toLocaleString('de-DE', { timeZone:'Europe/Paris', weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
     html += `<p class="fine">${DEMO ? 'Beispielwetter für die Demo. ' : stand ? `Stand: ${stand} Uhr. ` : ''}Werte für das Dorf auf 2 300 m, der Gipfel liegt auf 3 200 m. Die Neuschneemenge ist aus dem Niederschlag geschätzt. Oben am Berg ist es meist deutlich windiger, und das Wetter kann schnell umschlagen.</p>
       <p class="fine credit">${DEMO ? 'Im Live-Betrieb kommt hier die Vorhersage von' : 'Wetterdaten:'} <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>${DEMO ? '' : ', für diese Ansicht zusammengefasst'}</p>`;
@@ -2984,7 +3034,7 @@ let wakeT = 0, drawT = 0, openT = 0;
 const wake = () => { wakeT = performance.now(); };
 function loop(){
   const t0 = performance.now(), busy = fly || lightAnim || inGesture() || t0 - wakeT < 2500;
-  if (sheetState !== 'open') openT = t0;
+  if (sheetState !== 'open' || wide()) openT = t0;
   if (!document.hidden && ((sheetState === 'open' && t0 - openT > 700 && !busy) || (!busy && t0 - drawT < 31))){ requestAnimationFrame(loop); return; }
   drawT = t0;
   const t = t0, dt = Math.min(.05, (t - last) / 1000); last = t;
@@ -3017,6 +3067,8 @@ function loop(){
   requestAnimationFrame(loop);
 }
 function start(){
+  addEventListener('pointerdown', () => document.documentElement.classList.add('touch'), true);
+  addEventListener('keydown', e => { if (/^(Tab|Arrow|Enter| $)/.test(e.key)) document.documentElement.classList.remove('touch'); }, true);
   for (const el of [app, document.scrollingElement]) el && el.addEventListener('scroll', () => { el.scrollTop = 0; el.scrollLeft = 0; });
   $('#intro .dates').textContent = DEMO ? `Demo · Val Thorens, ${WEEK_LABEL} ${WEEK_YEAR}` : offSeason() ? (NEXT.start ? `Nächste Woche: ${NEXT.label}` : 'Val Thorens') : `Val Thorens, ${WEEK_LABEL} ${WEEK_YEAR}`;
   if (DEMO) $('.top').insertAdjacentHTML('beforeend', '<span class="demo-tag" role="note" aria-label="Demo-Modus: Woche 2026">Demo 2026</span>');
@@ -3037,7 +3089,7 @@ function start(){
   renderFilters(); $('#filters').onclick = e => { const b = e.target.closest('.fgate'); if (!b) return; if (b.dataset.back){ setMode('village'); return; } const k = b.dataset.f; flt[k] = !flt[k]; renderFilters(); plKey = ''; };
   $('#days').onclick = e => { const b = e.target.closest('.gate'); if (b) setDay(+b.dataset.d); };
   initScene();
-  renderGates(); render(); led(); resize(); snap('peek'); afterHotel(); wxRemember(); setTimeout(wxLoad, 1200 + Math.random() * 2500);
+  renderGates(); render(); led(); resize(); snap(rest()); afterHotel(); wxRemember(); setTimeout(wxLoad, 1200 + Math.random() * 2500);
   if (!glOK){ app.insertAdjacentHTML('beforeend', '<p class="nogl">Die 3D-Karte braucht WebGL. Das Programm funktioniert trotzdem.</p>'); for (const id of ['#btnMode', '#btnCenter', '#btnLoc']) $(id).hidden = true; }
   if (glOK){
     applyTime();
@@ -3047,7 +3099,7 @@ function start(){
   const enter = () => {
     const i = $('#intro'); if (!i || i.classList.contains('out')) return;
     i.classList.add('out'); app.classList.remove('booting'); setTimeout(() => i.remove(), 1000);
-    snap('peek'); fit(dayLocs()); rebuildPins(true); setTimeout(nudge, 2600);
+    snap(rest()); fit(dayLocs()); rebuildPins(true); setTimeout(nudge, 2600);
     loadNews().then(ch => { if (ch) newsRefresh(); });
     setTimeout(menuHint, 6000); setTimeout(remCheck, 1500);
     const dl = location.hash.match(/^#e(\d+)$/), toPlan = /^#pisten/.test(location.hash);
@@ -3076,7 +3128,7 @@ function start(){
   const sigNow = () => (offSeason() ? 'off' : '') + EVENTS.map(e => { const st = status(e), dt = e.s - now(); return st[0] + (st === 'next' && dt > 0 && dt < 120 ? inText(dt) : ''); }).join('');
   const refresh = () => {
     clearTimeout(refreshT); if (inGesture()){ refreshT = setTimeout(refresh, 1200); return; }
-    if (offSeason() !== app.classList.contains('offseason')){ applySeason(); dropNav(); state.view = null; rebuildPins(true); render(); listSig = sigNow(); return; }
+    if (offSeason() !== app.classList.contains('offseason')){ applySeason(); dropNav(); state.view = null; rebuildPins(true); render(); snap(rest()); listSig = sigNow(); return; }
     const td = todayIdx();
     if (td !== lastToday){ const was = lastToday; lastToday = td; renderGates(); if (td >= 0 && state.day === was && !state.view && state.mode !== 'plan'){ setDay(td); listSig = sigNow(); return; } }
     led(); rebuildPins(false); wxLoad(); remCheck(); if (DEMO) menuPaint();
