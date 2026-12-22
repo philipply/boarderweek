@@ -1,0 +1,3 @@
+// Eingang für den Bau von three.min.js: nur die Teile von three.js, die die Karte benutzt. Bauen: siehe README, Abschnitt „3D-Bibliothek“.
+export { AdditiveBlending, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CanvasTexture, Color, CylinderGeometry, DirectionalLight, DoubleSide, Float32BufferAttribute, Fog, Group, HemisphereLight, InstancedMesh, LineBasicMaterial, LineSegments, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial, PCFShadowMap, PerspectiveCamera, PlaneGeometry, Points, PointsMaterial, Quaternion, Raycaster, RepeatWrapping, SRGBColorSpace, Scene, ShaderMaterial, ShapeUtils, SphereGeometry, Spherical, Vector2, Vector3, WebGLRenderer } from 'three';
+export { MapControls } from 'three/addons/controls/MapControls.js';
