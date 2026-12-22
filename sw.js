@@ -1,62 +1,75 @@
 /* Offline-Cache für die Ski- & Boarderweek-App.
-   Die Seite selbst wird zuerst frisch geladen (damit Programmänderungen sofort ankommen),
-   bei schlechtem Netz am Berg kommt sie aus dem Cache. 3D-Bibliothek und Schriften vom CDN werden einmal gespeichert. */
-const CACHE = 'sbw26-v33';
-const CORE = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
-  './daten/programm.csv', './daten/deals.csv', './daten/einstellungen.csv', './daten/neuigkeiten.csv', './daten/demo-2026/programm.csv', './daten/demo-2026/deals.csv', './daten/demo-2026/einstellungen.csv', './daten/demo-2026/neuigkeiten.csv',
-  './img/apres.webp', './img/club.webp', './img/contest.webp', './img/fcontest.webp', './img/freestyle.webp', './img/hobby.webp', './img/huette.webp', './img/konzert.webp', './img/neon.webp', './img/snowbase.webp', './img/testarea.webp', './img/volley.webp', './img/vtday.webp', './img/vtnight.webp', './img/vtsnow.webp'];
+   Die Seite selbst und die Tabellen werden zuerst frisch geladen (damit Programmänderungen sofort ankommen),
+   bei schlechtem Netz am Berg kommen sie aus dem Cache. Karte, Schriften und Bilder liegen fest im Cache.
+   Bei jeder Änderung an der App die Nummer in CACHE hochzählen, sonst bleiben alte Karten- und Schriftdateien liegen. */
+const CACHE = 'sbw26-v34';
+/* CORE muss da sein, sonst gilt die neue Fassung nicht. EXTRA darf bei wackligem Netz fehlen und kommt dann beim Benutzen nach. */
+const CORE = ['./', './manifest.webmanifest', './icon-192.png', './img/logo.webp',
+  './schrift/barlow-condensed-latin-800-italic.woff2', './schrift/barlow-condensed-latin-700-italic.woff2', './schrift/barlow-latin-500-normal.woff2', './schrift/barlow-latin-600-normal.woff2', './schrift/barlow-latin-700-normal.woff2',
+  './daten/programm.csv', './daten/deals.csv', './daten/einstellungen.csv', './daten/neuigkeiten.csv'];
+const EXTRA = ['./karte/three.min.js', './karte/daten.js', './img/karte-tag.webp', './img/karte-nacht.webp', './img/logo-gross.webp', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
+  './daten/demo-2026/programm.csv', './daten/demo-2026/deals.csv', './daten/demo-2026/einstellungen.csv', './daten/demo-2026/neuigkeiten.csv',
+  ...['apres', 'club', 'contest', 'fcontest', 'freestyle', 'hobby', 'huette', 'konzert', 'neon', 'snowbase', 'testarea', 'volley', 'vtday', 'vtnight', 'vtsnow'].map(n => `./img/${n}.webp`)];
+const WAIT = 2500;   // so lange darf das Netz brauchen, dann kommt die gespeicherte Fassung
+const fresh = u => new Request(u, { cache:'reload' });
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE.map(fresh)).then(() => Promise.allSettled(EXTRA.map(u => c.add(fresh(u)))))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 
+/* Kam die Antwort aus dem Cache und das Netz liefert danach etwas anderes, bekommt die offene App Bescheid und bietet „Laden“ an. */
+async function tellIfNew(id, was, res, app){
+  if (!was || !id) return; const [a, b] = await Promise.all([was.text(), res.text()]); if (a === b) return;
+  const c = await self.clients.get(id); if (c) c.postMessage({ type:'frisch', app });
+}
+
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  const url = new URL(req.url), own = url.origin === location.origin;
 
   // Kalenderdateien gehen direkt ans Netz, damit das Handy sie als Termin öffnet
-  if (url.origin === location.origin && url.pathname.includes('/cal/')) return;
+  if (own && url.pathname.includes('/cal/')) return;
 
-  // Seite und Programm-Tabellen: erst Netz. Antwortet das Netz nicht binnen 3 Sekunden (ein Balken am Berg) oder gar nicht,
-  // kommt die gespeicherte Version. Die frische Fassung wird im Hintergrund trotzdem geholt und gilt beim nächsten Öffnen.
   // Die App selbst (./ oder ./index.html) bekommt einen festen Platz im Cache. Andere Seiten wie die Team-Seite gehen immer ans Netz.
   const app = new URL('./', self.registration.scope);
-  const isApp = url.origin === location.origin && (url.pathname === app.pathname || url.pathname === app.pathname + 'index.html');
-  if (req.mode === 'navigate' && !isApp) return;
-  const page = isApp;
+  const page = own && (url.pathname === app.pathname || url.pathname === app.pathname + 'index.html');
+  if (req.mode === 'navigate' && !page) return;
   const table = url.pathname.endsWith('.csv') || url.pathname.endsWith('/daten/stand.txt') || url.searchParams.get('output') === 'csv';
   if (page || table) {
-    const key = page ? app.href : url.origin + url.pathname + (url.origin === location.origin ? '' : url.search);
-    const net = fetch(req, { cache:'no-cache' }).then(res => {
-      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(key, copy)); }
-      return res;
-    });
-    e.waitUntil(net.then(() => {}, () => {}));
+    const key = page ? app.href : url.origin + url.pathname + (own ? '' : url.search), id = e.resultingClientId || e.clientId;
+    let given = null;   // Kopie der Fassung, die schon aus dem Cache herausgegeben wurde
+    const net = fetch(req, { cache:'no-cache' });
+    e.waitUntil(net.then(async res => {
+      if (!res.ok) return; const copy = res.clone(), cmp = res.clone(), c = await caches.open(CACHE); await c.put(key, copy);
+      if (given) await tellIfNew(id, given, cmp, page);
+    }).catch(() => {}));
     e.respondWith(new Promise(resolve => {
       let done = false;
-      const give = r => { if (!done && r) { done = true; resolve(r); } };
+      const give = (r, old) => { if (!done && r) { done = true; if (old) given = r.clone(); resolve(r); } };
       const cached = () => caches.match(key);
-      const timer = setTimeout(() => cached().then(give), 3000);
-      net.then(res => { clearTimeout(timer); if (res.ok) give(res); else cached().then(hit => give(hit || res)); })
+      const timer = setTimeout(() => cached().then(hit => give(hit, true)), WAIT);
+      net.then(res => { clearTimeout(timer); if (res.ok) give(res.clone()); else cached().then(hit => give(hit || res)); })
          .catch(() => { clearTimeout(timer); cached().then(hit => give(hit || Response.error())); });
     }));
     return;
   }
+  if (!own) return;
 
-  // Eigene Dateien, three.js und Schriften: aus dem Cache, im Hintergrund aktualisieren
-  if (url.origin === location.origin || url.hostname === 'cdn.jsdelivr.net') {
-    e.respondWith(
-      caches.match(req).then(hit => {
-        const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); } return res; }).catch(() => hit);
-        return hit || net;
-      })
-    );
-  }
+  // Karte und Schriften ändern sich nur mit einer neuen Cache-Nummer: direkt aus dem Cache
+  const fixed = /\/(karte|schrift)\//.test(url.pathname);
+  e.respondWith(
+    caches.match(req, { ignoreSearch:fixed }).then(hit => {
+      if (hit && fixed) return hit;
+      const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(fixed ? url.origin + url.pathname : req, copy)); } return res; });
+      if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
+      return net;
+    })
+  );
 });
 
 // Mitteilungen vom Push-Dienst (push/ im Repository): anzeigen und beim Antippen die App an der richtigen Stelle öffnen.
