@@ -941,6 +941,9 @@ function parseCSV(text){
   const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
   return rows.filter(r => r.some(c => c.trim())).map(r => Object.fromEntries(head.map((h, k) => [h, (r[k] || '').trim()])));
 }
+/* sw.js meldet, wenn das Netz nach einem Start aus dem Cache etwas Neueres liefert. Das kann kommen, bevor die Oberfläche steht. */
+let frisch = null, onFrisch = app => { frisch = !!app || !!frisch; };
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.type === 'frisch') onFrisch(ev.data.app); });
 const LOADED = new Map();   // Tabellen, wie sie beim Start geladen wurden (Vergleich in checkFresh)
 async function getCSV(url){ try { const r = await fetch(url, { cache:'no-cache' }); if (!r.ok) return null; const text = await r.text(); LOADED.set(url, text); return { rows:parseCSV(text), mod:r.headers.get('last-modified') }; } catch(err){ return null; } }
 const pDate = v => { let m = String(v || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return [+m[1], +m[2], +m[3]]; m = String(v || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/); return m ? [m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2], +m[1]] : null; };
@@ -2527,7 +2530,7 @@ function wizStep(k){
   if (k === 0) return pickHotel(true);
   const kind = wizKind(); if (!kind) return wizDone();
   if (kind === 'push'){
-    pickShell(1, 'Nichts verpassen', 'Wir erinnern dich 15 Minuten vor deinen Events und melden Änderungen, auch wenn die App zu ist.',
+    pickShell(1, 'Nichts verpassen', 'Wir erinnern dich rechtzeitig vor deinen Events und melden Änderungen, auch wenn die App zu ist.',
       `<div class="wz-body"><div class="tiles">${tileHTML('wzYes', true, 'bell', 'Ja, erinnern', 'Mitteilungen erlauben')}${tileHTML('wzNo', false, 'clock', 'Später', 'Geht jederzeit unter Info')}</div></div>
       <div class="pick-foot"><button id="wzBack">Zurück</button></div>`);
     $('#wzYes').onclick = () => { enablePush(); wizDone(); };
@@ -3024,7 +3027,7 @@ function shareEvent(e){
 }
 
 /* ================= Erinnerungen =================
-   Pro Termin ein Schalter. Solange die Seite offen ist, meldet sie sich 15 Minuten vorher mit einem Schild am oberen Rand.
+   Pro Termin ein Schalter. Solange die Seite offen ist, meldet sie sich rechtzeitig (lead) vorher mit einem Schild am oberen Rand.
    Für den Wecker bei geschlossener App gibt es den Kalendereintrag mit Alarm. */
 const REM_MIN = 15, CAL_STATIC = START_UTC === Date.UTC(2026, 11, 11, 23, 0, 0);   // Kalenderdateien in cal/ gibt es für die Woche 2026
 const remKey = e => `${e.d}|${e.t}|${e.title}`;
@@ -3228,7 +3231,8 @@ function setMenu(on){
 }
 
 /* ================= Plan: vormerken, eigene Termine, teilen =================
-   Alles bleibt auf dem Gerät. Geteilt wird über Links: Der Inhalt steckt hinter dem # in der Adresse und geht deshalb an keinen Server.
+   Alles liegt auf dem Gerät, ohne Konto. Nur wer Mitteilungen einschaltet, schickt Titel und Zeit seiner Erinnerungen an den Push-Dienst (syncReminders).
+   Geteilt wird über Links: Der Inhalt steckt hinter dem # in der Adresse und geht deshalb an keinen Server.
    #plan=…  vorgemerkte Events (Kurzcodes aus Tag und Titel) und eigene Termine
    #treff=… ein Treffpunkt mit Tag, Uhrzeit und Ort */
 const utfEnc = t => bytesB64u(new TextEncoder().encode(t)), utfDec = v => new TextDecoder().decode(b64uBytes(v));
@@ -3328,7 +3332,7 @@ function renderFriend(){
   head.innerHTML = `<div class="ihead"><h2>Plan von Freunden</h2><p>${list.length} ${list.length === 1 ? 'Event' : 'Events'}${fresh.length && list.length - fresh.length ? `, ${fresh.length} davon neu für dich` : ''}</p><button class="x" id="back" aria-label="Schließen">${ic('x')}</button></div>`;
   body.innerHTML = `${fresh.length ? `<button class="go-sign" id="takeAll">${ic('bell')}Alle in meinen Plan</button>` : '<p class="fine">Alles davon steht schon in deinem Plan.</p>'}
     ${days.map(d => `<div class="sec">${d === todayIdx() ? 'Heute, ' : ''}${DAY_LONG[d]}, ${dm(d)}</div>${list.filter(e => e.d === d).map(e => bellRow(e)).join('')}`).join('')}
-    <p class="fine">Der Plan steckt im Link selbst. Was du hier antippst, bleibt auf deinem Handy.</p>`;
+    <p class="fine">Der Plan steckt im Link selbst. Deine Freunde sehen nicht, was du davon übernimmst.</p>`;
   bindBack();
   const take = e => e.id < 0 ? addOwn(e.o) : (setRem(e, true), e);
   body.querySelectorAll('.ev[data-id]').forEach(b => b.onclick = () => { const e = list.find(x => x.id === +b.dataset.id); if (e.id < 0) show({ type:'treff', o:e.o }, { snapTo:'open' }); else openEvent(e.id); });
@@ -3413,7 +3417,7 @@ function renderSos(){
     <div class="sec">Dein Standort für die Rettung</div>
     ${!g ? `<button class="row" id="sosGet">${ic('centre')}<div><b>Standort bestimmen</b><small>Koordinaten, Höhe, nächste Piste und nächster Lift</small></div>${ic('chev')}</button>`
       : g.wait ? '<p class="fine" role="status">Standort wird bestimmt …</p>'
-      : `<div class="pos"><b>${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}</b><p>${[alt ? `ca. ${alt} m Höhe` : '', g.acc ? `auf etwa ${g.acc} m genau` : ''].filter(Boolean).join(', ')}</p>${near.map(n => `<p>${n.d < 40 ? 'Direkt an' : `ca. ${Math.round(n.d / 10) * 10} m bis`}: ${esc(n.t)}</p>`).join('')}${far ? '<p>Du bist gerade nicht in Val Thorens.</p>' : ''}
+      : `<div class="pos"><b>${g.lat.toFixed(5)}, ${g.lon.toFixed(5)}</b><p>${[alt ? `ca. ${alt} m Höhe` : '', g.acc ? `auf etwa ${g.acc} m genau` : ''].filter(Boolean).join(', ')}</p>${near.map(n => `<p>${n.d < 40 ? 'Direkt an' : `ca. ${Math.round(n.d / 10) * 10} m bis`}: ${esc(n.t)}</p>`).join('')}${far ? '<p>Außerhalb von Val Thorens: Wähle die 112 und nenne diese Koordinaten.</p>' : ''}
         <div class="pform"><button class="btn" id="sosShare">${ic('send')}Senden</button><button class="btn ghost" id="sosGet">Neu bestimmen</button></div></div>`}
     <div class="sec">Das wollen sie wissen</div>
     ${fact('pin', 'Wo?', 'Name und Farbe der Piste und die Nummer auf der nächsten Markierungsstange am Rand.')}
@@ -3696,7 +3700,7 @@ function start(){
   applySeason(); pushCheck();
   addEventListener('hashchange', () => { if (!$('#pick').hidden) back(); goHash(location.hash); });
   addEventListener('online', netPaint); addEventListener('offline', netPaint); netPaint();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.type === 'frisch') offerFresh(ev.data.app ? 'Neue App-Version' : undefined); });
+  onFrisch = app => offerFresh(app ? 'Neue App-Version' : undefined); if (frisch !== null) onFrisch(frisch);
   track(`start/${STANDALONE() ? 'app' : 'browser'}${offSeason() ? '/saison' : ''}`, true);
   document.addEventListener('click', ev => { const a = ev.target.closest('a[href]'); if (!a) return; const h = a.getAttribute('href') || '';
     const k = /whatsapp/.test(h) ? 'whatsapp' : /google\.com\/maps/.test(h) ? 'route' : /instagram/.test(h) ? 'instagram' : /slopes-opening/.test(h) ? 'livestatus' : /webcams/.test(h) ? 'webcams' : /ski-boarderweek\.de/.test(h) ? 'buchen' : /^\?demo/.test(h) ? 'demo' : /^cal\//.test(h) || a.id === 'cal' ? 'kalender' : /^tel:/.test(h) ? 'telefon' : /calameo/.test(h) ? 'pistenplan-pdf' : '';
