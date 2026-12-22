@@ -117,6 +117,8 @@ function parseCSV(text){
 }
 const pDate = v => { let m = String(v || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return [+m[1], +m[2], +m[3]]; m = String(v || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/); return m ? [m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2], +m[1]] : null; };
 const dayNo = d => Date.UTC(d[0], d[1] - 1, d[2]) / 864e5;
+/* Tag 1 der Woche, gleiche Regel wie in der App: die Woche, in der die meisten Zeilen liegen, bei Gleichstand die früheste */
+function weekStart(dates){ let best = null, most = 0; for (const a of [...dates].sort((x, y) => dayNo(x) - dayNo(y))){ const n = dates.filter(b => dayNo(b) >= dayNo(a) && dayNo(b) - dayNo(a) <= 7).length; if (n > most){ most = n; best = a; } } return best; }
 const DAYS = ['So','Mo','Di','Mi','Do','Fr','Sa'];
 async function csv(f){ const r = await fetch('daten/' + f, { cache:'no-cache' }); return r.ok ? parseCSV(await r.text()) : []; }
 function show(id, text, ok){ const m = $(id); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); m.style.display = 'block'; }
@@ -140,25 +142,27 @@ async function enter(){
 /* ---------- Tabellen prüfen: gleiche Regeln wie beim Einlesen in der App (index.html, „Programm aus Tabellen“) ---------- */
 const ORTE = ['Le Board','Rooftop Le Board','Le Rooftop','Forum Joseph Fontanet','Place de Caron','Place des Arolles','Easy Funpark','360° Bar','Jackie','Saloon','Club Malaysia','Fahrenheit 7',"Chamois d'Or",'Cheval Blanc','Val Thorens Immobilier','Le Portillo Apartments','Balcons de Val Thorens','Club Hotel Les Arolles','Chalet Val 2400','Chalets du Thorens','Hotel Le Portillo','Montagnettes Mica','Montagnettes Soleil 1 & 2','Montagnettes Hameau du Soleil & Valbel','Val Chavière','Chalet des Neiges Hermine','Les Chalets Chamois','Village Montana','Le Sabot de Vénus','Chalet Altitude','Chalets Cocoon','Hameau du Kashmir',"L'Oxalys",'Montana Plein Sud'];
 const KATS = ['Party','Ski & Board','Fun & Test','Chill','Service'], KATS_OK = ['party','ski & board','ski','sport','fun & test','fun','action','chill','service','orga'];
-const TIME = /^([01]?\d|2[0-3]):[0-5]\d$/, YESNO = /^(x|ja|yes|1|ab|nein|no|0|)$/i;
+const TIME = /^([01]?\d|2[0-3]):[0-5]\d$/, IN_APP = /^\d{1,2}:\d{2}$/, YESNO = /^(x|ja|yes|1|ab|nein|no|0|)$/i;
 function near(v, list){   // ähnlichster bekannter Name, wenn er nah genug dran ist
   const dist = (a, b) => { const d = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++){ let p = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++){ const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = t; } } return d[b.length]; };
   const q = v.toLowerCase(); let best = null, bd = 99; for (const n of list){ const k = n.toLowerCase(), d = k.includes(q) && q.length > 3 ? 1 : dist(q, k); if (d < bd){ bd = d; best = n; } }
   return bd <= Math.max(2, Math.round(v.length * .34)) ? best : null;
 }
+const WEEK = n => { const f = k => { const d = new Date(k * 864e5); return `${d.getUTCDate()}.${d.getUTCMonth() + 1}.`; }; return `${f(n)} bis ${f(n + 7)}${new Date((n + 7) * 864e5).getUTCFullYear()}`; };
 function checkProg(rows){
   const out = [], P = (r, art, text) => out.push({ art, z:r ? r._z : 0, name:r ? r.titel || '(ohne Titel)' : '', text });
   if (!rows.length) return [{ art:'hint', z:0, name:'', text:'Keine Zeilen. Die App zeigt dann „Nächste Ski- & Boarderweek“.' }];
   for (const h of ['datum','start','titel','kategorie']) if (!(h in rows[0])) P(null, 'err', `Die Spalte „${h}“ fehlt in der ersten Zeile.`);
-  const okD = rows.filter(r => pDate(r.datum)), first = okD.length ? Math.min(...okD.map(r => dayNo(pDate(r.datum)))) : 0, seen = new Map(), days = new Set();
+  const day1 = weekStart(rows.filter(r => pDate(r.datum) && IN_APP.test(r.start || '') && r.titel).map(r => pDate(r.datum))), first = day1 ? dayNo(day1) : 0, seen = new Map(), days = new Set();
   for (const r of rows){
     const d = pDate(r.datum), gone = [];
     if (!r.titel) gone.push('Der Titel fehlt.');
     if (!d) gone.push(r.datum ? `Datum „${r.datum}“ nicht lesbar, richtig ist 2027-12-11 oder 11.12.2027.` : 'Das Datum fehlt.');
-    if (!TIME.test(r.start || '')) gone.push(r.start ? `Startzeit „${r.start}“ nicht lesbar, richtig ist 23:00.` : 'Die Startzeit fehlt.');
-    if (d && dayNo(d) - first > 7) gone.push(`Liegt ${dayNo(d) - first} Tage nach dem frühesten Datum. Die Woche hat nur 8 Tage. Stimmt das Jahr?`);
+    if (!IN_APP.test(r.start || '')) gone.push(r.start ? `Startzeit „${r.start}“ nicht lesbar, richtig ist zum Beispiel 23:00.` : 'Die Startzeit fehlt.');
+    if (d && day1 && (dayNo(d) < first || dayNo(d) - first > 7)) gone.push(`${r.datum} liegt außerhalb der Woche (${WEEK(first)}). Stimmt das Datum, auch das Jahr?`);
     if (gone.length){ P(r, 'err', 'Fehlt in der App. ' + gone.join(' ')); continue; }
     days.add(dayNo(d) - first);
+    if (!TIME.test(r.start)) P(r, 'hint', `Die Uhrzeit ${r.start} gibt es nicht. Die App zeigt sie trotzdem so an.`);
     if (r.ende && !TIME.test(r.ende)) P(r, 'hint', `Ende „${r.ende}“ nicht lesbar, die App nimmt die Standarddauer.`);
     if (!KATS_OK.includes((r.kategorie || '').toLowerCase())){ const n = near(r.kategorie || '', KATS); P(r, 'hint', `Kategorie ${r.kategorie ? `„${r.kategorie}“ unbekannt` : 'fehlt'}, die App zeigt „Service“.${n ? ` Gemeint: „${n}“?` : ''}`); }
     if (r.ort && !ORTE.some(o => o.toLowerCase() === r.ort.toLowerCase())){ const n = near(r.ort, ORTE); P(r, 'hint', `Ort „${r.ort}“ steht nicht auf der Karte, nur als Text.${n ? ` Gemeint: „${n}“?` : ''}`); }
@@ -192,7 +196,7 @@ runCheck();
   // Events für den Link: gleiche Reihenfolge und Nummern wie in der App
   const rows = (await csv('programm.csv')).map(r => ({ r, dt:pDate(r.datum) })).filter(x => x.dt && /^\d{1,2}:\d{2}$/.test(x.r.start || '') && x.r.titel);
   if (rows.length){
-    const start = Math.min(...rows.map(x => dayNo(x.dt))); let id = 0; const opts = [];
+    const start = dayNo(weekStart(rows.map(x => x.dt))); let id = 0; const opts = [];
     for (const { r, dt } of rows){ const d = dayNo(dt) - start; if (d < 0 || d > 7) continue; opts.push(`<option value="./#e${id}">${DAYS[new Date(Date.UTC(dt[0], dt[1] - 1, dt[2])).getUTCDay()]} ${dt[2]}.${dt[1]}. ${esc(r.start)} · ${esc(r.titel)}</option>`); id++; }
     $('#link').insertAdjacentHTML('beforeend', opts.join(''));
   }

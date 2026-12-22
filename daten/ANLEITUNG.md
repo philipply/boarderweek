@@ -13,6 +13,10 @@ Die App liegt unter https://boarderweek-app.pages.dev (Cloudflare Pages). Jede �
 
 Lieber in Excel oder Google Tabellen arbeiten? Datei herunterladen, bearbeiten, als CSV speichern (Komma oder Semikolon, beides geht) und wieder hochladen.
 
+## Prüfen, ob alles stimmt
+
+Unten auf https://boarderweek-app.pages.dev/team.html steht „Tabellen prüfen“, ohne Passwort. Die Seite liest Programm und Deals und nennt Zeilen, die in der App fehlen (Datum oder Uhrzeit nicht lesbar, falsches Jahr), und Hinweise wie unbekannte Orte, falsch geschriebene Kategorien oder doppelte Zeilen, jeweils mit Zeilennummer. Mit „Eigene Datei prüfen“ geht das schon vor dem Hochladen.
+
 ## Die Tabellen
 
 | Datei | Inhalt |
@@ -29,7 +33,7 @@ Eine Zeile pro Programmpunkt.
 
 | Spalte | Pflicht | Beispiel | Hinweis |
 |---|---|---|---|
-| Datum | ja | `2027-12-11` oder `11.12.2027` | Der früheste Tag ist Tag 1 der Woche. Die Woche hat 8 Tage (Anreise bis Abreise). |
+| Datum | ja | `2027-12-11` oder `11.12.2027` | Der früheste Tag ist Tag 1 der Woche. Die Woche hat 8 Tage (Anreise bis Abreise). Eine einzelne Zeile mit falschem Jahr wird weggelassen. |
 | Start | ja | `23:00` | |
 | Ende | nein | `04:00` | Leer: Partys laufen 4 Stunden, alles andere 90 Minuten. Endet nach Mitternacht? Einfach die Uhrzeit eintragen. |
 | Ab | nein | `ja` | Zeigt „ab 9:00“ statt einer festen Startzeit. |
@@ -45,7 +49,7 @@ Eine Zeile pro Programmpunkt.
 
 **Hauptact des Tages** (gelb markiert): wählt die App selbst, Party vor Ski, bei Gleichstand der Punkt mit dem größten Line-up.
 
-**„geändert“ und „neu“:** setzt die App von selbst. Wer die App schon offen hatte, sieht 48 Stunden lang „geändert“ an Punkten mit neuer Uhrzeit, neuem Ort oder neuem Hinweis, und „neu“ an neuen Punkten. Unter dem Programm steht der Programm-Stand.
+**„geändert“ und „neu“:** setzt die App von selbst. Wer die App schon offen hatte, sieht 48 Stunden lang „geändert“ an Punkten mit neuer Uhrzeit, neuem Ort oder neuem Hinweis, und „neu“ an neuen Punkten. Unter dem Programm steht der Programm-Stand. Ändert sich das Programm, während jemand die App offen hat, erscheint oben „Neuer Programmstand“ zum Antippen.
 
 **Ankommen:** Die vier Schritte am Anreisetag lesen Zeiten aus Punkten mit „Baggage“, „Check-In | Event“, „Check-In | Unterk“, „Opening“ und „Welcome“ im Titel. Fehlen sie, stehen dort Standardzeiten.
 
@@ -86,7 +90,7 @@ Eine Zeile pro Meldung. Neuere stehen oben, Meldungen mit einem Datum in der Zuk
 
 ## Neuigkeiten und Mitteilungen senden
 
-Wer in der App Mitteilungen erlaubt hat, bekommt Erinnerungen 15 Minuten vor seinen Events und Nachrichten vom Team, auch bei geschlossener App. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Meldungen vom Team können zusätzlich in der App unter „Neuigkeiten“ stehen, vor der Woche auf der Startansicht und in der Woche unter Info.
+Wer in der App Mitteilungen erlaubt hat, bekommt Erinnerungen rechtzeitig vor seinen Events (mindestens 15 Minuten, bei längerem Weg vom Hotel früher) und Nachrichten vom Team, auch bei geschlossener App. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Meldungen vom Team können zusätzlich in der App unter „Neuigkeiten“ stehen, vor der Woche auf der Startansicht und in der Woche unter Info.
 
 **Einmalig: Team-Passwort festlegen.** Auf dash.cloudflare.com: Workers & Pages, `boarderweek-push`, Einstellungen, Variablen und Secrets, Hinzufügen. Typ „Secret“, Name `ADMIN_TOKEN`, Wert ein selbst gewähltes Passwort mit mindestens 12 Zeichen, dann bereitstellen.
 

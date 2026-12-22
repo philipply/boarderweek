@@ -11,6 +11,7 @@ const EXTRA = ['./karte/three.min.js', './karte/daten.js', './img/karte-tag.webp
   './daten/demo-2026/programm.csv', './daten/demo-2026/deals.csv', './daten/demo-2026/einstellungen.csv', './daten/demo-2026/neuigkeiten.csv',
   ...['apres', 'club', 'contest', 'fcontest', 'freestyle', 'hobby', 'huette', 'konzert', 'neon', 'snowbase', 'testarea', 'volley', 'vtday', 'vtnight', 'vtsnow'].map(n => `./img/${n}.webp`)];
 const WAIT = 2500;   // so lange darf das Netz brauchen, dann kommt die gespeicherte Fassung
+let slowUntil = 0;   // war das Netz gerade zu langsam, wartet die App bei den nächsten Dateien kaum noch
 const fresh = u => new Request(u, { cache:'reload' });
 
 self.addEventListener('install', e => {
@@ -52,7 +53,7 @@ self.addEventListener('fetch', e => {
       let done = false;
       const give = (r, old) => { if (!done && r) { done = true; if (old) given = r.clone(); resolve(r); } };
       const cached = () => caches.match(key);
-      const timer = setTimeout(() => cached().then(hit => give(hit, true)), WAIT);
+      const timer = setTimeout(() => cached().then(hit => { if (hit) slowUntil = Date.now() + 30000; give(hit, true); }), Date.now() < slowUntil ? 250 : WAIT);
       net.then(res => { clearTimeout(timer); if (res.ok) give(res.clone()); else cached().then(hit => give(hit || res)); })
          .catch(() => { clearTimeout(timer); cached().then(hit => give(hit || Response.error())); });
     }));
