@@ -1386,7 +1386,7 @@ function offsetPoly(pts, d){
 /* Häuser: echte Grundrisse (beim Aufbereiten zusammengefasst und geglättet), abgestimmte Holz- und Putztöne, weiche Schneehauben, abends leuchtende Fenster */
 const BLD = [];
 function buildings(){
-  let boardFoot = null;
+  let boardFoot = null; stationPlan();
   const W = 256, c = document.createElement('canvas'); c.width = c.height = W; const x = c.getContext('2d'), wr = rng(3);
   x.fillStyle = '#000'; x.fillRect(0, 0, W, W);
   for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++){ if ((i === 0 && j === 0) || wr() > .32) continue; x.fillStyle = wr() < .3 ? '#FFAE55' : '#FFD48A'; x.fillRect(i * 32 + 12, j * 32 + 10, 9, 12); }
@@ -1455,6 +1455,10 @@ function buildings(){
     cX /= pts.length; cZ /= pts.length;
     const rx = real.reduce((s2, q) => s2 + q[0], 0) / real.length, rz = real.reduce((s2, q) => s2 + q[1], 0) / real.length;
     const isBoard = Math.abs(A) / 2 > 4500 && Math.hypot(rx + 47, rz + 53) < 12;
+    /* Liftstationen sind keine Wohnhäuser: Sie bekommen ihr eigenes Modell (siehe lifts). Das gilt auch für Häuser, in denen ein Lift endet. */
+    if (STN.some(s => insideP(rx, rz, s.P))) continue;
+    { const ends = []; GEO.l.forEach((l, li) => { if (l.t > 2) return; const n = l.p.length; [[l.p[0], l.p[1]], [l.p[n - 2], l.p[n - 1]]].forEach((e, k) => { if (insideP(e[0], e[1], real)) ends.push(li * 2 + k); }); });
+      if (ends.length && !isBoard){ STN.push({ ends, open:false, P:real }); continue; } }
     const base = mn - 3, top = isBoard ? mx + 1 : mx + b[0] * .82, start = pos.length / 3;
     if (isBoard) boardFoot = { real, mx, mn };
     let roofTop = top + 2.2;
@@ -1577,11 +1581,18 @@ function stripMesh(out, order){
   const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors:true, transparent:true, depthWrite:false, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-4 }));
   m.renderOrder = order; scene.add(m); return m;
 }
-let roadMesh, pisteMesh;
+let roadMesh, roadEdge, pisteMesh;
 function ribbons(){
-  const road = { pos:[], col:[], idx:[] }, rc = new THREE.Color('#B4C1D6');
-  for (const r of GEO.r){ if (r[0] > 3) continue; strip(road, dense(r, 1), r[0] < 2 ? 6 : 4.5, .8, [rc.r, rc.g, rc.b, .9]); }
-  roadMesh = stripMesh(road, 1);
+  /* Straßen: geräumte Fahrbahn in kühlem Grau mit dunklerem Rand, Hauptstraßen breiter als Zufahrten. Fußwege schmal und hell.
+     So liest man das Straßennetz auch aus der Vogelschau, ohne dass es dem Programm die Schau stiehlt. */
+  const road = { pos:[], col:[], idx:[] }, edge = { pos:[], col:[], idx:[] }, rc = new THREE.Color('#93A0B8'), ec = new THREE.Color('#6C7890'), fc = new THREE.Color('#A9B4C8');
+  for (const r of GEO.r){
+    const D = dense(r, 1), c = r[0];
+    if (c > 3){ strip(edge, D, 2.6, .7, [fc.r, fc.g, fc.b, .85]); continue; }
+    const w = c === 0 ? 7.6 : c === 1 ? 6.4 : 4.6;
+    strip(edge, D, w + 1.7, .7, [ec.r, ec.g, ec.b, .8]); strip(road, D, w, .85, [rc.r, rc.g, rc.b, 1]);
+  }
+  roadEdge = stripMesh(edge, .5); roadMesh = stripMesh(road, 1);
   /* Im Dorfplan sind die Pisten nur eine leise Andeutung (schmal, zum Schnee hin entfärbt). Die kräftige Darstellung gehört dem Pistenplan. */
   const snowTint = new THREE.Color('#C3CEDF');
   const pis = { pos:[], col:[], idx:[] }, PC = ['#2DB36F','#3E83EA','#E8453C','#2B2E38'].map(c => new THREE.Color(c).lerp(snowTint, .32));
@@ -1625,49 +1636,206 @@ function kit(lo = false){   // lo: weniger Flächen, für Figuren und Stützen, 
 }
 const PANTS = '#3A4258', DARKC = '#1B1E26', STEEL = '#6B7382', WHITEC = '#FFFFFF';
 
-/* Lifte: Stützen, Tal- und Bergstation, zwei Seile, Gondeln und Sessel. Fahren nur zu den Liftzeiten, abends stehen sie still. */
-const LIFTS = [];
-let cabins, chairs, liftClock = 0, liftRun = 1, liftGoal = 1;
+/* Bausatz für Einzelbauten (Liftstationen, Förderband-Tunnel, Hütten): sammelt Flächen mit Farbe in einem Netz.
+   Gebaut wird in einem eigenen Rahmen: Ursprung am Boden, die z-Achse zeigt in Blickrichtung des Baus (bei Stationen zur Strecke hin). */
+function solid(){
+  const pos = [], nor = [], col = [], cc = new THREE.Color();
+  let ox = 0, oy = 0, oz = 0, si = 0, co = 1;
+  const T = (x, y, z) => [ox + x * co + z * si, oy + y, oz - x * si + z * co], Nr = n => [n[0] * co + n[2] * si, n[1], -n[0] * si + n[2] * co];
+  const put = (p, n) => { pos.push(p[0], p[1], p[2]); nor.push(n[0], n[1], n[2]); col.push(cc.r, cc.g, cc.b); };
+  /* Dreieck in Weltkoordinaten; die Drehrichtung richtet sich nach der ersten Normale */
+  const tri = (a, b, c, na, nb = na, nc = na) => {
+    const gx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), gy = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), gz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    if (gx * na[0] + gy * na[1] + gz * na[2] < 0){ put(a, na); put(c, nc); put(b, nb); } else { put(a, na); put(b, nb); put(c, nc); }
+  };
+  const quad = (a, b, c, d, na, nb = na, nc = na, nd = na) => { tri(a, b, c, na, nb, nc); tri(a, c, d, na, nc, nd); };
+  const api = {
+    T, tri, quad, color(c){ cc.set(c); return api; },
+    at(x, y, z, a = 0){ ox = x; oy = y; oz = z; si = Math.sin(a); co = Math.cos(a); return api; },
+    /* Punkt aus der Welt in den Rahmen umrechnen (nur Grundriss) */
+    local(X, Z){ const dx = X - ox, dz = Z - oz; return [dx * co - dz * si, dx * si + dz * co]; },
+    /* Säule über einem Grundriss [[x, z], …]. round: weich schattierte Kanten; top: Farbe der Oberseite; bottom: Unterseite mitbauen; world: Grundriss in Weltkoordinaten */
+    prism(P, y0, y1, color, { round = false, top = null, bottom = false, world = false } = {}){
+      cc.set(color); const n = P.length, W = world ? (x, y, z) => [x, y, z] : T, R = world ? (v => v) : Nr;
+      let A = 0; for (let i = 0; i < n; i++){ const p = P[i], q = P[(i + 1) % n]; A += p[0] * q[1] - q[0] * p[1]; } const sg = A > 0 ? 1 : -1;
+      const en = i => { const p = P[i], q = P[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[1] - p[1]) / l * sg, 0, -(q[0] - p[0]) / l * sg]; };
+      const vn = i => { const a = en((i + n - 1) % n), b = en(i), l = Math.hypot(a[0] + b[0], a[2] + b[2]) || 1; return [(a[0] + b[0]) / l, 0, (a[2] + b[2]) / l]; };
+      for (let i = 0; i < n; i++){ const j = (i + 1) % n, p = P[i], q = P[j], e = R(en(i)), np = round ? R(vn(i)) : e, nq = round ? R(vn(j)) : e;
+        quad(W(p[0], y0, p[1]), W(q[0], y0, q[1]), W(q[0], y1, q[1]), W(p[0], y1, p[1]), np, nq, nq, np); }
+      const caps = []; if (top) caps.push([y1, top, [0, 1, 0]]); if (bottom) caps.push([y0, color, [0, -1, 0]]);
+      if (caps.length){ const tr = THREE.ShapeUtils.triangulateShape(P.map(q => new THREE.Vector2(q[0], q[1])), []); for (const [y, c2, nn] of caps){ cc.set(c2); for (const [i, j, k] of tr) tri(W(P[i][0], y, P[i][1]), W(P[j][0], y, P[j][1]), W(P[k][0], y, P[k][1]), nn); } }
+      return api;
+    },
+    /* Quader: Breite (x), Höhe, Tiefe (z), Mitte c */
+    box(w, h, d, color, c, top){ const x0 = c[0] - w / 2, x1 = c[0] + w / 2, z0 = c[2] - d / 2, z1 = c[2] + d / 2; return api.prism([[x0, z0], [x1, z0], [x1, z1], [x0, z1]], c[1] - h / 2, c[1] + h / 2, color, { top:top || color, bottom:true }); },
+    /* Tonnendach längs der z-Achse: Bogen von Winkel t0 bis t1 (0 = rechts, 90° = First), gable: Farbe der Stirnflächen */
+    barrel(len, wid, zc, y0, rise, color, { t0 = 0, t1 = Math.PI, gable = null, seg = 10, xc = 0 } = {}){
+      cc.set(color); const z0 = zc - len / 2, z1 = zc + len / 2, pt = t => [xc + Math.cos(t) * wid / 2, y0 + Math.sin(t) * rise], nm = t => { const nx = Math.cos(t) * rise, ny = Math.sin(t) * wid / 2, l = Math.hypot(nx, ny) || 1; return Nr([nx / l, ny / l, 0]); };
+      for (let i = 0; i < seg; i++){ const a = t0 + (t1 - t0) * i / seg, b = t0 + (t1 - t0) * (i + 1) / seg, p = pt(a), q = pt(b), na = nm(a), nb = nm(b);
+        quad(T(p[0], p[1], z0), T(p[0], p[1], z1), T(q[0], q[1], z1), T(q[0], q[1], z0), na, na, nb, nb); }
+      if (gable){ cc.set(gable); for (const [z, nz] of [[z0, -1], [z1, 1]]) for (let i = 0; i < seg; i++){ const p = pt(t0 + (t1 - t0) * i / seg), q = pt(t0 + (t1 - t0) * (i + 1) / seg); tri(T(xc, y0, z), T(p[0], p[1], z), T(q[0], q[1], z), Nr([0, 0, nz])); } }
+      return api;
+    },
+    /* Satteldach: First längs z (oder längs x mit turn), Überstand ringsum, Schnee obenauf; die Giebeldreiecke bekommen die Wandfarbe */
+    roof(w, d, c, y0, rise, wall, { over = .9, snow = '#FFFFFF', rim = '#5A4D45', turn = false } = {}){
+      const P = (x, y, z) => turn ? T(c[0] + z, y, c[2] + x) : T(c[0] + x, y, c[2] + z), Nn = n => turn ? Nr([n[2], n[1], n[0]]) : Nr(n);
+      const hw = (turn ? d : w) / 2, hd = (turn ? w : d) / 2, ow = hw + over, od = hd + over, yo = y0 - rise * over / hw, l = Math.hypot(rise, hw), n1 = [rise / l, hw / l, 0], n2 = [-rise / l, hw / l, 0], th = .55;
+      cc.set(wall); for (const z of [-hd, hd]) tri(P(-hw, y0, z), P(hw, y0, z), P(0, y0 + rise, z), Nn([0, 0, Math.sign(z)]));
+      cc.set(rim); for (const z of [-od, od]){ quad(P(ow, yo, z), P(0, y0 + rise, z), P(0, y0 + rise + th, z), P(ow, yo + th, z), Nn([0, 0, Math.sign(z)])); quad(P(-ow, yo, z), P(0, y0 + rise, z), P(0, y0 + rise + th, z), P(-ow, yo + th, z), Nn([0, 0, Math.sign(z)])); }
+      quad(P(ow, yo, -od), P(ow, yo, od), P(ow, yo + th, od), P(ow, yo + th, -od), Nn([1, 0, 0])); quad(P(-ow, yo, -od), P(-ow, yo, od), P(-ow, yo + th, od), P(-ow, yo + th, -od), Nn([-1, 0, 0]));
+      quad(P(ow, yo, -od), P(ow, yo, od), P(0, y0 + rise, od), P(0, y0 + rise, -od), Nn([-n1[0], -n1[1], 0])); quad(P(-ow, yo, -od), P(-ow, yo, od), P(0, y0 + rise, od), P(0, y0 + rise, -od), Nn([-n2[0], -n2[1], 0]));
+      cc.set(snow); quad(P(ow, yo + th, -od), P(ow, yo + th, od), P(0, y0 + rise + th, od), P(0, y0 + rise + th, -od), Nn(n1)); quad(P(-ow, yo + th, -od), P(-ow, yo + th, od), P(0, y0 + rise + th, od), P(0, y0 + rise + th, -od), Nn(n2));
+      return api;
+    },
+    mesh(mat){
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      return new THREE.Mesh(g, mat);
+    },
+  };
+  return api;
+}
+/* Grundriss mit halbrunden Enden, lange Seite längs z. flat: vorn (zur Strecke) gerade abgeschnitten */
+function stadium(len, wid, zc, flat = false, seg = 6){
+  const r = wid / 2, P = [];
+  if (flat) P.push([r, zc + len / 2], [-r, zc + len / 2]); else for (let i = 0; i <= seg; i++){ const t = Math.PI * i / seg; P.push([Math.cos(t) * r, zc + len / 2 - r + Math.sin(t) * r]); }
+  for (let i = 0; i <= seg; i++){ const t = Math.PI + Math.PI * i / seg; P.push([Math.cos(t) * r, zc - len / 2 + r + Math.sin(t) * r]); }
+  return P;
+}
+const SHELL = '#D9DDE3', SHELL2 = '#AEB6C2', ROOF = '#7C8799', GLASS = '#253041', CONC = '#B7BDC8', LARCH = '#9A7859';
+
+/* Liftstationen, je Liftart so gebaut wie die echten Anlagen:
+   Sessellift: aufgeständerte Stationshaube mit runden Enden und Glasband, die Sessel fahren darunter durch, daneben das Wärterhäuschen.
+   Gondel:     geschlossene Station auf Betonsockel, vorn die dunkle Einfahrt, oben dieselbe Haube.
+   Funitel:    breite Halle mit Tonnendach und verglaster Stirn (zwei Seilpaare brauchen Platz).
+   Seilbahn:   hoher Betonbau mit offener Kabinenbucht.
+   Schlepper:  Antriebsmast mit kleiner Holzhütte.
+   Größe und Lage richten sich nach dem echten Grundriss, wo es einen gibt; große Stationsgebäude stehen mit ihrem echten Umriss da. */
+const HS = [14, 7.2, 6.5, 4.6];   // Seilhöhe in der Station je Liftart
+function haube(S, hs, len, wid, zc, flat){
+  const body = stadium(len, wid, zc, flat), glass = stadium(len - .5, wid - .5, zc, flat), cap = stadium(len - 4, wid * .5, zc - (flat ? 1 : 0), false);
+  S.prism(glass, hs + .4, hs + 1.9, GLASS, { round:!flat })
+   .prism(body, hs + 1.9, hs + 2.7, ROOF, { round:!flat, top:ROOF })
+   .prism(cap, hs + 2.7, hs + 3.1, '#FFFFFF', { round:true, top:'#FFFFFF' });
+  return body;
+}
+function terminal(S, hs, len, wid, zc, open){
+  if (open){
+    for (const z of [zc + len * .26, zc - len * .26]) S.box(1.3, hs + 1, 1.3, STEEL, [0, (hs - 3) / 2, z]);
+    S.prism(haube(S, hs, len, wid, zc, false), hs - 1, hs + .4, SHELL, { round:true, bottom:true });
+    S.box(3.2, 3.4, 3.8, SHELL, [wid / 2 + 2.3, .7, zc + len * .22]).box(3.3, 1.1, 3.9, GLASS, [wid / 2 + 2.3, 1.75, zc + len * .22]).box(3.9, .35, 4.5, '#FFFFFF', [wid / 2 + 2.3, 2.6, zc + len * .22]);
+  } else {
+    const body = haube(S, hs, len, wid, zc, true);
+    S.prism(body, -3, 1.1, CONC).prism(body, 1.1, hs + .4, SHELL);
+    S.box(wid * .8, hs - 1.4, .5, DARKC, [0, (hs + 2.6) / 2, zc + len / 2 + .06]);
+  }
+}
+function funitelHall(S, hs, len, wid, zc){
+  const top = hs + 1.6, rise = wid * .3;
+  S.box(wid, 4.2, len, CONC, [0, -.9, zc]).box(wid, top - 1.2, len, SHELL, [0, (top + 1.2) / 2, zc]);
+  S.barrel(len + 1.2, wid + 1.2, zc, top, rise, SHELL2, { gable:GLASS }).barrel(len + 1.2, wid * .72, zc, top + rise * .32, rise * .7, '#FFFFFF', { t0:.5, t1:Math.PI - .5, seg:6 });
+  S.box(wid * .78, hs - 1.2, .6, DARKC, [0, (hs + 2.8) / 2, zc + len / 2 + .1]).box(wid * .78, 1.3, .5, GLASS, [0, 1.2, zc - len / 2 - .05]);
+}
+function cableCarBlock(S, hs){
+  const w = 18, d = 24, top = hs + 5.5;
+  S.box(w, top + 3, d, '#C3C8D0', [0, (top - 3) / 2, -4]).box(w + .3, 1.6, d + .3, GLASS, [0, top - 2.4, -4]).box(w + 1.2, .6, d + 1.2, SHELL2, [0, top + .3, -4], '#FFFFFF').box(w - 2.5, .55, d - 2.5, '#FFFFFF', [0, top + .85, -4]);
+  S.box(13.5, 12, .6, DARKC, [0, hs - 4.6, 8.1]);
+  for (const x of [-9.6, 9.6]) S.box(1.4, top + 3, 5, CONC, [x, (top - 3) / 2, 6]);
+}
+function dragHut(S, hs){
+  S.box(.7, hs + 2, .7, STEEL, [0, hs / 2 - 1, 0]).box(3.2, .5, .9, STEEL, [0, hs, 0]);
+  S.box(3.4, 3.6, 3.4, LARCH, [3.6, .8, -1]).box(3.5, .9, 3.5, GLASS, [3.6, 1.6, -1]).roof(3.4, 3.4, [3.6, 0, -1], 2.6, 1.1, LARCH, { over:.5 });
+}
+/* Große Station mit echtem Umriss (in Kartenkoordinaten): Betonsockel, helle Fassade, Glasband unter dem Dachrand, Schnee auf dem Flachdach */
+function stationHall(S, P, y0, top, open){
+  S.at(0, 0, 0, 0);
+  if (open){
+    for (let i = 0, st = Math.max(1, Math.round(P.length / 10)); i < P.length; i += st) S.box(.9, top - y0, .9, STEEL, [P[i][0], (top + y0) / 2, P[i][1]]);
+    S.prism(P, top - .9, top, SHELL, { world:true, top:'#FFFFFF', bottom:true });
+  } else {
+    S.prism(P, y0, y0 + 4.4, CONC, { world:true }).prism(P, y0 + 4.4, top - 2.3, SHELL2, { world:true }).prism(offsetPoly(P, .12), top - 2.3, top - .8, GLASS, { world:true }).prism(offsetPoly(P, .5), top - .8, top, ROOF, { world:true, top:ROOF });
+  }
+  const A = Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  if (A > 60) S.prism(offsetPoly(P, -1.6), top, top + .5, '#FFFFFF', { world:true, top:'#FFFFFF' });
+}
+
+/* Lifte: Stützen, Stationen, Seile, Gondeln und Sessel. Das Seil senkt sich zur Station hin, die Fahrzeuge wenden dort und fahren zurück.
+   Förderbänder (Art 4) liegen am Boden, die überdachten laufen durch ihren Tunnel. Gefahren wird nur zu den Liftzeiten. */
+const LIFTS = [], STN = [];
+let cabins, chairs, beltMesh, liftClock = 0, liftRun = 1, liftGoal = 1;
+const insideP = (x0, z0, P) => { let cc = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z0) !== (zj > z0) && x0 < (xj - xi) * (z0 - zi) / (zj - zi) + xi) cc = !cc; } return cc; };
+function stationPlan(){ for (const s of GEO.s || []){ const P = []; for (let i = 2; i < s.length; i += 2) P.push([s[i] / 10, s[i + 1] / 10]); STN.push({ ends:s[0], open:!!s[1], P }); } }
 function lifts(){
   liftMat = new THREE.LineBasicMaterial({ color:'#3B4256', transparent:true, opacity:.8 });
   const grp = new THREE.Group(); grp.name = 'lifts';
-  const cable = [], poles = [], arms = [], stations = [];
+  const cable = [], poles = [], arms = [], S = solid(), belt = { pos:[], col:[], idx:[] }, tube = { pos:[], nor:[], idx:[] }, sm = v => v * v * (3 - 2 * v);
   for (const [gi, L] of GEO.l.entries()){
     const R = []; for (let i = 0; i < L.p.length; i += 2) R.push(toDisp(L.p[i], L.p[i + 1]));
+    if (L.t === 4){ carpet(gi, L, R, S, belt, tube); continue; }
+    const fun = L.t === 1 && PLAN.ls[gi] && PLAN.ls[gi][4] >= 30, hs = HS[L.t] + (fun ? 1.3 : 0);
     const clr = L.t === 0 ? 28 : L.t === 1 ? 17 : L.t === 2 ? 11 : 5, top = R.map(p => meshH(p[0], p[1]) + clr), path = [];
     for (let i = 0; i < R.length; i++){
       if (i){ const a = R[i - 1], b = R[i], n = Math.floor(Math.hypot(b[0] - a[0], b[1] - a[1]) / 25); for (let k = 1; k <= n; k++){ const t = k / (n + 1), X = lerp(a[0], b[0], t), Z = lerp(a[1], b[1], t); path.push(new THREE.Vector3(X, Math.max(lerp(top[i - 1], top[i], t), meshH(X, Z) + 5), Z)); } }
       path.push(new THREE.Vector3(R[i][0], top[i], R[i][1]));
     }
+    // Zur Station hin senkt sich das Seil auf die Höhe der Einfahrt
+    { let tot = 0; const flat = [0]; for (let i = 1; i < path.length; i++){ tot += Math.hypot(path[i].x - path[i - 1].x, path[i].z - path[i - 1].z); flat.push(tot); }
+      const ramp = Math.min(80, tot * .22);
+      path.forEach((p, i) => { const d = Math.min(flat[i], tot - flat[i]); if (d < ramp){ const g = meshH(p.x, p.z); p.y = Math.min(p.y, g + lerp(hs, Math.max(p.y - g, hs), sm(d / ramp))); } }); }
     const cum = [0]; for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + path[i].distanceTo(path[i - 1]));
-    const len = cum[cum.length - 1], n = L.t === 3 ? 0 : clamp(Math.round(len / (L.t === 0 ? 420 : L.t === 1 ? 60 : 45)), 2, 22), off = L.t === 3 ? 1.2 : 4, mp = path[path.length >> 1];
-    const lift = { path, cum, len, n, t:L.t, speed:(L.t === 0 ? 7 : L.t === 1 ? 5 : 2.6), src:gi, name:L.n, far:Math.hypot(mp.x - CX, mp.z - CZ) }; LIFTS.push(lift);
-    // zwei Seile, je 4 m links und rechts der Mittellinie
-    for (const sgn of [1, -1]) for (let i = 1; i < path.length; i++){
-      const a = path[i - 1], b = path[i], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1, ox = dz / l * off * sgn, oz = -dx / l * off * sgn;
+    const len = cum[cum.length - 1], n = L.t === 3 ? 0 : L.t === 0 ? 1 : clamp(Math.round(len / (L.t === 1 ? 60 : 45)), 2, 22), off = L.t === 3 ? 1.2 : L.t === 0 ? 4 : fun ? 3.5 : 3, mp = path[path.length >> 1];
+    const lift = { path, cum, len, n, t:L.t, fun, off, speed:(L.t === 0 ? 7 : L.t === 1 ? 5 : 2.6), src:gi, name:L.n, far:Math.hypot(mp.x - CX, mp.z - CZ) }; LIFTS.push(lift);
+    // Seile links und rechts der Mittellinie, beim Funitel je zwei
+    for (const o of fun ? [off - .75, off + .75, -off + .75, -off - .75] : [off, -off]) for (let i = 1; i < path.length; i++){
+      const a = path[i - 1], b = path[i], dx = b.x - a.x, dz = b.z - a.z, l = Math.hypot(dx, dz) || 1, ox = dz / l * o, oz = -dx / l * o;
       cable.push(a.x + ox, a.y, a.z + oz, b.x + ox, b.y, b.z + oz);
     }
-    // Stützen an den Knickpunkten, auf langen Strecken zusätzlich etwa alle 170 m
+    // Stützen an den Knickpunkten, auf langen Strecken zusätzlich etwa alle 170 m, dazu je eine kurz vor jeder Station
     const spots = [];
-    for (let i = 1; i < R.length - 1; i++) spots.push(i === 0 ? 0 : cum[path.findIndex(p => p.x === R[i][0] && p.z === R[i][1])]);
+    for (let i = 1; i < R.length - 1; i++) spots.push(cum[path.findIndex(p => p.x === R[i][0] && p.z === R[i][1])]);
     const fixed = spots.filter(v => v != null).concat([0, len]).sort((a, b) => a - b);
     for (let i = 1; i < fixed.length; i++){ const gap = fixed[i] - fixed[i - 1], k = Math.floor(gap / 170); for (let j = 1; j <= k; j++) spots.push(fixed[i - 1] + gap * j / (k + 1)); }
-    for (const s of spots){ if (s == null || s < 20 || s > len - 20) continue; along(lift, s, _p, _d); const g = meshH(_p.x, _p.z), h = _p.y - g + 1.5; poles.push([_p.x, g - 1, _p.z, h, Math.atan2(_d.x, _d.z), L.t]); }
-    if (L.t < 3) for (const e of [0, len]){ along(lift, e, _p, _d); const g = meshH(_p.x, _p.z); stations.push([_p.x, g - 2, _p.z, Math.atan2(_d.x, _d.z), clr * .85 + 2, L.t]); }
+    if (L.t < 3 && len > 220) for (const s of [34, len - 34]) if (!spots.some(v => Math.abs(v - s) < 40)) spots.push(s);
+    for (const s of spots){ if (s == null || s < 20 || s > len - 20) continue; along(lift, s, _p, _d); const g = meshH(_p.x, _p.z), h = _p.y - g + 1.5; poles.push([_p.x, g - 1, _p.z, h, Math.atan2(_d.x, _d.z), L.t, (2 * off + (fun ? 3.5 : 2)) / 10]); }
+    // Stationen an beiden Enden
+    for (const k of [0, 1]){
+      along(lift, k ? len : 0, _p, _d); const dx = k ? -_d.x : _d.x, dz = k ? -_d.z : _d.z, g = meshH(_p.x, _p.z), a = Math.atan2(dx, dz), st = STN.find(s => s.ends.includes(gi * 2 + k));
+      S.at(_p.x, g, _p.z, a);
+      if (L.t === 3){ if (!k) dragHut(S, hs); else S.box(.7, hs + 2, .7, STEEL, [0, hs / 2 - 1, 0]).box(3.2, .5, .9, STEEL, [0, hs, 0]); continue; }
+      let ext = null, area = 0, PD = null;
+      if (st){ PD = st.P.map(q => toDisp(q[0], q[1])); const Q = PD.map(q => S.local(q[0], q[1])); ext = [Math.min(...Q.map(q => q[0])), Math.max(...Q.map(q => q[0])), Math.min(...Q.map(q => q[1])), Math.max(...Q.map(q => q[1]))]; area = Math.abs(PD.reduce((s, p, i) => { const q = PD[(i + 1) % PD.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2; }
+      if (st && area > 400 && L.t > 0 ? !st.done : false){
+        // großes Stationsgebäude: echter Umriss, einmal gebaut, auch wenn zwei Lifte darin enden
+        st.done = true; let lo = 1e9, hi = -1e9; for (const q of PD){ const y = meshH(q[0], q[1]); lo = Math.min(lo, y); hi = Math.max(hi, y); }
+        stationHall(S, PD, lo - 3, Math.max(hi, g) + hs + (fun ? 4.6 : 3.4), st.open); S.at(_p.x, g, _p.z, a);
+      }
+      if (st && area > 400 && L.t > 0){
+        // Einfahrt dort, wo die Strecke das Gebäude verlässt, darüber ein kurzes Vordach
+        let zf = 0; while (zf < 90 && insideP(...S.T(0, 0, zf + 1).filter((v, i) => i !== 1), PD)) zf += 1;
+        if (!st.open){ const w = fun ? 13.5 : 11; S.box(w - 1.4, hs - 1.2, .7, DARKC, [0, (hs + 2.8) / 2, zf + .15]); S.prism(haube(S, hs, 13, w, zf, false), hs + .9, hs + 1.4, SHELL, { round:true, bottom:true }); }
+        continue;
+      }
+      const lim = (v, lo, hi) => clamp(v, lo, hi), far = Math.hypot(_p.x - CX, _p.z - CZ) > R0;   // weit draußen ist die Karte gestaucht, dort gelten die Mindestmaße
+      if (L.t === 0){ if (st && !far && area > 250){ let lo = 1e9, hi = -1e9; for (const q of PD){ const y = meshH(q[0], q[1]); lo = Math.min(lo, y); hi = Math.max(hi, y); } stationHall(S, PD, lo - 3, Math.max(hi, g) + hs + 5.5, false); S.at(_p.x, g, _p.z, a); let zf = 0; while (zf < 60 && insideP(...S.T(0, 0, zf + 1).filter((v, i) => i !== 1), PD)) zf += 1; S.box(13.5, 12, .7, DARKC, [0, hs - 4.6, zf + .15]); } else cableCarBlock(S, hs); continue; }
+      const zc = ext && !far ? lim((ext[2] + ext[3]) / 2, -5, 9) : 3;
+      if (fun) funitelHall(S, hs, ext && !far ? lim(ext[3] - ext[2], 26, 40) : 28, ext && !far ? lim(ext[1] - ext[0], 15, 20) : 16, zc);
+      else if (L.t === 1) terminal(S, hs, ext && !far ? lim(ext[3] - ext[2], 22, 34) : 24, ext && !far ? lim(ext[1] - ext[0], 11.5, 14) : 12, zc, st ? st.open : false);
+      else terminal(S, hs, ext && !far ? lim(ext[3] - ext[2], 18, 32) : 20, ext && !far ? lim(ext[1] - ext[0], 9.4, 12) : 9.6, zc, true);
+    }
   }
   const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cable, 3));
   grp.add(new THREE.LineSegments(cg, liftMat));
-  const mat = new THREE.MeshLambertMaterial({ vertexColors:true }), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), P = new THREE.Vector3();
+  const mat = new THREE.MeshLambertMaterial({ vertexColors:true }), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Sc = new THREE.Vector3(), P = new THREE.Vector3();
   // Stützen: Mast plus Querträger mit Rollen
   const pole = new THREE.InstancedMesh(kit(true).limb([0, 0, 0], [0, 1, 0], .9, .55, STEEL, 6).build(), mat, Math.max(1, poles.length));
   const armG = kit().box(10, .9, 1, STEEL, [0, 0, 0]).box(1.6, .7, 1.6, DARKC, [4, -.6, 0]).box(1.6, .7, 1.6, DARKC, [-4, -.6, 0]).build();
   const arm = new THREE.InstancedMesh(armG, mat, Math.max(1, poles.length));
-  poles.forEach(([x, y, z, h, a, t], i) => { Q.setFromAxisAngle(_up, a); const k = t === 3 ? .32 : 1; pole.setMatrixAt(i, M.compose(P.set(x, y, z), Q, S.set(k, h, k))); arm.setMatrixAt(i, M.compose(P.set(x, y + h, z), Q, S.set(k, 1, 1))); });
-  // Stationen: heller Sockel, dunkles Glasband, Holzkante und Schneedach, vorn und hinten die dunkle Ein- und Ausfahrt
-  const stG = kit().box(12, .5, 15, '#B9BFCA', [0, .25, 0]).box(12.2, .3, 15.2, '#27313F', [0, .65, 0]).box(12.4, .12, 15.4, '#8C6C50', [0, .86, 0]).box(14, .07, 17, '#5A4D45', [0, .95, 0]).box(13.5, .1, 16.5, WHITEC, [0, 1.03, 0]).box(8.6, .44, 1, DARKC, [0, .24, 7.56]).box(8.6, .44, 1, DARKC, [0, .24, -7.56]).build();
-  const st = new THREE.InstancedMesh(stG, mat, Math.max(1, stations.length));
-  stations.forEach(([x, y, z, a, h], i) => { Q.setFromAxisAngle(_up, a); st.setMatrixAt(i, M.compose(P.set(x, y, z), Q, S.set(1, h, 1))); });
-  grp.add(pole, arm, st);
+  poles.forEach(([x, y, z, h, a, t, w], i) => { Q.setFromAxisAngle(_up, a); const k = t === 3 ? .32 : 1; pole.setMatrixAt(i, M.compose(P.set(x, y, z), Q, Sc.set(k, h, k))); arm.setMatrixAt(i, M.compose(P.set(x, y + h, z), Q, Sc.set(t === 3 ? .32 : w, 1, 1))); });
+  const stations = S.mesh(mat); stations.name = 'stations'; stations.castShadow = true; stations.receiveShadow = true;
+  grp.add(pole, arm, stations);
+  // Förderbänder: das Band selbst und die Tunnel aus klaren Bögen
+  beltMesh = stripMesh(belt, 1.2);
+  if (tube.pos.length){ const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(tube.pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(tube.nor, 3)); g.setIndex(tube.idx);
+    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color:'#CFE4F4', transparent:true, opacity:.4, side:THREE.DoubleSide, depthWrite:false })); m.renderOrder = 3; grp.add(m); }
   // Gondeln: Kabine mit Fensterband, Dach, Gehänge und Klemme (Nullpunkt = Seil)
   const cabG = kit()
     .box(.22, .14, .4, DARKC, [0, -.02, 0]).box(.07, .5, .07, '#BFC5CF', [0, -.3, 0]).box(.8, .08, .9, '#E9ECF1', [0, -.55, 0])
@@ -1683,21 +1851,58 @@ function lifts(){
   cabins.instanceColor.needsUpdate = chairs.instanceColor.needsUpdate = true; cabins.frustumCulled = chairs.frustumCulled = false;
   grp.add(cabins, chairs); scene.add(grp); liftsGrp = grp;
 }
+/* Förderband: dunkles Band im Schnee. Überdacht: Tunnel aus klaren Bögen mit hellen Spanten, wie die Galerien von Castor Pollux, Campagnols und Musaraigne. */
+function carpet(gi, L, R, S, belt, tube){
+  const D = [];   // dicht abgetastet, damit Band und Tunnel dem Hang folgen
+  for (let i = 0; i < R.length; i++){ if (i){ const a = R[i - 1], b = R[i], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 3)); for (let k = 1; k < n; k++) D.push([lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)]); } D.push(R[i]); }
+  const path = D.map(p => new THREE.Vector3(p[0], meshH(p[0], p[1]) + .6, p[1])), cum = [0]; for (let i = 1; i < path.length; i++) cum.push(cum[i - 1] + path[i].distanceTo(path[i - 1]));
+  const mp = path[path.length >> 1];
+  LIFTS.push({ path, cum, len:cum[cum.length - 1], n:0, t:4, off:0, speed:0, src:gi, name:L.n, cov:!!L.c, far:Math.hypot(mp.x - CX, mp.z - CZ) });
+  { const e = new THREE.Color('#D5DAE3'), c = new THREE.Color('#3E4350'); strip(belt, D, 3.4, .5, [e.r, e.g, e.b, 1]); strip(belt, D, 2.1, .62, [c.r, c.g, c.b, 1]); }
+  const W = 4.4, H = 3.1, SEG = 8, ring = (i, k = 1, dz = 0) => {
+    const a = D[Math.max(0, i - 1)], b = D[Math.min(D.length - 1, i + 1)]; let tx = b[0] - a[0], tz = b[1] - a[1]; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
+    const cx = D[i][0] + tx * dz, cz = D[i][1] + tz * dz, out = [];
+    for (let m = 0; m <= SEG; m++){ const t = Math.PI * m / SEG, c0 = Math.cos(t), s0 = Math.sin(t), X = cx - tz * c0 * W / 2 * k, Z = cz + tx * c0 * W / 2 * k; out.push([[X, meshH(X, Z) + .3 + s0 * H * k, Z], [-tz * c0, s0, tx * c0]]); }
+    return out;
+  };
+  if (!L.c){   // offen: niedrige Seitenwangen und je ein kleines Portal
+    for (const i of [0, D.length - 1]){ const r0 = ring(i, .62, -.25), r1 = ring(i, .62, .25); S.color(STEEL); for (let m = 0; m < SEG; m++) S.quad(r0[m][0], r1[m][0], r1[m + 1][0], r0[m + 1][0], r0[m][1], r1[m][1], r1[m + 1][1], r0[m + 1][1]); }
+    return;
+  }
+  const base = tube.pos.length / 3;
+  for (let i = 0; i < D.length; i++){ for (const [p, n] of ring(i)){ tube.pos.push(...p); tube.nor.push(...n); } if (i){ const a = base + (i - 1) * (SEG + 1), b = a + SEG + 1; for (let m = 0; m < SEG; m++) tube.idx.push(a + m, b + m, b + m + 1, a + m, b + m + 1, a + m + 1); } }
+  // Spanten alle sechs Meter, an beiden Enden ein kräftiges Portal, auf dem Scheitel ein Streifen Schnee
+  for (let i = 0; i < D.length; i++){
+    const end = i === 0 || i === D.length - 1; if (!end && i % 2) continue;
+    const w = end ? .45 : .17, r0 = ring(i, end ? 1.1 : 1.03, -w), r1 = ring(i, end ? 1.1 : 1.03, w); S.color(end ? '#4A5366' : '#EEF1F5');
+    for (let m = 0; m < SEG; m++) S.quad(r0[m][0], r1[m][0], r1[m + 1][0], r0[m + 1][0], r0[m][1], r1[m][1], r1[m + 1][1], r0[m + 1][1]);
+  }
+  S.color('#FFFFFF'); for (let i = 1; i < D.length; i++){ const r0 = ring(i - 1, 1.02), r1 = ring(i, 1.02), m = SEG / 2 - 1; for (let q = m; q < m + 2; q++) S.quad(r0[q][0], r1[q][0], r1[q + 1][0], r0[q + 1][0], [0, 1, 0]); }
+}
 function moveLifts(t){
   let a = 0, b = 0;
   for (const l of LIFTS){
-    const sz = l.t === 0 ? 10 : l.t === 1 ? 5.5 : 4;
-    for (let dir = 0; dir < 2; dir++) for (let j = 0; j < l.n; j++){
-      let u = ((t * l.speed / l.len) + j / l.n) % 1; if (dir) u = 1 - u;
-      along(l, u * l.len, _p, _d); _o.set(_d.z, 0, -_d.x).normalize().multiplyScalar(dir ? -4 : 4); _p.add(_o);
-      _q.setFromAxisAngle(_up, Math.atan2(_d.x, _d.z) + (dir ? Math.PI : 0));
-      _m.compose(_p, _q, _s.set(sz, sz, sz));
+    if (!l.n) continue;
+    const r = l.off, arc = Math.PI * r, loop = 2 * l.len + 2 * arc, N = l.n * 2, size = l.t === 0 ? 7 : l.t === 1 ? (l.fun ? 5 : 4.2) : 3.4, kmin = l.t === 2 ? .75 : l.t === 0 ? .8 : .62;
+    for (let j = 0; j < N; j++){
+      let dEnd = 0, yaw = 0;
+      if (l.t === 0){   // Pendelbahn: zwei Kabinen fahren gegenläufig und halten kurz in den Stationen
+        const ph = (t * l.speed / (l.len * 2.4) + .2) % 1, tr = ph < .5 ? ph * 2 : 2 - ph * 2, u = clamp((tr - .05) / .9, 0, 1), e = u * u * (3 - 2 * u), s = (j ? 1 - e : e) * l.len;
+        along(l, s, _p, _d); _o.set(_d.z, 0, -_d.x).normalize().multiplyScalar(j ? -r : r); _p.add(_o); yaw = Math.atan2(_d.x, _d.z); dEnd = Math.min(s, l.len - s);
+      } else {
+        const s = (t * l.speed + j * loop / N) % loop;
+        if (s < l.len){ along(l, s, _p, _d); _o.set(_d.z, 0, -_d.x).normalize().multiplyScalar(r); _p.add(_o); yaw = Math.atan2(_d.x, _d.z); dEnd = Math.min(s, l.len - s); }
+        else if (s < l.len + arc){ const th = (s - l.len) / r, c0 = Math.cos(th), s0 = Math.sin(th); along(l, l.len, _p, _d); const h = Math.hypot(_d.x, _d.z) || 1, fx = _d.x / h, fz = _d.z / h; _p.x += (fz * c0 + fx * s0) * r; _p.z += (-fx * c0 + fz * s0) * r; yaw = Math.atan2(-fz * s0 + fx * c0, fx * s0 + fz * c0); }
+        else if (s < 2 * l.len + arc){ const q = l.len - (s - l.len - arc); along(l, q, _p, _d); _o.set(_d.z, 0, -_d.x).normalize().multiplyScalar(-r); _p.add(_o); yaw = Math.atan2(-_d.x, -_d.z); dEnd = Math.min(q, l.len - q); }
+        else { const th = (s - 2 * l.len - arc) / r, c0 = Math.cos(th), s0 = Math.sin(th); along(l, 0, _p, _d); const h = Math.hypot(_d.x, _d.z) || 1, fx = _d.x / h, fz = _d.z / h; _p.x += (-fz * c0 - fx * s0) * r; _p.z += (fx * c0 - fz * s0) * r; yaw = Math.atan2(fz * s0 - fx * c0, -fx * s0 - fz * c0); }
+      }
+      const k = clamp((dEnd - 8) / 34, 0, 1), sz = size * lerp(kmin, 1, k * k * (3 - 2 * k));   // in der Station rücken die Fahrzeuge zusammen und wirken kleiner
+      _q.setFromAxisAngle(_up, yaw); _m.compose(_p, _q, _s.set(sz, sz, sz));
       if (l.t === 2) chairs.setMatrixAt(b++, _m); else cabins.setMatrixAt(a++, _m);
     }
   }
   cabins.instanceMatrix.needsUpdate = chairs.instanceMatrix.needsUpdate = true;
 }
-
 /* Skifahrer und Snowboarder: Beine, Arme, Stöcke, Helm und Brille, legen sich in die Kurven */
 function figure(board){
   const k = kit(true), J = WHITEC, H = '#E8E8E8', G = '#15171C', POLE = '#4A4F5A';
@@ -1903,7 +2108,7 @@ function applyLight(){
   // Laternen und Fensterschein gehen mit der Dämmerung an, Straßen und Pisten treten nachts zurück
   const lit = clamp(win * 1.25, 0, 1);
   if (lampPools){ lampPools.material.opacity = lit * .95; lampPools.visible = lit > .02; lampHeads.material.opacity = lit; lampHeads.visible = lit > .02; spill.material.opacity = lit * .9; spill.visible = lit > .02; ground.material.opacity = 1 - lit; ground.visible = lit < .98; }
-  if (roadMesh){ roadMesh.material.color.set('#FFFFFF').lerp(_ca.set('#5E6999'), nightness); pisteMesh.material.color.set('#FFFFFF').lerp(_cb.set('#8D97C6'), nightness); }
+  if (roadMesh){ roadMesh.material.color.set('#FFFFFF').lerp(_ca.set('#4E5890'), nightness); roadEdge.material.color.copy(roadMesh.material.color); if (beltMesh) beltMesh.material.color.copy(roadMesh.material.color); pisteMesh.material.color.set('#FFFFFF').lerp(_cb.set('#8D97C6'), nightness); }
   // Auf der Piste ist zwischen 8:30 und 16:45 am meisten los, nachts nur ein paar Nachtschwärmer
   crowd = m >= 540 && m < 990 ? 1 : (m >= 505 && m < 1035 ? .35 : 0);
   liftGoal = m >= 520 && m < 1005 ? 1 : 0;
@@ -2752,7 +2957,7 @@ function teaser(){
    Pisten und Lifte sind Bänder, die beim Herauszoomen eine Mindestbreite in Pixeln behalten. */
 const PCOL = ['#2DB36F', '#3E83EA', '#E8453C', '#2B2E38'];
 const DIFN = ['Grüne Piste', 'Blaue Piste', 'Rote Piste', 'Schwarze Piste'], DIFL = ['Sehr leicht', 'Leicht', 'Mittelschwer', 'Schwer'];
-const LTYPE = ['Seilbahn', 'Gondel', 'Sessellift', 'Schlepplift'], LICON = ['gondola', 'gondola', 'chair', 'drag'];
+const LTYPE = ['Seilbahn', 'Gondel', 'Sessellift', 'Schlepplift', 'Förderband'], LICON = ['gondola', 'gondola', 'chair', 'drag', 'drag'];
 const ALLP = [], PL = [], PLAYERS = [];
 const flt = { 0:true, 1:true, 2:true, 3:true, lift:true, hut:true };
 const PXS = { value:.002 }, TU = { value:0 }, CONT = { value:.2 };
