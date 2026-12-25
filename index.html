@@ -797,8 +797,7 @@ button.fact{width:100%;text-align:left}
 .booting .nettag,.booting .fresh,.placing .nettag,.placing .fresh{display:none}
 .toast.act{display:flex;align-items:center;gap:14px;pointer-events:auto}
 .toast button{min-height:32px;padding:0 10px;background:var(--yellow);color:#111;font:inherit;font-size:16px}
-.nextl{margin-top:3px;position:relative}.nextl::after{content:'';position:absolute;inset:-8px -6px -10px}
-.nowl + .nextl{margin-top:0}
+.nowl{position:relative}.nowl::after{content:'';position:absolute;inset:-8px -6px -10px}
 
 /* ================= Kacheln ================= */
 .tile.yes::before{content:'';position:absolute;left:0;right:0;top:-3px;height:12px;background:var(--snowcap) 0 0/84px 12px repeat-x}
@@ -2871,14 +2870,15 @@ function afterHotel(){
 let ledKey = '\n';
 /* Was gerade läuft: eine Zeile im Kopf des heutigen Programms */
 const liveNow = () => { const n = now(); return byPrio(EVENTS.filter(e => e.s <= n && n < e.en && !e.aus)); };
-/* … und was als Nächstes kommt */
+/* Läuft gerade nichts, steht dort das nächste Event */
 function nextUp(){ const n = now(), L = EVENTS.filter(e => e.s > n && e.s - n < 12 * 60 && e.cat !== 'orga' && !e.aus); return L[0] || null; }
 const nextTxt = e => { const m = Math.ceil(e.s - now()); return m > 60 ? `${e.from ? 'ab ' : ''}${e.t}` : inText(m); };
-const nowKey = L => { const x = state.day === todayIdx() && nextUp(); return L.map(e => e.id).join(',') + (x ? `|${x.id}|${nextTxt(x)}` : ''); };
+const nowNext = L => L.length || state.day !== todayIdx() ? null : nextUp();
+const nowKey = L => { const x = nowNext(L); return x ? `${x.id}|${nextTxt(x)}` : L.map(e => e.id).join(','); };
 function nowLine(lives){
   ledKey = nowKey(liveNow());
-  const x = state.day === todayIdx() && nextUp(), nx = x ? `<button class="nowl nextl" data-id="${x.id}" aria-label="Als Nächstes: ${esc(x.title)}, ${nextTxt(x)}"><i></i><span><b>${x.s - now() <= 60 ? 'Gleich' : lives.length ? 'Danach' : 'Als Nächstes'}:</b> ${esc(x.title)}, ${nextTxt(x)}</span>${ic('chev')}</button>` : '';
-  return nx && !lives.length ? nx : (lives.length ? `<button class="nowl live" id="led" aria-label="Läuft gerade: ${esc(lives.map(e => e.title).join(', '))}. Antippen für Details"><i></i><span><b>Jetzt:</b> ${esc(lives.map(e => e.title).join(', '))}</span>${ic('chev')}</button>` : '') + nx;
+  if (lives.length){ const t = esc(lives.map(e => e.title).join(', ')); return `<button class="nowl live" id="led" aria-label="Läuft gerade: ${t}. Antippen für Details"><i></i><span><b>Jetzt:</b> ${t}</span>${ic('chev')}</button>`; }
+  const x = nowNext(lives); return x ? `<button class="nowl nextl" data-id="${x.id}" aria-label="Als Nächstes: ${esc(x.title)}, ${nextTxt(x)}"><i></i><span><b>${x.s - now() <= 60 ? 'Gleich' : 'Als Nächstes'}:</b> ${esc(x.title)}, ${nextTxt(x)}</span>${ic('chev')}</button>` : '';
 }
 function led(){
   if (offSeason() || state.day === PRE || nowKey(liveNow()) === ledKey) return;
