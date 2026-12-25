@@ -15,7 +15,7 @@ Lieber in Excel oder Google Tabellen arbeiten? Datei herunterladen, bearbeiten, 
 
 ## Prüfen, ob alles stimmt
 
-Unten auf https://boarderweek-app.pages.dev/team.html steht „Tabellen prüfen“, ohne Passwort. Die Seite liest Programm und Deals und nennt Zeilen, die in der App fehlen (Datum oder Uhrzeit nicht lesbar, falsches Jahr), und Hinweise wie unbekannte Orte, falsch geschriebene Kategorien oder doppelte Zeilen, jeweils mit Zeilennummer. Mit „Eigene Datei prüfen“ geht das schon vor dem Hochladen.
+https://boarderweek-app.pages.dev/team.html#tabellen prüft die Tabellen, ohne Passwort. Die Seite liest Programm und Deals und nennt Zeilen, die in der App fehlen (Datum oder Uhrzeit nicht lesbar, falsches Jahr), und Hinweise wie unbekannte Orte, falsch geschriebene Kategorien oder doppelte Zeilen, jeweils mit Zeilennummer. Mit „Eigene Datei prüfen“ geht das schon vor dem Hochladen.
 
 ## Die Tabellen
 
@@ -115,18 +115,18 @@ Wer in der App die Event-Erinnerungen eingeschaltet hat (ein Schalter für alle 
 **Programm ändern (neue Uhrzeit, neuer Ort, anderer Tag, Absage):**
 
 1. https://boarderweek-app.pages.dev/team.html öffnen und mit dem Team-Passwort anmelden.
-2. „Programm ändern“ wählen, dann das Event. Die Felder zeigen, was gerade gilt.
-3. Ändern, was sich ändert, oder „Fällt aus“ ankreuzen. Ein Grund ist freiwillig („Wegen Wind“). Verschiebt ihr den Beginn, wandert das Ende mit. Der Ort sollte aus der Vorschlagsliste kommen, sonst steht er nur als Text da und nicht auf der Karte.
-4. Titel und Text entstehen von selbst, die Vorschau zeigt die Mitteilung. Mit „Text selbst schreiben“ lassen sie sich anpassen.
-5. „An alle senden“. Ohne den Haken „Als Mitteilung aufs Handy senden“ ändert sich nur das Programm in der App.
+2. Tag wählen und das Event antippen.
+3. „Zeit“, „Ort“ oder „Fällt aus“ antippen und das Neue eintragen. Verschiebt ihr den Beginn, wandert das Ende mit. Ein Hinweis ist freiwillig („Wegen Wind“). Nur ein Hinweis ohne Änderung geht auch, dann bekommt das Event eine Info.
+4. „Weiter“ zeigt die fertige Mitteilung, Titel und Text entstehen von selbst.
+5. „An alle senden“. Ist „Mitteilung aufs Handy“ aus, ändert sich nur das Programm in der App.
 
 Die Änderung gilt sofort in Programm, Karte, Suche und Erinnerungen, die alte Angabe steht durchgestrichen daneben. `programm.csv` muss dafür niemand anfassen. Wer sie trotzdem anpasst, nimmt die Änderung danach auf der Team-Seite zurück.
 
-**Info schreiben:** für alles ohne festes Event, zum Beispiel „Shuttle fährt früher“. Titel und Text eingeben und wählen, was sich beim Antippen öffnet.
+**Info an alle:** der gelbe Knopf unten, für alles ohne festes Event, zum Beispiel „Shuttle fährt früher“.
 
-„Test an dieses Gerät“ schickt die Mitteilung nur an euch (klappt, wenn auf diesem Gerät in der App die Event-Erinnerungen an sind).
+**Zurücknehmen:** Unter „Gerade in der App“ steht alles, was ihr gesendet habt. „Zurücknehmen“ stellt den Stand davor wieder her. Schon zugestellte Mitteilungen bleiben auf den Handys, schickt also am besten eine Info hinterher.
 
-**Zurücknehmen:** Unter „Zuletzt veröffentlicht“ nimmt „Änderung zurücknehmen“ die Änderung wieder heraus, dann gilt der Stand davor. Schon zugestellte Mitteilungen bleiben auf den Handys, schickt also am besten eine Info hinterher.
+„Testmitteilung an mich“ ganz unten prüft, ob Mitteilungen auf eurem Gerät ankommen (klappt, wenn dort in der App die Event-Erinnerungen an sind).
 
 Für alles, was alle wissen müssen, bleibt der WhatsApp-Kanal der Weg, der alle erreicht. Mitteilungen ergänzen ihn für Kurzfristiges.
 

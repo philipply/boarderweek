@@ -4,149 +4,170 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Ski- &amp; Boarderweek · Team-Zugang</title>
+<title>Ski- &amp; Boarderweek · Team</title>
 <link rel="icon" href="icon-192.png">
 <style>
 @font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-display:swap;src:url(schrift/barlow-condensed-latin-800-italic.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(schrift/barlow-latin-500-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/barlow-latin-700-normal.woff2) format('woff2')}
-:root{--ink:#111;--ink2:#46464A;--muted:#6A6965;--paper:#F8F6F0;--rule:#D9D3C4;--yellow:#FFC20E;--red:#E2231A;--green:#1C9C57;--cond:'Barlow Condensed',system-ui,sans-serif;--body:'Barlow',system-ui,-apple-system,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.45 var(--body);-webkit-font-smoothing:antialiased}
-main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) 18px 48px}
-.logo{display:block;height:52px;width:auto;margin:0 0 14px}
-h1{margin:0;font:800 italic 34px/1 var(--cond);text-transform:uppercase}
-h2{margin:28px 0 10px;font:800 italic 18px/1 var(--cond);text-transform:uppercase;color:var(--ink2);letter-spacing:.4px}
-p.lead{margin:8px 0 0;color:var(--ink2)}
-label{display:block;margin:14px 0 6px;font-weight:700}
-input,textarea,select{width:100%;padding:12px;border:1.5px solid var(--ink);background:#fff;font:500 16px/1.4 var(--body);color:var(--ink);border-radius:0}
-textarea{min-height:96px;resize:vertical}
-.count{float:right;font-weight:500;color:var(--muted)}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-button{height:50px;padding:0 18px;border:0;background:var(--ink);color:#fff;font:800 italic 19px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;cursor:pointer}
-button.go{background:var(--yellow);color:var(--ink)}
-button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)}
-button:disabled{opacity:.45;cursor:default}
-.check{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:500}
-.check input{width:20px;height:20px}
-.stats{display:flex;gap:14px;margin-top:6px}
-.stats div{flex:1;padding:12px;background:#fff;border:1px solid var(--rule)}
-.stats b{display:block;font:800 italic 32px/1 var(--cond)}
-.stats small{color:var(--muted)}
-.msg{margin-top:14px;padding:12px 14px;border-left:4px solid var(--ink);background:#fff;display:none}
-.msg.ok{border-color:var(--green)}.msg.err{border-color:var(--red)}
-.hist{margin:0;padding:0;list-style:none}
-.hist li{padding:10px 0;border-bottom:1px solid var(--rule)}
-.hist small{display:block;color:var(--muted)}
-.hist .rm{height:36px;margin-top:8px;padding:0 12px;font-size:15px}
-.tag{display:inline-block;margin-right:6px;padding:2px 6px 1px;background:var(--ink);color:#fff;font:800 italic 12px/1.2 var(--cond);text-transform:uppercase}
-.fine{margin-top:22px;font-size:13.5px;color:var(--muted)}
-#app[hidden],#login[hidden]{display:none}
-input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
-.sum{margin:0;padding:12px 14px;border-left:4px solid var(--green);background:#fff}.sum.bad{border-color:var(--red)}.sum.warn{border-color:var(--yellow)}
-.probs{margin:10px 0 0;padding:0;list-style:none}.probs li{padding:10px 0;border-bottom:1px solid var(--rule)}
-.probs b{display:block}.probs .tag.err{background:var(--red)}.probs .tag.hint{background:var(--yellow);color:var(--ink)}
-.seg{display:flex;margin-top:14px;border:1.5px solid var(--ink)}
-.seg button{flex:1;height:46px;padding:0 6px;background:#fff;color:var(--ink);font-size:18px}.seg button[aria-checked="true"]{background:var(--ink);color:#fff}
-.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px}@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>:first-child{grid-column:1/-1}}.grid input,.grid select{min-width:0;height:48px;padding:0 8px;-webkit-appearance:none;appearance:none}
-.now{margin:10px 0 0;color:var(--ink2)}.now s{color:var(--muted)}
-.tip{margin:6px 0 0;font-size:14px;color:#9A5B00}
-.prev{display:flex;gap:12px;margin-top:8px;padding:13px 14px;background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(17,24,39,.12)}
-.prev img{flex:0 0 40px;width:40px;height:40px;border-radius:9px}.prev b{display:block;line-height:1.25}.prev p{margin:2px 0 0;line-height:1.35;color:var(--ink2);overflow-wrap:anywhere}
-.link{height:auto;margin-top:12px;padding:6px 0;background:none;color:var(--ink);font:700 15px/1.2 var(--body);text-transform:none;letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
-.probe{margin:16px 0 0;padding:12px 14px;background:var(--yellow);color:var(--ink)}.probe a{color:inherit;font-weight:700}
-.msg a{color:inherit;font-weight:700}
-[hidden]{display:none!important}
-.file{display:inline-flex;align-items:center;height:46px;padding:0 16px;margin:14px 0 0;border:1.5px solid var(--ink);background:#fff;font:800 italic 18px/1 var(--cond);text-transform:uppercase;cursor:pointer}
-.file input{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
+:root{--ink:#111;--ink2:#46464A;--muted:#6A6965;--paper:#F8F6F0;--rule:#D9D3C4;--yellow:#FFC20E;--red:#D41F17;--green:#1C9C57;--cond:'Barlow Condensed',system-ui,sans-serif;--body:'Barlow',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.45 var(--body);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+svg{display:block;flex:none;width:20px;height:20px}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 18px calc(env(safe-area-inset-bottom,0px) + 40px)}
+main.bar{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 112px)}
+header{display:flex;align-items:center;justify-content:space-between;min-height:46px}
+header img{display:block;height:46px;width:auto}
+.probe{padding:6px 10px;background:var(--yellow);font-weight:700;font-size:14px}
+h1{margin:20px 0 0;font:800 italic 36px/1 var(--cond);text-transform:uppercase;overflow-wrap:break-word}
+h2{margin:34px 0 4px;font:800 italic 20px/1.1 var(--cond);text-transform:uppercase}
+.sub{margin:6px 0 0;color:var(--ink2)}
+label,.lab{display:block;margin:20px 0 7px;font-weight:700}
+label small{font-weight:500;font-size:14px;color:var(--muted)}
+input,textarea,select{display:block;width:100%;min-width:0;height:52px;padding:0 13px;border:1.5px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:500 17px/1.4 var(--body);-webkit-appearance:none;appearance:none}
+select{padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/18px}
+input::-webkit-date-and-time-value{text-align:left}
+textarea{height:120px;padding:12px 13px;resize:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:56px;padding:0 18px;border:0;background:var(--ink);color:#fff;font:800 italic 22px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;text-decoration:none}
+.btn.go{background:var(--yellow);color:var(--ink)}.btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn:disabled{background:#E6E1D4;color:#8B887E;cursor:default}
+:is(input,textarea,select,button,a):focus-visible{outline:3px solid var(--yellow);outline-offset:2px}.btn.go:focus-visible{outline-color:var(--ink)}
+.txt{padding:10px 0;border:0;background:none;font:700 15px/1.2 var(--body);text-decoration:underline;text-underline-offset:3px;color:inherit}
+.err{margin:14px 0 0;padding:11px 13px;border-left:4px solid var(--red);background:#fff}.err:empty{display:none}
+.back{display:inline-flex;align-items:center;gap:4px;height:44px;margin:12px 0 -10px -6px;padding:0 8px 0 0;border:0;background:none;font-weight:700}
+#dock{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:12px 18px calc(env(safe-area-inset-bottom,0px) + 12px);background:linear-gradient(rgba(248,246,240,0),var(--paper) 22%)}
+#dock .btn{max-width:524px;margin:0 auto}
+/* Tage und Programm, wie in der App */
+.days{display:flex;gap:5px;margin:18px 4px 0}
+.days button{position:relative;flex:1 1 0;min-width:0;height:54px;padding:0;border:0;background:#fff;box-shadow:0 1px 5px rgba(17,24,39,.14);transform:skewX(-8deg)}
+.days span{display:block;transform:skewX(8deg)}.days small{display:block;font:700 11px/1 var(--body);text-transform:uppercase;color:var(--ink2)}.days b{display:block;margin-top:3px;font:800 italic 24px/1 var(--cond)}
+.days [aria-pressed="true"]{background:var(--yellow)}.days :disabled{opacity:.42;box-shadow:none;cursor:default}
+.list,.sent{margin:12px 0 0;padding:0;list-style:none}
+.list button{display:grid;grid-template-columns:54px minmax(0,1fr) 18px;align-items:center;gap:0 10px;width:100%;min-height:66px;padding:10px 0;border:0;border-bottom:1px solid var(--rule);background:none;text-align:left}
+.list time{align-self:start;margin-top:1px;font:800 italic 23px/1.1 var(--cond)}
+.list b{display:block;font:800 italic 22px/1.1 var(--cond)}.list small{display:block;margin-top:2px;font-size:15px;color:var(--ink2)}.list svg{width:18px;height:18px;color:var(--muted)}
+.list .off time,.list .off b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}
+.chg{display:inline-block;margin-left:7px;padding:3px 6px 2px;background:var(--red);color:#fff;font:800 italic 13px/1 var(--cond);text-transform:uppercase;vertical-align:3px}
+.none{margin:18px 0 0;color:var(--ink2)}
+.sent li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}.sent div{flex:1;min-width:0}.sent b{display:block;line-height:1.3}.sent small{display:block;color:var(--muted)}
+.foot{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:30px;color:var(--muted)}.foot .txt{font-weight:500}
+/* Was ändert sich? */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.pick button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;height:82px;padding:0 4px;border:0;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);font:800 italic 19px/1 var(--cond);text-transform:uppercase}
+.pick svg{width:24px;height:24px}.pick [aria-pressed="true"]{background:var(--ink);color:#fff}.pick [data-k=aus][aria-pressed="true"]{background:var(--red);box-shadow:none}
+.pick :disabled{opacity:.35;cursor:default}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.two>:first-child{grid-column:1/-1}.two>*+* label{margin-top:12px}
+/* Abschicken */
+dialog{width:100%;max-width:560px;margin:auto auto 0;padding:22px 18px calc(env(safe-area-inset-bottom,0px) + 16px);border:0;border-radius:18px 18px 0 0;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(10,12,18,.55)}dialog[open]{animation:up .24s cubic-bezier(.2,.8,.25,1)}@keyframes up{from{transform:translateY(60px);opacity:0}}
+@media(min-width:600px){dialog{margin:auto;border-radius:18px}}@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+dialog h2{margin:0;font-size:26px}dialog .btn{margin-top:12px}dialog .sub{margin-top:8px}
+.note{display:flex;gap:12px;margin:16px 0 4px;padding:13px 14px;border-radius:16px;background:#fff;box-shadow:0 3px 14px rgba(17,24,39,.13)}.note img{flex:none;width:40px;height:40px;border-radius:9px}.note b{display:block;line-height:1.25}.note p{margin:2px 0 0;line-height:1.35;color:var(--ink2);overflow-wrap:anywhere}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 4px;font-weight:700;cursor:pointer}.sw small{display:block}
+.sw input{position:relative;flex:none;width:54px;height:30px;padding:0;border:0;border-radius:15px;background:#C9C4B6;transition:background .16s;cursor:pointer}.sw input::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .16s}.sw input:checked{background:var(--green)}.sw input:checked::after{transform:translateX(24px)}
+/* Tabellen prüfen */
+.sum{margin:12px 0 0;padding:12px 14px;border-left:4px solid var(--green);background:#fff}.sum.bad{border-color:var(--red)}.sum.warn{border-color:var(--yellow)}
+.probs{margin:6px 0 0;padding:0;list-style:none}.probs li{padding:10px 0;border-bottom:1px solid var(--rule)}.probs b{display:block}
+.tag{display:inline-block;margin-right:6px;padding:3px 6px 2px;background:var(--red);color:#fff;font:800 italic 13px/1 var(--cond);text-transform:uppercase}.tag.hint{background:var(--yellow);color:var(--ink)}
+.file{position:relative;margin-top:18px}.file input{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer}.file:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-  <img class="logo" src="img/logo.webp" alt="Ski- &amp; Boarderweek">
-  <h1>Updates senden</h1>
-  <p class="lead">Kurzfristige Änderungen am Programm und Infos für alle Gäste: als Mitteilung aufs Handy und in der App unter „Updates“.</p>
-  <p class="probe" id="probe" hidden><b>Probelauf.</b> Hier geht nichts an die Gäste. Was du sendest, erscheint nur auf diesem Gerät in der <a href="./?demo">Beispielwoche</a> (im selben Browser öffnen).</p>
+  <header><img src="img/logo.webp" alt="Ski- &amp; Boarderweek"><span class="probe" id="probe" hidden>Probelauf, es geht nichts raus</span></header>
 
-  <section id="login">
-    <label for="pw">Team-Passwort</label>
-    <input id="pw" type="password" autocomplete="current-password">
-    <label class="check"><input id="keep" type="checkbox" checked> Auf diesem Gerät merken</label>
-    <div class="row"><button id="loginBtn">Anmelden</button></div>
-    <div class="msg" id="loginMsg"></div>
-    <p class="fine"><a href="team.html?demo" style="color:inherit">Erst ausprobieren: Probelauf ohne Passwort</a></p>
+  <section id="vLogin" hidden>
+    <h1>Team-Zugang</h1>
+    <form id="login">
+      <input type="text" autocomplete="username" value="Team" hidden>
+      <label for="pw">Passwort</label>
+      <input id="pw" type="password" autocomplete="current-password">
+      <p class="err" id="loginErr" role="alert"></p>
+      <button class="btn go" id="loginBtn" style="margin-top:16px">Anmelden</button>
+    </form>
+    <nav class="foot"><a class="txt" href="team.html?demo">Erst ausprobieren</a><a class="txt" href="#tabellen">Tabellen prüfen</a></nav>
   </section>
 
-  <section id="app" hidden>
-    <div class="stats" id="stats"><div><b id="nSubs">–</b><small>Geräte angemeldet</small></div><div><b id="nRem">–</b><small>Erinnerungen geplant</small></div></div>
-
-    <h2>Neues Update</h2>
-    <div class="seg" role="radiogroup" aria-label="Art des Updates"><button role="radio" data-m="chg" aria-checked="true">Programm ändern</button><button role="radio" data-m="info" aria-checked="false">Info schreiben</button></div>
-
-    <div id="fChg">
-      <label for="ev">Welches Event?</label>
-      <select id="ev"><option value="">Bitte wählen</option></select>
-      <div id="evForm" hidden>
-        <p class="now" id="evNow"></p>
-        <label class="check" style="margin-top:14px"><input id="aus" type="checkbox"> Fällt aus</label>
-        <div id="evNew">
-          <div class="grid">
-            <div><label for="tag">Tag</label><select id="tag"></select></div>
-            <div><label for="zeit">Beginn</label><input id="zeit" type="time"></div>
-            <div><label for="ende">Ende</label><input id="ende" type="time"></div>
-          </div>
-          <label for="ort">Ort</label>
-          <input id="ort" list="orte" maxlength="60" autocomplete="off"><datalist id="orte"></datalist>
-          <p class="tip" id="ortTip" hidden></p>
-        </div>
-        <label for="grund">Grund oder Hinweis (optional)</label>
-        <input id="grund" maxlength="90" placeholder="Wegen Wind">
-      </div>
-    </div>
-
-    <div id="texts" hidden>
-      <label for="title">Titel <span class="count" id="cTitle">0/60</span></label>
-      <input id="title" maxlength="60" placeholder="Shuttle zum Bahnhof fährt früher">
-      <label for="text">Text <span class="count" id="cText">0/200</span></label>
-      <textarea id="text" maxlength="200" placeholder="Wegen Schneefall fährt der Bus am Samstag schon um 8 Uhr. Bitte seid 15 Minuten vorher da."></textarea>
-    </div>
-    <div id="fInfo" hidden>
-      <label for="link">Beim Antippen öffnen</label>
-      <select id="link"><option value="./#updates">Die Updates in der App</option></select>
-    </div>
-
-    <div id="prevBox" hidden>
-      <label>So kommt es an</label>
-      <div class="prev"><img src="icon-192.png" alt=""><div><b id="pT"></b><p id="pB"></p></div></div>
-      <button class="link" id="ownBtn">Text selbst schreiben</button>
-    </div>
-    <label class="check" style="margin-top:14px"><input id="optPush" type="checkbox" checked> Als Mitteilung aufs Handy senden</label>
-    <div class="row">
-      <button class="ghost" id="testBtn">Test an dieses Gerät</button>
-      <button class="go" id="sendBtn">An alle senden</button>
-    </div>
-    <div class="msg" id="sendMsg"></div>
-
-    <h2>Zuletzt veröffentlicht</h2>
-    <ul class="hist" id="hist"><li><small>Noch nichts gesendet.</small></li></ul>
-    <div class="row"><button class="ghost" id="logout">Abmelden</button></div>
+  <section id="vHome" hidden>
+    <h1>Programm</h1>
+    <p class="sub" id="homeSub">Tippe auf ein Event, um es zu ändern.</p>
+    <div class="days" id="days"></div>
+    <ul class="list" id="list"></ul>
+    <p class="none" id="none" hidden></p>
+    <div id="sentBox" hidden><h2>Gerade in der App</h2><ul class="sent" id="sent"></ul><button class="txt" id="sentAll" hidden>Alle anzeigen</button></div>
+    <nav class="foot" id="foot"><a class="txt" href="#tabellen">Tabellen prüfen</a><button class="txt" id="testBtn">Testmitteilung an mich</button><button class="txt" id="logout">Abmelden</button></nav>
   </section>
 
-  <section id="check">
-    <h2>Tabellen prüfen</h2>
-    <p class="lead">Findet Tippfehler im Programm, bevor es jemand merkt: falsche Uhrzeiten, unbekannte Orte, doppelte Zeilen. Geht ohne Passwort.</p>
-    <div style="margin-top:14px" id="chkOut" role="status"><p class="sum">Wird geprüft …</p></div>
-    <label class="file">Eigene Datei prüfen<input type="file" id="chkFile" accept=".csv,text/csv"></label>
-    <p class="fine" style="margin-top:8px">Vor dem Hochladen: <code>programm.csv</code> oder <code>deals.csv</code> vom Rechner wählen. Die Datei bleibt auf deinem Gerät.</p>
+  <section id="vEvent" hidden>
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Programm</button>
+    <h1 id="evTitle"></h1>
+    <p class="sub" id="evNow"></p>
+    <p class="lab" id="pickLab">Was ändert sich?</p>
+    <div class="pick" role="group" aria-labelledby="pickLab">
+      <button data-k="zeit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6.5V12l3.5 2"/></svg>Zeit</button><button data-k="ort" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Ort</button><button data-k="aus" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Fällt aus</button>
+    </div>
+    <div class="two" id="fZeit" hidden>
+      <div><label for="tag">Tag</label><select id="tag"></select></div>
+      <div><label for="zeit">Beginn</label><input id="zeit" type="time"></div>
+      <div><label for="ende">Ende <small>(optional)</small></label><input id="ende" type="time"></div>
+    </div>
+    <div id="fOrt" hidden>
+      <label for="ort">Neuer Ort</label>
+      <select id="ort"></select>
+      <div id="fFrei" hidden><label for="frei">Name des Ortes</label><input id="frei" maxlength="60" autocomplete="off" placeholder="Bar an der Talstation"></div>
+    </div>
+    <label for="grund">Hinweis für die Gäste <small>(optional)</small></label>
+    <input id="grund" maxlength="110" autocomplete="off" placeholder="Wegen Wind">
   </section>
 
-  <p class="fine" id="fineTeam">Das Team-Passwort legt ihr im Cloudflare-Dashboard fest (Worker „boarderweek-push“, Secret „ADMIN_TOKEN“). Der Test geht nur an dieses Gerät, wenn hier in der Boarderweek-App Mitteilungen eingeschaltet sind, und erscheint nicht unter Updates. Änderungen und Infos stehen in der App, bis ihr sie hier zurücknehmt. Eine zurückgenommene Änderung gilt nicht mehr, dann zählt wieder das Programm aus der Tabelle.</p>
+  <section id="vInfo" hidden>
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Programm</button>
+    <h1>Info an alle</h1>
+    <label for="title">Titel</label>
+    <input id="title" maxlength="60" autocomplete="off" placeholder="Shuttle fährt früher">
+    <label for="text">Text</label>
+    <textarea id="text" maxlength="200" placeholder="Der Bus zum Bahnhof fährt am Samstag schon um 8 Uhr."></textarea>
+  </section>
+
+  <section id="vTab" hidden>
+    <button class="back" data-back><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Zurück</button>
+    <h1>Tabellen prüfen</h1>
+    <p class="sub">Findet Tippfehler in Programm und Deals.</p>
+    <div id="chkOut" role="status"><p class="sum">Wird geprüft …</p></div>
+    <label class="btn line file">Eigene Datei prüfen<input type="file" id="chkFile" accept=".csv,text/csv"></label>
+  </section>
 </main>
+
+<div id="dock" hidden><button class="btn go" id="dockBtn"></button></div>
+
+<dialog id="send" aria-labelledby="sendH">
+  <div id="sendAsk">
+    <h2 id="sendH">So kommt es an</h2>
+    <div class="note"><img src="icon-192.png" alt=""><div><b id="pT"></b><p id="pB"></p></div></div>
+    <label class="sw" id="swPush"><span>Mitteilung aufs Handy<small id="pushN"></small></span><input type="checkbox" role="switch" id="optPush" checked></label>
+    <p class="err" id="sendErr" role="alert"></p>
+    <button class="btn go" id="sendBtn">An alle senden</button>
+    <button class="btn line" data-close>Noch ändern</button>
+  </div>
+  <div id="sendOk" hidden>
+    <h2 id="okH"></h2>
+    <p class="sub" id="okTxt"></p>
+    <a class="btn go" id="okApp">In der App ansehen</a>
+    <button class="btn line" data-close>Fertig</button>
+  </div>
+</dialog>
+<dialog id="ask" aria-labelledby="askH">
+  <h2 id="askH"></h2><p class="sub" id="askP"></p><p class="err" id="askErr" role="alert"></p>
+  <button class="btn" id="askYes"></button><button class="btn line" data-close>Abbrechen</button>
+</dialog>
 <script>
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
 const PROBE = /[?&]demo\b/.test(location.search), DIR = PROBE ? 'daten/demo-2026/' : 'daten/';   // Probelauf: Beispielwoche, nichts geht raus
-let PUSH = '', TOKEN = localStorage.getItem('sbwTeam.token') || sessionStorage.getItem('sbwTeam.token') || '';
+const ICON = { chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>', mega:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5v3l3 .6V9.9z"/><path d="M6 9.9 19 5v14L6 14.1"/><path d="M8 14.6 9.2 20h3L11 15.7"/><path d="M21.5 10v4"/></svg>' };
+let PUSH = '', TOKEN = localStorage.getItem('sbwTeam.token') || sessionStorage.getItem('sbwTeam.token') || '', inside = false, subs = 0;
 function parseCSV(text){
   text = String(text).replace(/^\uFEFF/, '');
   const first = text.split(/\r?\n/, 1)[0] || '', sep = (first.match(/;/g) || []).length > (first.match(/,/g) || []).length ? ';' : ',';
@@ -167,34 +188,23 @@ const dayNo = d => Date.UTC(d[0], d[1] - 1, d[2]) / 864e5;
 function weekStart(dates){ let best = null, most = 0; for (const a of [...dates].sort((x, y) => dayNo(x) - dayNo(y))){ const n = dates.filter(b => dayNo(b) >= dayNo(a) && dayNo(b) - dayNo(a) <= 7).length; if (n > most){ most = n; best = a; } } return best; }
 const DAYS = ['So','Mo','Di','Mi','Do','Fr','Sa'];
 async function csv(f, dir = 'daten/'){ const r = await fetch(/^https:/.test(f) ? f : dir + f, { cache:'no-cache' }); return r.ok ? parseCSV(await r.text()) : []; }
-function show(id, text, ok){ const m = $(id); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); m.style.display = 'block'; }
 /* Probelauf: Meldungen liegen nur in diesem Browser, die App liest sie in der Demo (index.html, demoNews) */
 const local = { get(){ try { const l = JSON.parse(localStorage.getItem('sbw26.demoNews') || '[]'); return Array.isArray(l) ? l.filter(x => Date.now() - x.created < 12 * 3600e3) : []; } catch(e){ return []; } }, set(l){ localStorage.setItem('sbw26.demoNews', JSON.stringify(l)); } };
 function probeApi(path, opt){
   const b = opt.body ? JSON.parse(opt.body) : {}, l = local.get();
   if (path === '/send') local.set([{ id:Date.now(), created:Date.now(), title:b.title, body:b.body, url:b.url, push:b.push ? 1 : 0, news:1 }, ...l]);
   if (path === '/news/remove') local.set(l.filter(x => x.id !== b.id));
-  return { ok:true, status:200, d:{ ok:true, subs:'–', reminders:'–', targets:0, broadcasts:local.get(), items:local.get() } };
+  return { ok:true, status:200, d:{ ok:true, subs:0, targets:0, broadcasts:local.get() } };
 }
 async function api(path, opt = {}){
   if (PROBE) return probeApi(path, opt);
-  const r = await fetch(PUSH + path, { ...opt, headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + TOKEN, ...(opt.headers || {}) } });
-  let d = {}; try { d = await r.json(); } catch(e){}
-  return { ok:r.ok && d.ok !== false, status:r.status, d };
+  try {
+    const r = await fetch(PUSH + path, { ...opt, headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + TOKEN } });
+    let d = {}; try { d = await r.json(); } catch(e){}
+    return { ok:r.ok && d.ok !== false, status:r.status, d };
+  } catch(e){ return { ok:false, status:0, d:{ error:'Keine Verbindung.' } }; }
 }
-async function loadStatus(){
-  const r = await api('/status');
-  if (!r.ok){ return r; }
-  await loadState();
-  $('#nSubs').textContent = r.d.subs; $('#nRem').textContent = r.d.reminders;
-  $('#hist').innerHTML = r.d.broadcasts.length ? r.d.broadcasts.map(b => `<li>${b.news ? `<span class="tag" ${isChg(b.url) ? 'style="background:var(--red)"' : ''}>${isChg(b.url) ? 'Änderung' : 'In der App'}</span>` : ''}<b>${esc(b.title)}</b><br>${esc(b.body)}<small>${new Date(b.created).toLocaleString('de-DE', { weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' })} · ${PROBE ? 'Probelauf' : b.push === 0 ? 'ohne Mitteilung' : `an ${b.targets} ${b.targets == 1 ? 'Gerät' : 'Geräten'} · zugestellt ${b.delivered}${b.failed ? `, nicht zugestellt ${b.failed}` : ''}`}</small>${b.news ? `<button class="ghost rm" data-rm="${b.id}">${isChg(b.url) ? 'Änderung zurücknehmen' : 'Aus der App nehmen'}</button>` : ''}</li>`).join('') : '<li><small>Noch nichts veröffentlicht.</small></li>';
-  return r;
-}
-async function enter(){
-  const r = await loadStatus();
-  if (!r.ok){ show('#loginMsg', r.d.error || 'Anmelden ging nicht', false); localStorage.removeItem('sbwTeam.token'); sessionStorage.removeItem('sbwTeam.token'); $('#login').hidden = false; $('#app').hidden = true; return; }
-  $('#login').hidden = true; $('#app').hidden = false;
-}
+const post = (path, b) => api(path, { method:'POST', body:JSON.stringify(b) });
 /* ---------- Tabellen prüfen: gleiche Regeln wie beim Einlesen in der App (index.html, „Programm aus Tabellen“) ---------- */
 const ORTE = ['Le Board','Rooftop Le Board','Le Rooftop','Forum Joseph Fontanet','Place de Caron','Place des Arolles','Easy Funpark','360° Bar','Jackie','Saloon','Club Malaysia','Fahrenheit 7',"Chamois d'Or",'Cheval Blanc','Val Thorens Immobilier','Le Portillo Apartments','Balcons de Val Thorens','Club Hotel Les Arolles','Chalet Val 2400','Chalets du Thorens','Hotel Le Portillo','Montagnettes Mica','Montagnettes Soleil 1 & 2','Montagnettes Hameau du Soleil & Valbel','Val Chavière','Chalet des Neiges Hermine','Les Chalets Chamois','Village Montana','Le Sabot de Vénus','Chalet Altitude','Chalets Cocoon','Hameau du Kashmir',"L'Oxalys",'Montana Plein Sud'];
 const KATS = ['Party','Ski & Board','Fun & Test','Chill','Service'], KATS_OK = ['party','ski & board','ski','sport','fun & test','fun','action','chill','service','orga'];
@@ -244,7 +254,6 @@ async function runCheck(){
   catch(err){ $('#chkOut').innerHTML = '<p class="sum bad">Die Tabellen ließen sich nicht laden. Ist das Netz da?</p>'; }
 }
 $('#chkFile').onchange = async ev => { const f = ev.target.files[0]; if (!f) return; const rows = parseCSV(await f.text()), deals = rows[0] && 'angebot' in rows[0]; paintCheck([{ name:f.name, n:rows.length, res:deals ? checkDeals(rows) : checkProg(rows) }]); ev.target.value = ''; };
-if (!PROBE) runCheck();
 /* ---------- Programm und Änderungen: gleiche Regeln wie in der App (index.html, „Programm aus Tabellen“ und updApply) ---------- */
 const CATS = { party:'party', 'ski & board':'sport', ski:'sport', sport:'sport', 'fun & test':'action', fun:'action', action:'action', chill:'chill' }, PRIO = ['party', 'sport', 'action', 'chill', 'orga'];
 const hm = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }, pad = t => t.padStart(5, '0'), hhmm = m => { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
@@ -272,10 +281,10 @@ function applied(news){
     if (q.get('ort')) e.ort = ORTE.find(o => o.toLowerCase() === q.get('ort').toLowerCase()) || q.get('ort'); if (q.has('aus')) e.aus = q.get('aus') === '1'; span(e); }
   return L.sort((a, b) => a.s - b.s || a.id - b.id);
 }
-async function loadState(){
-  if (PROBE) NEWS = local.get(); else try { const r = await fetch(PUSH + '/news', { cache:'no-store' }); if (r.ok) NEWS = (await r.json()).items || []; } catch(e){}
-  CUR = applied([...CSVNEWS, ...NEWS]); paintEvents();
-}
+const warOf = e => { const b = BASE.find(o => o.id === e.id); return `${b.d}_${b.t}_${slug(b.title).slice(0, 40)}`; };
+const when = x => `${dayS(x.d)} ${x.t}${x.e ? `–${x.e}` : ''} Uhr`;
+/* Was gegenüber der Tabelle anders ist, als Schild in der Liste */
+function chgTag(e){ const b = BASE.find(o => o.id === e.id), time = e.s !== b.s || e.en !== b.en, place = e.ort !== b.ort; return e.aus ? 'fällt aus' : time && place ? 'geändert' : time ? 'neue Zeit' : place ? 'neuer Ort' : ''; }
 /* Geplante Erinnerungen auf den Handys: Was fällt weg, was kommt neu oder anders? Gruppen wie remGroups() in der App. */
 function remDiff(was, wird){
   const by = x => PRIO.indexOf(x.cat), G = L => { const m = new Map(); for (const e of L) if (e.cat !== 'orga' && !e.aus) m.set(e.s, [...(m.get(e.s) || []), e]); const o = new Map();
@@ -283,100 +292,134 @@ function remDiff(was, wird){
   const a = G(was), b = G(wird), drop = [...a.keys()].filter(k => !b.has(k)), put = [...b].filter(([k, v]) => JSON.stringify(a.get(k)) !== JSON.stringify(v)).map(([k, v]) => ({ k, ...v }));
   return drop.length || put.length ? { start:START, drop, put } : null;
 }
-/* ---------- Formular ---------- */
-let mode = 'chg', own = false, endTouched = false;
-const pick = () => CUR.find(e => String(e.id) === $('#ev').value);
-function paintEvents(){
-  const was = $('#ev').value, n = nowMin(), L = CUR.filter(e => e.en > n), link = $('#link').value; let html = '<option value="">Bitte wählen</option>', d = -1;
-  for (const e of L){ if (e.d !== d){ html += `${d >= 0 ? '</optgroup>' : ''}<optgroup label="${dayL(e.d)}">`; d = e.d; } html += `<option value="${e.id}">${e.t} ${esc(e.title)}${e.aus ? ' (fällt aus)' : ''}</option>`; }
-  $('#ev').innerHTML = L.length ? html + '</optgroup>' : '<option value="">Das Programm ist vorbei</option>'; if (L.some(e => String(e.id) === was)) $('#ev').value = was;
-  $('#link').innerHTML = '<option value="./#updates">Die Updates in der App</option>' + L.map(e => `<option value="./#e${e.id}&war=${warOf(e)}">${dayL(e.d)} ${e.t} · ${esc(e.title)}</option>`).join(''); if ([...$('#link').options].some(o => o.value === link)) $('#link').value = link;
+/* Stand holen: was gesendet wurde und wie das Programm damit aussieht */
+let SENT = [];
+async function load(){
+  const r = await api('/status'); if (!r.ok) return r;
+  if (PROBE) NEWS = local.get(); else { try { const n = await fetch(PUSH + '/news', { cache:'no-store' }); if (n.ok) NEWS = (await n.json()).items || []; } catch(e){} }
+  const st = new Map((r.d.broadcasts || []).map(b => [b.id, b])); SENT = NEWS.map(n => ({ ...st.get(n.id), ...n })); subs = +r.d.subs || 0;
+  CUR = applied([...CSVNEWS, ...NEWS]); return r;
 }
-const warOf = e => { const b = BASE.find(o => o.id === e.id); return `${b.d}_${b.t}_${slug(b.title).slice(0, 40)}`; };
-function fillEvent(){
-  const e = pick(); $('#evForm').hidden = !e; own = false; endTouched = false; if (!e) return paint();
-  $('#evNow').innerHTML = `Bisher: <b>${dayL(e.d)} ${e.t}${e.e ? `–${e.e}` : ''} Uhr, ${esc(e.ort)}</b>${e.aus ? ' (fällt aus)' : ''}`;
-  $('#tag').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(d => `<option value="${d}">${dayL(d)}</option>`).join(''); $('#tag').value = e.d;
-  $('#zeit').value = e.t; $('#ende').value = e.e || ''; $('#ort').value = e.ort; $('#aus').checked = e.aus; $('#grund').value = ''; paint();
+/* ---------- Ansichten: Start, #e29 (Event ändern), #info, #tabellen ---------- */
+let day = -1, view = '', cur = null, F = null, homeY = 0, all = false;
+const devs = n => `${n} ${n === 1 ? 'Handy' : 'Handys'}`;
+function route(){
+  const h = location.hash, m = /^#e(\d+)$/.exec(h), was = view; if (was === 'home') homeY = scrollY;
+  view = h === '#tabellen' ? 'tab' : !inside ? 'login' : m && CUR.some(e => e.id === +m[1] && e.en > nowMin()) ? 'event' : h === '#info' ? 'info' : 'home';
+  for (const [v, id] of [['login', '#vLogin'], ['home', '#vHome'], ['event', '#vEvent'], ['info', '#vInfo'], ['tab', '#vTab']]) $(id).hidden = v !== view;
+  if (view === 'event') openEvent(+m[1]); if (view === 'info' && was !== 'info') $('#title').value = $('#text').value = '';
+  if (view === 'home') paintHome(); if (view === 'tab') runCheck();
+  dock(); scrollTo(0, view === 'home' ? homeY : 0);
 }
-/* Der Unterschied zum jetzigen Stand, daraus Titel, Text und der Link mit der Änderung */
+const goHome = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); route(); };
+function dock(){
+  const on = ['home', 'event', 'info'].includes(view), b = $('#dockBtn'); $('#dock').hidden = !on; $('main').classList.toggle('bar', on); if (!on) return;
+  b.innerHTML = view === 'home' ? `${ICON.mega}Info an alle` : 'Weiter'; b.disabled = view !== 'home' && !message();
+}
+function paintHome(){
+  const n = nowMin(), open = CUR.filter(e => e.en > n), over = !open.length;
+  if (day < 0 || !open.some(e => e.d === day)) day = over ? -1 : (open.find(e => e.d >= Math.floor(n / 1440)) || open[0]).d;
+  $('#homeSub').hidden = $('#days').hidden = over; $('#none').hidden = !over; if (over) $('#none').textContent = BASE.length ? 'Die Woche ist vorbei. Das nächste Programm erscheint hier, sobald es in der Tabelle steht.' : 'Noch kein Programm in der Tabelle.';
+  $('#days').innerHTML = over ? '' : [0, 1, 2, 3, 4, 5, 6, 7].map(d => `<button data-d="${d}" aria-pressed="${d === day}" ${open.some(e => e.d === d) ? '' : 'disabled'}><span><small>${dayS(d)}</small><b>${dayD(d).getUTCDate()}</b></span></button>`).join('');
+  $('#list').innerHTML = open.filter(e => e.d === day).map(e => { const t = chgTag(e); return `<li><button data-e="${e.id}" class="${e.aus ? 'off' : ''}"><time>${e.t}</time><span><b>${esc(e.title)}</b>${t ? `<small><i class="chg" style="margin:0 6px 0 0;vertical-align:1px">${t}</i>${esc(e.ort)}</small>` : `<small>${esc(e.ort)}</small>`}</span>${ICON.chev}</button></li>`; }).join('');
+  $('#sentBox').hidden = !SENT.length; $('#sentAll').hidden = all || SENT.length <= 3;
+  $('#sent').innerHTML = (all ? SENT : SENT.slice(0, 3)).map(b => `<li><div><b>${esc(b.title)}</b><small>${new Date(b.created).toLocaleString('de-DE', { weekday:'short', hour:'2-digit', minute:'2-digit' })} Uhr${PROBE ? '' : b.push === 0 ? ', ohne Mitteilung' : b.targets ? `, ${b.delivered || 0} von ${devs(b.targets)} erreicht` : ''}</small></div><button class="txt" data-rm="${b.id}" aria-label="${esc(b.title)} zurücknehmen">Zurücknehmen</button></li>`).join('');
+}
+/* ---------- Event ändern ---------- */
+function openEvent(id){
+  cur = CUR.find(e => e.id === id); F = { zeit:false, ort:false, aus:cur.aus, end:false };
+  $('#evTitle').textContent = cur.title; $('#evNow').textContent = `${dayL(cur.d)}, ${cur.t}${cur.e ? `–${cur.e}` : ''} Uhr, ${cur.ort}`;
+  $('#tag').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].filter(d => d === cur.d || d >= Math.floor(nowMin() / 1440)).map(d => `<option value="${d}">${dayL(d)}</option>`).join('');
+  const opt = l => l.filter(o => o !== cur.ort).map(o => `<option>${esc(o)}</option>`).join(''); $('#ort').innerHTML = `<option value="">Bitte wählen</option>${opt(ORTE.slice(0, 12))}<option value="?">Anderer Ort …</option><optgroup label="Unterkünfte">${opt(ORTE.slice(12))}</optgroup>`;
+  $('#grund').value = ''; fill('zeit'); fill('ort'); paintEvent();
+}
+function fill(k){ if (k === 'zeit'){ $('#tag').value = cur.d; $('#zeit').value = cur.t; $('#ende').value = cur.e || ''; F.end = false; } else $('#ort').value = $('#frei').value = ''; }
+function paintEvent(){
+  document.querySelectorAll('.pick button').forEach(b => { const k = b.dataset.k; b.setAttribute('aria-pressed', F[k]); b.disabled = k !== 'aus' && F.aus; });
+  $('#fZeit').hidden = !F.zeit; $('#fOrt').hidden = !F.ort; $('#fFrei').hidden = $('#ort').value !== '?'; dock();
+}
+$('.pick').onclick = ev => { const b = ev.target.closest('button'); if (!b) return; const k = b.dataset.k; F[k] = !F[k];
+  if (k === 'aus' && F.aus){ F.zeit = F.ort = false; fill('zeit'); fill('ort'); } if (k !== 'aus' && !F[k]) fill(k); paintEvent(); };
+$('#zeit').oninput = () => { const z = $('#zeit').value; if (cur.e && z && !F.end) $('#ende').value = hhmm(hm(cur.e) + hm(z) - hm(cur.t)); dock(); };   // das Ende wandert mit
+$('#ende').oninput = () => { F.end = true; dock(); };
+$('#ort').onchange = () => { paintEvent(); if ($('#ort').value === '?') $('#frei').focus(); };
+for (const f of ['#tag', '#frei', '#grund', '#title', '#text']) $(f).oninput = dock;
+/* Aus den Feldern wird die Meldung: Titel, Text und der Link mit der Änderung. Ohne Änderung, aber mit Hinweis, eine Info zum Event. */
 function change(){
-  const e = pick(); if (!e) return null;
-  const n = { ...e, d:+$('#tag').value, t:$('#zeit').value || e.t, e:$('#ende').value || null, ort:$('#ort').value.trim() || e.ort, aus:$('#aus').checked }; { const o = ORTE.find(x => x.toLowerCase() === n.ort.toLowerCase()); if (o) n.ort = o; }
-  if (n.aus) Object.assign(n, { d:e.d, t:e.t, e:e.e, ort:e.ort }); span(n);
-  const day = n.d !== e.d, start = n.t !== e.t, end = n.e !== e.e, place = n.ort !== e.ort, off = n.aus !== e.aus; if (!(day || start || end || place || off)) return null;
+  const e = cur, o = $('#ort').value === '?' ? $('#frei').value.trim() : $('#ort').value, n = { ...e, aus:F.aus };
+  if (F.zeit) Object.assign(n, { d:+$('#tag').value, t:$('#zeit').value || e.t, e:$('#ende').value || null });
+  if (F.ort && o) n.ort = ORTE.find(x => x.toLowerCase() === o.toLowerCase()) || o; span(n);
+  const day = n.d !== e.d, start = n.t !== e.t, end = n.e !== e.e, place = n.ort !== e.ort, off = n.aus !== e.aus, time = day || start || end;
+  const g = $('#grund').value.trim(), why = g ? g.replace(/([^.!?])$/, '$1.') + ' ' : '', cut = (t, tail) => (t.length + tail.length > 60 ? t.slice(0, 59 - tail.length) + '…' : t) + tail;
+  if (F.ort && !place) return null;   // Ort gewählt, aber noch keiner eingetragen
+  if (!(time || place || off)) return g && !F.zeit ? { url:`./#e${e.id}&war=${warOf(e)}`, title:cut(e.title, ''), body:g, next:null } : null;
   const q = [`war=${warOf(e)}`]; if (day) q.push(`tag=${n.d}`); if (start) q.push(`zeit=${n.t}`); if (end) q.push(`ende=${n.e || ''}`); if (place) q.push(`ort=${encodeURIComponent(n.ort)}`); if (off) q.push(`aus=${n.aus ? 1 : 0}`);
-  const g = $('#grund').value.trim(), why = g ? g.replace(/([^.!?])$/, '$1.') + ' ' : '', when = x => `${dayS(x.d)} ${x.t}${x.e ? `–${x.e}` : ''} Uhr`, time = day || start || end;
   const statt = [day ? when(e) : start || end ? `${e.t}${e.e && end ? `–${e.e}` : ''} Uhr` : '', place ? e.ort : ''].filter(Boolean).join(', ');
-  const cut = (t, tail) => (t.length + tail.length > 60 ? t.slice(0, 59 - tail.length) + '…' : t) + tail;
   const tail = off ? (n.aus ? ' fällt aus' : ' findet doch statt') : time && place ? ': neue Zeit, neuer Ort' : place ? ': neuer Ort' : day ? `: jetzt ${dayS(n.d)} ${n.t} Uhr` : start ? `: jetzt ${n.t} Uhr` : n.e ? `: jetzt bis ${n.e} Uhr` : ': Ende offen';
   const text = n.aus ? `${why}Geplant war ${when(e)}, ${e.ort}.` : off && !time && !place ? `${why}${when(n)}, ${n.ort}.` : `${why}Neu: ${when(n)}, ${n.ort}${statt ? ` (statt ${statt})` : ''}.`;
-  return { url:`./#e${e.id}&${q.join('&')}`, title:cut(e.title, tail), body:text.slice(0, 200), next:n };
+  return { url:`./#e${e.id}&${q.join('&')}`, title:cut(e.title, tail), body:text.slice(0, 240), next:n };
 }
-let chg = null;
-function paint(){
-  const c = mode === 'chg'; chg = c ? change() : null;
-  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-checked', b.dataset.m === mode));
-  $('#fChg').hidden = !c; $('#fInfo').hidden = c; $('#evNew').hidden = $('#aus').checked;
-  if (c && !own){ $('#title').value = chg ? chg.title : ''; $('#text').value = chg ? chg.body : ''; }
-  $('#texts').hidden = c && !(own && chg); $('#ownBtn').hidden = !c || own;
-  const o = $('#ort').value.trim(), known = !o || !pick() || o === pick().ort || ORTE.some(x => x.toLowerCase() === o.toLowerCase()), near1 = known ? null : near(o, ORTE);
-  $('#ortTip').hidden = known; if (!known) $('#ortTip').textContent = `Steht nicht auf der Karte, erscheint nur als Text.${near1 ? ` Gemeint: „${near1}“?` : ''}`;
-  for (const [f, k, n] of [['#title', '#cTitle', 60], ['#text', '#cText', 200]]) $(k).textContent = `${$(f).value.length}/${n}`;
-  const T = $('#title').value.trim(), B = $('#text').value.trim(); $('#pT').textContent = T; $('#pB').textContent = B; $('#prevBox').hidden = !T && !B;
-  const ready = !!T && !!B && (!c || !!chg), p = $('#optPush').checked; $('#sendBtn').textContent = p ? 'An alle senden' : 'Nur in der App zeigen'; $('#sendBtn').disabled = !ready; $('#testBtn').hidden = PROBE; $('#testBtn').disabled = !ready;
+function message(){
+  if (view === 'event') return change();
+  const t = $('#title').value.trim(), b = $('#text').value.trim(); return t && b ? { url:'./#updates', title:t, body:b, next:null } : null;
 }
-document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; own = false; $('#title').value = $('#text').value = ''; paint(); });
-$('#ev').onchange = fillEvent;
-$('#zeit').onchange = $('#zeit').oninput = () => { const e = pick(), z = $('#zeit').value; if (e && e.e && z && !endTouched) $('#ende').value = hhmm(hm(e.e) + hm(z) - hm(e.t)); paint(); };
-$('#ende').onchange = $('#ende').oninput = () => { endTouched = true; paint(); };
-for (const f of ['#tag', '#aus', '#optPush']) $(f).onchange = paint;
-for (const f of ['#ort', '#grund', '#title', '#text']) $(f).oninput = paint;
-$('#ownBtn').onclick = () => { own = true; paint(); $('#title').focus(); };
-
-(async () => {
-  $('#orte').innerHTML = ORTE.map(o => `<option value="${esc(o)}">`).join(''); paint();
-  if (PROBE){ $('#probe').hidden = false; for (const f of ['#check', '#fineTeam', '#stats', '#logout']) $(f).hidden = true; }
-  const set = {}; for (const r of await csv('einstellungen.csv', DIR)) set[(r.eintrag || '').toLowerCase()] = r.wert || '';
-  PUSH = set['push-dienst'] || '';
-  if (!PUSH && !PROBE){ show('#loginMsg', 'In daten/einstellungen.csv ist kein Push-Dienst eingetragen.', false); return; }
-  BASE = build(await csv(!PROBE && set['programm-link'] || 'programm.csv', DIR));
-  CSVNEWS = (await csv('neuigkeiten.csv', DIR)).filter(r => pDate(r.datum) && r.titel).map(r => ({ created:parisMid(pDate(r.datum)) + (IN_APP.test(r.uhrzeit || '') ? hm(r.uhrzeit) : 720) * 6e4, url:r.link || '' })).filter(x => PROBE ? x.created <= START + nowMin() * 6e4 : x.created <= Date.now());
-  if (PROBE){ for (const x of CSVNEWS) x.created = 0; }   // Beispiele zuerst, Eigenes gewinnt
-  if (PROBE || TOKEN) enter();
-})();
-$('#loginBtn').onclick = () => { TOKEN = $('#pw').value.trim(); if (!TOKEN) return; ($('#keep').checked ? localStorage : sessionStorage).setItem('sbwTeam.token', TOKEN); enter(); };
-$('#pw').onkeydown = e => { if (e.key === 'Enter') $('#loginBtn').click(); };
-$('#logout').onclick = () => { localStorage.removeItem('sbwTeam.token'); sessionStorage.removeItem('sbwTeam.token'); TOKEN = ''; $('#pw').value = ''; $('#app').hidden = true; $('#login').hidden = false; };
-const payload = () => ({ title:$('#title').value.trim(), body:$('#text').value.trim(), url:chg ? chg.url : $('#link').value, push:$('#optPush').checked, news:true, rem:chg ? remDiff(CUR, CUR.map(e => e.id === chg.next.id ? chg.next : e)) : null });
-$('#hist').onclick = async e => {
-  const b = e.target.closest('[data-rm]'); if (!b) return;
-  const x = NEWS.find(n => n.id === +b.dataset.rm), c = x && isChg(x.url);
-  if (!confirm(c ? 'Änderung zurücknehmen? In der App gilt dann wieder der Stand davor. Wer die Mitteilung bekommen hat, erfährt das nicht von selbst: Schickt am besten eine Info hinterher.' : 'Diese Info aus der App nehmen? Bereits zugestellte Mitteilungen bleiben auf den Handys.')) return;
-  b.disabled = true; const r = await api('/news/remove', { method:'POST', body:JSON.stringify({ id:+b.dataset.rm, rem:c ? remDiff(CUR, applied([...CSVNEWS, ...NEWS.filter(n => n !== x)])) : null }) });
-  if (!r.ok){ b.disabled = false; show('#sendMsg', r.d.error || 'Zurücknehmen ging nicht', false); } else { await loadStatus(); fillEvent(); }
+const payload = m => ({ title:m.title, body:m.body, url:m.url, push:$('#optPush').checked, news:true, rem:m.next ? remDiff(CUR, CUR.map(e => e.id === m.next.id ? m.next : e)) : null });
+/* ---------- Abschicken und Zurücknehmen ---------- */
+let msg = null, sent = null;
+$('#dockBtn').onclick = () => {
+  if (view === 'home'){ location.hash = '#info'; return; }
+  msg = message(); if (!msg) return; sent = null; $('#pT').textContent = msg.title; $('#pB').textContent = msg.body; $('#sendErr').textContent = '';
+  $('#pushN').textContent = PROBE ? 'im Probelauf ohne Wirkung' : `an ${devs(subs)}`; $('#optPush').checked = true; sendLabel(); $('#sendAsk').hidden = false; $('#sendOk').hidden = true; $('#send').showModal();
 };
-$('#testBtn').onclick = async () => {
-  const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
-  let me = null; try { me = JSON.parse(localStorage.getItem('sbw26.push') || 'null'); } catch(e){}
-  if (!me || !me.endpoint) return show('#sendMsg', 'Auf diesem Gerät sind keine Mitteilungen eingeschaltet. Öffne die Ski- & Boarderweek-App hier im selben Browser und schalte unter Info die Event-Erinnerungen ein.', false);
-  const r = await api('/send', { method:'POST', body:JSON.stringify({ ...p, test:me.endpoint }) });
-  show('#sendMsg', r.ok ? 'Test gesendet. Er sollte gleich auf diesem Gerät erscheinen.' : (r.d.error || 'Test ging nicht'), r.ok);
-};
+function sendLabel(){ $('#sendBtn').textContent = $('#optPush').checked ? 'An alle senden' : 'Nur in der App zeigen'; $('#sendBtn').disabled = false; }
+$('#optPush').onchange = sendLabel;
 $('#sendBtn').onclick = async () => {
-  const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
-  if (p.url.length > 300) return show('#sendMsg', 'Der Ortsname ist zu lang. Bitte kürzer schreiben.', false);
-  const n = $('#nSubs').textContent, c = !!chg;
-  const what = PROBE ? 'Probelauf: Das Update erscheint nur auf diesem Gerät in der Beispielwoche.' : p.push ? `Die Mitteilung geht an ${n} ${n == 1 ? 'Gerät' : 'Geräte'} und lässt sich nicht zurückholen.${c ? ' Das Programm in der App ändert sich sofort.' : ''}` : `${c ? 'Das Programm in der App ändert sich' : 'Die Info erscheint in der App'}, ohne Mitteilung aufs Handy.`;
-  if (!confirm(`${what}\n\n${p.title}\n${p.body}\n\n${p.push ? 'Jetzt senden?' : 'Jetzt veröffentlichen?'}`)) return;
-  $('#sendBtn').disabled = true;
-  const r = await api('/send', { method:'POST', body:JSON.stringify(p) });
-  if (!r.ok){ paint(); return show('#sendMsg', r.d.error || 'Senden ging nicht', false); }
-  show('#sendMsg', PROBE ? 'Fertig. ' : p.push ? `Gesendet an ${r.d.targets} ${r.d.targets == 1 ? 'Gerät' : 'Geräte'}. Die Zustellung dauert meist unter einer Minute. ` : 'Veröffentlicht. ', true);
-  $('#sendMsg').insertAdjacentHTML('beforeend', `<a href="./${PROBE ? '?demo' : ''}">In der App ansehen</a>`);
-  own = false; $('#title').value = $('#text').value = ''; $('#ev').value = ''; fillEvent();
-  await loadStatus(); if (!PROBE){ setTimeout(loadStatus, 4000); setTimeout(loadStatus, 30000); }
+  if (msg.url.length > 300){ $('#sendErr').textContent = 'Der Ortsname ist zu lang.'; return; }
+  const p = payload(msg); $('#sendBtn').disabled = true; $('#sendBtn').textContent = 'Wird gesendet …'; $('#sendErr').textContent = '';
+  const r = await post('/send', p); sendLabel();
+  if (!r.ok){ $('#sendErr').textContent = r.status ? r.d.error || 'Das Senden ging nicht.' : 'Keine Verbindung. Schau auf der Startseite nach, ob es angekommen ist, bevor du noch einmal sendest.'; return; }
+  sent = msg; $('#okH').textContent = msg.next ? 'Programm geändert' : 'Info ist in der App'; $('#okTxt').textContent = PROBE ? 'Im Probelauf sieht das nur dieses Gerät.' : p.push ? `Die Mitteilung geht an ${devs(r.d.targets)}.` : 'Ohne Mitteilung aufs Handy.';
+  $('#okApp').href = PROBE ? './?demo' : './'; $('#sendAsk').hidden = true; $('#sendOk').hidden = false; $('#okApp').focus();
+  if (msg.next) day = msg.next.d; await load(); if (!PROBE) for (const s of [5, 30]) setTimeout(async () => { await load(); if (view === 'home') paintHome(); }, s * 1000);
 };
+$('#send').addEventListener('close', () => { if (sent){ sent = null; homeY = 0; goHome(); } });
+let yes = null; function ask(h, p, b, fn){ $('#askH').textContent = h; $('#askP').textContent = p; $('#askYes').textContent = b; $('#askErr').textContent = ''; $('#askYes').disabled = false; yes = fn; $('#ask').showModal(); }
+$('#askYes').onclick = async () => { $('#askYes').disabled = true; const err = await yes(); if (err){ $('#askErr').textContent = err; $('#askYes').disabled = false; } else $('#ask').close(); };
+$('#sent').onclick = ev => {
+  const b = ev.target.closest('[data-rm]'), x = b && NEWS.find(n => n.id === +b.dataset.rm); if (!x) return; const c = isChg(x.url);
+  ask(c ? 'Änderung zurücknehmen?' : 'Info entfernen?', `${x.title}. ${c ? 'In der App gilt dann wieder der Stand davor. Eine Mitteilung dazu geht nicht raus.' : 'Mitteilungen, die schon angekommen sind, bleiben auf den Handys.'}`, c ? 'Zurücknehmen' : 'Entfernen', async () => {
+    const r = await post('/news/remove', { id:x.id, rem:c ? remDiff(CUR, applied([...CSVNEWS, ...NEWS.filter(n => n !== x)])) : null }); if (!r.ok) return r.d.error || 'Das ging nicht.';
+    if (!PROBE) NEWS = NEWS.filter(n => n !== x); await load(); paintHome(); });
+};
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(d => d.onclick = ev => { if (ev.target === d) d.close(); });
+/* ---------- Start ---------- */
+$('#days').onclick = ev => { const b = ev.target.closest('[data-d]'); if (b){ day = +b.dataset.d; paintHome(); } };
+$('#list').onclick = ev => { const b = ev.target.closest('[data-e]'); if (b) location.hash = '#e' + b.dataset.e; };
+$('#sentAll').onclick = () => { all = true; paintHome(); };
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = goHome);
+addEventListener('hashchange', route);
+document.addEventListener('visibilitychange', async () => { if (!document.hidden && inside && !document.querySelector('dialog[open]')){ await load(); if (view === 'home') paintHome(); } });   // vielleicht hat jemand anders etwas geändert
+const forget = () => { localStorage.removeItem('sbwTeam.token'); sessionStorage.removeItem('sbwTeam.token'); TOKEN = ''; inside = false; };
+async function enter(){ const r = await load(); inside = r.ok; if (!r.ok){ if (r.status) forget(); $('#loginErr').textContent = r.d.error || 'Das Anmelden ging nicht.'; } route(); return r.ok; }
+$('#login').onsubmit = async ev => { ev.preventDefault(); TOKEN = $('#pw').value.trim(); if (!TOKEN) return; const b = $('#loginBtn'); b.disabled = true; $('#loginErr').textContent = ''; if (await enter()){ localStorage.setItem('sbwTeam.token', TOKEN); $('#pw').value = ''; } b.disabled = false; };
+$('#logout').onclick = () => { forget(); $('#loginErr').textContent = ''; goHome(); };
+$('#testBtn').onclick = () => {
+  let me = null; try { me = JSON.parse(localStorage.getItem('sbw26.push') || 'null'); } catch(e){}
+  if (!me || !me.endpoint) return ask('Hier sind Mitteilungen aus', 'Öffne die Ski- & Boarderweek-App im selben Browser und schalte unter Info die Event-Erinnerungen ein.', 'Verstanden', async () => '');
+  ask('Testmitteilung', 'Sie geht nur an dieses Gerät und steht nicht in der App.', 'Senden', async () => { const r = await post('/send', { title:'Testmitteilung', body:'Mitteilungen kommen auf diesem Gerät an.', url:'./', test:me.endpoint }); return r.ok ? '' : r.d.error || 'Das ging nicht.'; });
+};
+(async () => {
+  if (PROBE){ $('#probe').hidden = false; $('#foot').hidden = true; }
+  try {
+    const set = {}; for (const r of await csv('einstellungen.csv', DIR)) set[(r.eintrag || '').toLowerCase()] = r.wert || ''; PUSH = set['push-dienst'] || '';
+    BASE = build(await csv(!PROBE && set['programm-link'] || 'programm.csv', DIR));
+    CSVNEWS = (await csv('neuigkeiten.csv', DIR)).filter(r => pDate(r.datum) && r.titel).map(r => ({ created:parisMid(pDate(r.datum)) + (IN_APP.test(r.uhrzeit || '') ? hm(r.uhrzeit) : 720) * 6e4, url:r.link || '' })).filter(x => PROBE ? x.created <= START + nowMin() * 6e4 : x.created <= Date.now());
+    if (PROBE) for (const x of CSVNEWS) x.created = 0;   // Beispiele zuerst, Eigenes gewinnt
+  } catch(e){ $('#loginErr').textContent = 'Keine Verbindung. Bitte die Seite neu laden.'; return route(); }
+  if (!PUSH && !PROBE){ $('#loginErr').textContent = 'In daten/einstellungen.csv ist kein Push-Dienst eingetragen.'; return route(); }
+  if (PROBE || TOKEN) await enter(); else route();
+})();
 </script>
 </body>
 </html>
