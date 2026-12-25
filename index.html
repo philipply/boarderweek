@@ -476,8 +476,8 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .slogan .s2 b{left:calc(var(--cw) + var(--g) - 2*var(--lean) + 9px);background:var(--red);color:#fff;animation-delay:.6s}
 .slogan .s3 b{left:calc(var(--cw)*2 + 2*var(--g) - 3*var(--lean) + 9px);background:var(--yellow);color:#111;animation-delay:.7s}
 @keyframes slideIn{from{opacity:0;transform:skewX(-8deg) translateX(-60px)}}
-/* Heller Fuß: schmales weißes Feld mit schräger Oberkante, darin nur die Woche. Bewusst ruhig: kein Knopf, kein Ladebalken. */
-.intro-base{position:absolute;left:0;right:0;top:calc(var(--a3) - var(--s)/2 + var(--g));bottom:0;background:#fff;clip-path:polygon(0 var(--s),100% 0,100% 100%,0 100%);animation:baseUp .6s cubic-bezier(.2,.85,.25,1) .2s backwards;transition:opacity .25s,transform .5s}
+/* Heller Fuß: schmales Feld mit schräger Oberkante, gefüllt mit dem Schnee aus dem Vordergrund des Dorfbilds, darin nur die Woche. Bewusst ruhig: kein Knopf, kein Ladebalken. */
+.intro-base{position:absolute;left:0;right:0;top:calc(var(--a3) - var(--s)/2 + var(--g));bottom:0;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,.22)),#E9EDF3 url(img/vtsnow.webp) 34% 100%/230% auto no-repeat;clip-path:polygon(0 var(--s),100% 0,100% 100%,0 100%);animation:baseUp .6s cubic-bezier(.2,.85,.25,1) .2s backwards;transition:opacity .25s,transform .5s}
 @keyframes baseUp{from{transform:translate3d(0,100%,0)}}
 .intro-foot{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin-left:auto;padding:0 20px calc(var(--sb) + 17px);transition:opacity .25s,transform .5s}
 .intro .dates{margin:0;text-align:right;white-space:nowrap;font:700 15px/1.25 var(--body);color:#111;opacity:0;animation:fade .5s .75s forwards}
