@@ -432,9 +432,9 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 
 /* ---------- Startbild & Hotelfrage ---------- */
 /* Startbild als Plakat: drei schräge Fotostreifen für Snow, Party und Event, darauf Logo und die drei Schilder.
-   Es steht als Ladebild, bis die Gondel im Ladebalken oben angekommen ist, dann fahren die Streifen auseinander und geben das Dorf frei.
+   Es steht ein paar Sekunden als Ladebild, dann fahren die Streifen auseinander und geben das Dorf frei.
    --s ist der Höhenunterschied der Schräge über die Breite; die Schilder liegen im selben Winkel (atan .12 = 6,84°). */
-.intro{position:absolute;inset:0;z-index:80;overflow:hidden;color:#fff;--s:12vw;--g:5px;--lean:18px;--f:calc(140px + var(--sb));--a3:calc(100% - var(--f));--a1:calc((100% - var(--f))*.66);--cw:calc((100% + 4*var(--lean) - 2*var(--g))/3)}
+.intro{position:absolute;inset:0;z-index:80;overflow:hidden;color:#fff;--s:12vw;--g:5px;--lean:18px;--f:calc(78px + var(--sb));--a3:calc(100% - var(--f));--a1:calc((100% - var(--f))*.7);--cw:calc((100% + 4*var(--lean) - 2*var(--g))/3)}
 .intro::before{content:'';position:absolute;inset:0;background:#060C1C;transition:opacity .45s .12s}
 .ib{position:absolute;left:0;right:0;overflow:hidden;clip-path:polygon(0 var(--s),100% 0,100% calc(100% - var(--s)),0 100%);transition:transform .8s cubic-bezier(.7,0,.25,1);animation:ibL .7s cubic-bezier(.2,.85,.25,1) backwards}
 .ib1{top:0;height:calc(var(--a1) + var(--s)/2);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),0 100%)}
@@ -476,36 +476,15 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .slogan .s2 b{left:calc(var(--cw) + var(--g) - 2*var(--lean) + 9px);background:var(--red);color:#fff;animation-delay:.6s}
 .slogan .s3 b{left:calc(var(--cw)*2 + 2*var(--g) - 3*var(--lean) + 9px);background:var(--yellow);color:#111;animation-delay:.7s}
 @keyframes slideIn{from{opacity:0;transform:skewX(-8deg) translateX(-60px)}}
-/* Heller Fuß: weißes Feld mit schräger Oberkante, darin Veranstalter-Logo, Datum und der Ladebalken */
+/* Heller Fuß: schmales weißes Feld mit schräger Oberkante, darin nur die Woche. Bewusst ruhig: kein Knopf, kein Ladebalken. */
 .intro-base{position:absolute;left:0;right:0;top:calc(var(--a3) - var(--s)/2 + var(--g));bottom:0;background:#fff;clip-path:polygon(0 var(--s),100% 0,100% 100%,0 100%);animation:baseUp .6s cubic-bezier(.2,.85,.25,1) .2s backwards;transition:opacity .25s,transform .5s}
 @keyframes baseUp{from{transform:translate3d(0,100%,0)}}
-.intro-foot{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin-left:auto;padding:0 20px calc(var(--sb) + 16px);transition:opacity .25s,transform .5s}
-.intro-info{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 8px;opacity:0;animation:fade .5s .75s forwards}
-.intro-ep{flex:none;display:block;height:31px;width:auto}
-.intro .dates{margin:0;text-align:right;white-space:nowrap;font:700 15px/1.25 var(--body);color:#111}
+.intro-foot{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin-left:auto;padding:0 20px calc(var(--sb) + 17px);transition:opacity .25s,transform .5s}
+.intro .dates{margin:0;text-align:right;white-space:nowrap;font:700 15px/1.25 var(--body);color:#111;opacity:0;animation:fade .5s .75s forwards}
 .intro .dates small{display:block;font:700 11px/1.5 var(--body);letter-spacing:.7px;text-transform:uppercase;opacity:.6}
-.intro-act{position:relative;height:50px}
-/* Ladebalken als Liftfahrt: Das Seil steigt leicht an, die Gondel fährt mit dem gelben Balken zum Gipfel, dann öffnet sich die App.
-   Bewegt werden nur transform-Werte, Dauer (--t) und Vorlauf (--d) setzt start(). */
-.ride{position:absolute;inset:0 18px 0 6px;--rope:rgba(17,24,39,.32);transform:rotate(-3deg);transform-origin:0 36px;opacity:0;animation:fade .4s .55s forwards}
-.ride-rope{position:absolute;left:0;right:0;top:33px;height:6px;border-radius:3px;background:linear-gradient(transparent 2px,var(--rope) 2px,var(--rope) 4px,transparent 4px);overflow:hidden}
-.ride-rope i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(var(--yellow) 4.5px,#D99E00 4.5px);transform-origin:0 50%;transform:scaleX(0)}
-.ride-post{position:absolute;left:var(--x);top:38px;width:2px;height:11px;border-radius:1px;background:var(--rope);transform:rotate(3deg);transform-origin:50% 0}
-.ride-base{position:absolute;left:-5px;top:31px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #111}
-.ride-run{position:absolute;left:0;top:36px;width:100%;height:0}
-.ride-car{position:absolute;left:-13px;top:-3px;width:26px;height:32px;color:#111;transform:rotate(3deg);transform-origin:50% 2px}
-.ride-car svg,.ride-top svg{display:block;width:100%;height:100%}
-.ride-top{position:absolute;right:-10px;top:15px;width:24px;height:20px;color:#fff;transform:rotate(3deg);transform-origin:50% 100%}
-.intro.run .ride-rope i{animation:rideFill var(--t) cubic-bezier(.3,.05,.55,1) var(--d) both}
-.intro.run .ride-run{animation:rideRun var(--t) cubic-bezier(.3,.05,.55,1) var(--d) both}
-.intro.run .ride-car{animation:rideSwing .8s ease-in-out infinite alternate}
-.intro.run .ride-top{animation:rideTop .45s calc(var(--d) + var(--t) - .16s) both}
-@keyframes rideFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes rideRun{from{transform:translateX(0)}to{transform:translateX(100%)}}
-@keyframes rideSwing{from{transform:rotate(-2deg)}to{transform:rotate(8deg)}}
-@keyframes rideTop{0%{transform:rotate(3deg) scale(1);color:#fff}55%{transform:rotate(3deg) scale(1.3);color:var(--yellow)}100%{transform:rotate(3deg) scale(1.15);color:var(--yellow)}}
-/* Wer die App kennt, sieht das Plakat ohne Einflug, die Liftfahrt startet sofort */
-.seen .ib,.seen .intro-logo,.seen .slogan b,.seen .intro-info,.seen .intro-base,.seen .ride{animation-duration:.01s;animation-delay:0s}
+/* Wer die App kennt, sieht das Plakat ohne Einflug */
+
+.seen .ib,.seen .intro-logo,.seen .slogan b,.seen .intro .dates,.seen .intro-base{animation-duration:.01s;animation-delay:0s}
 /* Abgang: Streifen fahren entlang ihrer Schräge auseinander */
 .intro.out{pointer-events:none}
 .intro.out::before{opacity:0}
@@ -515,7 +494,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .intro.out .intro-logo{opacity:0;transform:translateY(-30px) scale(.94)}
 .intro.out .slogan span,.intro.out .intro-sky{opacity:0}
 .intro.out .intro-foot,.intro.out .intro-base{opacity:0;transform:translateY(30px)}
-@media (max-height:600px){ .intro{--f:calc(128px + var(--sb))} .intro-ep{height:27px} .intro-act{height:46px} }
+@media (max-height:600px){ .intro{--f:calc(68px + var(--sb))} .intro-foot{padding-bottom:calc(var(--sb) + 12px)} }
 /* Querformat und Desktop: drei stehende Streifen nebeneinander */
 @media (min-aspect-ratio:1/1){
   .intro{--s:9vh;--g:6px}
@@ -533,13 +512,11 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
   .slogan .s2{top:auto;left:calc(100%/3 + var(--s)*.25)} .slogan .s3{top:auto;left:calc(200%/3 + var(--s)*.25)}
   .slogan b,.slogan .s2 b,.slogan .s3 b{left:6%;bottom:0;padding:6px 15px 2px 12px;font-size:clamp(34px,5.4vw,72px);box-shadow:4px 4px 0 rgba(6,12,28,.55)}
   .intro-foot{left:auto;right:calc(var(--s)*.4);width:min(400px,calc(100%/3 - var(--s)));padding-bottom:calc(var(--sb) + 5vh)}
-  .intro-info{flex-direction:column;gap:9px} .intro-ep{height:30px;padding:5px 9px;background:#fff;border-radius:4px;box-sizing:content-box}
   .intro .dates{font-size:min(15px,1.5vw);color:#fff} .intro .dates small{font-size:min(11px,1.1vw);opacity:.8}
-  .ride{--rope:rgba(255,255,255,.42)} .ride-car{color:#fff}
   .intro.out .ib1,.intro.out .ib3{transform:translate3d(calc(var(--s)*1.03),-103%,0)}
   .intro.out .ib2{transform:translate3d(calc(var(--s)*-1.03),103%,0)}
 }
-@media (prefers-reduced-motion:reduce){ .ib,.ib i,.intro-logo,.slogan b,.intro-info,.intro-base{animation:none;opacity:1;transform:none} .ride{animation:none;opacity:1} .intro.run .ride-car{animation:none} .slogan b{transform:skewX(-8deg)} .intro-sky{display:none} .intro.out{opacity:0;transition:opacity .4s} .intro.out .ib{transform:none} }
+@media (prefers-reduced-motion:reduce){ .ib,.ib i,.intro-logo,.slogan b,.intro .dates,.intro-base{animation:none;opacity:1;transform:none} .slogan b{transform:skewX(-8deg)} .intro-sky{display:none} .intro.out{opacity:0;transition:opacity .4s} .intro.out .ib{transform:none} }
 
 /* Hinweis: Als App installieren */
 .inst{position:absolute;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(var(--sb) + 14px);background:rgba(8,10,28,.62);animation:fade .25s forwards;opacity:0}
@@ -904,12 +881,7 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
     <img class="intro-logo" src="img/logo-gross.webp" alt="Ski- &amp; Boarderweek Val Thorens">
     <div class="slogan" aria-label="Snow. Party. Event."><span class="s1"><b>Snow.</b></span><span class="s2"><b>Party.</b></span><span class="s3"><b>Event.</b></span></div>
     <div class="intro-foot">
-      <div class="intro-info"><img class="intro-ep" src="img/ep-reisen.webp" alt="E&amp;P Reisen und Events" width="313" height="96"><p class="dates"><small>Val Thorens</small>12.–19. Dezember 2026</p></div>
-      <div class="intro-act" aria-hidden="true"><div class="ride">
-        <i class="ride-rope"><i></i></i><i class="ride-post" style="--x:34%"></i><i class="ride-post" style="--x:67%"></i><i class="ride-base"></i>
-        <i class="ride-top"><svg viewBox="0 0 24 20"><path d="M1.5 18.8 9.5 3l4 6.4 2.6-3.6 6.4 13z" fill="currentColor" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></i>
-        <i class="ride-run"><i class="ride-car"><svg viewBox="0 0 22 27"><rect x="7" y="0" width="8" height="4" rx="2" fill="currentColor"/><path d="M11 3v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="2" y="8" width="18" height="18" rx="5" fill="#FFC20E" stroke="#111" stroke-width="1.2"/><rect x="5" y="11.5" width="12" height="6.5" rx="1.6" fill="#111"/><path d="M11 11.5v6.5" stroke="#FFC20E" stroke-width="1.1"/></svg></i></i>
-      </div></div>
+      <p class="dates"><small>Val Thorens</small>12.–19. Dezember 2026</p>
     </div>
   </div>
   <div id="inst" hidden></div>
@@ -3846,12 +3818,11 @@ function start(){
     else if (!offSeason() && EVENTS.length && store.get('asked', 0) !== START_UTC) setTimeout(openWizard, 1000);   // einmal pro Woche: Das Hotel vom letzten Jahr stimmt selten noch
     else maybeInstall(6000);
   };
-  /* Das Plakat ist das Ladebild: Die Gondel fährt einmal ans Seilende, dann öffnet sich die App von selbst.
-     Beim ersten Start und in der Demo etwas länger, weil das Plakat erst einfliegt. Tippen oder Enter überspringt die Fahrt. */
+  /* Das Plakat ist das Ladebild: Es bleibt kurz stehen, damit man es sieht, dann öffnet sich die App von selbst.
+     Beim ersten Start und in der Demo etwas länger, weil das Plakat erst einfliegt. Tippen oder Enter überspringt die Wartezeit. */
   const introSeen = store.get('introSeen', false); store.set('introSeen', true);
-  { const I = $('#intro'), first = !introSeen || DEMO, d = first ? 900 : 150, t = first ? 2400 : 2000;
-    I.style.setProperty('--d', d + 'ms'); I.style.setProperty('--t', t + 'ms'); I.classList.add('run');
-    setTimeout(enter, d + t + 220); I.onclick = enter; addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enter(); }, { once:true }); }
+  { const I = $('#intro');
+    setTimeout(enter, !introSeen || DEMO ? 3200 : 2200); I.onclick = enter; addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enter(); }, { once:true }); }
   setTimeout(loadMap, 60);   // erst das Programm zeichnen lassen
   addEventListener('resize', () => { measure(); resize(); if (!inGesture()) snap(sheetState); });
   /* Alle 30 s: Status der Termine nachziehen. Nie mitten in einer Geste (sonst verliert der Finger sein Ziel), und die Liste nur neu bauen, wenn sich wirklich etwas geändert hat. */

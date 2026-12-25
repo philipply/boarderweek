@@ -17,7 +17,7 @@ Die App hat zwei Schwerpunkte: Ski und Snowboard fahren und die Veranstaltungen.
 
 Direkte Adressen, zum Beispiel für den WhatsApp-Kanal: `#suche`, `#deals`, `#pisten`, `#wetter`, `#start`, `#notfall`, `#info` und `#e29` für ein bestimmtes Event.
 
-Beim Öffnen steht das Startbild als Plakat: oben groß das Dorf mit dem Logo, darunter Snow, Party und Event als drei Spalten, unten ein heller Fuß mit dem Logo von E&P Reisen (`img/ep-reisen.webp`), der Woche und dem Ladebalken. Der Ladebalken ist eine Liftfahrt: Eine Gondel fährt am Seil zum Gipfel, dann öffnet sich die App von selbst (beim ersten Start nach rund 3,5 Sekunden, später nach gut 2 Sekunden, Tippen überspringt). Beim ersten Start folgen zwei kurze Fragen: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren) und Event-Erinnerungen ja oder nein, auf dem iPhone im Browser stattdessen der Hinweis zum Installieren. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
+Beim Öffnen steht das Startbild als Plakat: oben groß das Dorf mit dem Logo, darunter Snow, Party und Event als drei Spalten, unten ein schmaler heller Fuß mit der Woche. Es bleibt kurz stehen und öffnet sich dann von selbst (beim ersten Start nach gut 3 Sekunden, später nach gut 2 Sekunden, Tippen überspringt). Das Logo von E&P Reisen (`img/ep-reisen.webp`) steht als Veranstalter unter Info & Service. Beim ersten Start folgen zwei kurze Fragen: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren) und Event-Erinnerungen ja oder nein, auf dem iPhone im Browser stattdessen der Hinweis zum Installieren. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
 
 ## Adresse und Veröffentlichung
 
