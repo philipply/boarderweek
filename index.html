@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ski- &amp; Boarderweek">
-<script>(function(){var q=location.search,seen=false;window.__ls0=Date.now();try{seen=!!localStorage.getItem('sbw26.introSeen')&&!/[?&]demo\b/.test(q)}catch(e){}if(seen||/[?&]start=kurz\b/.test(q))document.documentElement.classList.add('ls-q');setTimeout(function(){var w=document.querySelector('.ls-w');if(w)w.classList.add('go')},1500)})()</script>
+<script>(function(){var q=location.search,seen=false;window.__ls0=Date.now();if(navigator.standalone===true)document.documentElement.classList.add('ios-app');try{seen=!!localStorage.getItem('sbw26.introSeen')&&!/[?&]demo\b/.test(q)}catch(e){}if(seen||/[?&]start=kurz\b/.test(q))document.documentElement.classList.add('ls-q');setTimeout(function(){var w=document.querySelector('.ls-w');if(w)w.classList.add('go')},1500)})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Ski- &amp; Boarderweek · Val Thorens</title>
@@ -51,6 +51,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 html.touch button:focus-visible,html.touch a:focus-visible{outline:none}
 [hidden]{display:none!important}
 #app{position:fixed;inset:0;overflow:hidden}
+/* iPhone, App vom Home-Bildschirm: iOS gibt ihr beim Start um die Statusleiste zu wenig Höhe, unten bleibt ein leerer Streifen, den keine Ansicht erreicht (WebKit-Fehler 301108).
+   Ist die Seite höher als dieser Ausschnitt, bekommt sie den ganzen Bildschirm. Mehr als 100lvh wird sie nie, zu scrollen gibt es also nichts. */
+html.ios-app{height:auto;min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));overflow:visible}html.ios-app body{overflow:visible}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .9s}
 #app.map #scene{opacity:1}
 /* Standbild der Karte, bis die 3D-Karte geladen ist */
@@ -3958,7 +3961,8 @@ function start(){
     else { setTimeout(enter, clamp(950 - (Date.now() - (window.__ls0 || Date.now())), 60, 950)); I.onclick = enter; }   // der Schnellstart zählt ab dem ersten Bild, nicht ab dem Ende des Ladens
     addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enter(); }, { once:true }); }
   setTimeout(loadMap, 60);   // erst das Programm zeichnen lassen
-  addEventListener('resize', () => { measure(); resize(); if (!inGesture()) snap(sheetState); });
+  const fit = () => { measure(); resize(); if (!inGesture()) snap(sheetState); }; addEventListener('resize', fit);
+  new ResizeObserver(() => { if (app.clientWidth !== AW || app.clientHeight !== AH) dispatchEvent(new Event('resize')); }).observe(app);   // das iPhone vergrößert die App kurz nach dem Start, nicht immer mit „resize“
   /* Alle 30 s: Status der Termine nachziehen. Nie mitten in einer Geste (sonst verliert der Finger sein Ziel), und die Liste nur neu bauen, wenn sich wirklich etwas geändert hat. */
   /* Zeitsprung der Demo: Uhr neu setzen, alles nachziehen. Das Licht läuft als kurzer Zeitraffer zur neuen Uhrzeit. */
   demoJump = (min, leave) => {
