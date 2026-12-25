@@ -2,7 +2,7 @@
    Die Seite selbst und die Tabellen werden zuerst frisch geladen (damit Programmänderungen sofort ankommen),
    bei schlechtem Netz am Berg kommen sie aus dem Cache. Karte, Schriften und Bilder liegen fest im Cache.
    Bei jeder Änderung an der App die Nummer in CACHE hochzählen, sonst bleiben alte Karten- und Schriftdateien liegen. */
-const CACHE = 'sbw26-v36';
+const CACHE = 'sbw26-v37';
 /* CORE muss da sein, sonst gilt die neue Fassung nicht. EXTRA darf bei wackligem Netz fehlen und kommt dann beim Benutzen nach. */
 const CORE = ['./', './manifest.webmanifest', './icon-192.png', './img/logo.webp',
   './schrift/barlow-condensed-latin-800-italic.woff2', './schrift/barlow-condensed-latin-700-italic.woff2', './schrift/barlow-latin-500-normal.woff2', './schrift/barlow-latin-600-normal.woff2', './schrift/barlow-latin-700-normal.woff2',

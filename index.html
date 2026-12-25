@@ -1214,7 +1214,7 @@ async function initScene(){
   { const n = 700, p = new Float32Array(n * 3), r = rng(5); for (let i = 0; i < n; i++){ const th = r() * 6.283, y = .1 + Math.pow(r(), .7) * .9, rr = Math.sqrt(1 - y * y); p.set([Math.cos(th) * rr * 8500, y * 8500, Math.sin(th) * rr * 8500], i * 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
     stars = new THREE.Points(g, new THREE.PointsMaterial({ color:'#fff', size:1.5, sizeAttenuation:false, transparent:true, fog:false, depthWrite:false })); stars.renderOrder = -1; scene.add(stars); }
-  for (const step of [terrain, buildings, ribbons, villageLights, lifts, skiers, groomers, snowfall, planLayers]){ step(); await breathe(); }
+  for (const step of [terrain, buildings, ribbons, villageLights, lifts, huts, skiers, groomers, snowfall, planLayers]){ step(); await breathe(); }
   controls = new THREE.MapControls(camera, renderer.domElement);
   controls.addEventListener('start', () => wake()); controls.addEventListener('change', () => wake());
   renderer.domElement.addEventListener('pointerdown', () => wake(), { passive:true });
@@ -1458,7 +1458,7 @@ function buildings(){
     /* Liftstationen sind keine Wohnhäuser: Sie bekommen ihr eigenes Modell (siehe lifts). Das gilt auch für Häuser, in denen ein Lift endet. */
     if (STN.some(s => insideP(rx, rz, s.P))) continue;
     { const ends = []; GEO.l.forEach((l, li) => { if (l.t > 2) return; const n = l.p.length; [[l.p[0], l.p[1]], [l.p[n - 2], l.p[n - 1]]].forEach((e, k) => { if (insideP(e[0], e[1], real)) ends.push(li * 2 + k); }); });
-      if (ends.length && !isBoard){ STN.push({ ends, open:false, P:real }); continue; } }
+      if (ends.length && !isBoard){ if (!ends.some(e => STN.some(s => s.ends.includes(e)))) STN.push({ ends, P:real, k:'flat', r:'#AEB6C2', w:'#D9DDE3', h:0 }); continue; } }
     const base = mn - 3, top = isBoard ? mx + 1 : mx + b[0] * .82, start = pos.length / 3;
     if (isBoard) boardFoot = { real, mx, mn };
     let roofTop = top + 2.2;
@@ -1711,21 +1711,22 @@ const SHELL = '#D9DDE3', SHELL2 = '#AEB6C2', ROOF = '#7C8799', GLASS = '#253041'
    Schlepper:  Antriebsmast mit kleiner Holzhütte.
    Größe und Lage richten sich nach dem echten Grundriss, wo es einen gibt; große Stationsgebäude stehen mit ihrem echten Umriss da. */
 const HS = [14, 7.2, 6.5, 4.6];   // Seilhöhe in der Station je Liftart
-function haube(S, hs, len, wid, zc, flat){
-  const body = stadium(len, wid, zc, flat), glass = stadium(len - .5, wid - .5, zc, flat), cap = stadium(len - 4, wid * .5, zc - (flat ? 1 : 0), false);
-  S.prism(glass, hs + .4, hs + 1.9, GLASS, { round:!flat })
-   .prism(body, hs + 1.9, hs + 2.7, ROOF, { round:!flat, top:ROOF })
-   .prism(cap, hs + 2.7, hs + 3.1, '#FFFFFF', { round:true, top:'#FFFFFF' });
+function haube(S, hs, len, wid, zc, flat, C){
+  const body = stadium(len, wid, zc, flat), band = stadium(len - .5, wid - .5, zc, flat), cap = stadium(len - 2, wid - 2, zc, flat), strong = C.w !== SHELL;
+  S.prism(band, hs + .4, hs + 1.9, strong ? C.w : GLASS, { round:!flat });
+  if (strong) S.prism(stadium(len - .3, wid - .3, zc, flat), hs + .95, hs + 1.5, GLASS, { round:!flat });
+  S.prism(body, hs + 1.9, hs + 2.6, C.r, { round:!flat, top:C.r }).prism(cap, hs + 2.6, hs + 3.15, C.r, { round:true, top:mixC(C.r, '#FFFFFF', .45) });
   return body;
 }
-function terminal(S, hs, len, wid, zc, open){
+const CAPW = { r:'#F4F5F7', w:SHELL };
+function terminal(S, hs, len, wid, zc, open, C = CAPW){
   if (open){
     for (const z of [zc + len * .26, zc - len * .26]) S.box(1.3, hs + 1, 1.3, STEEL, [0, (hs - 3) / 2, z]);
-    S.prism(haube(S, hs, len, wid, zc, false), hs - 1, hs + .4, SHELL, { round:true, bottom:true });
+    S.prism(haube(S, hs, len, wid, zc, !!C.q, C), hs - 1, hs + .4, C.w, { round:!C.q, bottom:true });
     S.box(3.2, 3.4, 3.8, SHELL, [wid / 2 + 2.3, .7, zc + len * .22]).box(3.3, 1.1, 3.9, GLASS, [wid / 2 + 2.3, 1.75, zc + len * .22]).box(3.9, .35, 4.5, '#FFFFFF', [wid / 2 + 2.3, 2.6, zc + len * .22]);
   } else {
-    const body = haube(S, hs, len, wid, zc, true);
-    S.prism(body, -3, 1.1, CONC).prism(body, 1.1, hs + .4, SHELL);
+    const body = haube(S, hs, len, wid, zc, true, C);
+    S.prism(body, -3, 1.1, CONC).prism(body, 1.1, hs + .4, C.w);
     S.box(wid * .8, hs - 1.4, .5, DARKC, [0, (hs + 2.6) / 2, zc + len / 2 + .06]);
   }
 }
@@ -1745,17 +1746,86 @@ function dragHut(S, hs){
   S.box(.7, hs + 2, .7, STEEL, [0, hs / 2 - 1, 0]).box(3.2, .5, .9, STEEL, [0, hs, 0]);
   S.box(3.4, 3.6, 3.4, LARCH, [3.6, .8, -1]).box(3.5, .9, 3.5, GLASS, [3.6, 1.6, -1]).roof(3.4, 3.4, [3.6, 0, -1], 2.6, 1.1, LARCH, { over:.5 });
 }
-/* Große Station mit echtem Umriss (in Kartenkoordinaten): Betonsockel, helle Fassade, Glasband unter dem Dachrand, Schnee auf dem Flachdach */
-function stationHall(S, P, y0, top, open){
-  S.at(0, 0, 0, 0);
-  if (open){
-    for (let i = 0, st = Math.max(1, Math.round(P.length / 10)); i < P.length; i += st) S.box(.9, top - y0, .9, STEEL, [P[i][0], (top + y0) / 2, P[i][1]]);
-    S.prism(P, top - .9, top, SHELL, { world:true, top:'#FFFFFF', bottom:true });
-  } else {
-    S.prism(P, y0, y0 + 4.4, CONC, { world:true }).prism(P, y0 + 4.4, top - 2.3, SHELL2, { world:true }).prism(offsetPoly(P, .12), top - 2.3, top - .8, GLASS, { world:true }).prism(offsetPoly(P, .5), top - .8, top, ROOF, { world:true, top:ROOF });
+/* Hilfen für Bauten mit echtem Grundriss */
+const mixC = (a, b, t) => '#' + new THREE.Color(a).lerp(new THREE.Color(b), t).getHexString();
+const cenP = P => [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length];
+const areaP = P => Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+const spanP = P => { let lo = 1e9, hi = -1e9; for (const q of P){ const y = meshH(q[0], q[1]); lo = Math.min(lo, y); hi = Math.max(hi, y); } return [lo, hi]; };
+/* Maßstab der Karte an einer Stelle: im Ort 1, nach außen kleiner, weil die Karte dort gestaucht ist */
+const scaleAt = (x, z) => { const r = Math.hypot(x - CX, z - CZ); return r <= R0 ? 1 : clamp(Math.sqrt(((1 - KK) * Math.exp(-(r - R0) / SS) + KK) * fr(r) / r), .5, 1); };
+/* Echten Grundriss um einen Ankerpunkt auf die Karte setzen: Lage vom Anker, Größe im Kartenmaßstab, bei Bedarf gedreht */
+function placed(P, ax, az, rot = 0){ const [X, Z] = toDisp(ax, az), s = scaleAt(ax, az), c = Math.cos(rot), n = Math.sin(rot); return P.map(([x, z]) => { const dx = (x - ax) * s, dz = (z - az) * s; return [X + dx * c + dz * n, Z - dx * n + dz * c]; }); }
+/* Kleinstes umschließendes Rechteck eines Grundrisses: Mitte, Länge, Breite und Richtung der langen Seite */
+function obb(P){
+  let best = null;
+  for (let i = 0; i < P.length; i++){ const p = P[i], q = P[(i + 1) % P.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < .8) continue;
+    const ux = (q[0] - p[0]) / l, uz = (q[1] - p[1]) / l; let a0 = 1e9, a1 = -1e9, b0 = 1e9, b1 = -1e9;
+    for (const v of P){ const a = v[0] * ux + v[1] * uz, b = -v[0] * uz + v[1] * ux; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); }
+    const A = (a1 - a0) * (b1 - b0); if (best && A >= best.A) continue;
+    const L = a1 - a0, W = b1 - b0, ca = (a0 + a1) / 2, cb = (b0 + b1) / 2, cx = ca * ux - cb * uz, cz = ca * uz + cb * ux;
+    best = L >= W ? { A, cx, cz, len:L, wid:W, ux, uz } : { A, cx, cz, len:W, wid:L, ux:-uz, uz:ux }; }
+  return best;
+}
+/* Liftstation mit echtem Grundriss und der Form der echten Anlage (karte/daten.js, GEO.s):
+   cap Stationshaube, flat Halle mit Flachdach, gable Halle mit Satteldach, barrel Halle mit Tonnendach, truss offenes Stahlfachwerk */
+function station(S, st, Q, g, hs, dx, dz, t, fun){
+  const [lo] = spanP(Q), o = obb(Q); let ux = o.ux, uz = o.uz; if (ux * dx + uz * dz < 0){ ux = -ux; uz = -uz; }
+  const a = Math.atan2(ux, uz);
+  if (st.k === 'cap'){ S.at(o.cx, g, o.cz, a); terminal(S, hs, Math.max(o.len, t === 2 ? 15 : 18), clamp(o.wid, fun ? 13 : 8.8, 16), 0, t === 2, st); return; }
+  if (st.k === 'truss'){
+    S.at(o.cx, g, o.cz, a); const L2 = Math.max(o.len, 16), W2 = Math.max(o.wid, 11), H = hs + 4.2, n = Math.max(2, Math.round(L2 / 7));
+    for (let i = 0; i <= n; i++){ const z = -L2 / 2 + L2 * i / n; for (const x of [-W2 / 2, W2 / 2]) S.box(.7, H + 2, .7, STEEL, [x, H / 2 - 1, z]); S.box(W2, .6, .6, STEEL, [0, H, z]); }
+    for (const x of [-W2 / 2, W2 / 2]) S.box(.6, .7, L2, STEEL, [x, H, 0]).box(.4, .4, L2, STEEL, [x, H * .55, 0]);
+    S.box(W2 - 1.2, .35, L2 * .66, st.r, [0, H + .55, -L2 * .12], '#39404D');
+    S.box(4.4, 3.6, 5.2, SHELL, [W2 / 2 + 3, .8, -L2 * .2]).box(4.5, 1.1, 5.3, GLASS, [W2 / 2 + 3, 1.7, -L2 * .2]).box(5, .4, 5.8, '#FFFFFF', [W2 / 2 + 3, 2.8, -L2 * .2]);
+    return;
   }
-  const A = Math.abs(P.reduce((s, p, i) => { const q = P[(i + 1) % P.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
-  if (A > 60) S.prism(offsetPoly(P, -1.6), top, top + .5, '#FFFFFF', { world:true, top:'#FFFFFF' });
+  const kind = st.k === 'gable' && areaP(Q) / o.A < .72 ? 'flat' : st.k, H = clamp(st.h || hs + 4, hs + 2.8, hs + (t === 0 ? 12 : kind === 'flat' ? 7.5 : 5.5));
+  S.at(0, 0, 0, 0); st.closed = true;
+  if (kind === 'gable' || kind === 'barrel'){
+    const eave = g + H * (kind === 'gable' ? .8 : .62);
+    S.prism(Q, lo - 3, g + 1.1, CONC, { world:true }).prism(Q, g + 1.1, eave, st.w, { world:true });
+    S.at(o.cx, 0, o.cz, a);
+    if (kind === 'gable') S.roof(o.wid, o.len, [0, 0, 0], eave, Math.min(o.wid * .17, H * .32), st.w, { over:.6, snow:mixC(st.r, '#FFFFFF', .3), rim:mixC(st.r, '#000000', .25) });
+    else { const rise = o.wid * .3; S.barrel(o.len + 1, o.wid + 1, 0, eave, rise, st.r, { gable:GLASS }).barrel(o.len + 1, o.wid * .68, 0, eave + rise * .34, rise * .7, '#FFFFFF', { t0:.5, t1:Math.PI - .5, seg:6 }); }
+    return;
+  }
+  S.prism(Q, lo - 3, g + 1.1, CONC, { world:true }).prism(Q, g + 1.1, g + H - .8, st.w, { world:true }).prism(offsetPoly(Q, .12), g + H - 2.5, g + H - 1.3, GLASS, { world:true }).prism(offsetPoly(Q, .5), g + H - .8, g + H, st.r, { world:true, top:st.r });
+  if (o.A > 90) S.prism(offsetPoly(Q, -1.6), g + H, g + H + .5, '#FFFFFF', { world:true, top:'#FFFFFF' });
+}
+/* Hütten und Bars am Berg (GEO.h): echte Grundrisse und Höhen, Dächer, Terrassen und Schirme nach dem Luftbild */
+function huts(){
+  const S = solid(), solidP = {}, all = [];
+  for (const h of GEO.h || []){ const H = PLAN.h[h.i], P = []; for (let i = 0; i < h.p.length; i += 2) P.push([h.p[i] / 10, h.p[i + 1] / 10]);
+    const Q = placed(P, H[1], H[2]); all.push([h, Q, scaleAt(H[1], H[2])]); if (h.k !== 'd') (solidP[h.i] = solidP[h.i] || []).push(Q); }
+  for (const [h, Q, s] of all){
+    const [lo, hi] = spanP(Q), c = cenP(Q), g = Math.max(meshH(c[0], c[1]), (lo + hi) / 2), top = g + h.h * s, o = obb(Q);
+    S.at(0, 0, 0, 0);
+    if (h.k === 'd'){   // Terrasse mit Sonnenschirmen
+      S.prism(Q, lo - 2, top, h.w, { world:true, top:h.r });
+      const step = 6.2 * s, R = 1.7 * s; let n = 0;
+      for (let u = -o.len / 2 + step * .55; u < o.len / 2 - 1 && n < 6; u += step) for (let v = -o.wid / 2 + step * .55; v < o.wid / 2 - 1 && n < 6; v += step){
+        const x = o.cx + u * o.ux - v * o.uz, z = o.cz + u * o.uz + v * o.ux; if (!insideP(x, z, Q) || (solidP[h.i] || []).some(B => insideP(x, z, offsetPoly(B, 1.5)))) continue;
+        S.at(x, top, z, 0).box(.14, 2.3, .14, '#E9ECF1', [0, 1.15, 0]).color(h.c || (n++ % 2 ? '#F3EBDD' : '#E2452F')); if (h.c) n++;
+        for (let m = 0; m < 8; m++){ const t0 = m / 8 * 2 * Math.PI, t1 = (m + 1) / 8 * 2 * Math.PI, tm = (t0 + t1) / 2; S.tri(S.T(Math.cos(t0) * R, 2.1, Math.sin(t0) * R), S.T(Math.cos(t1) * R, 2.1, Math.sin(t1) * R), S.T(0, 2.75, 0), [Math.cos(tm) * .45, .89, Math.sin(tm) * .45]); }
+      }
+    } else if (h.k === 'g'){   // Chalet: Steinsockel, Holz, Satteldach mit Schnee
+      const eave = g + h.h * s * .74, rise = Math.min(o.wid * .3, h.h * s * .55);
+      S.prism(Q, lo - 2, g + 1.3 * s, '#9A9388', { world:true }).prism(Q, g + 1.3 * s, eave, h.w, { world:true });
+      if (areaP(Q) / o.A > .72) S.at(o.cx, 0, o.cz, Math.atan2(o.ux, o.uz)).roof(o.wid, o.len, [0, 0, 0], eave, rise, h.w, { over:.8 * s, rim:h.r });
+      else S.prism(offsetPoly(Q, .6 * s), eave, eave + .5, h.r, { world:true, top:'#FFFFFF' }).prism(offsetPoly(Q, -1.4 * s), eave + .5, eave + .5 + rise * .4, '#FFFFFF', { world:true, round:true, top:'#FFFFFF' });   // verwinkelter Grundriss: flaches Dach mit Schneepolster
+    } else if (h.k === 'p'){   // Pergola
+      Q.slice(0, 8).forEach(q => S.box(.4, top - lo + 1, .4, h.w, [q[0], (top + lo - 1) / 2, q[1]]));
+      S.prism(offsetPoly(Q, .3), top - .3, top, h.r, { world:true, top:h.r, bottom:true });
+    } else if (h.k === 'r'){   // runder Bartresen mit Ringdach
+      S.prism(Q, lo - 1, g + 1.2 * s, h.w, { world:true, round:true, top:'#D9C6A6' }).box(.5, h.h * s, .5, h.w, [c[0], g + h.h * s / 2, c[1]]);
+      S.prism(offsetPoly(Q, 1.3 * s), top - .25, top, h.r, { world:true, round:true, top:'#FFFFFF', bottom:true });
+    } else {   // Flachdach
+      S.prism(Q, lo - 2, top - .5, h.w, { world:true }).prism(offsetPoly(Q, .4), top - .5, top, h.r, { world:true, top:h.r });
+      if (o.A > 60) S.prism(offsetPoly(Q, -1.3 * s), top, top + .4, '#FFFFFF', { world:true, top:'#FFFFFF' });
+    }
+  }
+  const m = S.mesh(new THREE.MeshLambertMaterial({ vertexColors:true })); m.name = 'huts'; m.castShadow = true; m.receiveShadow = true; scene.add(m);
 }
 
 /* Lifte: Stützen, Stationen, Seile, Gondeln und Sessel. Das Seil senkt sich zur Station hin, die Fahrzeuge wenden dort und fahren zurück.
@@ -1763,7 +1833,7 @@ function stationHall(S, P, y0, top, open){
 const LIFTS = [], STN = [];
 let cabins, chairs, beltMesh, liftClock = 0, liftRun = 1, liftGoal = 1;
 const insideP = (x0, z0, P) => { let cc = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++){ const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z0) !== (zj > z0) && x0 < (xj - xi) * (z0 - zi) / (zj - zi) + xi) cc = !cc; } return cc; };
-function stationPlan(){ for (const s of GEO.s || []){ const P = []; for (let i = 2; i < s.length; i += 2) P.push([s[i] / 10, s[i + 1] / 10]); STN.push({ ends:s[0], open:!!s[1], P }); } }
+function stationPlan(){ for (const s of GEO.s || []){ const P = []; for (let i = 0; i < s.p.length; i += 2) P.push([s.p[i] / 10, s.p[i + 1] / 10]); STN.push({ ends:s.e, P, k:s.k, r:s.r, w:s.w, h:s.h, q:s.q, x:s.x }); } }
 function lifts(){
   liftMat = new THREE.LineBasicMaterial({ color:'#3B4256', transparent:true, opacity:.8 });
   const grp = new THREE.Group(); grp.name = 'lifts';
@@ -1801,25 +1871,19 @@ function lifts(){
       along(lift, k ? len : 0, _p, _d); const dx = k ? -_d.x : _d.x, dz = k ? -_d.z : _d.z, g = meshH(_p.x, _p.z), a = Math.atan2(dx, dz), st = STN.find(s => s.ends.includes(gi * 2 + k));
       S.at(_p.x, g, _p.z, a);
       if (L.t === 3){ if (!k) dragHut(S, hs); else S.box(.7, hs + 2, .7, STEEL, [0, hs / 2 - 1, 0]).box(3.2, .5, .9, STEEL, [0, hs, 0]); continue; }
-      let ext = null, area = 0, PD = null;
-      if (st){ PD = st.P.map(q => toDisp(q[0], q[1])); const Q = PD.map(q => S.local(q[0], q[1])); ext = [Math.min(...Q.map(q => q[0])), Math.max(...Q.map(q => q[0])), Math.min(...Q.map(q => q[1])), Math.max(...Q.map(q => q[1]))]; area = Math.abs(PD.reduce((s, p, i) => { const q = PD[(i + 1) % PD.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2; }
-      if (st && area > 400 && L.t > 0 ? !st.done : false){
-        // großes Stationsgebäude: echter Umriss, einmal gebaut, auch wenn zwei Lifte darin enden
-        st.done = true; let lo = 1e9, hi = -1e9; for (const q of PD){ const y = meshH(q[0], q[1]); lo = Math.min(lo, y); hi = Math.max(hi, y); }
-        stationHall(S, PD, lo - 3, Math.max(hi, g) + hs + (fun ? 4.6 : 3.4), st.open); S.at(_p.x, g, _p.z, a);
-      }
-      if (st && area > 400 && L.t > 0){
-        // Einfahrt dort, wo die Strecke das Gebäude verlässt, darüber ein kurzes Vordach
-        let zf = 0; while (zf < 90 && insideP(...S.T(0, 0, zf + 1).filter((v, i) => i !== 1), PD)) zf += 1;
-        if (!st.open){ const w = fun ? 13.5 : 11; S.box(w - 1.4, hs - 1.2, .7, DARKC, [0, (hs + 2.8) / 2, zf + .15]); S.prism(haube(S, hs, 13, w, zf, false), hs + .9, hs + 1.4, SHELL, { round:true, bottom:true }); }
+      if (st){
+        if (!st.Q){   // einmal bauen, auch wenn zwei Lifte in derselben Station enden; draußen dreht sich der Grundriss mit der gestauchten Strecke mit
+          const n = L.p.length, e = k ? [L.p[n - 2], L.p[n - 1], L.p[n - 4], L.p[n - 3]] : [L.p[0], L.p[1], L.p[2], L.p[3]];
+          st.Q = placed(st.P, e[0], e[1], a - Math.atan2(e[2] - e[0], e[3] - e[1])); station(S, st, st.Q, g, hs, dx, dz, L.t, fun); }
+        if (st.closed){   // Einfahrt dort, wo die Strecke das Gebäude verlässt, darüber ein kurzes Vordach
+          S.at(_p.x, g, _p.z, a); let zf = 0; while (zf < 90 && insideP(...S.T(0, 0, zf + 1).filter((v, i) => i !== 1), st.Q)) zf += 1;
+          const pw = L.t === 0 ? 13.5 : fun ? 12 : L.t === 2 ? 8.4 : 9.6;
+          if (L.t === 0) S.box(pw, 12, .7, DARKC, [0, hs - 4.6, zf + .15]); else S.box(pw, hs - 1.2, .7, DARKC, [0, (hs + 2.8) / 2, zf + .15]).box(pw + 1.5, .5, 4.5, SHELL2, [0, hs + 1.9, zf + 2.2], '#FFFFFF');
+          if (st.x) terminal(S, hs, 15, 9.6, zf + 9.5, true); }
         continue;
       }
-      const lim = (v, lo, hi) => clamp(v, lo, hi), far = Math.hypot(_p.x - CX, _p.z - CZ) > R0;   // weit draußen ist die Karte gestaucht, dort gelten die Mindestmaße
-      if (L.t === 0){ if (st && !far && area > 250){ let lo = 1e9, hi = -1e9; for (const q of PD){ const y = meshH(q[0], q[1]); lo = Math.min(lo, y); hi = Math.max(hi, y); } stationHall(S, PD, lo - 3, Math.max(hi, g) + hs + 5.5, false); S.at(_p.x, g, _p.z, a); let zf = 0; while (zf < 60 && insideP(...S.T(0, 0, zf + 1).filter((v, i) => i !== 1), PD)) zf += 1; S.box(13.5, 12, .7, DARKC, [0, hs - 4.6, zf + .15]); } else cableCarBlock(S, hs); continue; }
-      const zc = ext && !far ? lim((ext[2] + ext[3]) / 2, -5, 9) : 3;
-      if (fun) funitelHall(S, hs, ext && !far ? lim(ext[3] - ext[2], 26, 40) : 28, ext && !far ? lim(ext[1] - ext[0], 15, 20) : 16, zc);
-      else if (L.t === 1) terminal(S, hs, ext && !far ? lim(ext[3] - ext[2], 22, 34) : 24, ext && !far ? lim(ext[1] - ext[0], 11.5, 14) : 12, zc, st ? st.open : false);
-      else terminal(S, hs, ext && !far ? lim(ext[3] - ext[2], 18, 32) : 20, ext && !far ? lim(ext[1] - ext[0], 9.4, 12) : 9.6, zc, true);
+      // kein Grundriss bekannt: Station nach Liftart
+      if (L.t === 0) cableCarBlock(S, hs); else if (fun) funitelHall(S, hs, 28, 16, 3); else terminal(S, hs, L.t === 1 ? 24 : 20, L.t === 1 ? 12 : 9.6, 3, L.t === 2);
     }
   }
   const cg = new THREE.BufferGeometry(); cg.setAttribute('position', new THREE.Float32BufferAttribute(cable, 3));
@@ -1877,6 +1941,7 @@ function carpet(gi, L, R, S, belt, tube){
     const w = end ? .45 : .17, r0 = ring(i, end ? 1.1 : 1.03, -w), r1 = ring(i, end ? 1.1 : 1.03, w); S.color(end ? '#4A5366' : '#EEF1F5');
     for (let m = 0; m < SEG; m++) S.quad(r0[m][0], r1[m][0], r1[m + 1][0], r0[m + 1][0], r0[m][1], r1[m][1], r1[m + 1][1], r0[m + 1][1]);
   }
+  if (L.c === 2){ S.color('#E3E8EE'); for (let i = 1; i < D.length; i++){ const r0 = ring(i - 1, 1.01), r1 = ring(i, 1.01); for (let m = 1; m < SEG - 1; m++) S.quad(r0[m][0], r1[m][0], r1[m + 1][0], r0[m + 1][0], r0[m][1], r1[m][1], r1[m + 1][1], r0[m + 1][1]); } }   // Castor Pollux: weiße Röhre, nur unten ein klares Band
   S.color('#FFFFFF'); for (let i = 1; i < D.length; i++){ const r0 = ring(i - 1, 1.02), r1 = ring(i, 1.02), m = SEG / 2 - 1; for (let q = m; q < m + 2; q++) S.quad(r0[q][0], r1[q][0], r1[q + 1][0], r0[q + 1][0], [0, 1, 0]); }
 }
 function moveLifts(t){
@@ -2593,7 +2658,7 @@ function renderInfo(){
     ${PUSH ? '<p>Erinnerungen: Der Push-Dienst (Cloudflare, Datenbank in der EU) speichert nur die anonyme Empfangsadresse deines Geräts und die Zeiten der Erinnerungen. Ausschalten löscht beides.</p>' : ''}
     ${STATS ? '<p>Nutzungszahlen: Die App zählt ohne Cookies und ohne persönliche Daten, welche Ansichten genutzt werden (GoatCounter).</p>' : ''}
     <p>Liftzeiten: Bulletin von Val Thorens. Am Berg gelten die Anzeigen an den Liften und der offizielle Pistenplan.</p></details>
-    <p class="fine credit">Karte © OpenStreetMap · Wetter MET Norway · Fotos Ski- & Boarderweek / E&P Reisen</p>`;
+    <p class="fine credit">Karte © OpenStreetMap, Gebäude © IGN (BD TOPO) · Wetter MET Norway · Fotos Ski- & Boarderweek / E&P Reisen</p>`;
   bindBack(); bindRemRow();
   { const n = $('#infoNews'); if (n) n.onclick = () => { infoNews = true; render('none', true); }; }
   body.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { look = b.dataset.look; store.set('look', look); paintLook(); render('none', true); if (look === 'auto') toast('Hell am Tag, dunkel am Abend'); });

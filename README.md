@@ -73,6 +73,8 @@ Die Zeiten sind die geplanten Zeiten des Betreibers. Bei Wind oder Lawinengefahr
 Läuft als Web-App: auf dem iPhone in Safari über „Zum Home-Bildschirm“ installierbar.
 
 Kartengrundlage: Höhendaten (Terrain Tiles) und © OpenStreetMap-Mitwirkende. Pisten, Lifte und Hütten sind Näherungen, am Berg gelten Beschilderung und offizieller Pistenplan.
+
+Liftstationen und Hütten stehen mit ihren echten Grundrissen und Höhen im Modell. Die Grundrisse stammen aus der BD TOPO® des IGN (Licence Ouverte 2.0), Form und Farben sind nach den Luftbildern des IGN gesetzt. In `karte/daten.js` liegen sie unter `GEO.s` (Stationen: Liftenden, Form, Dach- und Wandfarbe, Höhe, Grundriss) und `GEO.h` (Hüttenteile: Chalet, Flachdach, Terrasse, Pergola, Bartresen). Die Formen der Stationen: `cap` Stationshaube, `flat` Halle mit Flachdach, `gable` Halle mit Satteldach, `barrel` Tonnendach, `truss` offenes Stahlfachwerk. Förderbänder sind Lifte der Art 4, überdachte tragen `c` (1 klare Galerie, 2 weiße Röhre).
 Bergwetter: Vorhersage von MET Norway (api.met.no), Lizenz CC BY 4.0, in der App zusammengefasst.
 Liftzeiten: Bulletin der Bergbahnen Val Thorens / Orelle (Lumiplan).
 Fotos (Ordner `img/`): Ski & Boarderweek / E&P Reisen und Events.
