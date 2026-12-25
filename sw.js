@@ -2,14 +2,14 @@
    Die Seite selbst und die Tabellen werden zuerst frisch geladen (damit Programmänderungen sofort ankommen),
    bei schlechtem Netz am Berg kommen sie aus dem Cache. Karte, Schriften und Bilder liegen fest im Cache.
    Bei jeder Änderung an der App die Nummer in CACHE hochzählen, sonst bleiben alte Karten- und Schriftdateien liegen. */
-const CACHE = 'sbw26-v47';
+const CACHE = 'sbw26-v48';
 /* CORE muss da sein, sonst gilt die neue Fassung nicht. EXTRA darf bei wackligem Netz fehlen und kommt dann beim Benutzen nach. */
 const CORE = ['./', './manifest.webmanifest', './icon-192.png', './img/logo.webp',
   './schrift/barlow-condensed-latin-800-italic.woff2', './schrift/barlow-condensed-latin-700-italic.woff2', './schrift/barlow-latin-500-normal.woff2', './schrift/barlow-latin-600-normal.woff2', './schrift/barlow-latin-700-normal.woff2',
   './daten/programm.csv', './daten/deals.csv', './daten/einstellungen.csv', './daten/neuigkeiten.csv', './daten/lifte.csv'];
-const EXTRA = ['./karte/three.min.js', './karte/daten.js', './img/karte-tag.webp', './img/karte-nacht.webp', './img/ep-reisen.webp', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
+const EXTRA = ['./karte/three.min.js', './karte/daten.js', './img/karte-tag.webp', './img/karte-nacht.webp', './img/ep-reisen.webp', './img/schirm-tag.webp', './icon-512.png', './apple-touch-icon.png', './icon-maskable-512.png',
   './daten/demo-2026/programm.csv', './daten/demo-2026/deals.csv', './daten/demo-2026/einstellungen.csv', './daten/demo-2026/neuigkeiten.csv',
-  ...['apres', 'club', 'contest', 'fcontest', 'freestyle', 'hobby', 'huette', 'konzert', 'neon', 'snowbase', 'testarea', 'volley', 'vtday', 'vtnight', 'vtsnow'].map(n => `./img/${n}.webp`)];
+  ...['apres', 'club', 'contest', 'fcontest', 'freestyle', 'hobby', 'huette', 'konzert', 'neon', 'snowbase', 'testarea', 'volley', 'vtday', 'vtnight', 'vtsnow', 'warten-tag', 'warten-nacht'].map(n => `./img/${n}.webp`)];
 const WAIT = 2500;   // so lange darf das Netz brauchen, dann kommt die gespeicherte Fassung
 let slowUntil = 0;   // war das Netz gerade zu langsam, wartet die App bei den nächsten Dateien kaum noch
 const fresh = u => new Request(u, { cache:'reload' });

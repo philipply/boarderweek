@@ -562,6 +562,8 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 @keyframes instIn{from{transform:translateY(50px);opacity:0}}
 @keyframes instCardOut{to{transform:translateY(40px);opacity:0}}
 .inst-card .x{position:absolute;right:10px;top:12px;border:0}
+.inst-st{position:relative;height:min(250px,30vh);margin:-26px -20px 16px;overflow:hidden;border-radius:6px 6px 0 0;background:linear-gradient(transparent 55%,var(--paper)),url(img/vtsnow.webp) 60% 40%/cover no-repeat}
+.inst-st .ph{top:22px}
 .inst-head{display:flex;align-items:center;gap:14px;padding-right:40px}
 .appicon{flex:0 0 64px;height:64px;border-radius:15px;background:#fff center/84% no-repeat;box-shadow:0 4px 10px rgba(0,0,0,.16),inset 0 0 0 1px rgba(0,0,0,.1)}
 .inst-head h2{margin:0;font:800 italic calc(27px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
@@ -576,49 +578,6 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 .inst-act .btn{flex:1;justify-content:center}
 .inst-act .later{min-height:44px;padding:0 6px;font:700 calc(15px*var(--fs)) var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
 .pick{position:absolute;inset:0;z-index:70;display:flex;flex-direction:column;background:var(--paper);animation:up .4s cubic-bezier(.2,.9,.25,1)}
-.pick-top{position:relative;flex:0 0 auto;height:min(36vh,280px);background:#2A79BD 50% 42%/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px 18px}
-.pick-top::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(248,246,240,0) 18%,rgba(248,246,240,.9) 66%,var(--paper))}
-.pick-top::after{content:none}
-.pick-top h2{position:relative;margin:0;color:var(--ink);font:800 italic clamp(32px,9.4vw,44px)/.95 var(--cond);text-transform:uppercase;letter-spacing:.2px;max-width:13ch}
-.pick-top p{position:relative;margin:10px 0 0;color:var(--ink2);font:600 calc(15px*var(--fs))/1.35 var(--body)}
-.pick-search{margin:14px 20px 4px;display:flex;align-items:center;gap:10px;border-bottom:var(--line);padding:6px 0}
-.pick-search svg{width:20px;height:20px}
-.pick-search input{flex:1;border:0;background:none;font:600 17px var(--body);color:var(--ink);outline:none;-webkit-user-select:text;user-select:text}
-.pick-list{flex:1;overflow-y:auto;padding:4px 20px 10px}
-.tier{margin:18px 0 4px;font:800 italic calc(15px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;color:var(--ink2)}
-.hotel{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid var(--rule);text-align:left;font:700 calc(16px*var(--fs))/1.25 var(--body)}
-.hotel svg{flex:0 0 26px;width:26px;height:26px}
-.hotel.on{color:var(--red)}
-.pick-bar{position:relative;display:flex;align-items:center;gap:8px;margin:0 0 12px}
-.pick-logo{display:block;height:40px;width:auto;aspect-ratio:5/3;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
-.pick-bar .wz{margin:0 0 0 auto}
-.pick-bar .x.light{position:static;flex:none;margin-left:auto}
-.pick-bar .wz + .x.light{margin-left:8px}
-.pick-top.slim{height:auto;justify-content:flex-start;padding:calc(var(--st) + 12px) 20px 12px;background-position:50% 22%}
-.pick-top.slim::before{background:linear-gradient(rgba(248,246,240,.08),rgba(248,246,240,.5) 38%,rgba(248,246,240,.95) 72%,var(--paper))}
-.pick-top.slim h2{font-size:clamp(30px,8.6vw,38px);max-width:none}
-.pick-top.slim p{margin-top:5px;font-size:14.5px}
-.pick-search{margin:6px 16px 6px !important;padding:0 14px !important;height:48px;background:var(--card);border-bottom:0 !important;box-shadow:var(--sh)}
-.pick-list{padding:4px 16px 12px !important}
-/* Willkommen */
-@media (max-height:660px){ .perks{display:none} }
-@media (max-height:700px){ .perks li{padding:7px 0;font-size:14.5px} .wz-body .inst-steps li{padding:8px 0;font-size:14.5px} .wz-body .go-sign{margin-top:10px} .wz-body{padding-top:14px} }
-.perks{list-style:none;margin:0 0 6px;padding:0}
-.perks li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font:600 calc(15px*var(--fs))/1.3 var(--body)}
-.perks i{flex:0 0 28px;font-style:normal;font-size:calc(22px*var(--fs));text-align:center}
-.wz-body.wz-inst{display:flex;flex-direction:column}
-.wz-inst .isteps{flex:none}
-.wz-body.wz-inst .go-sign{flex:none;margin:auto 0 4px}
-.isteps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 6px;padding:0}
-.isteps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;padding:20px 6px 14px;background:var(--card);box-shadow:var(--sh);text-align:center;font:500 calc(13.5px*var(--fs))/1.25 var(--body)}
-.isteps em{position:absolute;left:8px;top:-10px;display:grid;place-items:center;width:25px;height:25px;background:var(--blk);color:var(--onblk);font:800 italic calc(15px*var(--fs))/1 var(--cond);transform:skewX(-8deg)}
-.isteps .ik{display:flex;gap:5px}
-.isteps .k{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;padding:0 6px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card)}
-.isteps .k svg{width:20px;height:20px}
-.isteps b{font-weight:700}
-.pick-foot{flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px 20px calc(14px + var(--sb));border-top:1px solid var(--rule)}
-.pick-foot button{min-height:44px;padding:0 4px;font:700 15px var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
-.hotel{transition:background .15s}.hotel:active{background:var(--press)}
 
 .toast{position:absolute;left:50%;top:calc(var(--st) + 188px);z-index:90;max-width:86%;transform:translate(-50%,-8px);opacity:0;pointer-events:none;padding:11px 16px 10px;background:var(--blk);color:var(--onblk);font:800 italic 18px/1.15 var(--cond);text-transform:uppercase;letter-spacing:.3px;box-shadow:var(--sh2);transition:opacity .25s,transform .25s;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -635,45 +594,110 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 @keyframes pickOut{to{opacity:0;transform:translateY(48px)}}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes pop{to{opacity:1;transform:rotate(-4deg)}}
-/* Start in drei Schritten */
 .pick.swap{animation:none}
-.wz{position:relative;display:flex;gap:9px;margin:0 0 14px}
-.wz i{display:grid;place-items:center;width:28px;height:28px;border:var(--line);background:rgba(255,255,255,.75);color:var(--ink);font:800 italic 17px/1 var(--cond);transform:skewX(-8deg);opacity:.55}
-.wz i.on{background:var(--yellow);opacity:1;--ink:#111;--ink2:#46464A;--muted:#5C594E;color:#111}
-.wz i.done{background:var(--blk);color:var(--onblk);opacity:1}
-.wz-pane{flex:1;min-height:0;display:flex;flex-direction:column;animation:wzIn .36s cubic-bezier(.2,.9,.25,1)}
-@keyframes wzIn{from{opacity:0;transform:translateX(28px)}}
-.wz-body{flex:1;overflow-y:auto;padding:22px 20px 10px}
-.hgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 4px}
-.htile{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:98px;padding:12px 12px 11px;background:var(--card);box-shadow:var(--sh);text-align:left;transition:transform .12s,background .15s}
-.htile:active{transform:scale(.97)}
-.htile svg{width:24px;height:24px;flex:none}
-.htile b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:700 calc(15px*var(--fs))/1.22 var(--body);overflow-wrap:break-word}
-.htile small{margin-top:auto;font:600 calc(12.5px*var(--fs))/1.2 var(--body);color:var(--muted)}
-.htile.on{background:var(--yellow);--ink:#111;--ink2:#46464A;--muted:#5C594E;color:#111}
-.htile.on small{color:var(--ink2)}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-height:172px;padding:16px 14px 15px;background:var(--card);box-shadow:var(--sh);text-align:left;transition:transform .12s}
-.tile:active{transform:scale(.97)}
-.tile svg{width:30px;height:30px;flex:none}
-.tile span{margin-top:auto}
-.tile b{display:block;font:800 italic calc(25px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
-.tile small{display:block;margin-top:6px;font:500 calc(13px*var(--fs))/1.3 var(--body);color:var(--ink2)}
-.tile.yes{background:var(--yellow);--ink:#111;--ink2:#46464A;--muted:#5C594E;color:#111}
-.choice{display:flex;align-items:center;gap:13px;width:100%;min-height:66px;margin:0 0 12px;padding:10px 16px;background:var(--card);color:var(--ink);border:var(--line);text-align:left;transition:transform .12s,background .15s}
-.choice.yes{background:var(--yellow);border-color:var(--yellow);--ink:#111;--ink2:#46464A;--muted:#5C594E;color:#111}
-.choice:active{transform:scale(.985)}
-.choice svg{flex:0 0 24px;width:24px;height:24px}
-.choice b{display:block;font:800 italic 22px/1.1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
-.choice small{display:block;margin-top:2px;font:500 13.5px/1.35 var(--body);color:var(--ink2)}
-.wz-body .go-sign{margin-top:8px}
-.own{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-bottom:1px solid var(--rule);text-align:left;transition:background .15s}
-.own:active{background:var(--press)}
-.own svg{flex:0 0 18px;width:18px;height:18px;color:var(--muted)}
-.own svg:first-child{flex:0 0 26px;width:24px;height:24px;color:var(--ink)}
-.own span{flex:1;min-width:0}
-.own b{display:block;font:700 calc(16px*var(--fs))/1.25 var(--body)}
-.own small{display:block;font:500 calc(13.5px*var(--fs))/1.35 var(--body);color:var(--muted)}
+/* Start-Wizard und Hotelwahl: oben fährt die Gondel von Schritt zu Schritt (--p), in der Mitte steht die Bühne (die 3D-Karte oder ein Handy), unten die Frage. */
+.pick.map{background:none;pointer-events:none}
+.pick.map::before{content:'';position:absolute;left:0;right:0;top:0;height:calc(var(--st) + 130px);background:linear-gradient(var(--paper) 30%,transparent);opacity:.94}
+.pick.map :is(.pick-bar,.wz-pane,.hm){pointer-events:auto}
+#app.picking :is(.top,.gates,.centre,.passwrap,.sunglow,.mapnote,.nettag,.fresh),#app.picking #pins .pin:not(.key){visibility:hidden!important}
+.pick-bar{position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:18px;padding:calc(var(--st) + 12px) 14px 0}
+.pick-logo{display:block;flex:none;height:40px;width:auto;aspect-ratio:5/3;filter:drop-shadow(0 2px 5px rgba(0,0,0,.22))}
+.pick-bar .x.light{position:static;flex:none}
+.wr{position:relative;flex:1;height:50px;transform:rotate(-3deg)}
+.wr::before,.wr::after{content:'';position:absolute;top:8px;height:3px;left:0;right:0;border-radius:2px;background:var(--ink)}
+.wr::after{right:auto;width:calc(100%*var(--p,0));background:var(--red);transition:width .9s cubic-bezier(.45,.05,.2,1)}
+.wr em{position:absolute;top:3.5px;width:12px;height:12px;margin-left:-6px;border:3px solid var(--ink);border-radius:50%;background:var(--paper);z-index:1;transition:background .3s .7s,border-color .3s .7s}
+.wr em.done{background:var(--red);border-color:var(--red)}
+.wr .g{position:absolute;left:calc(100%*var(--p,0));top:4px;z-index:2;width:38px;height:45px;margin-left:-19px;transform:rotate(3deg);transform-origin:50% 5px;transition:left .9s cubic-bezier(.45,.05,.2,1);filter:drop-shadow(0 3px 5px rgba(17,24,39,.28))}
+.wr .g i{display:block;height:100%;transform-origin:50% 6%;animation:lsSway 2.6s ease-in-out infinite}
+.wr .g svg{display:block;width:100%;height:100%;overflow:visible}
+.wst{position:relative;flex:1 1 0;min-height:0;overflow:hidden}
+.pick:not(.map) .wst{background:linear-gradient(var(--paper),transparent 34%),linear-gradient(transparent 60%,var(--paper)),url(img/vtsnow.webp) 60% 40%/cover no-repeat}
+.wz-pane{position:relative;z-index:2;flex:none;display:flex;flex-direction:column;min-height:0;background:var(--paper);color:var(--ink);box-shadow:0 -8px 26px rgba(17,24,39,.16)}
+.wz-pane::before{content:'';position:absolute;left:0;right:0;top:-8px;height:15px;background:var(--snowcap) 0 0/100px 15px repeat-x;filter:drop-shadow(0 -1px 1px rgba(17,24,39,.12))}
+.pick.map .wz-pane{height:min(58%,560px)}
+.pick.map.typing .wz-pane{height:calc(100% - var(--st) - 74px)}
+.pick.map.typing .hlist{padding-bottom:44vh}
+.wz-h{flex:none;padding:22px 20px 0}
+.wz-h h2{margin:0;font:800 italic calc(36px*var(--fs))/.95 var(--cond);text-transform:uppercase;letter-spacing:.1px}
+.wz-h p{margin:8px 0 0;font:500 calc(15.5px*var(--fs))/1.4 var(--body);color:var(--ink2)}
+.wz-h > *,.wz-act > *{animation:wzIn .5s cubic-bezier(.2,.9,.25,1) both}
+.wz-h > :nth-child(2){animation-delay:60ms}.wz-act > *{animation-delay:120ms}.wz-act > :nth-child(2){animation-delay:180ms}
+@keyframes wzIn{from{opacity:0;transform:translateX(34px)}}
+.hq{flex:none;display:flex;align-items:center;gap:10px;height:48px;margin:14px 20px 4px;padding:0 14px;background:var(--card);box-shadow:var(--sh)}
+.hq svg{flex:none;width:20px;height:20px}
+.hq input{flex:1;min-width:0;border:0;background:none;font:600 17px var(--body);color:var(--ink);outline:none;-webkit-user-select:text;user-select:text}
+.hlist{flex:1;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 20px 12px}
+.hrow{display:flex;align-items:center;gap:12px;width:calc(100% + 40px);min-height:52px;margin:0 -20px;padding:7px 20px;text-align:left;box-shadow:inset 0 -1px 0 var(--rule);transition:background .2s}
+.hrow:active{background:var(--press)}
+.hrow b{flex:1;min-width:0;font:700 calc(16.5px*var(--fs))/1.2 var(--body)}
+.hrow span{flex:none;font:600 calc(13px*var(--fs))/1 var(--body);color:var(--muted)}
+.hrow strong{margin-right:3px;font:800 italic calc(24px*var(--fs))/1 var(--cond);color:var(--ink)}
+.hrow > svg{flex:none;width:26px;height:30px;margin:-4px 0;animation:hrIn .45s cubic-bezier(.3,1.7,.5,1)}
+@keyframes hrIn{from{opacity:0;transform:translateY(-14px) scale(.5)}}
+.hrow.on{background:var(--yellow);box-shadow:none;color:#111;--ink:#111;--muted:#5C594E}
+.hlist.go .hrow{animation:wzIn .42s cubic-bezier(.2,.9,.25,1) calc(var(--i)*32ms) both}
+.hcap{display:flex;justify-content:space-between;padding:9px 0 3px;font:600 calc(12.5px*var(--fs))/1 var(--body);color:var(--muted)}
+.hown{display:block;width:100%;min-height:48px;font:700 calc(15px*var(--fs))/1.3 var(--body);color:var(--ink2);text-align:left;text-decoration:underline;text-underline-offset:3px}
+.wz-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 20px calc(10px + var(--sb));border-top:1px solid var(--rule)}
+.wz-foot button:not(.go-sign){min-height:44px;font:700 calc(15px*var(--fs))/1.2 var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px;text-align:left}
+.wz-foot .go-sign{margin:4px 0;animation:ctaIn .5s cubic-bezier(.25,1.3,.4,1) both}
+@keyframes ctaIn{from{opacity:0;transform:translateX(-60px)}}
+.pick:not(.has) .wz-foot .go-sign,.pick.has .wz-foot button:not(.go-sign){display:none}
+.wz-act{padding:18px 20px calc(12px + var(--sb))}
+.wz-act .go-sign{margin:0;height:58px;font-size:24px}
+.wz-act .go-sign::after{border-top-width:29px;border-bottom-width:29px}
+.wz-nav{display:flex;justify-content:space-between;margin-top:8px}
+.wz-nav button{min-height:44px;font:700 calc(15px*var(--fs))/1.2 var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+/* Hotels auf der Karte: jeder Punkt lässt sich antippen */
+.stays{position:absolute;inset:0;transition:opacity .4s}
+.hm{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;will-change:transform}
+.hm::before{content:'';position:absolute;inset:9px;border:3px solid #fff;border-radius:50%;background:var(--yellow);box-shadow:0 1px 5px rgba(17,24,39,.5);animation:hmIn .5s cubic-bezier(.3,1.7,.5,1) calc(.5s + var(--i)*28ms) backwards}
+@keyframes hmIn{from{opacity:0;transform:translateY(-26px) scale(.3)}}
+.hm.on,.hm.hid{visibility:hidden}
+.flk{position:absolute;z-index:9;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(150,175,215,.5);pointer-events:none}
+/* Das Handy auf der Bühne */
+.ph{--pw:min(248px,64vw);position:absolute;left:50%;top:calc(var(--st) + 82px);width:var(--pw);aspect-ratio:9/19;margin-left:calc(var(--pw)/-2);border:7px solid #0E1015;border-radius:40px;background:#1B2A55 center/cover no-repeat;box-shadow:0 0 0 1.5px #3A3F4C,0 18px 44px rgba(17,24,39,.4);color:#fff;animation:phUp .7s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes phUp{from{opacity:0;transform:translateY(90px) rotate(3deg)}}
+.ph-in{position:absolute;inset:0;overflow:hidden;border-radius:33px}
+.ph-in::after{content:'';position:absolute;left:50%;top:8px;width:66px;height:19px;margin-left:-33px;border-radius:10px;background:#0E1015;z-index:5}
+.ph time{display:block;margin-top:38px;text-align:center;font:600 13px/1.2 var(--body);text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.ph time b{display:block;font:700 56px/.95 var(--body);letter-spacing:-1.5px}
+.wn{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 9px;align-items:center;margin:9px 8px 0;padding:9px 10px;border-radius:17px;background:rgba(250,251,254,.93);color:#111;font:500 11.8px/1.28 var(--body);animation:wnIn .62s cubic-bezier(.25,1.35,.4,1) both}
+.wn img{width:32px;height:32px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.wn b{display:block;font:700 12.8px/1.2 var(--body)}
+.wn span b{padding-right:28px}
+.wn small{position:absolute;right:11px;top:9px;font:500 10.5px/1.4 var(--body);color:#6A6965}
+.wn:nth-of-type(1){animation-delay:.75s}.wn:nth-of-type(2){animation-delay:1.7s}
+@keyframes wnIn{from{opacity:0;transform:translateY(-54px) scale(.86)}}
+.wn.ok{display:none;animation-delay:0s}
+.wn.ok svg{width:32px;height:32px;padding:7px;border-radius:50%;background:#1E9E5A;color:#fff}
+.pick.yes .wn.ok{display:grid}
+.pick.yes .ph{animation:phBuzz .5s linear}
+.ph.lock{animation:phUp .7s cubic-bezier(.2,1.2,.3,1) both,phBuzz .42s linear 1s 1,phBuzz2 .42s linear 1.95s 1}
+@keyframes phBuzz{0%,100%{transform:none}20%,60%{transform:translateX(-3px) rotate(-1deg)}40%,80%{transform:translateX(3px) rotate(1deg)}}
+@keyframes phBuzz2{0%,100%{transform:none}20%,60%{transform:translateX(-3px) rotate(-1deg)}40%,80%{transform:translateX(3px) rotate(1deg)}}
+.hs{display:grid;grid-template-columns:repeat(4,1fr);gap:15px 13px;padding:46px 17px 0}
+.hs i{position:relative;display:block;aspect-ratio:1;border-radius:24%;background:rgba(255,255,255,.26)}
+.hs .own1{background:#fff url(icon-192.png) center/cover;box-shadow:0 3px 10px rgba(0,0,0,.35);animation:meIn 8s both infinite}
+.hs .own1::before{content:'Boarderweek';position:absolute;left:-14px;right:-14px;top:calc(100% + 3px);text-align:center;font:600 9.5px/1 var(--body);font-style:normal;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.hs .own1::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid #fff;opacity:0;animation:meTap 8s infinite}
+@keyframes meIn{0%,30%{opacity:0;transform:translateY(-70px) scale(.4)}36%{opacity:1;transform:translateY(5px) scale(1.12)}39%{transform:none}48%{transform:none}50%{transform:scale(.86)}53%,96%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes meTap{0%,47%{opacity:0;transform:scale(.6)}50%{opacity:.95}57%,100%{opacity:0;transform:scale(1.7)}}
+.ao{position:absolute;inset:0;z-index:4;background:#fff url(img/schirm-tag.webp) 50% 0/cover no-repeat;transform-origin:62% 27%;border-radius:33px;opacity:0;animation:aoIn 8s cubic-bezier(.3,.9,.3,1) infinite}
+@keyframes aoIn{0%,51%{opacity:0;transform:scale(.18)}53%{opacity:1}58%,87%{opacity:1;transform:none}91%{opacity:1}93%,100%{opacity:0;transform:scale(.18)}}
+.isteps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 20px 0;padding:0}
+.isteps li{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:15px 6px 11px;background:var(--card);box-shadow:var(--sh);text-align:center;font:500 calc(13px*var(--fs))/1.22 var(--body);animation:isOn 8s calc(var(--i)*.85s) infinite}
+@keyframes isOn{0%,12%{background:var(--yellow);color:#111;transform:translateY(-4px)}15%,100%{background:var(--card);color:var(--ink);transform:none}}
+.isteps em{position:absolute;left:7px;top:-9px;display:grid;place-items:center;width:23px;height:23px;background:var(--blk);color:var(--onblk);font:800 italic calc(14px*var(--fs))/1 var(--cond);transform:skewX(-8deg)}
+.isteps .ik{display:flex;gap:5px}
+.isteps .k{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:32px;padding:0 6px;border:1.5px solid #111;border-radius:8px;background:#fff;color:#111}
+.isteps .k svg{width:19px;height:19px}
+.isteps b{font-weight:700}
+.dark .pick:not(.map) .wst{background:linear-gradient(var(--paper),transparent 34%),linear-gradient(transparent 60%,var(--paper)),url(img/vtnight.webp) 60% 40%/cover no-repeat}
+@media (max-height:700px){ .wz-h{padding-top:18px} .wz-h h2{font-size:30px} .wz-h p{margin-top:5px;font-size:14.5px} .ph{--pw:min(236px,72vw);top:calc(var(--st) + 70px)} .ph time{margin-top:32px} .ph time b{font-size:44px} .wz-act{padding-top:14px} .isteps{margin-top:16px} .isteps li{padding:12px 4px 8px;font-size:12px} .hrow{min-height:47px} .pick.map .wz-pane{height:62%} }
+@media (min-width:760px){ .pick.map .wz-pane{position:absolute;left:24px;bottom:24px;width:400px;height:min(640px,calc(100% - var(--st) - 120px))} .pick.map::before{display:none} .pick:not(.map) .wz-pane{align-items:center} .pick:not(.map) .wz-pane > *{width:min(100%,460px)} .isteps{width:min(calc(100% - 40px),420px)!important} .pick-bar{max-width:460px;margin:0 auto} .pick.map .pick-bar{margin:0 0 0 14px;max-width:420px} }
+@media (prefers-reduced-motion:reduce){ .pick *,.pick *::before,.pick *::after{animation:none!important;transition:none!important} .hs .own1{opacity:1} }
 /* Eigene Unterkunft auf der Karte markieren */
 .placecard{position:absolute;left:10px;right:10px;top:calc(var(--st) + 10px);z-index:60;padding:14px 14px 14px 16px;background:var(--card);border-radius:6px;box-shadow:var(--sh2);animation:alertIn .45s cubic-bezier(.2,1.2,.4,1) both}
 .placecard h3{margin:0 50px 0 0;font:800 italic 25px/1.05 var(--cond);text-transform:uppercase;letter-spacing:.2px}
@@ -759,7 +783,7 @@ select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .wsearch svg{flex:0 0 20px;width:20px;height:20px}
 .wsearch input{flex:1;min-width:0;height:44px;border:0;background:none;font:600 16px var(--body);outline:none;-webkit-appearance:none;appearance:none}
 .wsearch:focus-within{outline:3px solid var(--yellow);outline-offset:1px}
-.wsearch input::placeholder,.pick-search input::placeholder{color:var(--muted);opacity:1}
+.wsearch input::placeholder,.hq input::placeholder{color:var(--muted);opacity:1}
 .chips{display:flex;gap:7px;margin:10px -18px 0;padding:2px 20px 4px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;height:36px;padding:0 13px;background:var(--card);box-shadow:0 1px 3px rgba(17,24,39,.16);transform:skewX(-8deg);font:700 14px/1 var(--body);white-space:nowrap;transition:background .15s}
@@ -851,7 +875,7 @@ button.fact{width:100%;text-align:left}
 .sn-end .go-sign{text-align:left}
 .sn-end .row{text-align:left}
 @media (max-height:640px){ .sn-hero{padding-top:calc(var(--st) + 80px)} .sn-t{margin-top:8px} .sn-go .go-sign{margin-top:8px;height:54px} .sn-go .go-sign::after{border-top-width:27px;border-bottom-width:27px} }
-@media (max-width:350px){ .sn-t{gap:11px} .sn-t > b{font-size:30px} .sn-t span{font-size:12.5px} .sn-t span b{font-size:21px} }
+@media (max-width:350px){ .sn-t{gap:11px} .sn-t > b{font-size:30px} .sn-t span{font-size:12.5px} .sn-t span b{font-size:21px} .stop b{font-size:21px} }
 @media (min-width:760px){ .sn-hero{padding-left:max(40px,calc(50% - 480px));padding-right:max(40px,calc(50% - 480px))} .sn-bg{background-position:50% 74%} .dark .sn-bg{background-position:50% 60%} .sn-go .go-sign{width:360px} .sn-rope{transform:rotate(-4deg)} .sn-gon{transform:rotate(4deg)} }
 @media (prefers-reduced-motion:reduce){ .sn-gon,.sn-rope::before,.stop > *{transition:none} .sn-gon i{animation:none} .season .ls-fl{display:none} }
 /* Einstellungen */
@@ -871,28 +895,6 @@ button.fact{width:100%;text-align:left}
 .toast button{min-height:32px;padding:0 10px;background:var(--yellow);color:#111;font:inherit;font-size:16px}
 .nowl{position:relative}.nowl::after{content:'';position:absolute;inset:-8px -6px -10px}
 
-/* ================= Kacheln ================= */
-.tile.yes::before{content:'';position:absolute;left:0;right:0;top:-3px;height:12px;background:var(--snowcap) 0 0/84px 12px repeat-x}
-/* Hotels: wichtigste Zahl zuerst, Farbe je Kategorie, dein Hotel in Schwarz */
-.t0{--t:#5F6B80}.t1{--t:var(--blue)}.t2{--t:var(--party)}.t3{--t:#8F6100}
-.tier{display:flex;align-items:center;justify-content:space-between;margin:20px 0 6px}
-.tier span{display:inline-block;padding:6px 12px 5px;background:var(--t);color:#fff;transform:skewX(-8deg)}
-.tier i{font-style:normal;font-size:12px;letter-spacing:1px}
-.htile{position:relative;min-height:104px;padding:11px 10px 11px 17px;overflow:hidden}
-.htile::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--t,var(--red))}
-.hnum{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px}
-.hnum strong{font:800 italic calc(32px*var(--fs))/.9 var(--cond)}
-.hnum em{font:600 calc(12.5px*var(--fs))/1.15 var(--body);color:var(--muted)}
-.htile b{margin-top:auto}
-.htile.on{background:#111;color:#fff;--muted:#C9C6BC;--ink:#fff}
-.htile.on::before{background:var(--yellow)}
-.htile.on .hnum{padding-top:15px}
-.htile .mine{position:absolute;right:0;top:0;padding:5px 9px 4px 11px;background:var(--yellow);color:#111;font:800 italic 13px/1 var(--cond);text-transform:uppercase;clip-path:polygon(7px 0,100% 0,100% 100%,0 100%)}
-/* Auswahl-Kacheln im Start-Assistenten, Installieren, Woche auf einen Blick */
-.tile{position:relative;overflow:hidden}
-.tile svg{width:34px;height:34px}
-.isteps li{border-top:5px solid var(--blue)}.isteps li:nth-child(2){border-top-color:var(--red)}.isteps li:nth-child(3){border-top-color:var(--yellow)}
-.isteps em{top:-15px}
 .ev.wk .th{width:64px;height:48px;transform:rotate(2.5deg);border:2px solid var(--card);box-shadow:var(--sh)}
 .ev.wk:nth-of-type(even) .th{transform:rotate(-2.5deg)}
 .polaroid{border:3px solid #fff;transform:rotate(2deg)}
@@ -904,22 +906,17 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
 #plabels,#pins,#intro{--ink:#111;--blk:#111;--onblk:#fff;color:#111}
 .dark .pass,.dark .pick,.dark .inst-card,.dark .placecard{color:var(--ink)}
 .dark .ev.hi .t b{background-image:linear-gradient(transparent 60%,rgba(255,194,14,.42) 60%,rgba(255,194,14,.42) 94%,transparent 94%)}
-.dark .ev .t .soon.run,.dark .hotel.on{color:#FF8A80}
+.dark .ev .t .soon.run{color:#FF8A80}
 .dark .stamp{border-color:#FF8A80;color:#FF8A80}.dark .hours .cm{color:#8DBBFF}
 .dark .wxi{color:#DfE2EE}
 .dark .board{background:#0B0F1F}
-.dark .wz i{background:var(--card)}.dark .wz i.on{background:var(--yellow)}.dark .wz i.done{background:var(--blk)}
 .dark .fgate.off{background:rgba(35,42,74,.7)}
-.dark .pick-top::before{background:linear-gradient(rgba(20,25,48,0) 18%,rgba(20,25,48,.9) 66%,var(--paper))}
-.dark .pick-top.slim::before{background:linear-gradient(rgba(20,25,48,.15),rgba(20,25,48,.55) 38%,rgba(20,25,48,.95) 72%,var(--paper))}
 .dark .appicon,.dark .polaroid{border-color:#E9E6DD}
-.dark .t0{--t:#5F6B80}.dark .t1{--t:#1F6FD1}.dark .t2{--t:#8E2DE2}
-.dark .htile.on{background:#F3F1EA;color:#111;--muted:#5C594E;--ink:#111}
 .dark .chip.c-party[aria-pressed=true]{background:#8E2DE2}
 .dark .sosb.alt{border-color:var(--ink2)}
 .dark .fhead .ico{background:#0B0F1F}
 .dark .fhead .dname{color:color-mix(in srgb,var(--c,var(--ink2)) 55%,#fff)}
-.pass,.gate,.centre,.psign,.chip,.htile{transition-property:transform,background-color,color,opacity}
+.pass,.gate,.centre,.psign,.chip{transition-property:transform,background-color,color,opacity}
 @media (min-width:760px){ .fresh,.nettag{left:231px} .hours,.recap{scrollbar-width:thin} }
 @media (prefers-reduced-motion:reduce){ .alert-go svg{animation:none} }
 </style>
@@ -1408,13 +1405,13 @@ async function loadMap(){
 }
 /* Die Karte steht und die ersten, langsamen Bilder sind gezeichnet: jetzt darf man sie sehen */
 let mapOn = false;
-function mapShow(){ mapOn = true; mapNote(''); app.classList.add('map'); app.classList.remove('still'); if (entered) mapIn(); }
+function mapShow(){ mapOn = true; mapNote(''); if (app.classList.contains('picking')) stayPins(); app.classList.add('map'); app.classList.remove('still'); if (entered) mapIn(); }
 function mapIn(){ if (reduce()) return; app.classList.add('mapin'); setTimeout(() => app.classList.remove('mapin'), 1400); }
 /* Karte und Programm sind da: erster Blick auf die Karte, passend zu dem, was gerade offen ist. Mit now steht die Kamera sofort dort. */
 function mapStart(now){
   if (!glOK) return;
   const v = state.view, e = v && v.type === 'event' && EVENTS.find(x => x.id === v.id), L = e ? e.L : v && v.type === 'place' ? LOC[v.key] : v && v.type === 'hotel' ? LOC[state.hotel] : null;
-  rebuildPins(true); if (L) flyLoc(L); else fit(dayLocs());
+  rebuildPins(true); if (app.classList.contains('picking')) pickCam(); else if (L) flyLoc(L); else fit(dayLocs());
   if (now && fly){ fly.t = fly.dur; stepFly(0); }
   mapQ.splice(0).forEach(fn => fn());
 }
@@ -2302,7 +2299,7 @@ function stepFly(dt){
 }
 function flyEnd(){ flyQ = []; if (flyMax){ controls.maxDistance = flyMax; flyMax = 0; } }
 const flyLoc = L => { if (!glOK) return; const [X, Z] = toDisp(L.x, L.z); flyTo(new THREE.Vector3(X, meshH(X, Z), Z), L.slope ? 820 : 460); };
-/* Nach dem Start-Assistenten: Anflug aus der Ferne über die Berge aufs Dorf, dann hinunter zum eigenen Hotel (ohne Hotel: Übersicht des Tages). */
+/* Nach dem Start-Wizard: Anflug aufs Dorf und in einem Schwung hinunter zum eigenen Hotel (ohne Hotel: Übersicht des Tages). */
 function introFlight(){
   if (!glOK || reduce() || state.mode !== 'village') return fit(dayLocs());
   const H = state.hotel && LOC[state.hotel], c = new THREE.Vector3(VC.x, meshH(VC.x, VC.z), VC.z);
@@ -2325,7 +2322,7 @@ function resize(){
   renderer.setSize(W, H, false); camera.aspect = W / H; camera.fov = W / H < .8 ? 52 : 40; camera.updateProjectionMatrix(); PXS.value = 2 * Math.tan(camera.fov * Math.PI / 360) / H; plKey = ''; setOffset(true);
 }
 function setOffset(nowFlag){
-  const W = AW || app.clientWidth, H = AH || app.clientHeight, top = 124, vis = W >= 760 ? 0 : sheetVis, tk = 0;
+  const W = AW || app.clientWidth, H = AH || app.clientHeight, top = 124, vis = W >= 760 ? 0 : pickVis || sheetVis, tk = 0;
   vOffGoal = Math.round(H / 2 - (top + .56 * (H - vis - tk - top)));
   if (nowFlag) vOff = vOffGoal;
   if (glOK) camera.setViewOffset(W, H, 0, vOff, W, H);
@@ -2370,7 +2367,7 @@ function placePins(){
   const W = AW, H = AH, taken = [], list = [];
   for (const p of pins){
     _v.copy(p.pos).project(camera);
-    const x = (_v.x * .5 + .5) * W, y = (-_v.y * .5 + .5) * H, on = _v.z < 1 && x > -40 && x < W + 40 && y > (p.me ? 150 : 204) && y < H;
+    const x = (_v.x * .5 + .5) * W, y = (-_v.y * .5 + .5) * H, on = _v.z < 1 && x > -40 && x < W + 40 && y > (pickVis ? 96 : p.me ? 150 : 204) && y < H;
     if (p.on !== on){ p.on = on; p.el.classList.toggle('hidden', !on); } if (on){ p.x = x; p.y = y; list.push(p); }
   }
   list.sort((a, b) => (b.key === state.sel) - (a.key === state.sel) || b.prio - a.prio);
@@ -2464,7 +2461,7 @@ function perf(){ requestAnimationFrame(() => pass.style.setProperty('--perf', ($
 function render(dir = 'none', keep = false){
   const st = body.scrollTop, v = state.view;
   if (!v) (state.mode === 'plan' ? renderPlan : renderDay)(); else ({ event:renderEvent, place:renderPlace, info:renderInfo, deals:renderDeals, weather:renderWeather, updates:renderUpdates, week:renderWeek, sos:renderSos, demo:renderDemo, start:renderStart, hotel:renderHotel, piste:renderPiste, lift:renderLift, hut:renderHut })[v.type]();
-  { const was = snOn(), w = waiting(); app.classList.toggle('wait', w); if (!w) app.classList.remove('sn-low', 'sn-down'); else if (!was) snTrack(); if (was && !w && mapState === 'wait') loadMap(); }
+  { const was = snOn(), w = waiting(); app.classList.toggle('wait', w); if (!w) app.classList.remove('sn-low', 'sn-down'); else if (!was){ snTrack(); snLight(); } if (was && !w && mapState === 'wait') loadMap(); }
   body.scrollTop = keep ? st : 0; pass.dataset.a = !v ? (state.mode === 'plan' ? 'piste' : 'prog') : AREA[v.type] || ''; rebuildPins(false);
   if (dir !== 'none' && !reduce()) for (const el of [head, body]){ el.classList.remove('in-r', 'in-l'); void el.offsetWidth; el.classList.add(dir === 'back' ? 'in-l' : 'in-r'); }
   if (dir === 'fwd'){ const f = head.querySelector('#back'); if (f) f.focus({ preventScroll:true }); }
@@ -2515,7 +2512,9 @@ function snTick(){
   const d = Math.floor(s / 86400), put = (id, v) => { const x = $(id); if (x.textContent !== String(v)) x.textContent = v; };
   put('#snN', d + snRoll); put('#snU', d + snRoll === 1 ? 'Tag' : 'Tage'); put('#snH', two(Math.floor(s % 86400 / 3600))); put('#snM', two(Math.floor(s % 3600 / 60))); put('#snS', two(s % 60));
 }
-setInterval(() => { if (snOn() && !document.hidden) snTick(); }, 1000);
+setInterval(() => { if (!snOn() || document.hidden) return; snTick(); if (Date.now() % 30000 < 1000) snLight(); }, 1000);
+/* Die Karte ruht hier und mit ihr das Licht: Tag und Nacht deshalb direkt setzen, nicht als Zeitraffer */
+function snLight(){ lightMin = realMin(); lightAnim = false; if (THREE) planT = planGoal; applyTime(); }
 /* Beim Öffnen: Die Tage zählen kurz herunter, die Gondel fährt an ihren Platz im Jahr */
 function snGo(){
   const go = () => { const r = $('.sn-rope'); if (r) r.style.setProperty('--p', r.dataset.p); };
@@ -2818,91 +2817,125 @@ function renderInfo(){
 }
 
 /* Hotelfrage */
-/* ================= Hotelwahl und Start in drei Schritten =================
-   Beim ersten Öffnen: Willkommen (was die App kann), 1. Hotel (oder eigener Ort), 2. nur wenn sinnvoll: im Browser die App installieren,
-   in der installierten App Mitteilungen erlauben. Jeder Schritt lässt sich überspringen. Der WhatsApp-Kanal steht im Menü, in der Checkliste und unter jedem Tag. */
-const TIERS = ['Standard','Komfort','Deluxe','Superdeluxe'];
-let wiz = null, wizRan = false;
-/* Zweiter Schritt: die eine Frage nach Erinnerungen für alle Events. Auf dem iPhone im Browser gehen Mitteilungen nicht, dort steht stattdessen „App installieren“. */
-const wizKind = () => { const st = pushState(); return st === 'install' && canInstall() ? 'install' : remAll == null || DEMO ? 'push' : canInstall() ? 'install' : null; };   // gefragt wird auch, wenn Mitteilungen im Handy blockiert sind: In der offenen App klappt die Erinnerung trotzdem
-const wizN = () => wizKind() ? 2 : 1;
-const wzDots = k => { const n = wizN(); return `<div class="wz" role="img" aria-label="Schritt ${k + 1} von ${n}">${[...Array(n).keys()].map(i => `<i class="${i === k ? 'on' : i < k ? 'done' : ''}">${i + 1}</i>`).join('')}</div>`; };
+/* ================= Start-Wizard und Hotelwahl =================
+   Höchstens drei Schritte: Hotel (in der Liste oder auf der 3D-Karte antippen), Mitteilungen, im Browser dazu die App auf den Home-Bildschirm.
+   Jeder Schritt lässt sich überspringen. Der WhatsApp-Kanal steht im Menü, in der Checkliste und unter jedem Tag. */
+let wiz = null, wizRan = false, wzP = 0, pickVis = 0, stayEls = [];
+/* Gefragt wird auch, wenn Mitteilungen im Handy blockiert sind oder auf dem iPhone erst mit der installierten App gehen: In der offenen App klappt die Erinnerung trotzdem. */
+const wizPlan = () => ['hotel', ...(remAll == null || DEMO ? ['push'] : []), ...(canInstall() ? ['app'] : [])];
 /* Liegt ein Fenster über der App, ist alles dahinter für Tastatur und Vorlesen gesperrt. Beim Schließen geht der Fokus dorthin zurück, wo er war. */
 let modalFrom = null;
 function modal(P, on, label){
   if (on && !modalFrom) modalFrom = document.activeElement;
   if (on){ P.setAttribute('role', 'dialog'); P.setAttribute('aria-modal', 'true'); if (label) P.setAttribute('aria-label', label); }
-  for (const q of ['.top', '#pins', '#passwrap', '#btnLoc', '#btnCenter']) $(q).inert = on;
+  for (const q of ['.top', '#season', '#pins', '#passwrap', '#btnLoc', '#btnCenter']) $(q).inert = on;
   $('#days').inert = on || state.mode === 'plan'; $('#filters').inert = $('#plabels').inert = on || state.mode !== 'plan';
   if (!on){ const f = modalFrom; modalFrom = null; if (f && f.isConnected && f !== document.body && !document.documentElement.classList.contains('touch')) f.focus({ preventScroll:true }); }
 }
-function pickShell(k, title, sub, pane){
-  const P = $('#pick'), fresh = P.hidden || P.classList.contains('closing');
-  P.className = fresh ? 'pick' : 'pick swap'; P.hidden = false;
-  const bar = `<div class="pick-bar"><img class="pick-logo" src="${LOGO_HEAD}" alt="Ski- & Boarderweek">${wiz && k != null && wizN() > 1 ? wzDots(k) : ''}<button class="x light" id="pickX" aria-label="${wiz ? 'Überspringen' : 'Schließen'}">${ic('x')}</button></div>`;
-  P.innerHTML = `<div class="pick-top slim" style="background-image:url(${IMG.vtsnow})">${bar}<h2>${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div><div class="wz-pane">${pane}</div>`;
+function pickShell(k, cls, title, stage, pane){
+  const P = $('#pick'), fresh = P.hidden || P.classList.contains('closing'), n = wiz ? wiz.steps.length : 0, map = cls === 'map';
+  P.className = `pick ${cls}${fresh ? '' : ' swap'}`; P.hidden = false; if (fresh) wzP = 0;
+  const rope = n > 1 ? `<div class="wr" role="progressbar" aria-label="Schritt ${k + 1} von ${n}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${k + 1}" style="--p:${wzP}">${[...Array(n).keys()].map(i => `<em class="${i < k ? 'done' : ''}" style="left:${100 * (i + .5) / n}%"></em>`).join('')}<div class="g"><i>${CABIN}</i></div></div>` : '<span style="flex:1"></span>';
+  P.innerHTML = `<div class="wst">${stage}</div><div class="pick-bar"><img class="pick-logo" src="${LOGO_HEAD}" alt="Ski- & Boarderweek">${rope}<button class="x light" id="pickX" aria-label="${wiz ? 'Überspringen' : 'Schließen'}">${ic('x')}</button></div><div class="wz-pane">${pane}</div>`;
+  app.classList.toggle('picking', map); pickVis = map ? P.querySelector('.wz-pane').offsetHeight : 0; setOffset(!entered);
   if (fresh) push({ label:'', run:closePicker });
   modal(P, true, title); requestAnimationFrame(() => { const x = $('#pickX'); if (x && !document.documentElement.classList.contains('touch')) x.focus({ preventScroll:true }); });
-  $('#pickX').onclick = back;
+  $('#pickX').onclick = back; if (n > 1) wzRide((k + .5) / n, entered ? 40 : 700);
 }
-function chooseHotel(k){
-  state.hotel = k; store.set('hotel', k);
-  if (wiz){ afterHotel(); wizStep(1); } else { back(); afterHotel(); toast(`Dein Hotel: ${stayName(LOC[k])}`); flyLoc(LOC[k]); }
+const wzRide = (p, wait = 0) => { wzP = p; setTimeout(() => { const r = $('#pick .wr'); if (r) r.style.setProperty('--p', p); }, wait); };
+/* Ein Schwung Schnee, wenn etwas geklappt hat */
+function burst(x, y, n = 20){
+  if (reduce() || !app.animate) return;
+  for (let i = 0; i < n; i++){
+    const f = document.createElement('i'), a = -Math.PI * Math.random(), d = 26 + Math.random() * 62, r = 4 + Math.random() * 6, dx = Math.cos(a) * d, dy = Math.sin(a) * d;
+    f.className = 'flk'; f.style.cssText = `left:${x - r / 2}px;top:${y - r / 2}px;width:${r}px;height:${r}px`; PICK.appendChild(f);
+    f.animate([{ transform:'none', opacity:1 }, { transform:`translate(${dx}px,${dy}px)`, opacity:1, offset:.45, easing:'ease-in' }, { transform:`translate(${dx * 1.25}px,${dy + 70}px) scale(.6)`, opacity:0 }], { duration:800 + Math.random() * 500, easing:'cubic-bezier(.1,.7,.4,1)' }).onfinish = () => f.remove();
+  }
 }
-function pickHotel(first){
-  const stays = Object.values(LOC).filter(L => L.stay && !L.custom), own = LOC.custom;
-  const tile = L => {
-    const on = state.hotel === L.key, w = L.custom ? null : walkInfo(LOC.leboard, L);
-    const top = L.custom ? `${home(true, 24)}<em>Selbst markiert</em>` : !w ? '' : w.same ? '<strong>0</strong><em>Min. zum Check-In</em>' : w.ski ? '<strong>⛷️ Piste</strong><em>Direkt am Berg</em>' : `<strong>${w.min}</strong><em>Min. zum Check-In</em>`;
-    return `<button class="htile ${on ? 'on' : ''}" data-k="${L.key}" aria-pressed="${on}"><span class="hnum">${top}</span><b>${esc(stayName(L))}</b>${on ? '<span class="mine">Dein Hotel</span>' : ''}</button>`;
-  };
-  const ownRow = () => own
-    ? `<div class="tier">Selbst markiert</div><div class="hgrid">${tile(own)}</div><button class="own" id="ownSet">${ic('pin')}<span><b>Ort neu markieren</b><small>Auf der Karte auf deine Unterkunft tippen</small></span>${ic('chev')}</button>`
-    : `<button class="own" id="ownSet">${ic('pin')}<span><b>Woanders gebucht?</b><small>Markiere deine Unterkunft selbst auf der Karte</small></span>${ic('chev')}</button>`;
-  const list = q => { const res = TIERS.map(t => { const it = stays.filter(L => L.stay === t && stayName(L).toLowerCase().includes(q)); return it.length ? `<div class="tier t${TIERS.indexOf(t)}"><span>${t}</span><i aria-hidden="true">${'❄️'.repeat(TIERS.indexOf(t) + 1)}</i></div><div class="hgrid t${TIERS.indexOf(t)}">${it.map(tile).join('')}</div>` : ''; }).join('');
-    return q ? (res || '<p class="fine">Nichts gefunden. Probier einen Teil des Namens oder markiere den Ort selbst.</p>' + ownRow()) : ownRow() + res; };
-  pickShell(0, 'Wo schläfst du?', 'Dann zeigen wir dir die Wege von deiner Tür zu allen Partys.',
-    `<label class="pick-search">${ic('search')}<input id="hq" placeholder="Hotel oder Residenz suchen" autocomplete="off" enterkeyhint="search"></label>
-    <div class="pick-list" id="hl">${list('')}</div>
-    <div class="pick-foot"><button id="skip">${wiz ? 'Überspringen' : first ? 'Später auswählen' : 'Abbrechen'}</button>${state.hotel ? '<button id="clear">Markierung entfernen</button>' : ''}</div>`);
-  const bind = () => { $('#hl').querySelectorAll('[data-k]').forEach(b => b.onclick = () => chooseHotel(b.dataset.k)); const o = $('#ownSet'); if (o) o.onclick = startPlace; };
-  bind(); $('#hq').oninput = e => { $('#hl').innerHTML = list(e.target.value.trim().toLowerCase()); bind(); };
-  requestAnimationFrame(() => { const hl = $('#hl'), sel = hl && hl.querySelector('.htile.on'); if (sel) hl.scrollTop += sel.getBoundingClientRect().top - hl.getBoundingClientRect().top - hl.clientHeight / 2 + sel.offsetHeight / 2; });   // gewähltes Hotel sichtbar
-  $('#skip').onclick = () => wiz ? wizStep(1) : back();
-  const c = $('#clear'); if (c) c.onclick = () => { state.hotel = null; store.set('hotel', null); if (wiz){ afterHotel(); wizStep(1); } else { back(); afterHotel(); toast('Hotel-Markierung entfernt'); } };
+const buzz = p => { if (navigator.vibrate) navigator.vibrate(p); };
+/* ---------- Schritt 1: Hotel ---------- */
+const stayList = () => Object.values(LOC).filter(L => L.stay && !L.custom).sort((a, b) => stayName(a).localeCompare(stayName(b), 'de'));
+function pickCam(){ const H = state.hotel && LOC[state.hotel]; if (H) flyLoc(H); else fit(stayList().filter(L => !L.slope)); }
+function stayPins(){
+  const box = $('#stays'); stayEls = []; if (!box || !glOK) return; box.innerHTML = '';
+  stayList().forEach((L, i) => { const el = document.createElement('button'); el.className = 'hm'; el.style.setProperty('--i', i); el.tabIndex = -1; el.setAttribute('aria-label', stayName(L)); el.onclick = () => pickStay(L.key, true); box.appendChild(el); stayEls.push({ el, L, pos:anchor(L) }); });
+  placeStays();
+}
+function placeStays(){
+  const W = AW, H = AH, low = wide() ? H : H - pickVis - 4;
+  for (const p of stayEls){ _v.copy(p.pos).project(camera); const x = (_v.x * .5 + .5) * W, y = (-_v.y * .5 + .5) * H, on = _v.z < 1 && x > 8 && x < W - 8 && y > 74 && y < low; p.el.classList.toggle('hid', !on); p.el.classList.toggle('on', p.L.key === state.hotel); if (on) p.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`; }
+}
+function pickStay(k, map){
+  const L = LOC[k]; if (!L) return;
+  state.hotel = k; store.set('hotel', k); afterHotel(); buzz(12); PICK.classList.remove('typing'); const q = $('#hq'); q.blur();
+  if (map && q.value){ q.value = ''; q.oninput(); }
+  PICK.classList.add('has'); $('#hl').classList.remove('go');
+  $('#hl').querySelectorAll('.hrow').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const s = b.querySelector(':scope > svg'); if (on && !s) b.insertAdjacentHTML('afterbegin', HOME_PIN); else if (!on && s) s.remove(); if (on) b.scrollIntoView({ block:'nearest', behavior:reduce() ? 'auto' : 'smooth' }); });
+  if (glOK){ flyLoc(L); setTimeout(() => { const p = pins.find(p => p.hotel); if (p && p.on && state.hotel === k && !PICK.hidden) burst(p.x, p.y - 12, 14); }, 720); }
+}
+function pickTap(cx, cy){   // aufs Haus selbst getippt
+  _nd.set(cx / app.clientWidth * 2 - 1, -(cy / app.clientHeight) * 2 + 1); _ray.setFromCamera(_nd, camera); const m = scene.getObjectByName('bld'), hit = m && _ray.intersectObject(m, false)[0]; if (!hit || !hit.face) return;
+  const n = BLD.findIndex(B => B.start != null && hit.face.a >= B.start && hit.face.a < B.start + B.count), L = n >= 0 && stayList().find(L => L.bld === n); if (L) pickStay(L.key, true);
+}
+function pickHotel(k){
+  const all = stayList(), own = LOC.custom, P = $('#pick');
+  const row = (L, i) => { const on = state.hotel === L.key, w = L.custom ? null : walkInfo(LOC.leboard, L); return `<button class="hrow${on ? ' on' : ''}" data-k="${L.key}" aria-pressed="${on}" style="--i:${Math.min(i, 9)}">${on ? HOME_PIN : ''}<b>${esc(stayName(L))}</b><span>${L.custom ? 'Selbst markiert' : !w ? '' : w.ski ? 'Direkt an der Piste' : `<strong>${w.same ? 0 : w.min}</strong>Min.`}</span></button>`; };
+  const list = q => { const it = all.filter(L => stayName(L).toLowerCase().includes(q)); return `${it.length ? '<div class="hcap"><span>Unterkunft</span><span>zum Check-In</span></div>' : ''}${own && !q ? row(own, 0) : ''}${it.map(row).join('')}${it.length ? '' : '<p class="fine">Nichts gefunden. Probier einen Teil des Namens.</p>'}
+    <button class="hown" data-own>${own ? 'Eigenen Ort neu markieren' : 'Nicht dabei? Auf der Karte markieren'}</button>${state.hotel && !wiz ? '<button class="hown" data-clear>Hotel entfernen</button>' : ''}`; };
+  pickShell(k, 'map', 'Wo schläfst du?', '<div class="stays" id="stays"></div>',
+    `<div class="wz-h"><h2>Wo schläfst du?</h2><p>Tipp dein Hotel auf der Karte oder in der Liste an.</p></div>
+    <label class="hq">${ic('search')}<input id="hq" placeholder="Hotel suchen" autocomplete="off" enterkeyhint="search" aria-label="Hotel suchen"></label>
+    <div class="hlist go" id="hl">${list('')}</div>
+    <div class="wz-foot"><button data-own>${own ? 'Ort neu markieren' : 'Nicht dabei?'}</button><button id="skip">${wiz ? 'Überspringen' : 'Abbrechen'}</button><button class="go-sign" id="hNext">${wiz ? 'Weiter' : 'Fertig'}</button></div>`);
+  if (state.hotel) P.classList.add('has');
+  const bind = () => { P.querySelectorAll('.hrow').forEach(b => b.onclick = () => pickStay(b.dataset.k)); P.querySelectorAll('[data-own]').forEach(b => b.onclick = startPlace);
+    const c = P.querySelector('[data-clear]'); if (c) c.onclick = () => { state.hotel = null; store.set('hotel', null); back(); afterHotel(); toast('Hotel-Markierung entfernt'); }; };
+  bind(); const q = $('#hq'), hl = $('#hl'); q.oninput = () => { hl.classList.remove('go'); hl.innerHTML = list(q.value.trim().toLowerCase()); hl.scrollTop = 0; bind(); };
+  q.onfocus = () => { if (document.documentElement.classList.contains('touch')) P.classList.add('typing'); }; q.onblur = () => { if (!q.value) P.classList.remove('typing'); };
+  q.onkeydown = e => { if (e.key !== 'Enter') return; e.preventDefault(); const r = hl.querySelectorAll('.hrow'); if (q.value && r.length === 1) pickStay(r[0].dataset.k); else q.blur(); };
+  { const sel = hl.querySelector('.hrow.on'); if (sel) hl.scrollTop = sel.offsetTop - hl.offsetTop - hl.clientHeight / 2 + 26; }   // gewähltes Hotel sichtbar
+  $('#skip').onclick = () => wiz ? wizStep(k + 1) : back(); $('#hNext').onclick = () => wiz ? wizStep(k + 1) : back();
+  if (glOK){ pickCam(); stayPins(); }
 }
 function openPicker(first){
   if (!$('#pick').hidden) return;
   if (first) store.set('asked', START_UTC);
-  wiz = null; pickHotel(!!first);
+  if (state.mode === 'plan') setMode('village');
+  wiz = null; pickHotel(null);
 }
 function openWizard(){
   if (!$('#pick').hidden) return;
-  store.set('asked', START_UTC); wiz = { newbie:false }; wizRan = true; wizStep(0);
+  store.set('asked', START_UTC); wiz = { steps:wizPlan() }; wizRan = true; wizStep(0);
 }
-function wizDone(act){
-  const nb = wiz && wiz.newbie; back();   // back() schließt den Assistenten und startet die Kamerafahrt
-  if (act) setTimeout(act, 450); else if (nb) setTimeout(() => openStart(), 450);
-}
-const tileHTML = (id, yes, icon, t, sub) => `<button class="tile ${yes ? 'yes' : ''}" id="${id}">${ic(icon)}<span><b>${t}</b><small>${sub}</small></span></button>`;
 function wizStep(k){
-  if (!wiz) return;
-  if (k === 0) return pickHotel(true);
-  const kind = wizKind(); if (!kind) return wizDone();
-  if (kind === 'push'){
-    pickShell(1, 'Nichts verpassen', `Sollen wir dich ${REM_MIN} Minuten vor jedem Event erinnern? Änderungen im Programm melden wir dann auch.`,
-      `<div class="wz-body"><div class="tiles">${tileHTML('wzYes', true, 'bell', 'Ja, erinnern', 'Für alle Events')}${tileHTML('wzNo', false, 'x', 'Nein danke', 'Geht jederzeit unter Info')}</div></div>
-      <div class="pick-foot"><button id="wzBack">Zurück</button></div>`);
-    $('#wzYes').onclick = () => { setRemAll(true); wizDone(); };
-    $('#wzNo').onclick = () => { remAll = false; if (!DEMO) store.set('remAll', false); wizDone(); };
-    $('#wzBack').onclick = () => wizStep(0);
-    return;
-  }
-  const steps = instShort(), prompt = installPrompt && !IS_IOS;
-  pickShell(1, 'App installieren', `Eigenes Icon, startet auch bei schlechtem Netz${PUSH ? ' und erinnert dich an deine Events' : ''}.`,
-    `<div class="wz-body wz-inst">${steps ? `<ol class="isteps">${steps.map(([k, t], i) => `<li><em>${i + 1}</em><span class="ik">${k}</span><span>${t}</span></li>`).join('')}</ol>` : ''}
-      <button class="go-sign" id="wzInst">${prompt ? 'Jetzt installieren' : 'Erledigt'}</button></div>
-    <div class="pick-foot"><button id="wzBack">Zurück</button><button id="wzLater">Später</button></div>`);
+  if (!wiz) return; const s = wiz.steps[k]; stayEls = [];
+  if (!s) return wizDone(); (s === 'hotel' ? pickHotel : s === 'push' ? stepPush : stepApp)(k);
+}
+/* Geschafft: Die Gondel fährt in die Bergstation, dann öffnet sich die Karte */
+function wizDone(){
+  const r = $('#pick .wr'), wait = r && !reduce() ? 620 : 0; if (wait){ wzRide(1); setTimeout(() => { const b = r.getBoundingClientRect(); burst(b.right, b.top + 22, 16); }, 480); }
+  setTimeout(() => { if (wiz) back(); }, wait);   // back() schließt den Wizard und startet die Kamerafahrt
+}
+/* ---------- Schritt 2: Mitteilungen, mit einem Beispiel aus dem echten Programm ---------- */
+function stepPush(k){
+  const e = EVENTS.find(e => e.cat === 'party' && e.lineup.length && e.L && !e.aus && e.d > 0 && remWalk(e)) || EVENTS.find(e => e.cat === 'party' && e.L) || EVENTS[0], z = e.s - REM_MIN, w = remWalk(e);
+  const n = (t, s) => `<div class="wn"><img src="icon-192.png" alt=""><span><b>${t}</b>${s}</span><small>jetzt</small></div>`;
+  pickShell(k, 'push', 'Verpass keine Party', `<div class="ph lock" style="background-image:url(${IMG.vtnight})" aria-hidden="true"><div class="ph-in"><time>${DAY_LONG[e.d]}, ${dNum(e.d)}. ${MONTHS[dMon(e.d)]}<b>${hhmm(z)}</b></time><div>${n(`In ${REM_MIN} Min: ${esc(e.title)}`, esc(e.where) + (w ? `, ${w}` : ''))}${n('Etwas ändert sich?', 'Ort und Zeit erfährst du hier zuerst.')}<div class="wn ok">${ic('check')}<span><b>Erinnerungen sind an</b>Bis gleich auf der Piste!</span></div></div></div></div>`,
+    `<div class="wz-h"><h2>Verpass keine Party</h2><p>${REM_MIN} Minuten vor jedem Event ein kurzer Hinweis. Und sofort, wenn sich etwas ändert.</p></div>
+    <div class="wz-act"><button class="go-sign" id="wzYes">${ic('bell')}Ja, erinnern</button><div class="wz-nav"><button id="wzBack">Zurück</button><button id="wzNo">Nein danke</button></div></div>`);
+  let on = false; const P = $('#pick');
+  $('#wzYes').onclick = () => { if (on) return; on = true; setRemAll(true, true); buzz([20, 60, 20]); P.classList.add('yes'); const b = P.querySelector('.ph').getBoundingClientRect(); burst(b.left + b.width / 2, b.top + 200, 26); setTimeout(() => wizStep(k + 1), reduce() ? 0 : 1250); };
+  $('#wzNo').onclick = () => { if (on) return; remAll = false; if (!DEMO) store.set('remAll', false); wizStep(k + 1); };
+  $('#wzBack').onclick = () => wizStep(k - 1);
+}
+/* ---------- Schritt 3: App auf den Home-Bildschirm. Die Bühne zeigt, was am Ende dabei herauskommt. ---------- */
+const homeScene = () => `<div class="ph" style="background-image:linear-gradient(rgba(20,34,84,.35),rgba(20,34,84,.35)),url(${IMG.vtday})" aria-hidden="true"><div class="ph-in"><div class="hs">${'<i></i>'.repeat(6)}<i class="own1"></i>${'<i></i>'.repeat(9)}</div><div class="ao"></div></div></div>`;
+const stepCards = () => { const st = instShort(); return st ? `<ol class="isteps">${st.map(([k, t], i) => `<li style="--i:${i}"><em>${i + 1}</em><span class="ik">${k}</span><span>${t}</span></li>`).join('')}</ol>` : ''; };
+function stepApp(k){
+  const prompt = installPrompt && !IS_IOS, need = remAll && pushState() === 'install';
+  pickShell(k, 'app', 'Hol sie dir aufs Handy', homeScene(),
+    `<div class="wz-h"><h2>Ab auf den Homescreen</h2><p>${need ? 'So kommen deine Erinnerungen an, auch wenn die App zu ist.' : 'Ein Tipp und du bist drin, auch bei schlechtem Netz am Berg.'}</p></div>${stepCards()}
+    <div class="wz-act"><button class="go-sign" id="wzInst">${prompt ? `${ic('phoneapp')}Jetzt installieren` : `${ic('check')}Erledigt`}</button><div class="wz-nav"><button id="wzBack">Zurück</button><button id="wzLater">Später</button></div></div>`);
   const snooze = days => store.set('instSnooze', Date.now() + days * 864e5);
   $('#wzInst').onclick = async () => {
     if (!prompt){ snooze(4); return wizDone(); }
@@ -2911,15 +2944,18 @@ function wizStep(k){
     wizDone();
   };
   $('#wzLater').onclick = () => { snooze(1); wizDone(); };
-  $('#wzBack').onclick = () => wizStep(0);
+  $('#wzBack').onclick = () => wizStep(k - 1);
 }
 function closePicker(){
   const P = $('#pick'); if (P.hidden || P.classList.contains('closing')) return;
   if (!wizRan && !placing) maybeInstall(4000);
-  if (wiz && !placing){ introFlight(); if (glOK && mapOn) renderer.render(scene, camera); }   // erster Weg auf die Karte: Kamerafahrt. Das erste Bild steht schon, wenn der Assistent verschwindet.
+  const seen = P.classList.contains('map'); app.classList.remove('picking'); pickVis = 0; stayEls = []; setOffset(!seen);
+  if (wiz && !placing){ if (seen) pickEnd(); else introFlight(); if (glOK && mapOn) renderer.render(scene, camera); }   // erster Weg auf die Karte: Kamerafahrt. Das erste Bild steht schon, wenn der Wizard verschwindet.
+  if (!wiz && state.view) render('none', true);   // „Zurück“ zeigt wieder das richtige Ziel
   wiz = null; wizRan = false; setTimeout(menuHint, 1500); modal(P, false);
   P.classList.add('closing'); setTimeout(() => { if (!P.classList.contains('closing')) return; P.hidden = true; P.className = ''; P.innerHTML = ''; }, reduce() ? 0 : 230);
 }
+const pickEnd = () => { const H = state.hotel && LOC[state.hotel]; if (H) flyLoc(H); else fit(dayLocs()); };
 /* Eigene Unterkunft: wer separat gebucht hat, tippt auf der Karte auf sein Haus. Der Ort verhält sich danach wie jedes Hotel (Markierung, Wege, Heimweg). */
 let placing = null;
 function fromDisp(X, Z){
@@ -2944,8 +2980,8 @@ function ownAt(X, Z){   // Punkt in Kartenkoordinaten -> eigene Unterkunft
 }
 function startPlace(){
   if (!glOK){ if (mapState === 'nogl') toast('Dafür braucht es die 3D-Karte'); else whenMap(() => {}); return; }
-  placing = { resume:!!wiz, prevHotel:state.hotel, prevOwn:LOC.custom ? { ...LOC.custom } : null, set:false, ok:false };
-  back();                                              // Auswahl zu, der Assistent macht danach weiter
+  placing = { resume:wiz, prevHotel:state.hotel, prevOwn:LOC.custom ? { ...LOC.custom } : null, set:false, ok:false };
+  back();                                              // Auswahl zu, der Wizard macht danach weiter
   if (state.mode === 'plan') setMode('village');
   app.classList.add('placing'); push({ label:'', run:endPlace }); paintPlace();
   // von schräg oben aufs Dorf, damit sich die Häuser gut treffen lassen; mit bestehender Markierung dort starten
@@ -2979,7 +3015,7 @@ function endPlace(){
   if (!p.ok){ if (p.prevOwn) LOC.custom = p.prevOwn; else delete LOC.custom; state.hotel = p.prevHotel && LOC[p.prevHotel] ? p.prevHotel : null; }
   app.classList.remove('placing'); const C = $('#place'); C.hidden = true; C.innerHTML = '';
   afterHotel(); if (p.ok && !p.resume) toast(`Dein Hotel: ${LOC.custom.name}`);
-  if (p.resume){ wiz = { newbie:false }; wizRan = true; wizStep(p.ok ? 1 : 0); }
+  if (p.resume){ wiz = p.resume; wizRan = true; wizStep(p.ok ? 1 : 0); }
   else if (p.ok) flyLoc(LOC.custom); else fit(dayLocs());
 }
 function afterHotel(){
@@ -3089,6 +3125,7 @@ const inGesture = () => gestureT > 0 && performance.now() - gestureT < 12000;
   canvas.addEventListener('pointerup', e => {
     if (Math.hypot(e.clientX - sx, e.clientY - sy) >= 6) return;
     if (placing){ placeTap(e.clientX, e.clientY); return; }
+    if (!PICK.hidden){ if (app.classList.contains('picking')) pickTap(e.clientX, e.clientY); return; }
     if (state.mode === 'plan'){ if (planTap(e.clientX, e.clientY)) return; if (planView()){ back(); return; } }
     if (!wide() && (sheetState === 'mid' || sheetState === 'open')) snap('peek');
   });
@@ -3106,7 +3143,7 @@ addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt
 addEventListener('appinstalled', () => { track('aktion/installiert', true); store.set('installed', true); closeInstall(); toast('Installiert. Du findest die App als „Ski- & Boarderweek“ auf dem Home-Bildschirm.'); });
 const canInstall = () => !STANDALONE() && !store.get('installed', false) && (IS_IOS || IS_ANDROID || !!installPrompt);
 /* Installations-Fenster von selbst nur einmal überhaupt und nur in einer ruhigen Lage: Karte sichtbar, nichts geöffnet.
-   Sonst bleibt der Weg über Info, Checkliste und Start-Assistent. In der Demo und nach der Woche nie von selbst. */
+   Sonst bleibt der Weg über Info, Checkliste und Start-Wizard. In der Demo und nach der Woche nie von selbst. */
 function maybeInstall(delay = 0, tries = 0){
   if (instShown || DEMO || offSeason() || !canInstall() || store.get('instAuto', false) || Date.now() < store.get('instSnooze', 0)) return;
   setTimeout(() => {
@@ -3139,7 +3176,7 @@ function openInstall(){
   P.className = 'inst'; P.hidden = false; modal(P, true); P.setAttribute('aria-labelledby', 'instH');
   P.innerHTML = `<div class="inst-card">
     <button class="x" id="instX" aria-label="Schließen">${ic('x')}</button>
-    <div class="inst-head"><span class="appicon" style="background-image:url(${LOGO_HEAD})" aria-hidden="true"></span><div><h2 id="instH">App installieren</h2><p>Mit eigenem Icon, im Vollbild und auch bei schlechtem Netz am Berg.</p></div></div>
+    <div class="inst-st">${homeScene()}</div><div class="inst-head"><div><h2 id="instH">Ab auf den Homescreen</h2><p>Ein Tipp und du bist drin, auch bei schlechtem Netz am Berg.</p></div></div>
     ${steps ? `<ol class="inst-steps">${steps.map(t => `<li><span>${t}</span></li>`).join('')}</ol>` : ''}
     <div class="inst-act">${act}<button class="later" id="instLater">Später</button></div></div>`;
   push({ label:'', run:closeInstall });
@@ -3469,13 +3506,13 @@ function remGroups(){
 }
 const remTitle = g => g.evs.length === 1 ? g.evs[0].title : `${g.evs[0].title} und ${g.evs.length - 1} ${g.evs.length === 2 ? 'weiteres Event' : 'weitere'}`;
 const remWalk = e => { const w = state.hotel && e.L && walkInfo(LOC[state.hotel], e.L); return w && w.min ? `${w.min} Min. zu Fuß` : ''; };
-async function setRemAll(on){
+async function setRemAll(on, quiet){   // quiet: Der Wizard zeigt selbst, dass es geklappt hat
   remAll = !!on; if (!DEMO) store.set('remAll', remAll);
   if (!remAll){ alertQ = []; if (alertE) closeAlert(); if (pushSub) await disablePush(true); toast('Erinnerungen sind aus'); refreshPushUI(); return; }
   track('aktion/erinnerungen', true);
   const st = DEMO ? 'none' : pushState();
   if (st === 'off') await enablePush();
-  else toast(st === 'on' || DEMO ? 'Erinnerungen sind an' : st === 'install' ? 'An, solange die App offen ist. Aufs Handy kommen sie mit der installierten App.' : st === 'denied' ? 'An, solange die App offen ist. Mitteilungen sind im Handy blockiert.' : 'Erinnerungen sind an, solange die App offen ist');
+  else if (!quiet || st === 'denied') toast(st === 'on' || DEMO ? 'Erinnerungen sind an' : st === 'install' ? 'An, solange die App offen ist. Aufs Handy kommen sie mit der installierten App.' : st === 'denied' ? 'An, solange die App offen ist. Mitteilungen sind im Handy blockiert.' : 'Erinnerungen sind an, solange die App offen ist');
   syncReminders(); refreshPushUI(); remCheck();
 }
 const remRowHTML = () => {
@@ -3627,7 +3664,7 @@ function renderDemo(){
     ${J.map(([m, t, sub]) => `<button class="row" data-j="${4 * 1440 + m}"><span class="jt">${hhmm(m)}</span><div><b>${t}</b><small>${sub}</small></div>${ic('chev')}</button>`).join('')}
     <div class="sec">Freie Uhrzeit</div>
     <div class="demo"><select id="dd" aria-label="Tag">${DAY_SHORT.map((sh, k) => `<option value="${k}"${k === d ? ' selected' : ''}>${sh} ${dm(k)}</option>`).join('')}</select><b id="dt">${hhmm(v)} Uhr</b><input type="range" id="dr" aria-label="Uhrzeit" min="0" max="1425" step="15" value="${clamp(v, 0, 1425)}"></div>
-    <button class="row" id="toWiz">${ic('flagi')}<div><b>Start-Assistent zeigen</b><small>Die drei Schritte vom ersten Öffnen</small></div></button>
+    <button class="row" id="toWiz">${ic('flagi')}<div><b>Start-Wizard zeigen</b><small>Die drei Schritte vom ersten Öffnen</small></div></button>
     <a class="row" href="?live"><div><b>Live-Ansicht öffnen</b><small>Echte Uhrzeit, echte Wettervorhersage und echter Standort</small></div>${ic('chev')}</a>`;
   bindBack();
   body.querySelectorAll('[data-j]').forEach(b => b.onclick = () => demoJump(+b.dataset.j, true));
@@ -3939,8 +3976,8 @@ function loop(){
      Wer nur in der Liste blättert, bewegt die Karte gar nicht: kein Grund, sie dafür schneller zu zeichnen.
      curtain: Das Startbild fährt auf. Auch dann geht der Vorhang vor. */
   const t0 = performance.now();
-  /* Verdeckt: unter dem Startbild (nach drei Bildern zum Aufwärmen) und unter dem Assistenten sieht niemand die Karte. Dann ruht sie und überlässt deren Animationen die ganze Leistung. */
-  if ((!entered && warm > 2) || snOn() || (!PICK.hidden && !PICK.classList.contains('closing') && t0 - pickT > 350)){ rafT = t0; drew = false; requestAnimationFrame(loop); return; }
+  /* Verdeckt: unter dem Startbild (nach drei Bildern zum Aufwärmen), unter dem Wizard und zwischen zwei Wochen sieht niemand die Karte. Dann ruht sie (beim Hotel-Schritt nicht, dort ist sie die Bühne) und überlässt deren Animationen die ganze Leistung. */
+  if ((!entered && warm > 2) || snOn() || (!PICK.hidden && !/map|closing/.test(PICK.className) && t0 - pickT > 350)){ rafT = t0; drew = false; requestAnimationFrame(loop); return; }
   if (PICK.hidden) pickT = t0;
   const curtain = t0 - curtainT < 950, moving = sheetDrag || t0 - snapT < 480 || curtain, busy = (!!fly || lightAnim || t0 - wakeT < 2500) && !curtain;
   if (sheetState !== 'open' || wide() || moving) openT = t0;
@@ -3972,7 +4009,7 @@ function loop(){
     { const nr = clamp(d * .03, 5, 140); if (Math.abs(nr - camera.near) > camera.near * .12){ camera.near = nr; camera.updateProjectionMatrix(); } }
     if (lampPosts) lampPosts.visible = d < 1300;
     if (gap === 0) quality(dt); else { qT = 0; qN = 0; }
-    renderer.render(scene, camera); placePins(); placeLabels(); sunGlow(tg); drew = true; warm++; if (!mapOn && warm > 2 && (!entered || mapMs < 45 || warm > 7)) mapShow();
+    renderer.render(scene, camera); placePins(); if (stayEls.length) placeStays(); placeLabels(); sunGlow(tg); drew = true; warm++; if (!mapOn && warm > 2 && (!entered || mapMs < 45 || warm > 7)) mapShow();
     { const th = Math.atan2(camera.position.x - tg.x, camera.position.z - tg.z); if (Math.abs(th - needleTh) > .008){ needleTh = th; const n = $('#needle'); if (n) n.style.transform = `rotate(${th}rad)`; } }
   }
   requestAnimationFrame(loop);

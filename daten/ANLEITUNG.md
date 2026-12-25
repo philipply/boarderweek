@@ -68,8 +68,8 @@ Ist die Bar ein bekannter Ort, erscheinen ihre Deals auch auf der Ortsseite und 
 
 | Eintrag | Bedeutung |
 |---|---|
-| Nächste Woche von / bis | Termin für die Ansicht nach der Woche („Nächste Boarderweek“, Countdown) |
-| Buchungslink | Ziel von „Jetzt buchen“ |
+| Nächste Woche von / bis | Termin für die Seite zwischen zwei Wochen (Countdown). Ohne Termin steht dort „Bald“ |
+| Buchungslink | Ziel von „Jetzt buchen“, am besten direkt die Seite mit Preisen und Buchung |
 | Statistik-Code | Name der Seite bei GoatCounter (z. B. `boarderweek` für boarderweek.goatcounter.com). Leer: keine Zählung, kein Feedback. |
 | Programm-Link / Deals-Link | Optional: Link auf eine als CSV veröffentlichte Google-Tabelle mit denselben Spalten (in Google Tabellen: Datei, Teilen, Im Web veröffentlichen, CSV). Dann gilt die Google-Tabelle statt der Datei hier. Noch nicht mit einer echten Google-Tabelle ausprobiert: vor dem Einsatz einmal testen. |
 
@@ -106,7 +106,7 @@ Kurzfristige Änderungen am Programm gehören auf die Team-Seite (nächster Absc
 
 ## Kurzfristige Änderungen und Infos senden
 
-Wer in der App die Event-Erinnerungen eingeschaltet hat (ein Schalter für alle Events, im Start-Assistenten oder unter Info), bekommt 15 Minuten vor jedem Event eine Meldung und dazu die Nachrichten vom Team, auch bei geschlossener App. Beginnen mehrere Events gleichzeitig, kommt eine gemeinsame Meldung. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Alles, was das Team sendet, steht außerdem in der App unter „Updates“, auch für alle, die keine Mitteilungen eingeschaltet haben.
+Wer in der App die Event-Erinnerungen eingeschaltet hat (ein Schalter für alle Events, im Start-Wizard oder unter Info), bekommt 15 Minuten vor jedem Event eine Meldung und dazu die Nachrichten vom Team, auch bei geschlossener App. Beginnen mehrere Events gleichzeitig, kommt eine gemeinsame Meldung. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Alles, was das Team sendet, steht außerdem in der App unter „Updates“, auch für alle, die keine Mitteilungen eingeschaltet haben.
 
 **Einmalig: Team-Passwort festlegen.** Auf dash.cloudflare.com: Workers & Pages, `boarderweek-push`, Einstellungen, Variablen und Secrets, Hinzufügen. Typ „Secret“, Name `ADMIN_TOKEN`, Wert ein selbst gewähltes Passwort mit mindestens 12 Zeichen, dann bereitstellen.
 
