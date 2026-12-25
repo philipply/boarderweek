@@ -88,7 +88,7 @@ Fällt ein Lift für die ganze Woche aus, die Zeile löschen.
 
 ## Vor der Woche
 
-Sobald das neue Programm in `programm.csv` steht, zeigt die App bis zur Anreise eine eigene Ansicht hinter dem ersten Tor „Noch“: Countdown, Neuigkeiten, die nächsten offenen Punkte der Checkliste, den Hauptact jedes Tages, WhatsApp-Kanal und Instagram. Am Anreisetag um 0 Uhr springt sie von selbst auf das Programm. Vorführen lässt sich das mit `?demo=vorher`.
+Sobald das neue Programm in `programm.csv` steht, zeigt die App bis zur Anreise eine eigene Ansicht hinter dem ersten Tor „Noch“: Countdown, Updates vom Team, die nächsten offenen Punkte der Checkliste, den Hauptact jedes Tages, WhatsApp-Kanal und Instagram. Am Anreisetag um 0 Uhr springt sie von selbst auf das Programm. Vorführen lässt sich das mit `?demo=vorher`.
 
 ## neuigkeiten.csv
 
@@ -102,20 +102,31 @@ Eine Zeile pro Meldung. Neuere stehen oben, Meldungen mit einem Datum in der Zuk
 | Text | nein | `Mittwoch auf dem Rooftop Le Board, Einlass ab 16 Uhr.` |
 | Link | nein | `./#e29` öffnet das Event mit dieser Nummer (Reihenfolge in `programm.csv`, ab 0 gezählt), `https://…` eine Webseite |
 
-## Neuigkeiten und Mitteilungen senden
+Kurzfristige Änderungen am Programm gehören auf die Team-Seite (nächster Abschnitt), nicht hierher.
 
-Wer in der App die Event-Erinnerungen eingeschaltet hat (ein Schalter für alle Events, im Start-Assistenten oder unter Info), bekommt 15 Minuten vor jedem Event eine Meldung und dazu die Nachrichten vom Team, auch bei geschlossener App. Beginnen mehrere Events gleichzeitig, kommt eine gemeinsame Meldung. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Meldungen vom Team können zusätzlich in der App unter „Neuigkeiten“ stehen, vor der Woche auf der Startansicht und in der Woche unter Info.
+## Kurzfristige Änderungen und Infos senden
+
+Wer in der App die Event-Erinnerungen eingeschaltet hat (ein Schalter für alle Events, im Start-Assistenten oder unter Info), bekommt 15 Minuten vor jedem Event eine Meldung und dazu die Nachrichten vom Team, auch bei geschlossener App. Beginnen mehrere Events gleichzeitig, kommt eine gemeinsame Meldung. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Alles, was das Team sendet, steht außerdem in der App unter „Updates“, auch für alle, die keine Mitteilungen eingeschaltet haben.
 
 **Einmalig: Team-Passwort festlegen.** Auf dash.cloudflare.com: Workers & Pages, `boarderweek-push`, Einstellungen, Variablen und Secrets, Hinzufügen. Typ „Secret“, Name `ADMIN_TOKEN`, Wert ein selbst gewähltes Passwort mit mindestens 12 Zeichen, dann bereitstellen.
 
-**Senden:**
+**Erst üben:** https://boarderweek-app.pages.dev/team.html?demo ist ein Probelauf ohne Passwort. Er arbeitet mit der Beispielwoche und sendet nichts. Was ihr dort abschickt, seht ihr im selben Browser in der Demo der App.
+
+**Programm ändern (neue Uhrzeit, neuer Ort, anderer Tag, Absage):**
 
 1. https://boarderweek-app.pages.dev/team.html öffnen und mit dem Team-Passwort anmelden.
-2. Titel und Text schreiben, optional das Event wählen, das sich beim Antippen öffnet.
-3. Haken setzen: „Als Mitteilung aufs Handy senden“ und/oder „In der App unter Neuigkeiten zeigen“. Nur Neuigkeit ohne Mitteilung passt gut für Infos vor der Reise.
-4. „Test an dieses Gerät“ tippen (klappt, wenn auf diesem Gerät in der App die Event-Erinnerungen an sind), dann „An alle senden“ bzw. „In der App veröffentlichen“.
+2. „Programm ändern“ wählen, dann das Event. Die Felder zeigen, was gerade gilt.
+3. Ändern, was sich ändert, oder „Fällt aus“ ankreuzen. Ein Grund ist freiwillig („Wegen Wind“). Verschiebt ihr den Beginn, wandert das Ende mit. Der Ort sollte aus der Vorschlagsliste kommen, sonst steht er nur als Text da und nicht auf der Karte.
+4. Titel und Text entstehen von selbst, die Vorschau zeigt die Mitteilung. Mit „Text selbst schreiben“ lassen sie sich anpassen.
+5. „An alle senden“. Ohne den Haken „Als Mitteilung aufs Handy senden“ ändert sich nur das Programm in der App.
 
-Unter „Zuletzt veröffentlicht“ lässt sich eine Neuigkeit mit „Aus der App nehmen“ wieder entfernen.
+Die Änderung gilt sofort in Programm, Karte, Suche und Erinnerungen, die alte Angabe steht durchgestrichen daneben. `programm.csv` muss dafür niemand anfassen. Wer sie trotzdem anpasst, nimmt die Änderung danach auf der Team-Seite zurück.
+
+**Info schreiben:** für alles ohne festes Event, zum Beispiel „Shuttle fährt früher“. Titel und Text eingeben und wählen, was sich beim Antippen öffnet.
+
+„Test an dieses Gerät“ schickt die Mitteilung nur an euch (klappt, wenn auf diesem Gerät in der App die Event-Erinnerungen an sind).
+
+**Zurücknehmen:** Unter „Zuletzt veröffentlicht“ nimmt „Änderung zurücknehmen“ die Änderung wieder heraus, dann gilt der Stand davor. Schon zugestellte Mitteilungen bleiben auf den Handys, schickt also am besten eine Info hinterher.
 
 Für alles, was alle wissen müssen, bleibt der WhatsApp-Kanal der Weg, der alle erreicht. Mitteilungen ergänzen ihn für Kurzfristiges.
 

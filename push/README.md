@@ -19,12 +19,16 @@ Die App findet den Dienst über `daten/einstellungen.csv` (Eintrag „Push-Diens
 | `POST /subscribe` | App | Gerät anmelden (mit `hello:true` kommt eine Bestätigung aufs Gerät) |
 | `POST /unsubscribe` | App | Gerät und seine Erinnerungen löschen |
 | `POST /reminders` | App | Erinnerungen eines Geräts abgleichen |
-| `GET /news` | App | Neuigkeiten (Team-Nachrichten mit Haken „In der App zeigen“), 60 s zwischengespeichert |
+| `GET /news` | App | Updates (Änderungen und Infos des Teams, die letzten 80), 60 s zwischengespeichert |
 | `GET /status` | Team-Seite, mit Passwort | Anzahl Geräte, Erinnerungen, letzte Nachrichten |
-| `POST /send` | Team-Seite, mit Passwort | Nachricht an alle, nur als Neuigkeit (`push:false`) oder Test an ein Gerät |
-| `POST /news/remove` | Team-Seite, mit Passwort | Neuigkeit aus der App nehmen |
+| `POST /send` | Team-Seite, mit Passwort | Nachricht an alle, nur in der App (`push:false`) oder Test an ein Gerät. Bei einer Änderung am Programm dazu `rem` (siehe unten) |
+| `POST /news/remove` | Team-Seite, mit Passwort | Update aus der App nehmen, bei einer Änderung ebenfalls mit `rem` |
 
 Erlaubte Absender-Seiten (CORS): `https://boarderweek-app.pages.dev`, `https://philipply.github.io` und `localhost` zum Testen. Ändert sich die Adresse der App, muss `ORIGINS` in `worker.js` angepasst werden.
+
+## Änderungen am Programm
+
+Der Dienst kennt das Programm nicht. Die Änderung steckt im Link der Nachricht (siehe README der App, „So reist eine Änderung“). Damit geplante Erinnerungen auch auf Handys stimmen, auf denen die App zu bleibt, schickt die Team-Seite `rem` mit: `{ start, drop, put }`. `start` ist der Beginn der Woche, `drop` nennt die Zeitpunkte, die wegfallen (`4|17:00`), `put` die Erinnerungen, die neu oder anders kommen. `moveReminders()` wendet das auf alle Geräte an, die für diese Woche Erinnerungen haben.
 
 ## Team-Passwort
 

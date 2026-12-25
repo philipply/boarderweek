@@ -2,24 +2,25 @@
 
 Interaktive 3D-Karte mit Programm und Event-Orten für die Ski & Boarderweek (12.–19.12.2026).
 Dazu ein 3D-Pistenplan mit Pisten, Liften und Hütten rund um Val Thorens und das Bergwetter für die Woche.
-Die Seite läuft mit echter Uhrzeit, echter Wettervorhersage und echtem Standort. Vor der Woche zeigt sie hinter dem ersten Tor „Noch“ einen Countdown mit Neuigkeiten, Checkliste und dem Hauptact jedes Tages (Vorführung: `?demo=vorher`). Nach der Woche zeigt sie den nächsten Termin (11.–18.12.2027), „Jetzt buchen“, Instagram, den WhatsApp-Kanal und eine Demo. Mit `?demo` in der Adresse läuft die Woche 2026 als Vorführung, so als wäre gerade Mittwoch, 16.12., mit Beispielwetter und Beispielstandort; unter Info, „Demo-Uhrzeit“ lässt sich die Uhrzeit ändern.
+Die Seite läuft mit echter Uhrzeit, echter Wettervorhersage und echtem Standort. Vor der Woche zeigt sie hinter dem ersten Tor „Noch“ einen Countdown mit den Updates vom Team, Checkliste und dem Hauptact jedes Tages (Vorführung: `?demo=vorher`). Nach der Woche zeigt sie den nächsten Termin (11.–18.12.2027), „Jetzt buchen“, Instagram, den WhatsApp-Kanal und eine Demo. Mit `?demo` in der Adresse läuft die Woche 2026 als Vorführung, so als wäre gerade Mittwoch, 16.12., mit Beispielwetter und Beispielstandort; unter Info, „Demo-Uhrzeit“ lässt sich die Uhrzeit ändern.
 
 Die App hat zwei Schwerpunkte: Ski und Snowboard fahren und die Veranstaltungen. Jede Ansicht zeigt dafür nur das Nötigste.
 
 - **Programm:** der Tag als Liste, im Kopf steht, was gerade läuft. Die Event-Seite zeigt Uhrzeit, Ort, den Fußweg vom eigenen Hotel und das Line-up.
 - **Event-Erinnerungen:** ein Schalter für alle Events (im Start-Assistenten und unter Info). Die Meldung kommt 15 Minuten vor Beginn, auch bei geschlossener App.
 - **Pistenplan mit Liftzeiten:** erste und letzte Fahrt jedes Lifts, oben die Zeile „Lifte laufen bis …“. Quelle und Pflege siehe unten.
-- **Menü:** Pistenplan, Wetter, Suche (ganze Woche mit Filtern), Deals, Mein Hotel, Info.
+- **Updates:** kurzfristige Änderungen und Infos vom Team. Eine Änderung (Uhrzeit, Ort, Tag, Absage) wirkt sofort im Programm, auf der Karte und bei den Erinnerungen; am Event steht, was vorher galt. Ungelesenes steht als Hinweis auf der Startansicht und als Zahl im Menü. Bei offener App erscheint es als Schild am oberen Rand.
+- **Menü:** Pistenplan, Updates, Wetter, Suche (ganze Woche mit Filtern), Deals, Mein Hotel, Info.
 - **Notfall:** 112 und Pistenrettung, dazu der eigene Standort mit Koordinaten, Höhe, nächster Piste und nächstem Lift. Geht auch ohne Netz.
 - **Bergwetter:** die nächsten 24 Stunden und ein Tipp für den Tag, Links zu Webcams und zur Lawinenwarnung von Météo-France.
-- **Info:** Neuigkeiten, Ankommen und Skipass (`#start`), Eventoffice, WhatsApp-Kanal, Aussehen (hell, dunkel, automatisch) und Schriftgröße.
+- **Info:** Ankommen und Skipass (`#start`), Eventoffice, WhatsApp-Kanal, Aussehen (hell, dunkel, automatisch) und Schriftgröße.
 - **Nach der Woche:** nächster Termin, „Jetzt buchen“ und ein Rückblick mit Fotos.
 
-Direkte Adressen, zum Beispiel für den WhatsApp-Kanal: `#suche`, `#deals`, `#pisten`, `#wetter`, `#start`, `#notfall`, `#info` und `#e29` für ein bestimmtes Event.
+Direkte Adressen, zum Beispiel für den WhatsApp-Kanal: `#suche`, `#deals`, `#pisten`, `#wetter`, `#start`, `#notfall`, `#info`, `#updates` und `#e29` für ein bestimmtes Event.
 
-Beim Öffnen erscheint der Start mit dem animierten Logo (siehe den nächsten Absatz). Das frühere Startbild als Plakat (oben groß das Dorf mit dem Logo, darunter Snow, Party und Event als drei Spalten, unten ein schmales Feld mit der Woche) gibt es zum Vergleich noch mit `?start=plakat`, es öffnet sich nach gut 2 bis 3 Sekunden von selbst. Das Logo von E&P Reisen (`img/ep-reisen.webp`) steht als Veranstalter unter Info & Service. Beim ersten Start folgen zwei kurze Fragen: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren) und Event-Erinnerungen ja oder nein, auf dem iPhone im Browser stattdessen der Hinweis zum Installieren. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
+Beim Öffnen erscheint der Start mit dem animierten Logo (siehe den nächsten Absatz). Das Logo von E&P Reisen (`img/ep-reisen.webp`) steht als Veranstalter unter Info & Service. Beim ersten Start folgen zwei kurze Fragen: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren) und Event-Erinnerungen ja oder nein, auf dem iPhone im Browser stattdessen der Hinweis zum Installieren. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
 
-**Start mit dem Logo.** Das Logo ist in `index.html` als Vektor nachgebaut (Inline-SVG, Klassen `lg-…`) und setzt sich beim Öffnen zusammen: Das Wappen landet, Ski und Boards fächern dahinter auf, die Stöcke schieben sich hoch, der Schriftzug springt Buchstabe für Buchstabe an seinen Platz. Der Hintergrund ist Weiß mit leisem Schneefall, das Dorfbild ist nur angedeutet und bleibt zwischen Text und Schieber frei. Beim **ersten Start** (und immer in der Demo) läuft die Animation in Ruhe, darunter stehen Snow, Party, Event, Val Thorens und das Datum, und unten wartet ein Schieber: Erst wer ihn durchzieht, öffnet die App, in der Woche folgt dann die Frage nach der Unterkunft. Antippen zeigt kurz, wohin es geht, das zweite Antippen fährt von selbst durch, Pfeil rechts und Enter gehen auch. Den Schieber gibt es in zwei Varianten: Im Standard zieht man einen Snowboarder, der Schwünge fährt, eine Carving-Spur zieht und Schnee aufwirbelt; mit `?slider=gondel` eine Gondel, die am Seil bergauf fährt, nachschwingt und den Schnee von Seil und Dach schüttelt. Bei **jedem weiteren Start** (`html.ls-q`) läuft dasselbe im Zeitraffer ohne Woche und ohne Schieber, die App öffnet sich rund eine Sekunde nach dem ersten Bild von selbst, Tippen überspringt auch das. Zum Schluss fährt das Weiß entlang der Schräge auseinander. Zum Ansehen: `?demo` zeigt den ersten Start, `?demo&slider=gondel` denselben mit der Gondel, `?demo&start=kurz` den Schnellstart, `?demo&start=plakat` zum Vergleich das frühere Plakat. Wer weniger Bewegung eingestellt hat, sieht das fertige Logo ohne Animation.
+**Start mit dem Logo.** Das Logo ist in `index.html` als Vektor nachgebaut (Inline-SVG, Klassen `lg-…`) und setzt sich beim Öffnen zusammen: Das Wappen landet, Ski und Boards fächern dahinter auf, die Stöcke schieben sich hoch, der Schriftzug springt Buchstabe für Buchstabe an seinen Platz. Der Hintergrund ist Weiß mit leisem Schneefall, das Dorfbild ist nur angedeutet und bleibt zwischen Text und Schieber frei. Beim **ersten Start** (und immer in der Demo) läuft die Animation in Ruhe, darunter stehen Snow, Party, Event, Val Thorens und das Datum, und unten wartet ein Schieber: Erst wer ihn durchzieht, öffnet die App, in der Woche folgt dann die Frage nach der Unterkunft. Antippen zeigt kurz, wohin es geht, das zweite Antippen fährt von selbst durch, Pfeil rechts und Enter gehen auch. Gezogen wird eine Gondel, die am Seil bergauf fährt, nachschwingt und den Schnee von Seil und Dach schüttelt. Bei **jedem weiteren Start** (`html.ls-q`) läuft dasselbe im Zeitraffer ohne Woche und ohne Schieber, die App öffnet sich rund eine Sekunde nach dem ersten Bild von selbst, Tippen überspringt auch das. Zum Schluss fährt das Weiß entlang der Schräge auseinander. Zum Ansehen: `?demo` zeigt den ersten Start, `?demo&start=kurz` den Schnellstart. Wer weniger Bewegung eingestellt hat, sieht das fertige Logo ohne Animation.
 
 ## Adresse und Veröffentlichung
 
@@ -35,7 +36,7 @@ Die App läuft unter https://boarderweek-app.pages.dev (Cloudflare Pages, verbun
 | `img/` | Fotos, Logo, Standbilder der Karte, Vorschaubild beim Teilen (`vorschau.jpg`), Bildschirmfotos für die Installation unter Android (`schirm-*.webp`) |
 | `sw.js` | Offline-Betrieb und Mitteilungen |
 | `functions/api/lifte.js` | Holt die Liftzeiten vom offiziellen Bulletin von Val Thorens (läuft bei Cloudflare Pages, siehe „Liftzeiten“) |
-| `team.html` | Meldungen senden und Tabellen prüfen |
+| `team.html` | Team-Zugang: Programm kurzfristig ändern, Infos senden, Tabellen prüfen. Mit `?demo` als Probelauf ohne Passwort und ohne Versand |
 
 Die App lädt keine Skripte und keine Schriften von fremden Servern. `_headers` erlaubt das auch nicht (Content-Security-Policy). Wer später einen fremden Dienst einbindet, muss ihn dort eintragen.
 
@@ -61,7 +62,11 @@ Nutzungszahlen (GoatCounter, ohne Cookies) und die Feedback-Karte am Abreisetag 
 
 ## Mitteilungen
 
-Wer in der App die Event-Erinnerungen einschaltet, bekommt 15 Minuten vor jedem Event eine Meldung und dazu die Nachrichten vom Team, auch bei geschlossener App (iPhone: installierte App, ab iOS 16.4). Dahinter steht ein kleiner Push-Dienst bei Cloudflare, Quellcode und Aufbau in [`push/`](push/README.md). Das Team sendet über `team.html` (dort lassen sich auch die Tabellen auf Tippfehler prüfen), wahlweise als Mitteilung, als Neuigkeit in der App oder beides; das Passwort dafür wird einmal im Cloudflare-Dashboard festgelegt (siehe [`daten/ANLEITUNG.md`](daten/ANLEITUNG.md)).
+Wer in der App die Event-Erinnerungen einschaltet, bekommt 15 Minuten vor jedem Event eine Meldung und dazu die Nachrichten vom Team, auch bei geschlossener App (iPhone: installierte App, ab iOS 16.4). Dahinter steht ein kleiner Push-Dienst bei Cloudflare, Quellcode und Aufbau in [`push/`](push/README.md). Das Team sendet über `team.html`: Änderungen am Programm und freie Infos stehen in der App unter „Updates“ und gehen auf Wunsch als Mitteilung aufs Handy. Das Passwort dafür wird einmal im Cloudflare-Dashboard festgelegt (siehe [`daten/ANLEITUNG.md`](daten/ANLEITUNG.md)).
+
+**So reist eine Änderung.** Sie steckt im Link der Meldung, zum Beispiel `./#e29&war=4_17:00_open-air-konzert&zeit=18:00&ende=21:00&ort=Le%20Board`. `war` nennt Tag, Uhrzeit und Titel aus der Tabelle und findet damit das Event, `tag`, `zeit`, `ende`, `ort` und `aus=1` nennen das Neue. Die App (`updApply()` in `index.html`) und die Team-Seite (`applied()` in `team.html`) lesen die Links nach denselben Regeln, die neueste Meldung gewinnt. Wird eine Meldung zurückgenommen, gilt wieder der Stand davor. Wer hier etwas ändert, muss beide Stellen ändern. Die App fragt in der Woche alle zweieinhalb Minuten nach, dazu bei jedem Öffnen und sobald eine Mitteilung ankommt.
+
+**Probelauf.** `team.html?demo` arbeitet mit der Beispielwoche und legt Meldungen nur im Browser ab. `?demo` zeigt sie im selben Browser zwölf Stunden lang.
 
 ## Liftzeiten
 

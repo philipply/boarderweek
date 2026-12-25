@@ -88,6 +88,18 @@ async function enqueue(env, items, bid = null){
   return msgs.length;
 }
 
+/* Ändert das Team eine Uhrzeit oder sagt etwas ab, sollen schon geplante Erinnerungen nicht zur alten Zeit kommen, auch wenn die App zu bleibt.
+   Die Team-Seite rechnet aus, was sich verschiebt: drop = Schlüssel, die wegfallen, put = Erinnerungen, die neu oder anders kommen.
+   Betroffen sind alle Geräte, die für diese Woche (start) Erinnerungen haben. Öffnet jemand die App, gleicht sie ihre Liste ohnehin ab. */
+async function moveReminders(env, m){
+  const start = Math.round(+(m && m.start)) || 0, t = Date.now(); if (!start) return;
+  const list = v => (Array.isArray(v) ? v : []).slice(0, 12), key = k => `${start}|${clip(k, 20)}`, st = [];
+  for (const r of list(m.put)) if (r && r.k && +r.at > t && +r.at < t + 400 * 864e5) st.push(env.DB.prepare('INSERT INTO reminders (endpoint, k, at, title, body, url, sent) SELECT DISTINCT endpoint, ?, ?, ?, ?, ?, 0 FROM reminders WHERE k LIKE ? ON CONFLICT(endpoint, k) DO UPDATE SET title = excluded.title, body = excluded.body, url = excluded.url, sent = CASE WHEN reminders.at = excluded.at THEN reminders.sent ELSE 0 END, at = excluded.at')
+    .bind(key(r.k), Math.round(+r.at), clip(r.title, 120), clip(r.body, 240), safeUrl(r.url), `${start}|%`));
+  const drop = list(m.drop); if (drop.length) st.push(env.DB.prepare(`DELETE FROM reminders WHERE sent = 0 AND k IN (${drop.map(() => '?').join(',')})`).bind(...drop.map(key)));
+  if (st.length) await env.DB.batch(st);
+}
+
 /* ---------------- HTTP ---------------- */
 async function handle(req, env, ctx){
   const url = new URL(req.url), p = url.pathname;
@@ -95,7 +107,7 @@ async function handle(req, env, ctx){
   if (p === '/' ) return json(req, { ok:true, name:'Boarderweek Push' });
   if (p === '/key') return json(req, { key:(await vapidKeys(env)).pub });
   if (p === '/news'){
-    const r = await env.DB.prepare('SELECT id, created, title, body, url FROM broadcasts WHERE news = 1 ORDER BY id DESC LIMIT 30').all();
+    const r = await env.DB.prepare('SELECT id, created, title, body, url FROM broadcasts WHERE news = 1 ORDER BY id DESC LIMIT 80').all();
     return new Response(JSON.stringify({ ok:true, items:r.results }), { headers:{ 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'public, max-age=60', ...cors(req) } });
   }
 
@@ -143,11 +155,13 @@ async function handle(req, env, ctx){
     const subs = push ? (await env.DB.prepare('SELECT endpoint, p256dh, auth FROM subs WHERE fails < 5').all()).results : [];
     const r = await env.DB.prepare('INSERT INTO broadcasts (created, title, body, url, targets, news, push) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING id').bind(Date.now(), payload.title, payload.body, payload.url, subs.length, news ? 1 : 0, push ? 1 : 0).first();
     if (subs.length) await enqueue(env, subs.map(s => ({ sub:s, payload, ttl:12 * 3600 })), r.id);
+    if (news && b.rem) await moveReminders(env, b.rem).catch(() => {});   // die Nachricht ist schon draußen, ein Fehler hier darf kein zweites Senden auslösen
     return json(req, { ok:true, id:r.id, targets:subs.length, news, push });
   }
   if (p === '/news/remove' && req.method === 'POST'){
     if (!isAdmin(req, env)) return json(req, { ok:false, error:env.ADMIN_TOKEN ? 'Falsches Passwort' : 'Team-Passwort noch nicht eingerichtet' }, 403);
     const b = await body(req); await env.DB.prepare('UPDATE broadcasts SET news = 0 WHERE id = ?').bind(Math.round(+b.id) || 0).run();
+    if (b.rem) await moveReminders(env, b.rem).catch(() => {});
     return json(req, { ok:true });
   }
   return json(req, { ok:false, error:'Nicht gefunden' }, 404);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Ski- &amp; Boarderweek · Neuigkeiten und Mitteilungen</title>
+<title>Ski- &amp; Boarderweek · Team-Zugang</title>
 <link rel="icon" href="icon-192.png">
 <style>
 @font-face{font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-display:swap;src:url(schrift/barlow-condensed-latin-800-italic.woff2) format('woff2')}
@@ -46,6 +46,17 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 .sum{margin:0;padding:12px 14px;border-left:4px solid var(--green);background:#fff}.sum.bad{border-color:var(--red)}.sum.warn{border-color:var(--yellow)}
 .probs{margin:10px 0 0;padding:0;list-style:none}.probs li{padding:10px 0;border-bottom:1px solid var(--rule)}
 .probs b{display:block}.probs .tag.err{background:var(--red)}.probs .tag.hint{background:var(--yellow);color:var(--ink)}
+.seg{display:flex;margin-top:14px;border:1.5px solid var(--ink)}
+.seg button{flex:1;height:46px;padding:0 6px;background:#fff;color:var(--ink);font-size:18px}.seg button[aria-checked="true"]{background:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:0 10px}@media(max-width:380px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.grid>:first-child{grid-column:1/-1}}.grid input,.grid select{min-width:0;height:48px;padding:0 8px;-webkit-appearance:none;appearance:none}
+.now{margin:10px 0 0;color:var(--ink2)}.now s{color:var(--muted)}
+.tip{margin:6px 0 0;font-size:14px;color:#9A5B00}
+.prev{display:flex;gap:12px;margin-top:8px;padding:13px 14px;background:#fff;border-radius:16px;box-shadow:0 3px 14px rgba(17,24,39,.12)}
+.prev img{flex:0 0 40px;width:40px;height:40px;border-radius:9px}.prev b{display:block;line-height:1.25}.prev p{margin:2px 0 0;line-height:1.35;color:var(--ink2);overflow-wrap:anywhere}
+.link{height:auto;margin-top:12px;padding:6px 0;background:none;color:var(--ink);font:700 15px/1.2 var(--body);text-transform:none;letter-spacing:0;text-decoration:underline;text-underline-offset:3px}
+.probe{margin:16px 0 0;padding:12px 14px;background:var(--yellow);color:var(--ink)}.probe a{color:inherit;font-weight:700}
+.msg a{color:inherit;font-weight:700}
+[hidden]{display:none!important}
 .file{display:inline-flex;align-items:center;height:46px;padding:0 16px;margin:14px 0 0;border:1.5px solid var(--ink);background:#fff;font:800 italic 18px/1 var(--cond);text-transform:uppercase;cursor:pointer}
 .file input{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
 </style>
@@ -53,8 +64,9 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
 <body>
 <main>
   <img class="logo" src="img/logo.webp" alt="Ski- &amp; Boarderweek">
-  <h1>Neuigkeiten senden</h1>
-  <p class="lead">Eine Meldung für alle: als Mitteilung aufs Handy (an alle, die in der App Mitteilungen erlaubt haben) und als Neuigkeit in der App. Für Line-ups, Erinnerungen vor der Reise, kurzfristige Änderungen und Wetter.</p>
+  <h1>Updates senden</h1>
+  <p class="lead">Kurzfristige Änderungen am Programm und Infos für alle Gäste: als Mitteilung aufs Handy und in der App unter „Updates“.</p>
+  <p class="probe" id="probe" hidden><b>Probelauf.</b> Hier geht nichts an die Gäste. Was du sendest, erscheint nur auf diesem Gerät in der <a href="./?demo">Beispielwoche</a> (im selben Browser öffnen).</p>
 
   <section id="login">
     <label for="pw">Team-Passwort</label>
@@ -62,20 +74,53 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
     <label class="check"><input id="keep" type="checkbox" checked> Auf diesem Gerät merken</label>
     <div class="row"><button id="loginBtn">Anmelden</button></div>
     <div class="msg" id="loginMsg"></div>
+    <p class="fine"><a href="team.html?demo" style="color:inherit">Erst ausprobieren: Probelauf ohne Passwort</a></p>
   </section>
 
   <section id="app" hidden>
-    <div class="stats"><div><b id="nSubs">–</b><small>Geräte angemeldet</small></div><div><b id="nRem">–</b><small>Erinnerungen geplant</small></div></div>
+    <div class="stats" id="stats"><div><b id="nSubs">–</b><small>Geräte angemeldet</small></div><div><b id="nRem">–</b><small>Erinnerungen geplant</small></div></div>
 
-    <h2>Neue Meldung</h2>
-    <label for="title">Titel <span class="count" id="cTitle">0/60</span></label>
-    <input id="title" maxlength="60" placeholder="Open Air Konzert verschoben">
-    <label for="text">Text <span class="count" id="cText">0/200</span></label>
-    <textarea id="text" maxlength="200" placeholder="Wegen Wind startet das Konzert erst um 18 Uhr. Einlass ab 17:30."></textarea>
-    <label for="link">Beim Antippen öffnen</label>
-    <select id="link"><option value="./">Die App (Startansicht)</option></select>
-    <label class="check"><input id="optPush" type="checkbox" checked> Als Mitteilung aufs Handy senden</label>
-    <label class="check"><input id="optNews" type="checkbox" checked> In der App unter „Neuigkeiten“ zeigen</label>
+    <h2>Neues Update</h2>
+    <div class="seg" role="radiogroup" aria-label="Art des Updates"><button role="radio" data-m="chg" aria-checked="true">Programm ändern</button><button role="radio" data-m="info" aria-checked="false">Info schreiben</button></div>
+
+    <div id="fChg">
+      <label for="ev">Welches Event?</label>
+      <select id="ev"><option value="">Bitte wählen</option></select>
+      <div id="evForm" hidden>
+        <p class="now" id="evNow"></p>
+        <label class="check" style="margin-top:14px"><input id="aus" type="checkbox"> Fällt aus</label>
+        <div id="evNew">
+          <div class="grid">
+            <div><label for="tag">Tag</label><select id="tag"></select></div>
+            <div><label for="zeit">Beginn</label><input id="zeit" type="time"></div>
+            <div><label for="ende">Ende</label><input id="ende" type="time"></div>
+          </div>
+          <label for="ort">Ort</label>
+          <input id="ort" list="orte" maxlength="60" autocomplete="off"><datalist id="orte"></datalist>
+          <p class="tip" id="ortTip" hidden></p>
+        </div>
+        <label for="grund">Grund oder Hinweis (optional)</label>
+        <input id="grund" maxlength="90" placeholder="Wegen Wind">
+      </div>
+    </div>
+
+    <div id="texts" hidden>
+      <label for="title">Titel <span class="count" id="cTitle">0/60</span></label>
+      <input id="title" maxlength="60" placeholder="Shuttle zum Bahnhof fährt früher">
+      <label for="text">Text <span class="count" id="cText">0/200</span></label>
+      <textarea id="text" maxlength="200" placeholder="Wegen Schneefall fährt der Bus am Samstag schon um 8 Uhr. Bitte seid 15 Minuten vorher da."></textarea>
+    </div>
+    <div id="fInfo" hidden>
+      <label for="link">Beim Antippen öffnen</label>
+      <select id="link"><option value="./#updates">Die Updates in der App</option></select>
+    </div>
+
+    <div id="prevBox" hidden>
+      <label>So kommt es an</label>
+      <div class="prev"><img src="icon-192.png" alt=""><div><b id="pT"></b><p id="pB"></p></div></div>
+      <button class="link" id="ownBtn">Text selbst schreiben</button>
+    </div>
+    <label class="check" style="margin-top:14px"><input id="optPush" type="checkbox" checked> Als Mitteilung aufs Handy senden</label>
     <div class="row">
       <button class="ghost" id="testBtn">Test an dieses Gerät</button>
       <button class="go" id="sendBtn">An alle senden</button>
@@ -95,11 +140,12 @@ input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-vis
     <p class="fine" style="margin-top:8px">Vor dem Hochladen: <code>programm.csv</code> oder <code>deals.csv</code> vom Rechner wählen. Die Datei bleibt auf deinem Gerät.</p>
   </section>
 
-  <p class="fine">Das Team-Passwort legt ihr im Cloudflare-Dashboard fest (Worker „boarderweek-push“, Secret „ADMIN_TOKEN“). Der Test geht nur an dieses Gerät, wenn hier in der Boarderweek-App Mitteilungen eingeschaltet sind, und erscheint nicht unter Neuigkeiten. Neuigkeiten stehen in der App, bis ihr sie hier herausnehmt.</p>
+  <p class="fine" id="fineTeam">Das Team-Passwort legt ihr im Cloudflare-Dashboard fest (Worker „boarderweek-push“, Secret „ADMIN_TOKEN“). Der Test geht nur an dieses Gerät, wenn hier in der Boarderweek-App Mitteilungen eingeschaltet sind, und erscheint nicht unter Updates. Änderungen und Infos stehen in der App, bis ihr sie hier zurücknehmt. Eine zurückgenommene Änderung gilt nicht mehr, dann zählt wieder das Programm aus der Tabelle.</p>
 </main>
 <script>
 const $ = s => document.querySelector(s);
 const esc = v => String(v).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c]);
+const PROBE = /[?&]demo\b/.test(location.search), DIR = PROBE ? 'daten/demo-2026/' : 'daten/';   // Probelauf: Beispielwoche, nichts geht raus
 let PUSH = '', TOKEN = localStorage.getItem('sbwTeam.token') || sessionStorage.getItem('sbwTeam.token') || '';
 function parseCSV(text){
   text = String(text).replace(/^\uFEFF/, '');
@@ -120,9 +166,18 @@ const dayNo = d => Date.UTC(d[0], d[1] - 1, d[2]) / 864e5;
 /* Tag 1 der Woche, gleiche Regel wie in der App: die Woche, in der die meisten Zeilen liegen, bei Gleichstand die früheste */
 function weekStart(dates){ let best = null, most = 0; for (const a of [...dates].sort((x, y) => dayNo(x) - dayNo(y))){ const n = dates.filter(b => dayNo(b) >= dayNo(a) && dayNo(b) - dayNo(a) <= 7).length; if (n > most){ most = n; best = a; } } return best; }
 const DAYS = ['So','Mo','Di','Mi','Do','Fr','Sa'];
-async function csv(f){ const r = await fetch('daten/' + f, { cache:'no-cache' }); return r.ok ? parseCSV(await r.text()) : []; }
+async function csv(f, dir = 'daten/'){ const r = await fetch(/^https:/.test(f) ? f : dir + f, { cache:'no-cache' }); return r.ok ? parseCSV(await r.text()) : []; }
 function show(id, text, ok){ const m = $(id); m.textContent = text; m.className = 'msg ' + (ok ? 'ok' : 'err'); m.style.display = 'block'; }
+/* Probelauf: Meldungen liegen nur in diesem Browser, die App liest sie in der Demo (index.html, demoNews) */
+const local = { get(){ try { const l = JSON.parse(localStorage.getItem('sbw26.demoNews') || '[]'); return Array.isArray(l) ? l.filter(x => Date.now() - x.created < 12 * 3600e3) : []; } catch(e){ return []; } }, set(l){ localStorage.setItem('sbw26.demoNews', JSON.stringify(l)); } };
+function probeApi(path, opt){
+  const b = opt.body ? JSON.parse(opt.body) : {}, l = local.get();
+  if (path === '/send') local.set([{ id:Date.now(), created:Date.now(), title:b.title, body:b.body, url:b.url, push:b.push ? 1 : 0, news:1 }, ...l]);
+  if (path === '/news/remove') local.set(l.filter(x => x.id !== b.id));
+  return { ok:true, status:200, d:{ ok:true, subs:'–', reminders:'–', targets:0, broadcasts:local.get(), items:local.get() } };
+}
 async function api(path, opt = {}){
+  if (PROBE) return probeApi(path, opt);
   const r = await fetch(PUSH + path, { ...opt, headers:{ 'Content-Type':'application/json', Authorization:'Bearer ' + TOKEN, ...(opt.headers || {}) } });
   let d = {}; try { d = await r.json(); } catch(e){}
   return { ok:r.ok && d.ok !== false, status:r.status, d };
@@ -130,8 +185,9 @@ async function api(path, opt = {}){
 async function loadStatus(){
   const r = await api('/status');
   if (!r.ok){ return r; }
+  await loadState();
   $('#nSubs').textContent = r.d.subs; $('#nRem').textContent = r.d.reminders;
-  $('#hist').innerHTML = r.d.broadcasts.length ? r.d.broadcasts.map(b => `<li>${b.news ? '<span class="tag">In der App</span>' : ''}<b>${esc(b.title)}</b><br>${esc(b.body)}<small>${new Date(b.created).toLocaleString('de-DE', { weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' })} · ${b.push === 0 ? 'ohne Mitteilung' : `an ${b.targets} ${b.targets == 1 ? 'Gerät' : 'Geräten'} · zugestellt ${b.delivered}${b.failed ? `, nicht zugestellt ${b.failed}` : ''}`}</small>${b.news ? `<button class="ghost rm" data-rm="${b.id}">Aus der App nehmen</button>` : ''}</li>`).join('') : '<li><small>Noch nichts veröffentlicht.</small></li>';
+  $('#hist').innerHTML = r.d.broadcasts.length ? r.d.broadcasts.map(b => `<li>${b.news ? `<span class="tag" ${isChg(b.url) ? 'style="background:var(--red)"' : ''}>${isChg(b.url) ? 'Änderung' : 'In der App'}</span>` : ''}<b>${esc(b.title)}</b><br>${esc(b.body)}<small>${new Date(b.created).toLocaleString('de-DE', { weekday:'short', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit' })} · ${PROBE ? 'Probelauf' : b.push === 0 ? 'ohne Mitteilung' : `an ${b.targets} ${b.targets == 1 ? 'Gerät' : 'Geräten'} · zugestellt ${b.delivered}${b.failed ? `, nicht zugestellt ${b.failed}` : ''}`}</small>${b.news ? `<button class="ghost rm" data-rm="${b.id}">${isChg(b.url) ? 'Änderung zurücknehmen' : 'Aus der App nehmen'}</button>` : ''}</li>`).join('') : '<li><small>Noch nichts veröffentlicht.</small></li>';
   return r;
 }
 async function enter(){
@@ -188,32 +244,117 @@ async function runCheck(){
   catch(err){ $('#chkOut').innerHTML = '<p class="sum bad">Die Tabellen ließen sich nicht laden. Ist das Netz da?</p>'; }
 }
 $('#chkFile').onchange = async ev => { const f = ev.target.files[0]; if (!f) return; const rows = parseCSV(await f.text()), deals = rows[0] && 'angebot' in rows[0]; paintCheck([{ name:f.name, n:rows.length, res:deals ? checkDeals(rows) : checkProg(rows) }]); ev.target.value = ''; };
-runCheck();
+if (!PROBE) runCheck();
+/* ---------- Programm und Änderungen: gleiche Regeln wie in der App (index.html, „Programm aus Tabellen“ und updApply) ---------- */
+const CATS = { party:'party', 'ski & board':'sport', ski:'sport', sport:'sport', 'fun & test':'action', fun:'action', action:'action', chill:'chill' }, PRIO = ['party', 'sport', 'action', 'chill', 'orga'];
+const hm = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; }, pad = t => t.padStart(5, '0'), hhmm = m => { m = ((m % 1440) + 1440) % 1440; return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const parisMid = ([y, mo, d]) => { let t = Date.UTC(y, mo - 1, d) - 3600e3; for (let k = 0; k < 2; k++){ const h = +new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Paris', hour:'2-digit', hourCycle:'h23' }).format(new Date(t)); if (h) t -= (h > 12 ? h - 24 : h) * 3600e3; } return t; };
+let START = 0, BASE = [], CUR = [], NEWS = [], CSVNEWS = [];
+const nowMin = () => PROBE ? 4 * 1440 + 690 : (Date.now() - START) / 6e4;
+const dayD = d => new Date(START + d * 864e5 + 432e5), dayS = d => DAYS[dayD(d).getUTCDay()], dayL = d => `${dayS(d)} ${dayD(d).getUTCDate()}.${dayD(d).getUTCMonth() + 1}.`;
+const span = e => { e.s = e.d * 1440 + hm(e.t); e.en = e.e ? e.d * 1440 + hm(e.e) : e.s + (e.cat === 'party' ? 240 : 90); if (e.en <= e.s) e.en += 1440; return e; };
+function build(rows){
+  const ok = rows.map(r => ({ r, dt:pDate(r.datum) })).filter(x => x.dt && IN_APP.test(x.r.start || '') && x.r.titel); if (!ok.length) return [];
+  START = parisMid(weekStart(ok.map(x => x.dt))); const out = [];
+  for (const { r, dt } of ok){ const d = Math.round((parisMid(dt) - START) / 864e5); if (d < 0 || d > 7) continue; const cat = CATS[(r.kategorie || '').toLowerCase()] || 'orga', ort = (r.ort || '').trim();
+    out.push(span({ id:out.length, d, t:pad(r.start), e:IN_APP.test(r.ende || '') ? pad(r.ende) : null, title:r.titel, cat, lu:(r['line-up'] || r.lineup || '').split('|').filter(x => x.trim()).length, ort:ORTE.find(o => o.toLowerCase() === ort.toLowerCase()) || ort || (cat === 'orga' ? 'In deiner Unterkunft' : 'Überall im Ort'), aus:false })); }
+  return out;
+}
+const KEYS = ['tag', 'zeit', 'ende', 'ort', 'aus'];
+function parse(url){ const m = /#e(\d+)&(.*)$/.exec(url || ''); if (!m) return null; const q = new URLSearchParams(m[2]); return q.get('war') && KEYS.some(k => q.has(k)) ? q : null; }
+const isChg = url => !!parse(url);
+function applied(news){
+  const L = BASE.map(e => ({ ...e }));
+  for (const x of news.slice().sort((a, b) => a.created - b.created)){ const q = parse(x.url); if (!q) continue; const [d, t, k] = q.get('war').split('_'), same = o => slug(o.title).slice(0, 40) === k;
+    const b = BASE.find(o => same(o) && o.d === +d && o.t === t) || BASE.find(o => same(o) && o.d === +d) || (BASE.filter(same).length === 1 ? BASE.find(same) : null); if (!b) continue; const e = L.find(o => o.id === b.id);
+    if (/^[0-7]$/.test(q.get('tag') || '')) e.d = +q.get('tag'); if (TIME.test(q.get('zeit') || '')) e.t = pad(q.get('zeit')); if (q.has('ende')) e.e = TIME.test(q.get('ende')) ? pad(q.get('ende')) : null;
+    if (q.get('ort')) e.ort = ORTE.find(o => o.toLowerCase() === q.get('ort').toLowerCase()) || q.get('ort'); if (q.has('aus')) e.aus = q.get('aus') === '1'; span(e); }
+  return L.sort((a, b) => a.s - b.s || a.id - b.id);
+}
+async function loadState(){
+  if (PROBE) NEWS = local.get(); else try { const r = await fetch(PUSH + '/news', { cache:'no-store' }); if (r.ok) NEWS = (await r.json()).items || []; } catch(e){}
+  CUR = applied([...CSVNEWS, ...NEWS]); paintEvents();
+}
+/* Geplante Erinnerungen auf den Handys: Was fällt weg, was kommt neu oder anders? Gruppen wie remGroups() in der App. */
+function remDiff(was, wird){
+  const by = x => PRIO.indexOf(x.cat), G = L => { const m = new Map(); for (const e of L) if (e.cat !== 'orga' && !e.aus) m.set(e.s, [...(m.get(e.s) || []), e]); const o = new Map();
+    for (const [s, l] of m){ l.sort((a, b) => by(a) - by(b) || b.lu - a.lu || b.s - a.s); const e = l[0], n = l.length - 1; o.set(`${Math.floor(s / 1440)}|${hhmm(s)}`, { at:START + (s - 15) * 6e4, title:`In 15 Min.: ${e.title}${n ? ` und ${n} ${n === 1 ? 'weiteres Event' : 'weitere'}` : ''}`, body:`${e.t} Uhr · ${e.ort}`, url:`./#e${e.id}` }); } return o; };
+  const a = G(was), b = G(wird), drop = [...a.keys()].filter(k => !b.has(k)), put = [...b].filter(([k, v]) => JSON.stringify(a.get(k)) !== JSON.stringify(v)).map(([k, v]) => ({ k, ...v }));
+  return drop.length || put.length ? { start:START, drop, put } : null;
+}
+/* ---------- Formular ---------- */
+let mode = 'chg', own = false, endTouched = false;
+const pick = () => CUR.find(e => String(e.id) === $('#ev').value);
+function paintEvents(){
+  const was = $('#ev').value, n = nowMin(), L = CUR.filter(e => e.en > n), link = $('#link').value; let html = '<option value="">Bitte wählen</option>', d = -1;
+  for (const e of L){ if (e.d !== d){ html += `${d >= 0 ? '</optgroup>' : ''}<optgroup label="${dayL(e.d)}">`; d = e.d; } html += `<option value="${e.id}">${e.t} ${esc(e.title)}${e.aus ? ' (fällt aus)' : ''}</option>`; }
+  $('#ev').innerHTML = L.length ? html + '</optgroup>' : '<option value="">Das Programm ist vorbei</option>'; if (L.some(e => String(e.id) === was)) $('#ev').value = was;
+  $('#link').innerHTML = '<option value="./#updates">Die Updates in der App</option>' + L.map(e => `<option value="./#e${e.id}&war=${warOf(e)}">${dayL(e.d)} ${e.t} · ${esc(e.title)}</option>`).join(''); if ([...$('#link').options].some(o => o.value === link)) $('#link').value = link;
+}
+const warOf = e => { const b = BASE.find(o => o.id === e.id); return `${b.d}_${b.t}_${slug(b.title).slice(0, 40)}`; };
+function fillEvent(){
+  const e = pick(); $('#evForm').hidden = !e; own = false; endTouched = false; if (!e) return paint();
+  $('#evNow').innerHTML = `Bisher: <b>${dayL(e.d)} ${e.t}${e.e ? `–${e.e}` : ''} Uhr, ${esc(e.ort)}</b>${e.aus ? ' (fällt aus)' : ''}`;
+  $('#tag').innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(d => `<option value="${d}">${dayL(d)}</option>`).join(''); $('#tag').value = e.d;
+  $('#zeit').value = e.t; $('#ende').value = e.e || ''; $('#ort').value = e.ort; $('#aus').checked = e.aus; $('#grund').value = ''; paint();
+}
+/* Der Unterschied zum jetzigen Stand, daraus Titel, Text und der Link mit der Änderung */
+function change(){
+  const e = pick(); if (!e) return null;
+  const n = { ...e, d:+$('#tag').value, t:$('#zeit').value || e.t, e:$('#ende').value || null, ort:$('#ort').value.trim() || e.ort, aus:$('#aus').checked }; { const o = ORTE.find(x => x.toLowerCase() === n.ort.toLowerCase()); if (o) n.ort = o; }
+  if (n.aus) Object.assign(n, { d:e.d, t:e.t, e:e.e, ort:e.ort }); span(n);
+  const day = n.d !== e.d, start = n.t !== e.t, end = n.e !== e.e, place = n.ort !== e.ort, off = n.aus !== e.aus; if (!(day || start || end || place || off)) return null;
+  const q = [`war=${warOf(e)}`]; if (day) q.push(`tag=${n.d}`); if (start) q.push(`zeit=${n.t}`); if (end) q.push(`ende=${n.e || ''}`); if (place) q.push(`ort=${encodeURIComponent(n.ort)}`); if (off) q.push(`aus=${n.aus ? 1 : 0}`);
+  const g = $('#grund').value.trim(), why = g ? g.replace(/([^.!?])$/, '$1.') + ' ' : '', when = x => `${dayS(x.d)} ${x.t}${x.e ? `–${x.e}` : ''} Uhr`, time = day || start || end;
+  const statt = [day ? when(e) : start || end ? `${e.t}${e.e && end ? `–${e.e}` : ''} Uhr` : '', place ? e.ort : ''].filter(Boolean).join(', ');
+  const cut = (t, tail) => (t.length + tail.length > 60 ? t.slice(0, 59 - tail.length) + '…' : t) + tail;
+  const tail = off ? (n.aus ? ' fällt aus' : ' findet doch statt') : time && place ? ': neue Zeit, neuer Ort' : place ? ': neuer Ort' : day ? `: jetzt ${dayS(n.d)} ${n.t} Uhr` : start ? `: jetzt ${n.t} Uhr` : n.e ? `: jetzt bis ${n.e} Uhr` : ': Ende offen';
+  const text = n.aus ? `${why}Geplant war ${when(e)}, ${e.ort}.` : off && !time && !place ? `${why}${when(n)}, ${n.ort}.` : `${why}Neu: ${when(n)}, ${n.ort}${statt ? ` (statt ${statt})` : ''}.`;
+  return { url:`./#e${e.id}&${q.join('&')}`, title:cut(e.title, tail), body:text.slice(0, 200), next:n };
+}
+let chg = null;
+function paint(){
+  const c = mode === 'chg'; chg = c ? change() : null;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-checked', b.dataset.m === mode));
+  $('#fChg').hidden = !c; $('#fInfo').hidden = c; $('#evNew').hidden = $('#aus').checked;
+  if (c && !own){ $('#title').value = chg ? chg.title : ''; $('#text').value = chg ? chg.body : ''; }
+  $('#texts').hidden = c && !(own && chg); $('#ownBtn').hidden = !c || own;
+  const o = $('#ort').value.trim(), known = !o || !pick() || o === pick().ort || ORTE.some(x => x.toLowerCase() === o.toLowerCase()), near1 = known ? null : near(o, ORTE);
+  $('#ortTip').hidden = known; if (!known) $('#ortTip').textContent = `Steht nicht auf der Karte, erscheint nur als Text.${near1 ? ` Gemeint: „${near1}“?` : ''}`;
+  for (const [f, k, n] of [['#title', '#cTitle', 60], ['#text', '#cText', 200]]) $(k).textContent = `${$(f).value.length}/${n}`;
+  const T = $('#title').value.trim(), B = $('#text').value.trim(); $('#pT').textContent = T; $('#pB').textContent = B; $('#prevBox').hidden = !T && !B;
+  const ready = !!T && !!B && (!c || !!chg), p = $('#optPush').checked; $('#sendBtn').textContent = p ? 'An alle senden' : 'Nur in der App zeigen'; $('#sendBtn').disabled = !ready; $('#testBtn').hidden = PROBE; $('#testBtn').disabled = !ready;
+}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { if (mode === b.dataset.m) return; mode = b.dataset.m; own = false; $('#title').value = $('#text').value = ''; paint(); });
+$('#ev').onchange = fillEvent;
+$('#zeit').onchange = $('#zeit').oninput = () => { const e = pick(), z = $('#zeit').value; if (e && e.e && z && !endTouched) $('#ende').value = hhmm(hm(e.e) + hm(z) - hm(e.t)); paint(); };
+$('#ende').onchange = $('#ende').oninput = () => { endTouched = true; paint(); };
+for (const f of ['#tag', '#aus', '#optPush']) $(f).onchange = paint;
+for (const f of ['#ort', '#grund', '#title', '#text']) $(f).oninput = paint;
+$('#ownBtn').onclick = () => { own = true; paint(); $('#title').focus(); };
+
 (async () => {
-  const set = {}; for (const r of await csv('einstellungen.csv')) set[(r.eintrag || '').toLowerCase()] = r.wert || '';
+  $('#orte').innerHTML = ORTE.map(o => `<option value="${esc(o)}">`).join(''); paint();
+  if (PROBE){ $('#probe').hidden = false; for (const f of ['#check', '#fineTeam', '#stats', '#logout']) $(f).hidden = true; }
+  const set = {}; for (const r of await csv('einstellungen.csv', DIR)) set[(r.eintrag || '').toLowerCase()] = r.wert || '';
   PUSH = set['push-dienst'] || '';
-  if (!PUSH){ show('#loginMsg', 'In daten/einstellungen.csv ist kein Push-Dienst eingetragen.', false); return; }
-  // Events für den Link: gleiche Reihenfolge und Nummern wie in der App
-  const rows = (await csv('programm.csv')).map(r => ({ r, dt:pDate(r.datum) })).filter(x => x.dt && /^\d{1,2}:\d{2}$/.test(x.r.start || '') && x.r.titel);
-  if (rows.length){
-    const start = dayNo(weekStart(rows.map(x => x.dt))); let id = 0; const opts = [];
-    for (const { r, dt } of rows){ const d = dayNo(dt) - start; if (d < 0 || d > 7) continue; opts.push(`<option value="./#e${id}">${DAYS[new Date(Date.UTC(dt[0], dt[1] - 1, dt[2])).getUTCDay()]} ${dt[2]}.${dt[1]}. ${esc(r.start)} · ${esc(r.titel)}</option>`); id++; }
-    $('#link').insertAdjacentHTML('beforeend', opts.join(''));
-  }
-  if (TOKEN) enter();
+  if (!PUSH && !PROBE){ show('#loginMsg', 'In daten/einstellungen.csv ist kein Push-Dienst eingetragen.', false); return; }
+  BASE = build(await csv(!PROBE && set['programm-link'] || 'programm.csv', DIR));
+  CSVNEWS = (await csv('neuigkeiten.csv', DIR)).filter(r => pDate(r.datum) && r.titel).map(r => ({ created:parisMid(pDate(r.datum)) + (IN_APP.test(r.uhrzeit || '') ? hm(r.uhrzeit) : 720) * 6e4, url:r.link || '' })).filter(x => PROBE ? x.created <= START + nowMin() * 6e4 : x.created <= Date.now());
+  if (PROBE){ for (const x of CSVNEWS) x.created = 0; }   // Beispiele zuerst, Eigenes gewinnt
+  if (PROBE || TOKEN) enter();
 })();
 $('#loginBtn').onclick = () => { TOKEN = $('#pw').value.trim(); if (!TOKEN) return; ($('#keep').checked ? localStorage : sessionStorage).setItem('sbwTeam.token', TOKEN); enter(); };
 $('#pw').onkeydown = e => { if (e.key === 'Enter') $('#loginBtn').click(); };
 $('#logout').onclick = () => { localStorage.removeItem('sbwTeam.token'); sessionStorage.removeItem('sbwTeam.token'); TOKEN = ''; $('#pw').value = ''; $('#app').hidden = true; $('#login').hidden = false; };
-for (const [f, c, n] of [['#title', '#cTitle', 60], ['#text', '#cText', 200]]) $(f).oninput = () => { $(c).textContent = `${$(f).value.length}/${n}`; };
-const payload = () => ({ title:$('#title').value.trim(), body:$('#text').value.trim(), url:$('#link').value, push:$('#optPush').checked, news:$('#optNews').checked });
-const sendLabel = () => { const p = $('#optPush').checked, n = $('#optNews').checked; $('#sendBtn').textContent = p ? 'An alle senden' : 'In der App veröffentlichen'; $('#sendBtn').disabled = !p && !n; $('#testBtn').disabled = !p; };
-$('#optPush').onchange = $('#optNews').onchange = sendLabel;
+const payload = () => ({ title:$('#title').value.trim(), body:$('#text').value.trim(), url:chg ? chg.url : $('#link').value, push:$('#optPush').checked, news:true, rem:chg ? remDiff(CUR, CUR.map(e => e.id === chg.next.id ? chg.next : e)) : null });
 $('#hist').onclick = async e => {
   const b = e.target.closest('[data-rm]'); if (!b) return;
-  if (!confirm('Diese Neuigkeit aus der App nehmen? Bereits zugestellte Mitteilungen bleiben auf den Handys.')) return;
-  b.disabled = true; const r = await api('/news/remove', { method:'POST', body:JSON.stringify({ id:+b.dataset.rm }) });
-  if (!r.ok){ b.disabled = false; show('#sendMsg', r.d.error || 'Herausnehmen ging nicht', false); } else loadStatus();
+  const x = NEWS.find(n => n.id === +b.dataset.rm), c = x && isChg(x.url);
+  if (!confirm(c ? 'Änderung zurücknehmen? In der App gilt dann wieder der Stand davor. Wer die Mitteilung bekommen hat, erfährt das nicht von selbst: Schickt am besten eine Info hinterher.' : 'Diese Info aus der App nehmen? Bereits zugestellte Mitteilungen bleiben auf den Handys.')) return;
+  b.disabled = true; const r = await api('/news/remove', { method:'POST', body:JSON.stringify({ id:+b.dataset.rm, rem:c ? remDiff(CUR, applied([...CSVNEWS, ...NEWS.filter(n => n !== x)])) : null }) });
+  if (!r.ok){ b.disabled = false; show('#sendMsg', r.d.error || 'Zurücknehmen ging nicht', false); } else { await loadStatus(); fillEvent(); }
 };
 $('#testBtn').onclick = async () => {
   const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
@@ -224,14 +365,17 @@ $('#testBtn').onclick = async () => {
 };
 $('#sendBtn').onclick = async () => {
   const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
-  const n = $('#nSubs').textContent;
-  const what = p.push ? `Diese Mitteilung geht an ${n} ${n == 1 ? 'Gerät' : 'Geräte'} und lässt sich nicht zurückholen.${p.news ? ' Sie erscheint außerdem in der App unter Neuigkeiten.' : ''}` : 'Diese Meldung erscheint in der App unter Neuigkeiten, ohne Mitteilung aufs Handy.';
+  if (p.url.length > 300) return show('#sendMsg', 'Der Ortsname ist zu lang. Bitte kürzer schreiben.', false);
+  const n = $('#nSubs').textContent, c = !!chg;
+  const what = PROBE ? 'Probelauf: Das Update erscheint nur auf diesem Gerät in der Beispielwoche.' : p.push ? `Die Mitteilung geht an ${n} ${n == 1 ? 'Gerät' : 'Geräte'} und lässt sich nicht zurückholen.${c ? ' Das Programm in der App ändert sich sofort.' : ''}` : `${c ? 'Das Programm in der App ändert sich' : 'Die Info erscheint in der App'}, ohne Mitteilung aufs Handy.`;
   if (!confirm(`${what}\n\n${p.title}\n${p.body}\n\n${p.push ? 'Jetzt senden?' : 'Jetzt veröffentlichen?'}`)) return;
   $('#sendBtn').disabled = true;
   const r = await api('/send', { method:'POST', body:JSON.stringify(p) });
-  sendLabel();
-  if (r.ok){ show('#sendMsg', p.push ? `Gesendet an ${r.d.targets} ${r.d.targets == 1 ? 'Gerät' : 'Geräte'}. Die Zustellung läuft in kleinen Paketen und dauert meist unter einer Minute.${p.news ? ' In der App steht die Meldung unter Neuigkeiten.' : ''}` : 'Veröffentlicht. In der App steht die Meldung jetzt unter Neuigkeiten.', true); $('#title').value = ''; $('#text').value = ''; $('#cTitle').textContent = '0/60'; $('#cText').textContent = '0/200'; setTimeout(loadStatus, 4000); setTimeout(loadStatus, 30000); }
-  else show('#sendMsg', r.d.error || 'Senden ging nicht', false);
+  if (!r.ok){ paint(); return show('#sendMsg', r.d.error || 'Senden ging nicht', false); }
+  show('#sendMsg', PROBE ? 'Fertig. ' : p.push ? `Gesendet an ${r.d.targets} ${r.d.targets == 1 ? 'Gerät' : 'Geräte'}. Die Zustellung dauert meist unter einer Minute. ` : 'Veröffentlicht. ', true);
+  $('#sendMsg').insertAdjacentHTML('beforeend', `<a href="./${PROBE ? '?demo' : ''}">In der App ansehen</a>`);
+  own = false; $('#title').value = $('#text').value = ''; $('#ev').value = ''; fillEvent();
+  await loadStatus(); if (!PROBE){ setTimeout(loadStatus, 4000); setTimeout(loadStatus, 30000); }
 };
 </script>
 </body>
