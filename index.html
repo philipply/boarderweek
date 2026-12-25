@@ -56,9 +56,16 @@ html.touch button:focus-visible,html.touch a:focus-visible{outline:none}
 html.ios-app{height:auto;min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)));overflow:visible}html.ios-app body{overflow:visible}
 #scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;transition:opacity .9s}
 #app.map #scene{opacity:1}
-/* Standbild der Karte, bis die 3D-Karte geladen ist */
-.poster{position:absolute;inset:0;background:#9DB4D6 url(img/karte-tag.webp) 50% 50%/cover no-repeat}
-#app.night .poster{background:#141A3D url(img/karte-nacht.webp) 50% 50%/cover no-repeat}
+/* Kommt die Karte ins Bild, rückt sie noch ein Stück heran. Das macht der Browser mit dem fertigen Bild, es ruckelt also auch dann nicht, wenn das Gerät gerade rechnet. */
+.mapin #scene{transform-origin:50% 34%;animation:mapIn 1.3s cubic-bezier(.2,.65,.2,1)}
+@keyframes mapIn{from{transform:scale(1.12)}}
+#app:not(.map) #pins,#app.landing #pins{opacity:0}
+#app.landing #pins{transition:none}
+/* Bis die 3D-Karte fertig ist, liegt hier nur Nebel. Das Standbild der Karte (.still) kommt nur, wenn sie sich nicht laden lässt: Es zeigt einen anderen Ausschnitt, der Wechsel würde springen. */
+.poster{position:absolute;inset:0;background:linear-gradient(#EEF3FA,#DFE7F3 45%,#EDF2F8)}
+#app.night .poster{background:linear-gradient(#36427C,#55649F 45%,#2A3468)}
+#app.still .poster{background:#9DB4D6 url(img/karte-tag.webp) 50% 50%/cover no-repeat}
+#app.still.night .poster{background:#141A3D url(img/karte-nacht.webp) 50% 50%/cover no-repeat}
 #app:not(.map) .centre{opacity:0;pointer-events:none}
 #pins{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:2}
 .sunglow{position:absolute;left:0;top:0;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(closest-side,rgba(255,240,200,.9),rgba(255,228,160,.46) 16%,rgba(255,226,158,.15) 46%,rgba(255,226,158,0));opacity:0;transition:opacity 1.4s;will-change:transform,opacity}
@@ -72,7 +79,7 @@ html.ios-app{height:auto;min-height:min(100lvh,calc(100% + env(safe-area-inset-t
 
 /* ---------- Kopf: Logo-Sticker und Wegweiser ---------- */
 .top{position:absolute;top:0;left:0;right:0;z-index:10;padding:calc(var(--st) + 6px) 10px 0 8px;display:flex;justify-content:space-between;align-items:flex-start}
-.logo{height:46px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
+.logo{height:46px;width:auto;aspect-ratio:5/3;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
 .signs{display:flex;flex-direction:row-reverse;align-items:center;gap:22px;padding-top:5px}
 .sign{position:relative;display:flex;align-items:center;gap:6px;height:38px;padding:0 13px 0 10px;transition:transform .12s;background:var(--blk);color:var(--onblk);font:800 italic 17px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;filter:drop-shadow(0 2px 5px rgba(17,24,39,.22))}
 .sign::after{content:'';position:absolute;left:-14px;top:0;border-right:14px solid var(--blk);border-top:19px solid transparent;border-bottom:19px solid transparent}
@@ -316,9 +323,8 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .ev .t small{display:block;margin-top:2px;font:500 calc(14px*var(--fs))/1.35 var(--body);color:var(--ink2)}
 .ev:active{background:var(--press)}
 .ev.past{opacity:.45}
-.pastbar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:6px 0;border-bottom:1px solid var(--rule);font:600 calc(13.5px*var(--fs))/1.3 var(--body);color:var(--muted);text-align:left}
-.pastbar svg{flex:0 0 18px;width:18px;height:18px;transition:transform .2s}
-.pastbar[aria-expanded="true"] svg{transform:rotate(180deg)}
+.evh{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font:800 italic calc(24px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;color:var(--ink)}
+.evh::after{content:'';flex:1;height:4px;background:var(--ink);transform:skewX(-30deg)}
 .ev.hi .t b{background:linear-gradient(transparent 54%,var(--yellow) 54%,var(--yellow) 92%,transparent 92%)}
 .ev .t .soon{margin-left:8px;font:600 calc(12.5px*var(--fs))/1 var(--body);font-style:normal;color:var(--muted);white-space:nowrap}
 .stamp{display:inline-block;margin-left:8px;padding:2px 6px 1px;border:1.5px solid var(--red);color:var(--red);font:800 italic calc(13px*var(--fs))/1 var(--cond);text-transform:uppercase;vertical-align:3px}
@@ -537,7 +543,7 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 @keyframes lsBye{from{opacity:1}to{opacity:0}}
 .intro.out .ls-logo{animation:none;filter:drop-shadow(0 8px 16px rgba(20,40,80,.16));transform-origin:0 0;transform:var(--to);opacity:0;will-change:transform,opacity;transition:transform .74s cubic-bezier(.62,0,.16,1),opacity .18s linear .72s}
 .opening .top{transition:none}
-.opening .logo{opacity:0;animation:fade .16s linear .7s forwards}
+.opening .logo,.opening .pick-logo{opacity:0;animation:fade .16s linear .7s forwards}
 .opening .signs,.opening .gates{animation:opIn .55s cubic-bezier(.2,.8,.25,1) .36s backwards}
 @keyframes opIn{from{opacity:0;transform:translateY(-14px)}}
 .opening .passwrap.anim{transition:transform .72s cubic-bezier(.2,.8,.2,1) .3s}
@@ -545,7 +551,7 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 @media (max-height:600px){ .ls-slide{bottom:calc(var(--sb) + 4px)} .ls-tags{margin-top:14px} .ls-w .ls-date{margin-top:18px} }
 @media (orientation:landscape) and (max-height:520px){ .ls-w{--lw:min(50vw,40vh)} .ls-in{padding-top:calc(var(--st) + 8px)} .ls-tags{margin-top:8px;gap:6px} .ls-w .ls-date{margin-top:12px;font-size:13px} .ls-w .ls-date small{font-size:15px} .ls-slide{bottom:calc(var(--sb) - 6px)} }
 @media (prefers-reduced-motion:reduce){ .lg *,.ls-logo,.ls-tags b,.ls-w .ls-date,.ls-slide,.ls-slide span,.ls-ride{animation:none!important} .ls-logo{filter:drop-shadow(0 8px 16px rgba(20,40,80,.16))} .ls-w .ls-date{opacity:1} .lg-pf,.ls-fl{display:none}
-  .intro.out{opacity:0;transition:opacity .3s} .intro.out .ls-bg,.intro.out .ls-logo{opacity:1;transform:none!important} .opening .logo{opacity:1;animation:none} .opening .signs,.opening .gates{animation:none} }
+  .intro.out{opacity:0;transition:opacity .3s} .intro.out .ls-bg,.intro.out .ls-logo{opacity:1;transform:none!important} .opening .logo,.opening .pick-logo{opacity:1;animation:none} .opening .signs,.opening .gates{animation:none} }
 
 /* Hinweis: Als App installieren */
 .inst{position:absolute;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(var(--sb) + 14px);background:rgba(8,10,28,.62);animation:fade .25s forwards;opacity:0}
@@ -584,7 +590,7 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 .hotel svg{flex:0 0 26px;width:26px;height:26px}
 .hotel.on{color:var(--red)}
 .pick-bar{position:relative;display:flex;align-items:center;gap:8px;margin:0 0 12px}
-.pick-logo{display:block;height:40px;width:auto;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
+.pick-logo{display:block;height:40px;width:auto;aspect-ratio:5/3;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
 .pick-bar .wz{margin:0 0 0 auto}
 .pick-bar .x.light{position:static;flex:none;margin-left:auto}
 .pick-bar .wz + .x.light{margin-left:8px}
@@ -624,6 +630,7 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 .in-l{animation:inL .3s cubic-bezier(.2,.8,.3,1) both}
 @keyframes inR{from{opacity:0;transform:translateX(32px)}}
 @keyframes inL{from{opacity:0;transform:translateX(-32px)}}
+.pick.now{animation:none}   /* liegt beim Start schon fertig unter dem Logo */
 .pick.closing{animation:pickOut .23s ease-in forwards}
 @keyframes pickOut{to{opacity:0;transform:translateY(48px)}}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
@@ -784,15 +791,69 @@ button.fact{width:100%;text-align:left}
 .tip b{font:800 italic 18px/1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
 .tip p{margin:6px 0 0;font:600 14.5px/1.4 var(--body)}
 .wxi{color:#111}
-/* Rückblick und Bild */
-.recap{display:flex;gap:10px;margin:8px -18px 4px;padding:2px 18px 8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:18px;scrollbar-width:none;touch-action:pan-x}
-.recap::-webkit-scrollbar{display:none}
-.rc{position:relative;flex:0 0 212px;height:248px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:14px;background:#222 center/cover no-repeat;color:#fff;text-align:left;scroll-snap-align:start;box-shadow:var(--sh);overflow:hidden}
-.rc::before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(8,12,30,0) 30%,rgba(8,12,30,.86))}
-.rc > *{position:relative}
-.rc .tagsign{margin:0 0 auto}
-.rc b{font:800 italic 26px/1 var(--cond)}
-.rc small{margin-top:4px;font:600 13px/1.3 var(--body);color:rgba(255,255,255,.9)}
+/* Zwischen zwei Wochen: eine eigene Seite über der Karte. Oben der Himmel über Val Thorens mit dem Countdown, unten geht der Schnee in den Rückblick über:
+   Eine Carving-Spur führt in Kurven durch die letzte Woche, Tag für Tag, bis zum nächsten Termin. */
+.season{position:absolute;inset:0;z-index:8;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--paper);visibility:hidden}
+#app.wait .season{visibility:visible}
+#app.wait :is(.passwrap,.centre,#pins,.sunglow,.shade-top,.mapnote,#scene){visibility:hidden}
+#app.wait :is(.logo,.signs){transition:opacity .25s,transform .25s}
+#app.wait.sn-low .logo{opacity:0}
+#app.wait.sn-down:not(.menu) .signs{opacity:0;transform:translateY(-14px);pointer-events:none}   /* beim Lesen aus dem Weg, beim Zurückblättern wieder da */
+.sn-hero{position:relative;display:flex;flex-direction:column;height:calc(100% - 74px);min-height:540px;padding:calc(var(--st) + 98px) 22px 0;color:#fff;overflow:hidden}
+.sn-bg{position:absolute;inset:0;background:#2F6FB4 url(img/warten-tag.webp) 76% 100%/cover no-repeat}
+.dark .sn-bg{background:#1B1A2B url(img/warten-nacht.webp) 46% 100%/cover no-repeat}
+.sn-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(16,52,104,.5),rgba(16,52,104,.18) 45%,transparent 60%),linear-gradient(transparent 66%,var(--paper) 97%)}
+.dark .sn-bg::after{background:linear-gradient(rgba(10,12,34,.55),rgba(10,12,34,.1) 50%,transparent 60%),linear-gradient(transparent 62%,var(--paper) 96%)}
+.sn-hero > *:not(.sn-bg){position:relative}
+.season .ls-fl{position:absolute!important;opacity:.55}
+.season .ls-fl::before,.season .ls-fl::after{filter:brightness(1.6)}
+#app.sn-low .season .ls-fl::before,#app.sn-low .season .ls-fl::after{animation-play-state:paused}
+.sn-k{margin:0;font:800 italic calc(21px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;text-shadow:0 1px 10px rgba(10,30,70,.4)}
+.sn-n{display:block;margin:2px 0 0 -4px;font:800 italic min(56vw,29vh,250px)/.8 var(--cond);letter-spacing:-.03em;text-shadow:0 6px 34px rgba(10,30,70,.35)}
+.sn-t{display:flex;align-items:baseline;gap:16px;margin-top:12px;text-shadow:0 1px 10px rgba(10,30,70,.45)}
+.sn-t > b{font:800 italic calc(38px*var(--fs))/1 var(--cond);text-transform:uppercase}
+.sn-t span{font:700 calc(14px*var(--fs))/1 var(--body);white-space:nowrap}
+.sn-t span b{display:inline-block;min-width:1.08em;margin-right:2px;font:800 italic calc(25px*var(--fs))/1 var(--cond);text-align:right}
+/* Die Gondel fährt übers Jahr von der letzten zur nächsten Woche */
+.sn-rope{position:absolute!important;left:-12px;right:-12px;top:61%;height:3px;background:#20242E;transform:rotate(-7deg)}
+.sn-rope::before{content:'';position:absolute;left:0;top:-.5px;height:4px;width:calc(12px + (100% - 24px)*var(--p,0));background:var(--red);transition:width 1.7s cubic-bezier(.3,.1,.2,1)}
+.sn-rope em{position:absolute;top:-24px;font:800 italic 17px/1 var(--cond);letter-spacing:.4px;text-shadow:0 1px 8px rgba(10,30,70,.6)}
+.sn-rope em:first-of-type{left:32px}.sn-rope em:last-of-type{right:32px}
+.sn-gon{position:absolute;left:calc(12px + (100% - 24px)*var(--p,0));top:-4px;width:56px;height:67px;margin-left:-28px;transform:rotate(7deg);transform-origin:50% 4px;transition:left 1.7s cubic-bezier(.3,.1,.2,1);filter:drop-shadow(0 5px 8px rgba(10,30,70,.35))}
+.sn-gon i{display:block;height:100%;transform-origin:50% 6%;animation:lsSway 3.2s ease-in-out infinite}
+.sn-gon svg{display:block;width:100%;height:100%;overflow:visible}
+.sn-go{margin:auto 0 14px;color:var(--ink)}
+.sn-go h2{margin:0;font:800 italic calc(32px*var(--fs))/1 var(--cond)}
+.sn-go .go-sign{margin:12px 0 0;height:60px;font-size:25px}
+.sn-go .go-sign::after{border-top-width:30px;border-bottom-width:30px}
+.sn-rec{padding:10px 22px calc(34px + var(--sb));max-width:560px;margin:0 auto}
+.sn-rec > h2{margin:0;font:800 italic calc(44px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:-.3px}
+.sn-rec .stats{margin:14px 0 0}
+.run{position:relative;margin:6px 0 0;padding:26px 0 0}
+.run > svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
+.run .t1{stroke:#B7C9E6;stroke-width:11}.run .t2{stroke:var(--paper);stroke-width:6.5}
+.dark .run .t1{stroke:#47527F}
+.stop{position:relative;display:grid;grid-template-columns:57% minmax(0,1fr);gap:16px;align-items:center;width:100%;min-height:188px;text-align:left}
+.stop:nth-of-type(even){grid-template-columns:minmax(0,1fr) 57%}
+.stop:nth-of-type(even) .sp{order:2}
+.stop .sp{aspect-ratio:4/3;background:#222 center/cover no-repeat;border:4px solid #fff;border-radius:3px;box-shadow:0 2px 4px rgba(17,24,39,.14),0 10px 24px rgba(17,24,39,.2);transform:rotate(-2.4deg)}
+.stop:nth-of-type(even) .sp{transform:rotate(2.2deg)}
+.dark .stop .sp{border-color:#E9E6DD}
+.stop time{display:block;font:800 italic calc(16px*var(--fs))/1 var(--cond);text-transform:uppercase;color:var(--c,var(--ink2))}
+.dark .stop time{color:color-mix(in srgb,var(--c,var(--ink2)) 50%,#fff)}
+.stop b{display:block;margin-top:5px;font:800 italic calc(25px*var(--fs))/.98 var(--cond);overflow-wrap:break-word}
+.stop small{display:block;margin-top:6px;font:600 calc(13.5px*var(--fs))/1.3 var(--body);color:var(--ink2)}
+.stop > *{transition:opacity .5s,translate .6s cubic-bezier(.2,.8,.2,1)}
+.run.anim .stop:not(.in) > *{opacity:0;translate:0 26px}
+.sn-end{position:relative;margin-top:36px;text-align:center}
+.sn-end > p{margin:0;font:800 italic calc(20px*var(--fs))/1 var(--cond);text-transform:uppercase;color:var(--ink2)}
+.sn-end > h2{margin:5px 0 0;font:800 italic calc(32px*var(--fs))/1 var(--cond)}
+.sn-end .go-sign{text-align:left}
+.sn-end .row{text-align:left}
+@media (max-height:640px){ .sn-hero{padding-top:calc(var(--st) + 80px)} .sn-t{margin-top:8px} .sn-go .go-sign{margin-top:8px;height:54px} .sn-go .go-sign::after{border-top-width:27px;border-bottom-width:27px} }
+@media (max-width:350px){ .sn-t{gap:11px} .sn-t > b{font-size:30px} .sn-t span{font-size:12.5px} .sn-t span b{font-size:21px} }
+@media (min-width:760px){ .sn-hero{padding-left:max(40px,calc(50% - 480px));padding-right:max(40px,calc(50% - 480px))} .sn-bg{background-position:50% 74%} .dark .sn-bg{background-position:50% 60%} .sn-go .go-sign{width:360px} .sn-rope{transform:rotate(-4deg)} .sn-gon{transform:rotate(4deg)} }
+@media (prefers-reduced-motion:reduce){ .sn-gon,.sn-rope::before,.stop > *{transition:none} .sn-gon i{animation:none} .season .ls-fl{display:none} }
 /* Einstellungen */
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font:700 calc(15.5px*var(--fs))/1.2 var(--body)}
 .seg{display:flex;gap:4px;padding:0 4px}
@@ -871,6 +932,7 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
   <div id="pins"></div>
   <div id="plabels"></div>
   <div class="shade-top"></div>
+  <main class="season" id="season" aria-label="Bis zur nächsten Boarderweek"></main>
   <header class="top">
     <img class="logo" src="img/logo.webp" alt="Ski- &amp; Boarderweek">
     <div class="signs"><button class="sign gold" id="btnMenu" aria-expanded="false" aria-controls="menu"></button></div>
@@ -1031,7 +1093,7 @@ for (const { r, dt } of progRows){
 }
 const PROG_STAND = PROG && PROG.mod && !isNaN(Date.parse(PROG.mod)) ? Date.parse(PROG.mod) : PROG && PROG === PROG0 && /^\d{9,11}$/.test(String(STAND0).trim()) ? +String(STAND0).trim() * 1000 : null;
 const NEXT = (() => {
-  const a = pDate(SET['nächste woche von']), b = pDate(SET['nächste woche bis']), url = SET['buchungslink'] || 'https://www.ski-boarderweek.de';
+  const a = pDate(SET['nächste woche von']), b = pDate(SET['nächste woche bis']), url = SET['buchungslink'] || 'https://www.ski-boarderweek.de/reise/unterkuenfte/preise-buchen/';
   if (!a || !b) return { url, start:null };
   const M = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
   return { url, start:parisMid(a), year:String(b[0]), short:a[1] === b[1] ? `${a[2]}.–${b[2]}.${b[1]}.` : `${a[2]}.${a[1]}.–${b[2]}.${b[1]}.`, label:a[1] === b[1] ? `${a[2]}.–${b[2]}. ${M[b[1] - 1]} ${b[0]}` : `${a[2]}. ${M[a[1] - 1]} – ${b[2]}. ${M[b[1] - 1]} ${b[0]}` };
@@ -1329,27 +1391,31 @@ async function loadMap(){
     const [t, d] = await Promise.all([import(`./karte/three.min.js${v}`), import(`./karte/daten.js${v}`)]);
     THREE = t; GEO = d.GEO; PLAN = d.PLAN; HG = d.HOEHEN;
   } catch(err){
-    mapState = 'fail'; mapNote('Die 3D-Karte ist noch nicht geladen. Sie kommt dazu, sobald du Netz hast.');
+    mapState = 'fail'; app.classList.add('still'); mapNote('Die 3D-Karte ist noch nicht geladen. Sie kommt dazu, sobald du Netz hast.');
     setTimeout(loadMap, Math.min(60, 8 * mapTry) * 1000); return;
   }
   await mapGate;   // beim ersten Start: erst wenn das Logo steht
   mapNote(''); mapVars();
   if (!await initScene()){
-    mapState = 'nogl'; app.classList.add('nomap'); mapNote('Dieser Browser kann die 3D-Karte nicht zeigen. Das Programm funktioniert trotzdem.');
+    mapState = 'nogl'; app.classList.add('nomap', 'still'); mapNote('Dieser Browser kann die 3D-Karte nicht zeigen. Das Programm funktioniert trotzdem.');
     for (const id of ['#btnMode', '#btnCenter', '#btnLoc']) $(id).hidden = true; return;
   }
   camera.aspect = app.clientWidth / app.clientHeight; camera.updateProjectionMatrix();
   controls.target.set(-60, 0, 20); camera.position.setFromSpherical(new THREE.Spherical(3300, .62, AZ - .55)).add(controls.target); camera.lookAt(controls.target);
   try { await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 4000))]); } catch(err){}
   glOK = true; mapState = 'ok'; resize(); qStart(); applyTime(); markHotel(); hlFor(state.view); if (state.mode === 'plan') measureLabels();
-  last = performance.now(); loop(); app.classList.add('map');
-  if (entered) mapStart();
+  mapStart(true); last = performance.now(); loop();   // gleich am Ziel aufwärmen, gezeigt wird sie erst fertig gezeichnet (mapShow)
 }
-/* Karte und Programm sind da: erster Blick auf die Karte, passend zu dem, was gerade offen ist */
-function mapStart(){
+/* Die Karte steht und die ersten, langsamen Bilder sind gezeichnet: jetzt darf man sie sehen */
+let mapOn = false;
+function mapShow(){ mapOn = true; mapNote(''); app.classList.add('map'); app.classList.remove('still'); if (entered) mapIn(); }
+function mapIn(){ if (reduce()) return; app.classList.add('mapin'); setTimeout(() => app.classList.remove('mapin'), 1400); }
+/* Karte und Programm sind da: erster Blick auf die Karte, passend zu dem, was gerade offen ist. Mit now steht die Kamera sofort dort. */
+function mapStart(now){
   if (!glOK) return;
   const v = state.view, e = v && v.type === 'event' && EVENTS.find(x => x.id === v.id), L = e ? e.L : v && v.type === 'place' ? LOC[v.key] : v && v.type === 'hotel' ? LOC[state.hotel] : null;
   rebuildPins(true); if (L) flyLoc(L); else fit(dayLocs());
+  if (now && fly){ fly.t = fly.dur; stepFly(0); }
   mapQ.splice(0).forEach(fn => fn());
 }
 addEventListener('online', () => { if (mapState === 'fail') loadMap(); });
@@ -2224,10 +2290,11 @@ function flyTo(t, dist, polar = .82, dur = 1100, theta){
   if (!glOK) return;
   const s = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
   let dth = (theta ?? AZ) - s.theta; dth = ((dth + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; if (theta == null && Math.abs(dth) < .9) dth = 0;
-  fly = { t0:controls.target.clone(), t1:t.clone(), r0:s.radius, r1:dist, p0:s.phi, p1:polar, th0:s.theta, dth, start:performance.now(), dur:reduce() ? 1 : dur };
+  fly = { t0:controls.target.clone(), t1:t.clone(), r0:s.radius, r1:dist, p0:s.phi, p1:polar, th0:s.theta, dth, t:0, dur:reduce() ? 1 : dur };
 }
-function stepFly(){
-  const k = ease(clamp((performance.now() - fly.start) / fly.dur, 0, 1));
+/* Die Fahrt zählt gezeichnete Bilder, nicht die Uhr: Stockt das Gerät kurz oder ruht die Karte, geht es danach dort weiter, statt zu springen. */
+function stepFly(dt){
+  fly.t += dt * 1000; const k = ease(clamp(fly.t / fly.dur, 0, 1));
   controls.target.lerpVectors(fly.t0, fly.t1, k);
   camera.position.setFromSpherical(_sp.set(lerp(fly.r0, fly.r1, k), lerp(fly.p0, fly.p1, k), fly.th0 + fly.dth * k)).add(controls.target);
   camera.lookAt(controls.target);
@@ -2240,9 +2307,9 @@ function introFlight(){
   if (!glOK || reduce() || state.mode !== 'village') return fit(dayLocs());
   const H = state.hotel && LOC[state.hotel], c = new THREE.Vector3(VC.x, meshH(VC.x, VC.z), VC.z);
   if (!flyMax) flyMax = controls.maxDistance; controls.maxDistance = 9000; userMoved = false;
-  controls.target.copy(c); camera.position.setFromSpherical(new THREE.Spherical(7000, .5, AZ - 1.1)).add(c); camera.lookAt(c);
-  flyTo(c, 2200, .78, 2800, AZ - .12);
-  flyQ = [() => { if (!H) return fit(dayLocs()); const [X, Z] = toDisp(H.x, H.z); flyTo(new THREE.Vector3(X, meshH(X, Z), Z), H.slope ? 820 : 460, .82, 2000, AZ); }];
+  controls.target.copy(c); camera.position.setFromSpherical(new THREE.Spherical(3300, .6, AZ - .5)).add(c); camera.lookAt(c);
+  if (H){ const [X, Z] = toDisp(H.x, H.z); flyTo(new THREE.Vector3(X, meshH(X, Z), Z), H.slope ? 820 : 460, .82, 2600, AZ); } else { fit(dayLocs()); if (fly) fly.dur = 2200; }
+  app.classList.add('landing'); setTimeout(() => app.classList.remove('landing'), 1500);   // die Schilder kommen, wenn das Dorf nah ist
 }
 function fit(locs){
   if (!glOK) return;
@@ -2328,7 +2395,7 @@ const wrap = $('#passwrap'), pass = $('#pass'), head = $('#phead'), body = $('#p
 /* Maße der App: einmal messen (und bei jeder Größenänderung neu) statt in jedem Bild den Browser zu fragen. Jede Frage mitten in einer Bewegung zwingt ihn, die Seite sofort durchzurechnen. */
 let AW = 0, AH = 0, wrapH = 0, btnTop = [0, 0];
 function measure(){ AW = app.clientWidth; AH = app.clientHeight; wrapH = wrap.offsetHeight; btnTop = [$('#btnCenter').offsetTop, $('#btnLoc').offsetTop]; }
-let sheetVis = 220, sheetState = 'peek', showPast = false;
+let sheetVis = 220, sheetState = 'peek';
 
 /* Navigation: Jeder Schritt in die Tiefe merkt sich Ansicht, Höhe des Liftpasses, Scrollposition und Kamera.
    Zurück (Button, Wischgeste des Handys, Escape) stellt genau diesen Zustand wieder her. */
@@ -2387,7 +2454,7 @@ function renderGates(){
 function setDay(d){
   if (d === state.day && !state.view){ fit(dayLocs()); return; }
   const prev = state.day, keep = sheetState;
-  dropNav(); state.day = d; state.view = null; state.sel = null; showPast = false; markSel(); highlight(null);
+  dropNav(); state.day = d; state.view = null; state.sel = null; markSel(); highlight(null);
   renderGates(); rebuildPins(true); render(d > prev ? 'fwd' : d < prev ? 'back' : 'none');
   snap(keep); fit(dayLocs());
 }
@@ -2397,6 +2464,7 @@ function perf(){ requestAnimationFrame(() => pass.style.setProperty('--perf', ($
 function render(dir = 'none', keep = false){
   const st = body.scrollTop, v = state.view;
   if (!v) (state.mode === 'plan' ? renderPlan : renderDay)(); else ({ event:renderEvent, place:renderPlace, info:renderInfo, deals:renderDeals, weather:renderWeather, updates:renderUpdates, week:renderWeek, sos:renderSos, demo:renderDemo, start:renderStart, hotel:renderHotel, piste:renderPiste, lift:renderLift, hut:renderHut })[v.type]();
+  { const was = snOn(), w = waiting(); app.classList.toggle('wait', w); if (!w) app.classList.remove('sn-low', 'sn-down'); else if (!was) snTrack(); if (was && !w && mapState === 'wait') loadMap(); }
   body.scrollTop = keep ? st : 0; pass.dataset.a = !v ? (state.mode === 'plan' ? 'piste' : 'prog') : AREA[v.type] || ''; rebuildPins(false);
   if (dir !== 'none' && !reduce()) for (const el of [head, body]){ el.classList.remove('in-r', 'in-l'); void el.offsetWidth; el.classList.add(dir === 'back' ? 'in-l' : 'in-r'); }
   if (dir === 'fwd'){ const f = head.querySelector('#back'); if (f) f.focus({ preventScroll:true }); }
@@ -2424,39 +2492,81 @@ function renderDay(){
   const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d);
   dayHead();
   if (!evs.length){ body.innerHTML = `<div class="nothing"><p>Für diesen Tag steht noch nichts im Programm. Neuigkeiten kommen über den WhatsApp-Kanal.</p><a class="btn" href="${WA}" target="_blank" rel="noopener">${ic('chat')}WhatsApp-Kanal</a></div>`; return; }
-  const past = d === td ? evs.filter(e => status(e) === 'past') : [], rest = evs.filter(e => !past.includes(e));
+  const rest = d === td ? evs.filter(e => status(e) !== 'past') : evs;   // was heute vorbei ist, steht nur noch in der Suche
   let html = d === 0 && (DEMO || now() < 1440) ? `<button class="go-sign start" id="toStart" aria-label="Ankommen: dein Anreisetag in vier Schritten">${ic('flagi')}So startest du</button>` : '';
-  if (past.length) html += `<button class="pastbar" id="pastbar" aria-expanded="${showPast}"><span>${showPast ? 'Vorbei ausblenden' : `${past.length} ${past.length === 1 ? 'Programmpunkt ist' : 'Programmpunkte sind'} heute schon vorbei`}</span>${ic('down')}</button>`
-    + (showPast ? past.map(e => rowHTML(e, { past:true })).join('') : '');
+  html += '<h3 class="evh">Events</h3>';
   if (rest.length) html += rest.map(e => rowHTML(e)).join('');
   else { const nx = EVENTS.find(e => e.d === d + 1); html += `<div class="nothing"><p>Für heute ist alles gelaufen.${nx ? ` Morgen geht es um ${nx.t} Uhr weiter.` : ''}</p>${nx ? '<button class="btn" id="tmrw">Programm für morgen</button>' : ''}</div>`; }
   if (d === 7 && (d === td || DEMO)) html += fbHTML();
   body.innerHTML = html; bindFb();
   body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
-  const pb = $('#pastbar'); if (pb) pb.onclick = () => { showPast = !showPast; render('none', true); };
   const tm = $('#tmrw'); if (tm) tm.onclick = () => setDay(d + 1);
   const ts = $('#toStart'); if (ts) ts.onclick = () => openStart();
 }
-/* Rückblick auf die letzte Woche: die Hauptacts als Fotokarten, ein paar Zahlen und der eigene Plan */
-function recapHTML(){
-  const tops = preTops(); if (!tops.length || now() < WEEK_END) return '';
-  const acts = new Set(EVENTS.flatMap(e => e.lineup)).size, party = EVENTS.filter(e => e.cat === 'party').length, places = new Set(EVENTS.filter(e => e.L).map(e => e.L.key)).size;
-  return `<div class="sec">Das war ${WEEK_YEAR}</div><div class="recap" tabindex="0" role="group" aria-label="Rückblick, die Hauptacts der Woche">${tops.map(e => `<button class="rc" data-id="${e.id}" style="background-image:url(${IMG[photoFor(e)]})"><span class="tagsign" style="${cv(CAT[e.cat])}">${DAY_SHORT[e.d]} ${dm(e.d)}</span><b>${esc(e.title)}</b><small>${esc(e.lineup.length ? e.lineup.join(', ') : e.where)}</small></button>`).join('')}</div>
-    <div class="stats">${stat(party, 'Partys')}${acts ? stat(acts, 'DJs und Acts') : ''}${stat(places, 'Orte')}</div>`;
+/* ================= Zwischen zwei Wochen =================
+   Eigene Seite statt Karte und Banner: Countdown, Buchen, darunter der Rückblick mit dem Hauptact jedes Tages. Die Karte lädt erst, wenn sie jemand braucht (Pistenplan, Ort eines Events). */
+const SEASON = $('#season'), CABIN = ($('.ls-go') || {}).outerHTML || '';
+let snHtml = '', snRoll = 0, snLen = 0, snFrame = 0, snY = 0;
+const waiting = () => offSeason() && !state.view && state.mode === 'village', snOn = () => app.classList.contains('wait');
+const snLeft = () => NEXT.start && NEXT.start > Date.now() ? Math.floor((NEXT.start - Date.now()) / 1000) : null;
+const two = v => String(v).padStart(2, '0');
+function snTick(){
+  const s = snLeft(), n = $('#snN'); if (s == null || !n) return;
+  const d = Math.floor(s / 86400), put = (id, v) => { const x = $(id); if (x.textContent !== String(v)) x.textContent = v; };
+  put('#snN', d + snRoll); put('#snU', d + snRoll === 1 ? 'Tag' : 'Tage'); put('#snH', two(Math.floor(s % 86400 / 3600))); put('#snM', two(Math.floor(s % 3600 / 60))); put('#snS', two(s % 60));
+}
+setInterval(() => { if (snOn() && !document.hidden) snTick(); }, 1000);
+/* Beim Öffnen: Die Tage zählen kurz herunter, die Gondel fährt an ihren Platz im Jahr */
+function snGo(){
+  const go = () => { const r = $('.sn-rope'); if (r) r.style.setProperty('--p', r.dataset.p); };
+  if (reduce() || snLeft() == null){ go(); return; }
+  const t0 = performance.now() + 250, N = 28;
+  const f = t => { const k = clamp((t - t0) / 1300, 0, 1); snRoll = Math.round(N * (1 - k) ** 3); snTick(); if (k < 1) requestAnimationFrame(f); }; snRoll = N; snTick(); requestAnimationFrame(f);
+  setTimeout(go, 350);
+}
+/* Ein Event pro Tag, jedes mit eigenem Foto: Wiederholt sich ein Bild (zweimal Snowbase), rückt an dem Tag Ski & Board nach. */
+function snTops(){
+  const seen = new Set(), out = [];
+  for (let d = 0; d < 7; d++){ const L = byPrio(EVENTS.filter(e => e.d === d && !e.aus && e.cat !== 'orga')), e = L.find(x => !seen.has(photoFor(x))) || L[0]; if (e){ seen.add(photoFor(e)); out.push(e); } }
+  return out;
 }
 function renderSeason(){
-  const days = NEXT.start ? Math.max(1, Math.ceil((NEXT.start - Date.now()) / 864e5)) : 0, fresh = now() < WEEK_END + 21 * 1440 && EVENTS.length;
-  head.innerHTML = `<div class="day-h"><div><div class="dname">Nächste Ski- & Boarderweek</div>${NEXT.start ? `<div class="drow"><div class="ddate">${NEXT.short}</div><span class="yr">${NEXT.year}</span></div><div class="hl"><b>Noch ${days} ${days === 1 ? 'Tag' : 'Tage'}.</b>${fresh ? ` Danke für die Woche ${WEEK_YEAR}!` : ' Val Thorens wartet.'}</div>` : '<div class="drow"><div class="ddate">Bald</div></div><div class="hl">Der nächste Termin steht bald fest.</div>'}</div>
-    <a class="polaroid" href="?demo" style="background-image:url(${IMG.konzert})" aria-label="Demo ansehen: So lief die Woche 2026"></a></div>`;
-  body.innerHTML = `<a class="go-sign" href="${NEXT.url}" target="_blank" rel="noopener">${ic('ticket')}Jetzt buchen</a>
-    ${fresh ? fbHTML() : ''}${recapHTML()}
-    <div class="sec">Bis zur nächsten Woche</div>
-    ${remRowHTML()}
-    <a class="row" href="?demo">${ic('play')}<div><b>Demo ansehen</b><small>So lief die Woche ${WEEK_YEAR}</small></div>${ic('chev')}</a>
-    <a class="row" href="${IG}" target="_blank" rel="noopener">${ic('camera')}<div><b>Instagram</b><small>Fotos und Videos von @ski_boarderweek</small></div>${ic('chev')}</a>`;
-  bindFb(); bindRemRow();
-  body.querySelectorAll('.rc').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
+  head.innerHTML = body.innerHTML = '';
+  const soon = snLeft() != null, tops = now() >= WEEK_END ? snTops() : [], fresh = now() < WEEK_END + 21 * 1440 && EVENTS.length;
+  const acts = new Set(EVENTS.flatMap(e => e.lineup)).size, party = EVENTS.filter(e => e.cat === 'party').length, places = new Set(EVENTS.filter(e => e.L).map(e => e.L.key)).size;
+  const end0 = EVENTS.length ? START_UTC + WEEK_END * 6e4 : NEXT.start - 365 * 864e5, p = soon ? clamp((Date.now() - end0) / (NEXT.start - end0), 0, 1) * .72 + .14 : 0;
+  const book = `<a class="go-sign" href="${NEXT.url}" target="_blank" rel="noopener">${ic('ticket')}Jetzt buchen</a>`;
+  const html = `<section class="sn-hero"><div class="sn-bg"></div><div class="ls-fl" aria-hidden="true"></div>
+    ${soon ? `<p class="sn-k">Bis Val Thorens noch</p><div role="timer" aria-label="Countdown bis ${NEXT.label}"><b class="sn-n" id="snN"></b><div class="sn-t"><b id="snU">Tage</b><span><b id="snH"></b>Std.</span><span><b id="snM"></b>Min.</span><span><b id="snS"></b>Sek.</span></div></div>
+    <div class="sn-rope" data-p="${p.toFixed(3)}" aria-hidden="true"><em>${WEEK_YEAR}</em><em>${NEXT.year}</em><div class="sn-gon"><i>${CABIN}</i></div></div>`
+    : '<p class="sn-k">Nächster Termin</p><b class="sn-n" style="font-size:min(34vw,20vh,170px)">Bald</b>'}
+    <div class="sn-go"><h2>${soon ? NEXT.label : 'Wir sehen uns in Val Thorens'}</h2>${book}</div></section>
+    ${tops.length ? `<section class="sn-rec"><h2>Das war ${WEEK_YEAR}</h2><div class="stats">${stat(party, 'Partys')}${acts ? stat(acts, 'DJs und Acts') : ''}${stat(places, 'Orte')}</div>
+    <div class="run"><svg aria-hidden="true"><path class="t1"/><path class="t2"/></svg>${tops.map(e => `<button class="stop" data-id="${e.id}" style="${cv(CAT[e.cat])}"><span class="sp" style="background-image:url(${IMG[photoFor(e)]})"></span><span><time>${DAY_LONG[e.d]}</time><b>${esc(e.title)}</b><small>${esc(e.lineup.length ? e.lineup.join(', ') : e.where)}</small></span></button>`).join('')}
+    <div class="sn-end" id="snEnd">${soon ? `<p>Nächster Halt</p><h2>Val Thorens ${NEXT.year}</h2>` : '<p>Nächstes Jahr wieder dabei?</p>'}${book}
+    ${fresh ? fbHTML() : ''}
+    <a class="row" href="?demo">${ic('play')}<div><b>Ganzes Programm ${WEEK_YEAR}</b><small>Die Woche noch einmal in der App erleben</small></div>${ic('chev')}</a>
+    <a class="row" href="${IG}" target="_blank" rel="noopener">${ic('camera')}<div><b>Fotos und Videos</b><small>@ski_boarderweek auf Instagram</small></div>${ic('chev')}</a></div></div></section>` : ''}`;
+  if (html === snHtml) return;
+  snHtml = html; const y = SEASON.scrollTop; SEASON.innerHTML = html; SEASON.scrollTop = y; snTick(); if (entered) snGo(); bindFb();
+  SEASON.querySelectorAll('.stop').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
+  snTrack();
 }
+/* Die Spur: in jeder Zeile einmal auf die Seite des Fotos, dazwischen ein Schwung. Sie wächst beim Blättern mit. */
+function snTrack(){
+  const R = SEASON.querySelector('.run'); if (!R || !R.offsetWidth) return;
+  const W = R.offsetWidth, pts = [[W * .5, -4]]; R.querySelectorAll('.stop').forEach((b, i) => pts.push([W * (i % 2 ? .71 : .29), b.offsetTop + b.offsetHeight / 2])); pts.push([W * .5, $('#snEnd').offsetTop - 16]);
+  let d = `M${pts[0].map(Math.round)}`; for (let i = 1; i < pts.length; i++){ const [a, b] = pts[i - 1], [c, e] = pts[i], m = (e - b) * .56; d += `C${[a, b + m, c, e - m, c, e].map(Math.round)}`; }
+  const P = R.querySelectorAll('.t1,.t2'); P.forEach(x => x.setAttribute('d', d)); snLen = P[0].getTotalLength(); P.forEach(x => { x.style.strokeDasharray = `${snLen} ${snLen + 20}`; }); R.classList.toggle('anim', !reduce()); snScroll();
+}
+function snScroll(){
+  snFrame = 0; const R = SEASON.querySelector('.run'), y = SEASON.scrollTop, H = SEASON.clientHeight; app.classList.toggle('sn-low', y > 40); if (Math.abs(y - snY) > 6){ app.classList.toggle('sn-down', y > snY && y > 40); snY = y; } if (!R || !snLen) return;
+  const top = R.offsetTop, see = y + H * .9 - top, k = reduce() ? 1 : clamp(see / R.querySelector('.sn-end').offsetTop, 0, 1);
+  R.querySelectorAll('.t1,.t2').forEach(x => { x.style.strokeDashoffset = snLen * (1 - k); });
+  R.querySelectorAll('.stop:not(.in)').forEach(b => { if (b.offsetTop + 30 < see) b.classList.add('in'); });
+}
+SEASON.addEventListener('scroll', () => { if (!snFrame) snFrame = requestAnimationFrame(snScroll); }, { passive:true });
+new ResizeObserver(() => { if (snOn()) snTrack(); }).observe(SEASON);
 /* ================= Vor der Woche =================
    Countdown bis zur Anreise, Neuigkeiten vom Team, die nächsten offenen Punkte der Checkliste und der Hauptact jedes Tages. */
 const cdParts = () => { const m = Math.max(0, Math.floor(-now())); return [Math.floor(m / 1440), Math.floor(m % 1440 / 60), m % 60]; };
@@ -2609,7 +2719,7 @@ function openEvent(id, how = 'list'){
     if (e.L) flyLoc(e.L);
     return;
   }
-  if (e.d !== state.day && state.day !== PRE){ dropNav(); state.day = e.d; state.view = null; showPast = false; renderGates(); rebuildPins(true); }
+  if (e.d !== state.day && state.day !== PRE){ dropNav(); state.day = e.d; state.view = null; renderGates(); rebuildPins(true); }
   show({ type:'event', id }, { sel:e.L ? e.L.key : null, replace:(how === 'pin' || how === 'sibling') && sibling() });
   if (e.L) flyLoc(e.L);
 }
@@ -2806,7 +2916,7 @@ function wizStep(k){
 function closePicker(){
   const P = $('#pick'); if (P.hidden || P.classList.contains('closing')) return;
   if (!wizRan && !placing) maybeInstall(4000);
-  if (wiz && !placing) setTimeout(introFlight, 80);   // erster Weg auf die Karte: Kamerafahrt
+  if (wiz && !placing){ introFlight(); if (glOK && mapOn) renderer.render(scene, camera); }   // erster Weg auf die Karte: Kamerafahrt. Das erste Bild steht schon, wenn der Assistent verschwindet.
   wiz = null; wizRan = false; setTimeout(menuHint, 1500); modal(P, false);
   P.classList.add('closing'); setTimeout(() => { if (!P.classList.contains('closing')) return; P.hidden = true; P.className = ''; P.innerHTML = ''; }, reduce() ? 0 : 230);
 }
@@ -3820,7 +3930,7 @@ let last = performance.now(), tAcc = 0, tick = 0, needleTh = 9, lastToday = toda
 /* Akku: Ist das Programm ganz aufgezogen, ist die Karte verdeckt und wird nicht neu gezeichnet. Ohne Berührung, Kamerafahrt
    oder Lichtwechsel läuft die Szene mit 30 statt 60 Bildern pro Sekunde. */
 const PICK = $('#pick');
-let wakeT = 0, drawT = 0, openT = 0, rafT = 0, drew = false, warm = 0, pickT = 0, curtainT = -1e9, mapMs = 17;   // mapMs: Dauer eines Bildes, in dem die Karte gezeichnet wurde (gleitender Mittelwert)
+let wakeT = 0, drawT = 0, openT = 0, rafT = 0, drew = false, warm = 0, pickT = 0, curtainT = -1e9, mapMs = 17, mapNow = false;   // mapMs: Dauer eines Bildes, in dem die Karte gezeichnet wurde (gleitender Mittelwert)
 const wake = () => { wakeT = performance.now(); };
 function loop(){
   /* busy: Die Karte selbst wird bewegt (Finger, Kamerafahrt, Lichtwechsel), dann zeichnet sie jedes Bild.
@@ -3830,19 +3940,19 @@ function loop(){
      curtain: Das Startbild fährt auf. Auch dann geht der Vorhang vor. */
   const t0 = performance.now();
   /* Verdeckt: unter dem Startbild (nach drei Bildern zum Aufwärmen) und unter dem Assistenten sieht niemand die Karte. Dann ruht sie und überlässt deren Animationen die ganze Leistung. */
-  if ((!entered && warm > 2) || (!PICK.hidden && !PICK.classList.contains('closing') && t0 - pickT > 350)){ rafT = t0; drew = false; requestAnimationFrame(loop); return; }
+  if ((!entered && warm > 2) || snOn() || (!PICK.hidden && !PICK.classList.contains('closing') && t0 - pickT > 350)){ rafT = t0; drew = false; requestAnimationFrame(loop); return; }
   if (PICK.hidden) pickT = t0;
   const curtain = t0 - curtainT < 950, moving = sheetDrag || t0 - snapT < 480 || curtain, busy = (!!fly || lightAnim || t0 - wakeT < 2500) && !curtain;
   if (sheetState !== 'open' || wide() || moving) openT = t0;
   { const iv = t0 - rafT; rafT = t0; if (drew && iv < 400 && !document.hidden) mapMs += (iv - mapMs) * .25; drew = false; }   // so lange hat das letzte Bild mit Karte wirklich gedauert
-  const gap = busy || (moving && mapMs < 20) ? 0 : moving && mapMs > 36 ? 1e9 : 31;
+  const gap = !mapOn || mapNow || busy || (moving && mapMs < 20) ? 0 : moving && mapMs > 36 ? 1e9 : 31;
   if (!document.hidden && ((sheetState === 'open' && t0 - openT > 700 && !busy) || t0 - drawT < gap)){ requestAnimationFrame(loop); return; }
-  drawT = t0;
+  drawT = t0; mapNow = false;
   const t = t0, dt = Math.min(.05, (t - last) / 1000); last = t;
   if (!document.hidden){
     tAcc += dt;
     if (Math.abs(vOff - vOffGoal) > .5){ vOff += (vOffGoal - vOff) * (1 - Math.exp(-dt * 13)); setOffset(false); }   // gleich schnell bei 30 wie bei 60 Bildern
-    if (fly) stepFly(); else controls.update();
+    if (fly) stepFly(dt); else controls.update();
     planT += (planGoal - planT) * Math.min(1, dt * 4.5); if (Math.abs(planGoal - planT) < .003) planT = planGoal;
     const lim = lerp(2000, 3000, planT), tg = controls.target; tg.x = clamp(tg.x, CX - lim, CX + lim); tg.z = clamp(tg.z, CZ - lim, CZ + lim);
     { // Licht: im Pistenplan immer Tageslicht, der Wechsel läuft als kurzer Zeitraffer
@@ -3862,7 +3972,7 @@ function loop(){
     { const nr = clamp(d * .03, 5, 140); if (Math.abs(nr - camera.near) > camera.near * .12){ camera.near = nr; camera.updateProjectionMatrix(); } }
     if (lampPosts) lampPosts.visible = d < 1300;
     if (gap === 0) quality(dt); else { qT = 0; qN = 0; }
-    renderer.render(scene, camera); placePins(); placeLabels(); sunGlow(tg); drew = true; warm++;
+    renderer.render(scene, camera); placePins(); placeLabels(); sunGlow(tg); drew = true; warm++; if (!mapOn && warm > 2 && (!entered || mapMs < 45 || warm > 7)) mapShow();
     { const th = Math.atan2(camera.position.x - tg.x, camera.position.z - tg.z); if (Math.abs(th - needleTh) > .008){ needleTh = th; const n = $('#needle'); if (n) n.style.transform = `rotate(${th}rad)`; } }
   }
   requestAnimationFrame(loop);
@@ -3906,15 +4016,17 @@ function start(){
   const enter = () => {
     const i = $('#intro'); if (!i || i.classList.contains('out')) return;
     mapGo();
-    { const a = $('.ls-logo'), z = $('.logo').getBoundingClientRect();   // gleiche Zeichnung, gleiche linke obere Ecke: nur schieben und verkleinern
+    const wizard = !(location.hash.length > 1 && knownHash(location.hash)) && !offSeason() && EVENTS.length && store.get('asked', 0) !== START_UTC;   // einmal pro Woche: Das Hotel vom letzten Jahr stimmt selten noch
+    app.classList.add('opening'); if (wizard){ openWizard(); $('#pick').classList.add('now'); }   // liegt schon unter dem Start, der löst sich direkt in ihn auf
+    { const a = $('.ls-logo'), z = $(wizard ? '.pick-logo' : '.logo').getBoundingClientRect();   // gleiche Zeichnung, gleiche linke obere Ecke: nur schieben und verkleinern
       a.style.setProperty('--to', `translate3d(${z.left - a.offsetLeft}px,${z.top - a.offsetTop}px,0) scale(${z.width / a.offsetWidth})`); }
-    app.classList.add('opening'); i.classList.add('out'); app.classList.remove('booting'); setTimeout(() => i.remove(), 1000); setTimeout(() => app.classList.remove('opening'), 1300);
-    snap(rest()); entered = true; curtainT = performance.now(); mapStart(); setTimeout(nudge, 2600);
+    i.classList.add('out'); app.classList.remove('booting'); setTimeout(() => i.remove(), 1000); setTimeout(() => app.classList.remove('opening'), 1300);
+    snap(rest()); entered = true; curtainT = performance.now(); if (glOK){ mapStart(true); mapNow = true; } if (mapOn) mapIn(); if (snOn()) snGo(); setTimeout(nudge, 2600);
+    setTimeout(() => { if (!mapOn && mapState === 'load') mapNote('Die Karte lädt noch …'); }, 2500);
     loadNews();
     setTimeout(menuHint, 6000); setTimeout(remCheck, 1500);
     if (location.hash.length > 1 && knownHash(location.hash)) setTimeout(() => goHash(location.hash), 700);
-    else if (!offSeason() && EVENTS.length && store.get('asked', 0) !== START_UTC) setTimeout(openWizard, 1000);   // einmal pro Woche: Das Hotel vom letzten Jahr stimmt selten noch
-    else maybeInstall(6000);
+    else if (!wizard) maybeInstall(6000);
   };
   /* Der erste Start zeigt das Logo in Ruhe und den Schieber, jeder weitere nur kurz das Logo (Kopf der Seite, html.ls-q). */
   store.set('introSeen', true);
@@ -3970,7 +4082,7 @@ function start(){
     if (!document.documentElement.classList.contains('ls-q')) { mapGate = new Promise(r => { mapGo = r; }); lsSlide(); requestAnimationFrame(() => $('.ls-w').classList.add('go')); }
     else { setTimeout(enter, clamp(950 - (Date.now() - (window.__ls0 || Date.now())), 60, 950)); I.onclick = enter; }   // der Schnellstart zählt ab dem ersten Bild, nicht ab dem Ende des Ladens
     addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enter(); }, { once:true }); }
-  setTimeout(loadMap, 60);   // erst das Programm zeichnen lassen
+  setTimeout(() => { if (!snOn()) loadMap(); }, 60);   // erst das Programm zeichnen lassen. Zwischen zwei Wochen kommt die Karte erst, wenn sie jemand braucht.
   const fit = () => { measure(); resize(); if (!inGesture()) snap(sheetState); }; addEventListener('resize', fit);
   new ResizeObserver(() => { if (app.clientWidth !== AW || app.clientHeight !== AH) dispatchEvent(new Event('resize')); }).observe(app);   // das iPhone vergrößert die App kurz nach dem Start, nicht immer mit „resize“
   /* Alle 30 s: Status der Termine nachziehen. Nie mitten in einer Geste (sonst verliert der Finger sein Ziel), und die Liste nur neu bauen, wenn sich wirklich etwas geändert hat. */
