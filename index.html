@@ -517,11 +517,11 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
   .intro.out .ib2{transform:translate3d(calc(var(--s)*-1.03),103%,0)}
 }
 @media (prefers-reduced-motion:reduce){ .ib,.ib i,.intro-logo,.slogan b,.intro .dates,.intro-base{animation:none;opacity:1;transform:none} .slogan b{transform:skewX(-8deg)} .intro-sky{display:none} .intro.out{opacity:0;transition:opacity .4s} .intro.out .ib{transform:none} }
-/* Entwurf zum Vergleich (?start=clip): Statt des Plakats läuft eine gezeichnete Abfahrt. Ein Skifahrer kommt auf einen zu und bremst, der Schnee füllt das Bild.
-   Auf dem Weiß stehen kurz Logo und Woche, dann fährt das Weiß wie die Plakatstreifen entlang der Schräge auseinander und gibt die App frei.
+/* Entwurf zum Vergleich (?start=clip): Statt des Plakats läuft kurz eine gezeichnete Abfahrt. Ein Skifahrer kommt auf einen zu und bremst, der Schnee füllt das Bild.
+   Auf dem Weiß stehen kurz Logo, Snow, Party, Event und die Woche, dann fährt das Weiß wie die Plakatstreifen entlang der Schräge auseinander und gibt die App frei.
    Lädt die Szene nicht, nimmt die App die Klasse clipstart zurück und zeigt das Plakat. */
 .clipstart .intro{--cl:min(72vw,330px,34vh)}
-.clipstart .intro .ib,.clipstart .ibrow,.clipstart .intro-base,.clipstart .intro-sky,.clipstart .slogan{display:none}
+.clipstart .intro .ib,.clipstart .ibrow,.clipstart .intro-base,.clipstart .intro-sky{display:none}
 .clipstart .intro::before{background:#EDF1F6}
 .clip-v{position:absolute;inset:0;width:100%;height:100%;background:#EDF1F6;transition:opacity .4s;animation:clipIn .3s both}
 @keyframes clipIn{from{opacity:0}}
@@ -530,10 +530,18 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .clip-w i + i{clip-path:polygon(0 calc(50% + var(--s)/2 - 1px),100% calc(50% - var(--s)/2 - 1px),100% 100%,0 100%)}
 .intro.white .clip-w{opacity:1}
 .clipstart .intro.bare::before,.clipstart .intro.bare .clip-v{display:none}
-.clipstart .intro-logo{left:0;right:0;top:50%;width:var(--cl);margin:calc(var(--cl)*-.5) auto 0;opacity:0;animation:none;filter:drop-shadow(0 6px 14px rgba(20,40,80,.16))}
+.clipstart .intro-logo{left:0;right:0;top:50%;width:var(--cl);margin:calc(var(--cl)*-.6 - 20px) auto 0;opacity:0;animation:none;filter:drop-shadow(0 6px 14px rgba(20,40,80,.16))}
 .clipstart .intro.white .intro-logo{opacity:1;animation:slap .6s cubic-bezier(.2,1.4,.35,1) .08s backwards}
-.clipstart .intro-foot{left:0;right:0;top:calc(50% + var(--cl)*.25);bottom:auto;width:auto;max-width:none;margin:0;padding:0}
-.clipstart .intro .dates{text-align:center;font-size:16px;color:#111;animation:none;transition:opacity .4s .3s}
+/* Snow, Party, Event stehen als Schilder unter dem Logo, in einer Reihe und in der Schräge der App. Auf Weiß ist das erste Schild schwarz statt weiß. */
+.clipstart .slogan{position:absolute;left:0;right:0;top:calc(50% + var(--cl)*.13 - 2px);display:flex;justify-content:center;gap:9px;transform:rotate(-6.84deg)}
+.clipstart .intro .slogan span{position:static;width:auto;height:auto;transform:none}
+.clipstart .intro .slogan b{position:static;display:block;padding:4px 11px 1px 9px;font-size:clamp(20px,6.5vw,30px);box-shadow:3px 3px 0 rgba(6,12,28,.16);opacity:0;animation:none}
+.clipstart .intro .slogan .s1 b{background:#111;color:#fff}
+.clipstart .intro.white .slogan b{opacity:1;animation:slideIn .42s cubic-bezier(.2,.9,.3,1) .14s backwards}
+.clipstart .intro.white .slogan .s2 b{animation-delay:.23s}
+.clipstart .intro.white .slogan .s3 b{animation-delay:.32s}
+.clipstart .intro-foot{left:0;right:0;top:calc(50% + var(--cl)*.13 + 68px);bottom:auto;width:auto;max-width:none;margin:0;padding:0}
+.clipstart .intro .dates{text-align:center;font-size:16px;color:#111;animation:none;transition:opacity .4s .5s}
 .clipstart .intro .dates small{font-size:11.5px;opacity:.6}
 .clipstart .intro.white .dates{opacity:1}
 .clipstart .intro.out .intro-logo{opacity:0}
@@ -3844,18 +3852,18 @@ function start(){
   /* Das Plakat ist das Ladebild: Es bleibt kurz stehen, damit man es sieht, dann öffnet sich die App von selbst.
      Beim ersten Start und in der Demo etwas länger, weil das Plakat erst einfliegt. Tippen oder Enter überspringt die Wartezeit. */
   const introSeen = store.get('introSeen', false); store.set('introSeen', true);
-  /* Entwurf zum Vergleich: Mit ?start=clip läuft statt des Plakats eine gezeichnete Abfahrt (start/abfahrt.js): Ein Skifahrer kommt auf einen zu und bremst,
-     der Schnee füllt das Bild, danach stehen Logo und Woche kurz auf dem Weiß. Wer die App kennt, sieht nur noch den letzten Schwung und die Bremsung.
+  /* Entwurf zum Vergleich: Mit ?start=clip läuft statt des Plakats der Schluss einer gezeichneten Abfahrt (start/abfahrt.js): Ein Skifahrer kommt im letzten Schwung
+     auf einen zu und bremst, der Schnee füllt das Bild, danach stehen Logo, Snow, Party, Event und die Woche kurz auf dem Weiß. Bewusst kurz, damit der Eingang nicht aufhält.
      Lädt die Szene nicht (kein Netz und noch nicht gespeichert), kommt das Plakat wie sonst. */
   const clipStart = (I, poster) => {
     const root = document.documentElement, c = document.createElement('canvas'), w = document.createElement('div');
     let st = 0;   // 0 lädt, 1 läuft, 2 weiß oder zurück zum Plakat
     const live = () => st < 2 && !I.classList.contains('out');
     const back = () => { if (!live()) return; st = 2; c.remove(); w.remove(); root.classList.remove('clipstart'); poster(2200); };
-    const white = () => { if (!live()) return; st = 2; I.classList.add('white'); setTimeout(() => I.classList.add('bare'), 300); setTimeout(enter, introSeen && !DEMO ? 950 : 1200); };
+    const white = () => { if (!live()) return; st = 2; I.classList.add('white'); setTimeout(() => I.classList.add('bare'), 300); setTimeout(enter, introSeen && !DEMO ? 1000 : 1250); };
     c.className = 'clip-v'; w.className = 'clip-w'; w.innerHTML = '<i></i><i></i>'; I.prepend(c, w);
     const guard = setTimeout(back, 2500);
-    import('./start/abfahrt.js').then(m => { if (!live()) return; clearTimeout(guard); st = 1; m.run(c, { from:introSeen && !DEMO ? m.TP - 1 : 0, white, alive:() => st === 1 && !I.classList.contains('out') }); }).catch(back);
+    import('./start/abfahrt.js').then(m => { if (!live()) return; clearTimeout(guard); st = 1; m.run(c, { from:m.TP - .8, white, alive:() => st === 1 && !I.classList.contains('out') }); }).catch(back);
   };
   { const I = $('#intro'), poster = ms => setTimeout(enter, ms || (!introSeen || DEMO ? 3200 : 2200));
     if (document.documentElement.classList.contains('clipstart')) clipStart(I, poster); else poster();
