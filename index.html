@@ -430,7 +430,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 
 /* ---------- Startbild & Hotelfrage ---------- */
 /* Startbild als Plakat: drei schräge Fotostreifen für Snow, Party und Event, darauf Logo und die drei Schilder.
-   Beim ersten Start wartet es auf „Los geht’s“, dann fahren die Streifen auseinander und geben das Dorf frei.
+   Es steht als Ladebild, bis die Gondel im Ladebalken oben angekommen ist, dann fahren die Streifen auseinander und geben das Dorf frei.
    --s ist der Höhenunterschied der Schräge über die Breite; die Schilder liegen im selben Winkel (atan .12 = 6,84°). */
 .intro{position:absolute;inset:0;z-index:80;overflow:hidden;color:#fff;--s:12vw;--g:5px;--f:calc(132px + var(--sb));--a3:calc(100% - var(--f));--a1:calc((100% - var(--f))*.44);--a2:calc((100% - var(--f))*.72)}
 .intro::before{content:'';position:absolute;inset:0;background:#060C1C;transition:opacity .45s .12s}
@@ -469,21 +469,27 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .intro-foot{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin-left:auto;padding:0 20px calc(var(--sb) + 18px);transition:opacity .25s,transform .5s}
 .intro .dates{margin:0 0 12px;text-align:right;font:700 14.5px/1.3 var(--body);color:rgba(255,255,255,.88);opacity:0;animation:fade .5s .75s forwards}
 .intro-act{position:relative;height:54px}
-.intro-go{position:absolute;inset:0 18px 0 0;width:auto;margin:0;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,1.2,.35,1)}
-.intro-go i{position:absolute;inset:0;overflow:hidden}
-.intro-go i::before{content:'';position:absolute;top:0;bottom:0;left:0;width:42%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-130%);animation:shine 3.2s ease-in-out 1.6s infinite}
-@keyframes shine{0%{transform:translateX(-130%)}45%,100%{transform:translateX(340%)}}
-.intro-go span{position:relative}
-.intro-go svg{position:relative;margin-left:auto;width:24px;height:24px;animation:nudgeX 1.6s ease-in-out 1.6s infinite}
-@keyframes nudgeX{0%,60%,100%{transform:none}30%{transform:translateX(5px)}}
-.intro.ready .intro-go{opacity:1;transform:none;pointer-events:auto}
-.intro-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.intro-bar{position:absolute;left:0;right:0;top:25px;height:3px;border-radius:2px;background:rgba(255,255,255,.2);overflow:hidden;opacity:0;animation:fade .4s .9s forwards;transition:opacity .2s}
-.intro-bar i{position:absolute;inset:0;background:var(--yellow);transform-origin:0 50%;animation:barWait 1.3s ease-in-out infinite alternate}
-@keyframes barWait{from{transform:scaleX(.06)}to{transform:scaleX(.4)}}
-.intro.ready .intro-bar{animation:none;opacity:0}
-/* Wer die App kennt, sieht das Plakat nur kurz als Ladebild: ohne Einflug, ohne Knopf */
-.seen .ib,.seen .intro-logo,.seen .slogan b,.seen .intro .dates{animation-duration:.01s;animation-delay:0s}
+/* Ladebalken als Liftfahrt: Das Seil steigt leicht an, die Gondel fährt mit dem gelben Balken zum Gipfel, dann öffnet sich die App.
+   Bewegt werden nur transform-Werte, Dauer (--t) und Vorlauf (--d) setzt start(). */
+.ride{position:absolute;inset:0 18px 0 6px;transform:rotate(-3deg);transform-origin:0 38px;opacity:0;animation:fade .4s .55s forwards}
+.ride-rope{position:absolute;left:0;right:0;top:37px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.ride-rope i{position:absolute;inset:0;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
+.ride-post{position:absolute;left:var(--x);top:40px;width:2px;height:11px;border-radius:1px;background:rgba(255,255,255,.34);transform:rotate(3deg);transform-origin:50% 0}
+.ride-base{position:absolute;left:-4px;top:34px;width:9px;height:9px;border-radius:50%;background:#fff}
+.ride-run{position:absolute;left:0;top:38px;width:100%;height:0}
+.ride-car{position:absolute;left:-13px;top:-3px;width:26px;height:32px;transform:rotate(3deg);transform-origin:50% 2px}
+.ride-car svg,.ride-top svg{display:block;width:100%;height:100%}
+.ride-top{position:absolute;right:-10px;top:19px;width:24px;height:19px;color:#fff;transform:rotate(3deg);transform-origin:50% 100%}
+.intro.run .ride-rope i{animation:rideFill var(--t) cubic-bezier(.3,.05,.55,1) var(--d) both}
+.intro.run .ride-run{animation:rideRun var(--t) cubic-bezier(.3,.05,.55,1) var(--d) both}
+.intro.run .ride-car{animation:rideSwing .8s ease-in-out infinite alternate}
+.intro.run .ride-top{animation:rideTop .45s calc(var(--d) + var(--t) - .16s) both}
+@keyframes rideFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes rideRun{from{transform:translateX(0)}to{transform:translateX(100%)}}
+@keyframes rideSwing{from{transform:rotate(-2deg)}to{transform:rotate(8deg)}}
+@keyframes rideTop{0%{transform:rotate(3deg) scale(1);color:#fff}55%{transform:rotate(3deg) scale(1.4);color:var(--yellow)}100%{transform:rotate(3deg) scale(1.2);color:var(--yellow)}}
+/* Wer die App kennt, sieht das Plakat ohne Einflug, die Liftfahrt startet sofort */
+.seen .ib,.seen .intro-logo,.seen .slogan b,.seen .intro .dates,.seen .ride{animation-duration:.01s;animation-delay:0s}
 /* Abgang: Streifen fahren entlang ihrer Schräge auseinander */
 .intro.out{pointer-events:none}
 .intro.out::before{opacity:0}
@@ -493,7 +499,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .intro.out .intro-logo{opacity:0;transform:translateY(-30px) scale(.94)}
 .intro.out .slogan span,.intro.out .intro-sky{opacity:0}
 .intro.out .intro-foot{opacity:0;transform:translateY(30px)}
-@media (max-height:600px){ .intro{--f:calc(116px + var(--sb))} .intro .dates{margin-bottom:8px} .intro-act,.intro-go{height:50px} }
+@media (max-height:600px){ .intro{--f:calc(116px + var(--sb))} .intro .dates{margin-bottom:8px} .intro-act{height:50px} }
 /* Querformat und Desktop: drei stehende Streifen nebeneinander */
 @media (min-aspect-ratio:1/1){
   .intro{--s:9vh;--g:6px}
@@ -514,7 +520,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
   .intro.out .ib1,.intro.out .ib3{transform:translate3d(calc(var(--s)*1.03),-103%,0)}
   .intro.out .ib2{transform:translate3d(calc(var(--s)*-1.03),103%,0)}
 }
-@media (prefers-reduced-motion:reduce){ .ib,.ib i,.intro-logo,.slogan b,.intro .dates,.intro-go svg{animation:none;opacity:1;transform:none} .intro-go i{display:none} .slogan b{transform:skewX(-8deg)} .intro-sky{display:none} .intro.out{opacity:0;transition:opacity .4s} .intro.out .ib{transform:none} }
+@media (prefers-reduced-motion:reduce){ .ib,.ib i,.intro-logo,.slogan b,.intro .dates{animation:none;opacity:1;transform:none} .ride{animation:none;opacity:1} .intro.run .ride-car{animation:none} .slogan b{transform:skewX(-8deg)} .intro-sky{display:none} .intro.out{opacity:0;transition:opacity .4s} .intro.out .ib{transform:none} }
 
 /* Hinweis: Als App installieren */
 .inst{position:absolute;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(var(--sb) + 14px);background:rgba(8,10,28,.62);animation:fade .25s forwards;opacity:0}
@@ -876,8 +882,11 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
     <div class="slogan" aria-label="Snow. Party. Event."><span class="s1"><b>Snow.</b></span><span class="s2"><b>Party.</b></span><span class="s3"><b>Event.</b></span></div>
     <div class="intro-foot">
       <p class="dates">Val Thorens, 12.–19. Dezember 2026</p>
-      <div class="intro-act"><i class="intro-bar" aria-hidden="true"><i></i></i>
-        <button class="go-sign intro-go" id="introGo"><i aria-hidden="true"></i><span>Los geht’s</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button></div>
+      <div class="intro-act" aria-hidden="true"><div class="ride">
+        <i class="ride-rope"><i></i></i><i class="ride-post" style="--x:34%"></i><i class="ride-post" style="--x:67%"></i><i class="ride-base"></i>
+        <i class="ride-top"><svg viewBox="0 0 24 19"><path d="M1 18.5 9.5 2.5l4 6.4 2.6-3.6L23 18.5z" fill="currentColor"/></svg></i>
+        <i class="ride-run"><i class="ride-car"><svg viewBox="0 0 22 27"><rect x="7" y="0" width="8" height="4" rx="2" fill="#fff"/><path d="M11 3v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="2" y="8" width="18" height="18" rx="5" fill="#FFC20E" stroke="#111" stroke-width="1.2"/><rect x="5" y="11.5" width="12" height="6.5" rx="1.6" fill="#111"/><path d="M11 11.5v6.5" stroke="#FFC20E" stroke-width="1.1"/></svg></i></i>
+      </div></div>
     </div>
   </div>
   <div id="inst" hidden></div>
@@ -3871,10 +3880,12 @@ function start(){
     else if (!offSeason() && EVENTS.length && store.get('asked', 0) !== START_UTC) setTimeout(openWizard, 1000);   // einmal pro Woche: Das Hotel vom letzten Jahr stimmt selten noch
     else maybeInstall(6000);
   };
-  /* Erster Start und Demo: Das Plakat bleibt stehen, bis jemand „Los geht’s“ tippt. Danach gibt es beim Öffnen nur noch den kurzen Blick darauf. */
+  /* Das Plakat ist das Ladebild: Die Gondel fährt einmal ans Seilende, dann öffnet sich die App von selbst.
+     Beim ersten Start und in der Demo etwas länger, weil das Plakat erst einfliegt. Tippen oder Enter überspringt die Fahrt. */
   const introSeen = store.get('introSeen', false); store.set('introSeen', true);
-  if (introSeen && !DEMO) enter();
-  else { const I = $('#intro'); I.classList.add('ready'); I.onclick = enter; addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enter(); }, { once:true }); }
+  { const I = $('#intro'), first = !introSeen || DEMO, d = first ? 900 : 150, t = first ? 2400 : 2000;
+    I.style.setProperty('--d', d + 'ms'); I.style.setProperty('--t', t + 'ms'); I.classList.add('run');
+    setTimeout(enter, d + t + 220); I.onclick = enter; addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') enter(); }, { once:true }); }
   setTimeout(loadMap, 60);   // erst das Programm zeichnen lassen
   addEventListener('resize', () => { measure(); resize(); if (!inGesture()) snap(sheetState); });
   /* Alle 30 s: Status der Termine nachziehen. Nie mitten in einer Geste (sonst verliert der Finger sein Ziel), und die Liste nur neu bauen, wenn sich wirklich etwas geändert hat. */

@@ -17,7 +17,7 @@ Die App hat zwei Schwerpunkte: Ski und Snowboard fahren und die Veranstaltungen.
 
 Direkte Adressen, zum Beispiel für den WhatsApp-Kanal: `#suche`, `#deals`, `#pisten`, `#wetter`, `#start`, `#notfall`, `#info` und `#e29` für ein bestimmtes Event.
 
-Beim ersten Öffnen steht das Startbild als Plakat (Snow, Party, Event) und wartet auf „Los geht’s“. Danach folgen zwei kurze Fragen: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren) und Event-Erinnerungen ja oder nein, auf dem iPhone im Browser stattdessen der Hinweis zum Installieren. Wer die App kennt, sieht das Plakat nur noch kurz beim Laden. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
+Beim Öffnen steht das Startbild als Plakat (Snow, Party, Event). Darunter läuft der Ladebalken als Liftfahrt: Eine Gondel fährt am Seil zum Gipfel, dann öffnet sich die App von selbst (beim ersten Start nach rund 3,5 Sekunden, später nach gut 2 Sekunden, Tippen überspringt). Beim ersten Start folgen zwei kurze Fragen: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren) und Event-Erinnerungen ja oder nein, auf dem iPhone im Browser stattdessen der Hinweis zum Installieren. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
 
 ## Adresse und Veröffentlichung
 
