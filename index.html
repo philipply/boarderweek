@@ -379,6 +379,8 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .board li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font:500 calc(14.5px*var(--fs))/1.35 var(--body);color:rgba(244,241,232,.88)}
 .board li span:last-child{font:700 calc(14.5px*var(--fs))/1.35 var(--body);color:#fff;white-space:nowrap}
 .fine{margin:16px 0 0;font:500 calc(12.5px*var(--fs))/1.45 var(--body);color:var(--muted)}
+.orga{display:flex;align-items:center;gap:12px;margin:18px 0 2px}
+.orga img{display:block;height:26px;width:auto;padding:5px 9px;background:#fff;border-radius:4px;box-sizing:content-box}
 .fine.credit{margin-top:6px;font-size:calc(11.5px*var(--fs))}
 .legal{margin-top:18px;font:500 calc(12.5px*var(--fs))/1.45 var(--body);color:var(--muted)}
 .legal summary{display:inline-block;padding:6px 0;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
@@ -432,18 +434,28 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 /* Startbild als Plakat: drei schräge Fotostreifen für Snow, Party und Event, darauf Logo und die drei Schilder.
    Es steht als Ladebild, bis die Gondel im Ladebalken oben angekommen ist, dann fahren die Streifen auseinander und geben das Dorf frei.
    --s ist der Höhenunterschied der Schräge über die Breite; die Schilder liegen im selben Winkel (atan .12 = 6,84°). */
-.intro{position:absolute;inset:0;z-index:80;overflow:hidden;color:#fff;--s:12vw;--g:5px;--f:calc(132px + var(--sb));--a3:calc(100% - var(--f));--a1:calc((100% - var(--f))*.44);--a2:calc((100% - var(--f))*.72)}
+.intro{position:absolute;inset:0;z-index:80;overflow:hidden;color:#fff;--s:12vw;--g:5px;--lean:18px;--f:calc(140px + var(--sb));--a3:calc(100% - var(--f));--a1:calc((100% - var(--f))*.66);--cw:calc((100% + 4*var(--lean) - 2*var(--g))/3)}
 .intro::before{content:'';position:absolute;inset:0;background:#060C1C;transition:opacity .45s .12s}
 .ib{position:absolute;left:0;right:0;overflow:hidden;clip-path:polygon(0 var(--s),100% 0,100% calc(100% - var(--s)),0 100%);transition:transform .8s cubic-bezier(.7,0,.25,1);animation:ibL .7s cubic-bezier(.2,.85,.25,1) backwards}
 .ib1{top:0;height:calc(var(--a1) + var(--s)/2);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),0 100%)}
-.ib2{top:calc(var(--a1) - var(--s)/2 + var(--g));height:calc(var(--a2) - var(--a1) + var(--s) - var(--g));animation-name:ibR;animation-delay:.08s}
-.ib3{top:calc(var(--a2) - var(--s)/2 + var(--g));height:calc(var(--a3) - var(--a2) + var(--s) - var(--g));animation-delay:.16s}
+/* Hochformat: Das Dorfbild mit dem Logo bekommt den meisten Platz, darunter stehen Snow, Party und Event als drei schräg geschnittene Spalten */
+@media not all and (min-aspect-ratio:1/1){
+  .ibrow{position:absolute;left:0;right:0;top:calc(var(--a1) - var(--s)/2 + var(--g));height:calc(var(--a3) - var(--a1) + var(--s) - var(--g));clip-path:polygon(0 var(--s),100% 0,100% calc(100% - var(--s)),0 100%);transition:transform .8s cubic-bezier(.7,0,.25,1) .05s}
+  .ibrow .ib{top:0;bottom:0;right:auto;width:var(--cw);clip-path:polygon(var(--lean) 0,100% 0,calc(100% - var(--lean)) 100%,0 100%);animation-name:ibUp;animation-delay:.1s}
+  .ibrow .ibs{left:calc(var(--lean)*-1)}
+  .ibrow .ib2{left:calc(var(--cw) + var(--g) - 2*var(--lean));animation-delay:.18s}
+  .ibrow .ib3{left:calc(var(--cw)*2 + 2*var(--g) - 3*var(--lean));animation-delay:.26s}
+  .intro.out .ibrow{transform:translate3d(-103%,calc(var(--s)*1.03),0)}
+  .intro.out .ibrow .ib{transform:none}
+}
+@keyframes ibUp{from{transform:translate3d(0,104%,0)}}
 @keyframes ibL{from{transform:translate3d(-102%,calc(var(--s)*1.02),0)}}
 @keyframes ibR{from{transform:translate3d(102%,calc(var(--s)*-1.02),0)}}
 .ib i{position:absolute;inset:-5%;background:#0B1430 50% 50%/cover no-repeat;animation:kb 14s cubic-bezier(.3,.5,.4,1) forwards}
 .ib1 i{background-position:42% 38%;transform-origin:70% 30%}
 .ib2 i{background-position:50% 42%;transform-origin:30% 60%;animation-duration:17s}
-.ib3 i{background-position:50% 30%;transform-origin:60% 40%;animation-duration:20s}
+.ib3 i{background-position:76% 34%;transform-origin:60% 40%;animation-duration:20s}
+.ibs i{background-position:24% 56%;transform-origin:40% 60%;animation-duration:16s}
 .ib::after{content:'';position:absolute;inset:0;background:linear-gradient(8deg,rgba(6,12,28,.42),rgba(6,12,28,0) 46%)}
 .ib1::after{background:linear-gradient(rgba(6,12,28,.34),rgba(6,12,28,0) 30%),linear-gradient(8deg,rgba(6,12,28,.4),rgba(6,12,28,0) 42%)}
 @keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
@@ -456,30 +468,34 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .intro-snow::after{background-size:260px 260px;opacity:.75;filter:blur(.6px);transform:translate3d(0,0,0);animation:snow2 7.5s linear infinite}
 @keyframes snow{to{transform:translate3d(0,200px,0)}}
 @keyframes snow2{to{transform:translate3d(0,260px,0)}}
-.intro-logo{position:absolute;left:0;right:0;top:calc(var(--st) + 3.2vh);margin:0 auto;display:block;width:min(62vw,270px,26vh);height:auto;filter:drop-shadow(0 8px 20px rgba(4,10,30,.5));animation:slap .7s cubic-bezier(.2,1.4,.35,1) .3s backwards;transition:opacity .3s,transform .5s}
+.intro-logo{position:absolute;left:0;right:0;top:calc(var(--st) + 4vh);margin:0 auto;display:block;width:min(72vw,330px,31vh);height:auto;filter:drop-shadow(0 8px 20px rgba(4,10,30,.5));animation:slap .7s cubic-bezier(.2,1.4,.35,1) .3s backwards;transition:opacity .3s,transform .5s}
 @keyframes slap{from{opacity:0;transform:translateY(-16px) scale(.9)}}
-/* Die drei Schilder sitzen auf den Schnittkanten der Streifen */
-.slogan span{position:absolute;left:0;top:calc(var(--a1) + var(--s)/2);width:100%;height:0;transform-origin:0 0;transform:rotate(-6.84deg);transition:opacity .25s}
-.slogan .s2{top:calc(var(--a2) + var(--s)/2)}
-.slogan .s3{top:calc(var(--a3) + var(--s)/2)}
-.slogan b{position:absolute;left:18px;bottom:1px;padding:6px 15px 2px 12px;background:#fff;color:#111;font:800 italic clamp(34px,11vw,54px)/.95 var(--cond);text-transform:uppercase;letter-spacing:-.3px;white-space:nowrap;box-shadow:4px 4px 0 rgba(6,12,28,.55);transform:skewX(-8deg);animation:slideIn .5s cubic-bezier(.2,.9,.3,1) .42s backwards}
-.slogan .s2 b{left:38px;background:var(--red);color:#fff;animation-delay:.52s}
-.slogan .s3 b{left:58px;background:var(--yellow);color:#111;animation-delay:.62s}
+/* Die drei Schilder sitzen unten in ihren Spalten, auf der schrägen Unterkante der Reihe */
+.slogan span{position:absolute;left:0;top:calc(var(--a3) + var(--s)/2);width:100%;height:0;transform-origin:0 0;transform:rotate(-6.84deg);transition:opacity .25s}
+.slogan b{position:absolute;left:9px;bottom:9px;padding:4px 10px 1px 8px;background:#fff;color:#111;font:800 italic clamp(19px,6.3vw,31px)/.95 var(--cond);text-transform:uppercase;letter-spacing:-.2px;white-space:nowrap;box-shadow:3px 3px 0 rgba(6,12,28,.55);transform:skewX(-8deg);animation:slideIn .5s cubic-bezier(.2,.9,.3,1) .5s backwards}
+.slogan .s2 b{left:calc(var(--cw) + var(--g) - 2*var(--lean) + 9px);background:var(--red);color:#fff;animation-delay:.6s}
+.slogan .s3 b{left:calc(var(--cw)*2 + 2*var(--g) - 3*var(--lean) + 9px);background:var(--yellow);color:#111;animation-delay:.7s}
 @keyframes slideIn{from{opacity:0;transform:skewX(-8deg) translateX(-60px)}}
-.intro-foot{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin-left:auto;padding:0 20px calc(var(--sb) + 18px);transition:opacity .25s,transform .5s}
-.intro .dates{margin:0 0 12px;text-align:right;font:700 14.5px/1.3 var(--body);color:rgba(255,255,255,.88);opacity:0;animation:fade .5s .75s forwards}
-.intro-act{position:relative;height:54px}
+/* Heller Fuß: weißes Feld mit schräger Oberkante, darin Veranstalter-Logo, Datum und der Ladebalken */
+.intro-base{position:absolute;left:0;right:0;top:calc(var(--a3) - var(--s)/2 + var(--g));bottom:0;background:#fff;clip-path:polygon(0 var(--s),100% 0,100% 100%,0 100%);animation:baseUp .6s cubic-bezier(.2,.85,.25,1) .2s backwards;transition:opacity .25s,transform .5s}
+@keyframes baseUp{from{transform:translate3d(0,100%,0)}}
+.intro-foot{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin-left:auto;padding:0 20px calc(var(--sb) + 16px);transition:opacity .25s,transform .5s}
+.intro-info{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 8px;opacity:0;animation:fade .5s .75s forwards}
+.intro-ep{flex:none;display:block;height:31px;width:auto}
+.intro .dates{margin:0;text-align:right;white-space:nowrap;font:700 15px/1.25 var(--body);color:#111}
+.intro .dates small{display:block;font:700 11px/1.5 var(--body);letter-spacing:.7px;text-transform:uppercase;opacity:.6}
+.intro-act{position:relative;height:50px}
 /* Ladebalken als Liftfahrt: Das Seil steigt leicht an, die Gondel fährt mit dem gelben Balken zum Gipfel, dann öffnet sich die App.
    Bewegt werden nur transform-Werte, Dauer (--t) und Vorlauf (--d) setzt start(). */
-.ride{position:absolute;inset:0 18px 0 6px;transform:rotate(-3deg);transform-origin:0 38px;opacity:0;animation:fade .4s .55s forwards}
-.ride-rope{position:absolute;left:0;right:0;top:37px;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
-.ride-rope i{position:absolute;inset:0;background:var(--yellow);transform-origin:0 50%;transform:scaleX(0)}
-.ride-post{position:absolute;left:var(--x);top:40px;width:2px;height:11px;border-radius:1px;background:rgba(255,255,255,.34);transform:rotate(3deg);transform-origin:50% 0}
-.ride-base{position:absolute;left:-4px;top:34px;width:9px;height:9px;border-radius:50%;background:#fff}
-.ride-run{position:absolute;left:0;top:38px;width:100%;height:0}
-.ride-car{position:absolute;left:-13px;top:-3px;width:26px;height:32px;transform:rotate(3deg);transform-origin:50% 2px}
+.ride{position:absolute;inset:0 18px 0 6px;--rope:rgba(17,24,39,.32);transform:rotate(-3deg);transform-origin:0 36px;opacity:0;animation:fade .4s .55s forwards}
+.ride-rope{position:absolute;left:0;right:0;top:33px;height:6px;border-radius:3px;background:linear-gradient(transparent 2px,var(--rope) 2px,var(--rope) 4px,transparent 4px);overflow:hidden}
+.ride-rope i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(var(--yellow) 4.5px,#D99E00 4.5px);transform-origin:0 50%;transform:scaleX(0)}
+.ride-post{position:absolute;left:var(--x);top:38px;width:2px;height:11px;border-radius:1px;background:var(--rope);transform:rotate(3deg);transform-origin:50% 0}
+.ride-base{position:absolute;left:-5px;top:31px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #111}
+.ride-run{position:absolute;left:0;top:36px;width:100%;height:0}
+.ride-car{position:absolute;left:-13px;top:-3px;width:26px;height:32px;color:#111;transform:rotate(3deg);transform-origin:50% 2px}
 .ride-car svg,.ride-top svg{display:block;width:100%;height:100%}
-.ride-top{position:absolute;right:-10px;top:19px;width:24px;height:19px;color:#fff;transform:rotate(3deg);transform-origin:50% 100%}
+.ride-top{position:absolute;right:-10px;top:15px;width:24px;height:20px;color:#fff;transform:rotate(3deg);transform-origin:50% 100%}
 .intro.run .ride-rope i{animation:rideFill var(--t) cubic-bezier(.3,.05,.55,1) var(--d) both}
 .intro.run .ride-run{animation:rideRun var(--t) cubic-bezier(.3,.05,.55,1) var(--d) both}
 .intro.run .ride-car{animation:rideSwing .8s ease-in-out infinite alternate}
@@ -487,9 +503,9 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 @keyframes rideFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes rideRun{from{transform:translateX(0)}to{transform:translateX(100%)}}
 @keyframes rideSwing{from{transform:rotate(-2deg)}to{transform:rotate(8deg)}}
-@keyframes rideTop{0%{transform:rotate(3deg) scale(1);color:#fff}55%{transform:rotate(3deg) scale(1.4);color:var(--yellow)}100%{transform:rotate(3deg) scale(1.2);color:var(--yellow)}}
+@keyframes rideTop{0%{transform:rotate(3deg) scale(1);color:#fff}55%{transform:rotate(3deg) scale(1.3);color:var(--yellow)}100%{transform:rotate(3deg) scale(1.15);color:var(--yellow)}}
 /* Wer die App kennt, sieht das Plakat ohne Einflug, die Liftfahrt startet sofort */
-.seen .ib,.seen .intro-logo,.seen .slogan b,.seen .intro .dates,.seen .ride{animation-duration:.01s;animation-delay:0s}
+.seen .ib,.seen .intro-logo,.seen .slogan b,.seen .intro-info,.seen .intro-base,.seen .ride{animation-duration:.01s;animation-delay:0s}
 /* Abgang: Streifen fahren entlang ihrer Schräge auseinander */
 .intro.out{pointer-events:none}
 .intro.out::before{opacity:0}
@@ -498,15 +514,16 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .intro.out .ib3{transition-delay:.1s}
 .intro.out .intro-logo{opacity:0;transform:translateY(-30px) scale(.94)}
 .intro.out .slogan span,.intro.out .intro-sky{opacity:0}
-.intro.out .intro-foot{opacity:0;transform:translateY(30px)}
-@media (max-height:600px){ .intro{--f:calc(116px + var(--sb))} .intro .dates{margin-bottom:8px} .intro-act{height:50px} }
+.intro.out .intro-foot,.intro.out .intro-base{opacity:0;transform:translateY(30px)}
+@media (max-height:600px){ .intro{--f:calc(128px + var(--sb))} .intro-ep{height:27px} .intro-act{height:46px} }
 /* Querformat und Desktop: drei stehende Streifen nebeneinander */
 @media (min-aspect-ratio:1/1){
   .intro{--s:9vh;--g:6px}
+  .ibrow{display:contents} .ibs,.intro-base{display:none}
   .ib{top:0;bottom:0;height:auto;right:auto;width:calc(100%/3 + var(--s));clip-path:polygon(var(--s) 0,100% 0,calc(100% - var(--s)) 100%,0 100%);animation-name:ibU}
   .ib1{left:calc(var(--s)*-1);height:auto;clip-path:polygon(0 0,100% 0,calc(100% - var(--s)) 100%,0 100%);width:calc(100%/3 + var(--s)*1.5)}
-  .ib2{left:calc(100%/3 - var(--s)/2 + var(--g));width:calc(100%/3 + var(--s) - var(--g));height:auto;animation-name:ibD}
-  .ib3{left:calc(200%/3 - var(--s)/2 + var(--g));width:calc(100%/3 + var(--s)*1.5);height:auto;clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%)}
+  .ib2{left:calc(100%/3 - var(--s)/2 + var(--g));width:calc(100%/3 + var(--s) - var(--g));height:auto;animation-name:ibD;animation-delay:.08s}
+  .ib3{left:calc(200%/3 - var(--s)/2 + var(--g));width:calc(100%/3 + var(--s)*1.5);height:auto;clip-path:polygon(var(--s) 0,100% 0,100% 100%,0 100%);animation-delay:.16s}
   @keyframes ibU{from{transform:translate3d(calc(var(--s)*-1.02),102%,0)}}
   @keyframes ibD{from{transform:translate3d(calc(var(--s)*1.02),-102%,0)}}
   .ib::after,.ib1::after{background:linear-gradient(rgba(6,12,28,.3),rgba(6,12,28,0) 26%,rgba(6,12,28,0) 52%,rgba(6,12,28,.78))}
@@ -514,13 +531,15 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
   .ib1 i{background-position:38% 50%} .ib2 i{background-position:34% 50%} .ib3 i{background-position:63% 50%}
   .slogan span{top:auto;bottom:calc(var(--sb) + 5vh + 104px);left:calc(var(--s)*.25);width:calc(100%/3);transform:none}
   .slogan .s2{top:auto;left:calc(100%/3 + var(--s)*.25)} .slogan .s3{top:auto;left:calc(200%/3 + var(--s)*.25)}
-  .slogan b,.slogan .s2 b,.slogan .s3 b{left:6%;bottom:0;font-size:clamp(34px,5.4vw,72px)}
+  .slogan b,.slogan .s2 b,.slogan .s3 b{left:6%;bottom:0;padding:6px 15px 2px 12px;font-size:clamp(34px,5.4vw,72px);box-shadow:4px 4px 0 rgba(6,12,28,.55)}
   .intro-foot{left:auto;right:calc(var(--s)*.4);width:min(400px,calc(100%/3 - var(--s)));padding-bottom:calc(var(--sb) + 5vh)}
-  .intro .dates{white-space:nowrap;font-size:min(14.5px,1.5vw)}
+  .intro-info{flex-direction:column;gap:9px} .intro-ep{height:30px;padding:5px 9px;background:#fff;border-radius:4px;box-sizing:content-box}
+  .intro .dates{font-size:min(15px,1.5vw);color:#fff} .intro .dates small{font-size:min(11px,1.1vw);opacity:.8}
+  .ride{--rope:rgba(255,255,255,.42)} .ride-car{color:#fff}
   .intro.out .ib1,.intro.out .ib3{transform:translate3d(calc(var(--s)*1.03),-103%,0)}
   .intro.out .ib2{transform:translate3d(calc(var(--s)*-1.03),103%,0)}
 }
-@media (prefers-reduced-motion:reduce){ .ib,.ib i,.intro-logo,.slogan b,.intro .dates{animation:none;opacity:1;transform:none} .ride{animation:none;opacity:1} .intro.run .ride-car{animation:none} .slogan b{transform:skewX(-8deg)} .intro-sky{display:none} .intro.out{opacity:0;transition:opacity .4s} .intro.out .ib{transform:none} }
+@media (prefers-reduced-motion:reduce){ .ib,.ib i,.intro-logo,.slogan b,.intro-info,.intro-base{animation:none;opacity:1;transform:none} .ride{animation:none;opacity:1} .intro.run .ride-car{animation:none} .slogan b{transform:skewX(-8deg)} .intro-sky{display:none} .intro.out{opacity:0;transition:opacity .4s} .intro.out .ib{transform:none} }
 
 /* Hinweis: Als App installieren */
 .inst{position:absolute;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(var(--sb) + 14px);background:rgba(8,10,28,.62);animation:fade .25s forwards;opacity:0}
@@ -875,17 +894,21 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
   </nav>
   <div class="intro" id="intro">
     <div class="ib ib1"><i style="background-image:url(img/vtsnow.webp)"></i></div>
-    <div class="ib ib2"><i style="background-image:url(img/neon.webp)"></i></div>
-    <div class="ib ib3"><i style="background-image:url(img/fcontest.webp)"></i></div>
+    <div class="ibrow">
+      <div class="ib ibs"><i style="background-image:url(img/freestyle.webp)"></i></div>
+      <div class="ib ib2"><i style="background-image:url(img/neon.webp)"></i></div>
+      <div class="ib ib3"><i style="background-image:url(img/fcontest.webp)"></i></div>
+    </div>
+    <div class="intro-base" aria-hidden="true"></div>
     <div class="intro-sky" aria-hidden="true"><i class="intro-snow"></i></div>
     <img class="intro-logo" src="img/logo-gross.webp" alt="Ski- &amp; Boarderweek Val Thorens">
     <div class="slogan" aria-label="Snow. Party. Event."><span class="s1"><b>Snow.</b></span><span class="s2"><b>Party.</b></span><span class="s3"><b>Event.</b></span></div>
     <div class="intro-foot">
-      <p class="dates">Val Thorens, 12.–19. Dezember 2026</p>
+      <div class="intro-info"><img class="intro-ep" src="img/ep-reisen.webp" alt="E&amp;P Reisen und Events" width="313" height="96"><p class="dates"><small>Val Thorens</small>12.–19. Dezember 2026</p></div>
       <div class="intro-act" aria-hidden="true"><div class="ride">
         <i class="ride-rope"><i></i></i><i class="ride-post" style="--x:34%"></i><i class="ride-post" style="--x:67%"></i><i class="ride-base"></i>
-        <i class="ride-top"><svg viewBox="0 0 24 19"><path d="M1 18.5 9.5 2.5l4 6.4 2.6-3.6L23 18.5z" fill="currentColor"/></svg></i>
-        <i class="ride-run"><i class="ride-car"><svg viewBox="0 0 22 27"><rect x="7" y="0" width="8" height="4" rx="2" fill="#fff"/><path d="M11 3v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/><rect x="2" y="8" width="18" height="18" rx="5" fill="#FFC20E" stroke="#111" stroke-width="1.2"/><rect x="5" y="11.5" width="12" height="6.5" rx="1.6" fill="#111"/><path d="M11 11.5v6.5" stroke="#FFC20E" stroke-width="1.1"/></svg></i></i>
+        <i class="ride-top"><svg viewBox="0 0 24 20"><path d="M1.5 18.8 9.5 3l4 6.4 2.6-3.6 6.4 13z" fill="currentColor" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></i>
+        <i class="ride-run"><i class="ride-car"><svg viewBox="0 0 22 27"><rect x="7" y="0" width="8" height="4" rx="2" fill="currentColor"/><path d="M11 3v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="2" y="8" width="18" height="18" rx="5" fill="#FFC20E" stroke="#111" stroke-width="1.2"/><rect x="5" y="11.5" width="12" height="6.5" rx="1.6" fill="#111"/><path d="M11 11.5v6.5" stroke="#FFC20E" stroke-width="1.1"/></svg></i></i>
       </div></div>
     </div>
   </div>
@@ -1182,7 +1205,7 @@ function newsRefresh(){ if (state.view ? state.view.type === 'info' : state.day 
 
 /* ================= Karte ================= */
 const app = $('#app'), canvas = $('#scene');
-let renderer, scene, camera, controls, hemi, sun, sky, stars, snow, bldMat, liftMat, gondolas, gondMat, people = [], cats, catLights, hl, hotelMesh, glOK = false, mapState = 'wait';   // wait, ok, nogl (kein WebGL), fail (nicht geladen)
+let renderer, scene, camera, controls, hemi, sun, sky, stars, snow, bldMat, liftMat, gondolas, gondMat, cats, catLights, hl, hotelMesh, glOK = false, mapState = 'wait';   // wait, ok, nogl (kein WebGL), fail (nicht geladen)
 const CX = -100, CZ = 20, R0 = 760, SS = 480, KK = .35;   // Kartenmitte und Stauchung zum Rand, passend zu karte/daten.js
 const fr = r => r <= R0 ? r : R0 + SS * (1 - KK) * (1 - Math.exp(-(r - R0) / SS)) + KK * (r - R0);
 function toDisp(x, z){ const dx = x - CX, dz = z - CZ, r = Math.hypot(dx, dz); if (r < 1e-6) return [x, z]; const k = fr(r) / r; return [CX + dx * k, CZ + dz * k]; }
@@ -1195,11 +1218,11 @@ function meshH(X, Z){
 }
 
 /* Rechenhilfen für die Karte, einmal angelegt und immer wieder benutzt */
-let _p, _d, _m, _q, _q2, _s, _o, _up, _fw, _f, _side, _ca, _cb, _sp, _v, _ray, _nd, _a2, _b2;
+let _p, _d, _m, _q, _s, _o, _up, _f, _ca, _cb, _sp, _v, _ray, _nd, _a2, _b2;
 function mapVars(){
   const V = (...a) => new THREE.Vector3(...a);
-  VC = V(); _p = V(); _d = V(); _s = V(); _o = V(); _f = V(); _side = V(); _v = V(); _a2 = V(); _b2 = V(); _up = V(0, 1, 0); _fw = V(0, 0, 1);
-  _m = new THREE.Matrix4(); _q = new THREE.Quaternion(); _q2 = new THREE.Quaternion(); _ca = new THREE.Color(); _cb = new THREE.Color(); _sp = new THREE.Spherical(); _ray = new THREE.Raycaster(); _nd = new THREE.Vector2();
+  VC = V(); _p = V(); _d = V(); _s = V(); _o = V(); _f = V(); _v = V(); _a2 = V(); _b2 = V(); _up = V(0, 1, 0);
+  _m = new THREE.Matrix4(); _q = new THREE.Quaternion(); _ca = new THREE.Color(); _cb = new THREE.Color(); _sp = new THREE.Spherical(); _ray = new THREE.Raycaster(); _nd = new THREE.Vector2();
 }
 /* Baut die Szene Stück für Stück auf und gibt dazwischen kurz ab, damit Wischen und Tippen im Programm flüssig bleiben. */
 const breathe = () => new Promise(r => setTimeout(r));
@@ -1223,7 +1246,7 @@ async function initScene(){
   { const n = 700, p = new Float32Array(n * 3), r = rng(5); for (let i = 0; i < n; i++){ const th = r() * 6.283, y = .1 + Math.pow(r(), .7) * .9, rr = Math.sqrt(1 - y * y); p.set([Math.cos(th) * rr * 8500, y * 8500, Math.sin(th) * rr * 8500], i * 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3));
     stars = new THREE.Points(g, new THREE.PointsMaterial({ color:'#fff', size:1.5, sizeAttenuation:false, transparent:true, fog:false, depthWrite:false })); stars.renderOrder = -1; scene.add(stars); }
-  for (const step of [terrain, buildings, ribbons, villageLights, lifts, huts, skiers, groomers, snowfall, planLayers]){ step(); await breathe(); }
+  for (const step of [terrain, buildings, ribbons, villageLights, lifts, huts, groomers, snowfall, planLayers]){ step(); await breathe(); }
   controls = new THREE.MapControls(camera, renderer.domElement);
   controls.addEventListener('start', () => wake()); controls.addEventListener('change', () => wake());
   renderer.domElement.addEventListener('pointerdown', () => wake(), { passive:true });
@@ -1643,7 +1666,7 @@ function kit(lo = false){   // lo: weniger Flächen, für Figuren und Stützen, 
   };
   return api;
 }
-const PANTS = '#3A4258', DARKC = '#1B1E26', STEEL = '#6B7382', WHITEC = '#FFFFFF';
+const DARKC = '#1B1E26', STEEL = '#6B7382', WHITEC = '#FFFFFF';
 
 /* Bausatz für Einzelbauten (Liftstationen, Förderband-Tunnel, Hütten): sammelt Flächen mit Farbe in einem Netz.
    Gebaut wird in einem eigenen Rahmen: Ursprung am Boden, die z-Achse zeigt in Blickrichtung des Baus (bei Stationen zur Strecke hin). */
@@ -1977,64 +2000,6 @@ function moveLifts(t){
   }
   cabins.instanceMatrix.needsUpdate = chairs.instanceMatrix.needsUpdate = true;
 }
-/* Skifahrer und Snowboarder: Beine, Arme, Stöcke, Helm und Brille, legen sich in die Kurven */
-function figure(board){
-  const k = kit(true), J = WHITEC, H = '#E8E8E8', G = '#15171C', POLE = '#4A4F5A';
-  if (!board){
-    for (const sx of [-1, 1]){
-      k.box(.09, .03, 1.7, '#F2F2F2', [sx * .13, .03, .1]).box(.09, .03, .22, '#F2F2F2', [sx * .13, .07, .98], [-.45, 0, 0]);
-      k.box(.13, .16, .3, DARKC, [sx * .13, .12, .02]);
-      k.limb([sx * .11, .86, -.06], [sx * .13, .5, .16], .085, .075, PANTS).limb([sx * .13, .5, .16], [sx * .13, .17, .03], .075, .065, PANTS);
-      k.limb([sx * .2, 1.33, .1], [sx * .28, 1.07, .26], .06, .055, J).limb([sx * .28, 1.07, .26], [sx * .3, .97, .44], .055, .05, J);
-      k.ball(.05, G, [sx * .3, .96, .45]).limb([sx * .3, .99, .45], [sx * .37, .04, -.3], .014, .014, POLE, 4).disc(.05, .01, POLE, [sx * .36, .1, -.25]);
-    }
-    k.limb([0, .84, -.06], [0, 1.36, .13], .17, .15, J).ball(.15, J, [0, 1.3, .12], .8);
-    k.ball(.12, '#F1C8A8', [0, 1.5, .19]).ball(.135, H, [0, 1.535, .17], .9).box(.24, .07, .07, G, [0, 1.5, .29]);
-  } else {
-    k.box(.28, .03, 1.45, '#F2F2F2', [0, .03, 0]).disc(.14, .03, '#F2F2F2', [0, .03, .72]).disc(.14, .03, '#F2F2F2', [0, .03, -.72]);
-    for (const sz of [-1, 1]){
-      k.box(.26, .13, .16, DARKC, [0, .1, sz * .26]);
-      k.limb([0, .82, sz * .12], [.14, .48, sz * .22], .09, .078, PANTS).limb([.14, .48, sz * .22], [0, .15, sz * .26], .078, .066, PANTS);
-      k.limb([.04, 1.3, sz * .2], [.12, 1.12, sz * .42], .06, .055, J).limb([.12, 1.12, sz * .42], [.1, 1.02, sz * .63], .055, .05, J).ball(.05, G, [.1, 1.01, sz * .65]);
-    }
-    k.limb([0, .8, 0], [.06, 1.33, .02], .17, .15, J).ball(.15, J, [.05, 1.27, .02], .8);
-    k.ball(.12, '#F1C8A8', [.07, 1.49, .06]).ball(.135, H, [.06, 1.525, .05], .9).box(.07, .07, .22, G, [.17, 1.49, .07]);
-  }
-  return k.build(5.2);
-}
-const POOL = [];
-const pickPiste = r => POOL[Math.floor(r() * POOL.length)];
-function skiers(){
-  if (!PISTES.length) return;
-  for (const P of PISTES) for (let i = 0; i < P.w; i++) POOL.push(P);
-  const jackets = ['#E2231A','#FFC20E','#1F6FD1','#FF5FA2','#18A86B','#FF8A1F','#7A4CE0','#2B2F3A','#00B7C7','#FFFFFF'], r = rng(21);
-  for (const board of [false, true]){
-    const n = board ? 90 : 150, mesh = new THREE.InstancedMesh(figure(board), new THREE.MeshLambertMaterial({ vertexColors:true }), n), c = new THREE.Color(), list = [];
-    for (let i = 0; i < n; i++){
-      const P = pickPiste(r);
-      list.push({ P, d:r() * P.len, v:(board ? 5 : 6.5) + r() * 5, ph:r() * 6.28, f:(board ? 18 : 12) + r() * 14, amp:board ? 3.4 : 2.4, on:r(), goofy:board && r() < .4 });
-      mesh.setColorAt(i, c.set(jackets[Math.floor(r() * jackets.length)]));
-    }
-    mesh.instanceColor.needsUpdate = true; mesh.frustumCulled = false; scene.add(mesh); people.push({ mesh, list, board });
-  }
-}
-function moveSkiers(dt, crowd){
-  for (const grp of people){
-    let k = 0;
-    for (const s of grp.list){
-      s.d += s.v * dt; if (s.d >= s.P.len){ s.d = 0; s.P = pickPiste(Math.random); }
-      if (s.on >= crowd){ _m.makeScale(0, 0, 0); grp.mesh.setMatrixAt(k++, _m); continue; }
-      along(s.P, s.d, _p, _d);
-      const ph = s.d / s.f + s.ph, w = Math.sin(ph); _side.set(_d.z, 0, -_d.x).normalize();
-      _p.addScaledVector(_side, w * s.amp); _p.y = meshH(_p.x, _p.z) + .4;
-      const turn = Math.cos(ph), heading = Math.atan2(_d.x, _d.z) + turn * (grp.board ? .7 : .55) + (s.goofy ? Math.PI : 0);
-      _q.setFromAxisAngle(_up, heading); _q2.setFromAxisAngle(_fw, (s.goofy ? -1 : 1) * -turn * (grp.board ? .42 : .32)); _q.multiply(_q2);
-      _m.compose(_p, _q, _s.set(1, 1, 1)); grp.mesh.setMatrixAt(k++, _m);
-    }
-    grp.mesh.instanceMatrix.needsUpdate = true;
-  }
-}
-
 /* Pistenraupen (nachts): Ketten, Kabine, Räumschild, Fräse und Lichtbalken */
 function groomers(){
   if (!PISTES.length) return;
@@ -2147,7 +2112,7 @@ const KEYS = [
   [1440, { top:'#070B22', hor:'#262A63', bot:'#141A3D', fog:'#1C2150', hs:'#8C9DE0', hg:'#1C2246', hi:1.15, sc:'#AFC0FF', si:.6, win:1.15, st:1 }],
 ];
 const realMin = () => ((now() % 1440) + 1440) % 1440;
-let nightness = 1, crowd = 1, skyK = .9;
+let nightness = 1, skyK = .9;
 function skyTarget(){
   const d = todayIdx(), w = d >= 0 ? wxDay(d) : null; if (!w) return .9;
   const c = w.sym || '';
@@ -2184,7 +2149,6 @@ function applyLight(){
   if (lampPools){ lampPools.material.opacity = lit * .95; lampPools.visible = lit > .02; lampHeads.material.opacity = lit; lampHeads.visible = lit > .02; spill.material.opacity = lit * .9; spill.visible = lit > .02; ground.material.opacity = 1 - lit; ground.visible = lit < .98; }
   if (roadMesh){ roadMesh.material.color.set('#FFFFFF').lerp(_ca.set('#4E5890'), nightness); roadEdge.material.color.copy(roadMesh.material.color); if (beltMesh) beltMesh.material.color.copy(roadMesh.material.color); pisteMesh.material.color.set('#FFFFFF').lerp(_cb.set('#8D97C6'), nightness); }
   // Auf der Piste ist zwischen 8:30 und 16:45 am meisten los, nachts nur ein paar Nachtschwärmer
-  crowd = m >= 540 && m < 990 ? 1 : (m >= 505 && m < 1035 ? .35 : 0);
   liftGoal = m >= 520 && m < 1005 ? 1 : 0;
   if (cabins) cabins.visible = m >= 495 && m < 1050;
   updateRigs();
@@ -2667,6 +2631,7 @@ function renderInfo(){
     ${PUSH ? '<p>Erinnerungen: Der Push-Dienst (Cloudflare, Datenbank in der EU) speichert nur die anonyme Empfangsadresse deines Geräts und die Zeiten der Erinnerungen. Ausschalten löscht beides.</p>' : ''}
     ${STATS ? '<p>Nutzungszahlen: Die App zählt ohne Cookies und ohne persönliche Daten, welche Ansichten genutzt werden (GoatCounter).</p>' : ''}
     <p>Liftzeiten: Bulletin von Val Thorens. Am Berg gelten die Anzeigen an den Liften und der offizielle Pistenplan.</p></details>
+    <div class="orga"><span class="fine">Veranstalter</span><img src="img/ep-reisen.webp" alt="E&amp;P Reisen und Events" width="313" height="96" loading="lazy"></div>
     <p class="fine credit">Karte © OpenStreetMap, Gebäude © IGN (BD TOPO) · Wetter MET Norway · Fotos Ski- & Boarderweek / E&P Reisen</p>`;
   bindBack(); bindRemRow();
   { const n = $('#infoNews'); if (n) n.onclick = () => { infoNews = true; render('none', true); }; }
@@ -3825,7 +3790,7 @@ function loop(){
     for (const L of PLAYERS){ L.a += (planT * (L.on() ? 1 : 0) - L.a) * Math.min(1, dt * 9); for (const m of L.meshes){ m.material.uniforms.uA.value = L.a * m.userData.a; m.visible = L.a > .01; } }
     if (liftsGrp) liftsGrp.visible = !(state.mode === 'plan' && !flt.lift);
     liftRun += (liftGoal - liftRun) * Math.min(1, dt * .6); liftClock += dt * liftRun;
-    moveLifts(liftClock); moveSkiers(dt, crowd); moveGroomers(dt, nightness); animateRigs(tAcc);
+    moveLifts(liftClock); moveGroomers(dt, nightness); animateRigs(tAcc);
     const u = snow.material.uniforms, d = camera.position.distanceTo(controls.target); u.uT.value = tAcc; u.uC.value.lerpVectors(camera.position, controls.target, .45); u.uB.value.set(d * 1.3, d * .9, d * 1.3); u.uZ.value = clamp(d / 260, 2.4, 10); u.uO.value = (1 - .6 * planT) * lerp(1, .55, skyK); snow.geometry.setDrawRange(0, Math.round(lerp(1400, 160, skyK)));
     if (hl) hl.material.opacity = .44 + .1 * Math.sin(t / 620);
     sky.position.copy(camera.position); stars.position.copy(camera.position);
@@ -3849,7 +3814,8 @@ function start(){
   addEventListener('pointerdown', () => document.documentElement.classList.add('touch'), true);
   addEventListener('keydown', e => { if (/^(Tab|Arrow|Enter| $)/.test(e.key)) document.documentElement.classList.remove('touch'); }, true);
   for (const el of [app, document.scrollingElement]) el && el.addEventListener('scroll', () => { el.scrollTop = 0; el.scrollLeft = 0; });
-  $('#intro .dates').textContent = DEMO ? `Demo · Val Thorens, ${WEEK_LABEL} ${WEEK_YEAR}` : offSeason() ? (NEXT.start ? `Nächste Woche: ${NEXT.label}` : 'Val Thorens') : `Val Thorens, ${WEEK_LABEL} ${WEEK_YEAR}`;
+  { const [a, b] = DEMO ? ['Demo · Val Thorens', `${WEEK_LABEL} ${WEEK_YEAR}`] : offSeason() ? (NEXT.start ? ['Nächste Woche', NEXT.label] : ['', 'Val Thorens']) : ['Val Thorens', `${WEEK_LABEL} ${WEEK_YEAR}`];
+    $('#intro .dates').innerHTML = (a ? `<small>${esc(a)}</small>` : '') + esc(b); }
   if (DEMO) $('.top').insertAdjacentHTML('beforeend', '<span class="demo-tag" role="note" aria-label="Demo-Modus: Woche 2026">Demo 2026</span>');
   applySeason(); pushCheck();
   addEventListener('hashchange', () => { if (!$('#pick').hidden) back(); goHash(location.hash); });
@@ -3925,7 +3891,7 @@ function start(){
     if (Date.now() - hiddenAt > 30 * 60e3 && 'serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {});
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (PL.length) measureLabels(); });
-  window.__bw = { state, nav, back, meshH, openInstall, refresh, jump:(m, l = true) => demoJump(m, l), get clock(){ return DAY_SHORT[clamp(dayOf(now()), 0, 7)] + ' ' + hhmm(now()); }, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, get people(){ return people; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, openStart, setRemAll, remCheck, remGroups, EVENTS, openWizard, openWeek, openSos, checkFresh, offerFresh, placeTap, fromDisp, toDisp, LOC, dayTop, BLD, get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, get THREE(){ return THREE; }, get map(){ return mapState; }, loadMap, whenMap,
+  window.__bw = { state, nav, back, meshH, openInstall, refresh, jump:(m, l = true) => demoJump(m, l), get clock(){ return DAY_SHORT[clamp(dayOf(now()), 0, 7)] + ' ' + hhmm(now()); }, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, openStart, setRemAll, remCheck, remGroups, EVENTS, openWizard, openWeek, openSos, checkFresh, offerFresh, placeTap, fromDisp, toDisp, LOC, dayTop, BLD, get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, get THREE(){ return THREE; }, get map(){ return mapState; }, loadMap, whenMap,
     setSim:m => { simMin = m; const t = todayIdx(); if (t >= 0) state.day = t; renderGates(); rebuildPins(true); render(); led(); lightMin = null; applyTime(); listSig = sigNow(); } };
 }
 start();
