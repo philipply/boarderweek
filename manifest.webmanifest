@@ -1,7 +1,7 @@
 {
   "name": "Ski- & Boarderweek",
   "short_name": "Ski- & Boarderweek",
-  "description": "Programm, Partys, Wege und Pistenplan der Ski- & Boarderweek in Val Thorens.",
+  "description": "Programm, Wege, Pistenplan, Liftzeiten und Bergwetter der Ski- & Boarderweek in Val Thorens.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
@@ -36,29 +36,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Mein Plan",
-      "url": "./#plan",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Ganze Woche",
-      "url": "./#woche",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Pistenplan",
+      "name": "Pistenplan und Liftzeiten",
+      "short_name": "Pistenplan",
       "url": "./#pisten",
       "icons": [
         {
@@ -69,8 +48,29 @@
       ]
     },
     {
+      "name": "Wetter",
+      "url": "./#wetter",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Suche",
+      "url": "./#suche",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Notfall",
-      "short_name": "Notfall",
       "url": "./#notfall",
       "icons": [
         {

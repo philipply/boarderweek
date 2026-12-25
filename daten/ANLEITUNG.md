@@ -25,6 +25,7 @@ Unten auf https://boarderweek-app.pages.dev/team.html steht „Tabellen prüfen�
 | `deals.csv` | Après-Ski-Deals |
 | `einstellungen.csv` | Nächster Termin, Buchungslink, Statistik, optionale Links auf Google-Tabellen |
 | `neuigkeiten.csv` | Optional: Neuigkeiten, die in der App stehen sollen (meist einfacher über die Team-Seite, siehe unten) |
+| `lifte.csv` | Liftzeiten als Grundlage, falls das offizielle Bulletin nicht erreichbar ist |
 | `demo-2026/` | Die Woche 2026 für die Demo (`?demo` in der Woche, `?demo=vorher` 17 Tage davor). Nicht ändern. |
 
 ## programm.csv
@@ -72,6 +73,19 @@ Ist die Bar ein bekannter Ort, erscheinen ihre Deals auch auf der Ortsseite und 
 | Statistik-Code | Name der Seite bei GoatCounter (z. B. `boarderweek` für boarderweek.goatcounter.com). Leer: keine Zählung, kein Feedback. |
 | Programm-Link / Deals-Link | Optional: Link auf eine als CSV veröffentlichte Google-Tabelle mit denselben Spalten (in Google Tabellen: Datei, Teilen, Im Web veröffentlichen, CSV). Dann gilt die Google-Tabelle statt der Datei hier. Noch nicht mit einer echten Google-Tabelle ausprobiert: vor dem Einsatz einmal testen. |
 
+## lifte.csv
+
+Die App holt die Liftzeiten selbst vom offiziellen Bulletin des Skigebiets und zeigt dann „Stand“ mit Uhrzeit. Diese Tabelle ist die Grundlage für den Fall, dass das Bulletin nicht erreichbar ist. Vor der Woche einmal abgleichen: https://www.les3vallees.com/en/live/lifts-and-trails-opening/val-thorens
+
+| Spalte | Beispiel |
+|---|---|
+| Lift | `Péclet` (Name wie im Bulletin, ohne „Funitel“ oder „Télésiège“) |
+| Art | `Seilbahn`, `Gondel`, `Funitel`, `Sessellift`, `Schlepplift` oder `Förderband` |
+| Auf | `09:15` |
+| Zu | `16:15` |
+
+Fällt ein Lift für die ganze Woche aus, die Zeile löschen.
+
 ## Vor der Woche
 
 Sobald das neue Programm in `programm.csv` steht, zeigt die App bis zur Anreise eine eigene Ansicht hinter dem ersten Tor „Noch“: Countdown, Neuigkeiten, die nächsten offenen Punkte der Checkliste, den Hauptact jedes Tages, WhatsApp-Kanal und Instagram. Am Anreisetag um 0 Uhr springt sie von selbst auf das Programm. Vorführen lässt sich das mit `?demo=vorher`.
@@ -90,7 +104,7 @@ Eine Zeile pro Meldung. Neuere stehen oben, Meldungen mit einem Datum in der Zuk
 
 ## Neuigkeiten und Mitteilungen senden
 
-Wer in der App Mitteilungen erlaubt hat, bekommt Erinnerungen rechtzeitig vor seinen Events (mindestens 15 Minuten, bei längerem Weg vom Hotel früher) und Nachrichten vom Team, auch bei geschlossener App. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Meldungen vom Team können zusätzlich in der App unter „Neuigkeiten“ stehen, vor der Woche auf der Startansicht und in der Woche unter Info.
+Wer in der App die Event-Erinnerungen eingeschaltet hat (ein Schalter für alle Events, im Start-Assistenten oder unter Info), bekommt 15 Minuten vor jedem Event eine Meldung und dazu die Nachrichten vom Team, auch bei geschlossener App. Beginnen mehrere Events gleichzeitig, kommt eine gemeinsame Meldung. Auf dem iPhone geht das nur in der installierten App (ab iOS 16.4). Meldungen vom Team können zusätzlich in der App unter „Neuigkeiten“ stehen, vor der Woche auf der Startansicht und in der Woche unter Info.
 
 **Einmalig: Team-Passwort festlegen.** Auf dash.cloudflare.com: Workers & Pages, `boarderweek-push`, Einstellungen, Variablen und Secrets, Hinzufügen. Typ „Secret“, Name `ADMIN_TOKEN`, Wert ein selbst gewähltes Passwort mit mindestens 12 Zeichen, dann bereitstellen.
 
@@ -99,7 +113,7 @@ Wer in der App Mitteilungen erlaubt hat, bekommt Erinnerungen rechtzeitig vor se
 1. https://boarderweek-app.pages.dev/team.html öffnen und mit dem Team-Passwort anmelden.
 2. Titel und Text schreiben, optional das Event wählen, das sich beim Antippen öffnet.
 3. Haken setzen: „Als Mitteilung aufs Handy senden“ und/oder „In der App unter Neuigkeiten zeigen“. Nur Neuigkeit ohne Mitteilung passt gut für Infos vor der Reise.
-4. „Test an dieses Gerät“ tippen (klappt, wenn auf diesem Gerät in der App Mitteilungen an sind), dann „An alle senden“ bzw. „In der App veröffentlichen“.
+4. „Test an dieses Gerät“ tippen (klappt, wenn auf diesem Gerät in der App die Event-Erinnerungen an sind), dann „An alle senden“ bzw. „In der App veröffentlichen“.
 
 Unter „Zuletzt veröffentlicht“ lässt sich eine Neuigkeit mit „Aus der App nehmen“ wieder entfernen.
 
@@ -112,5 +126,4 @@ Technik und Datenschutz: `push/README.md`.
 1. In `programm.csv` alle alten Zeilen löschen und das neue Programm eintragen. Solange keine Zeile drinsteht, zeigt die App „Nächste Boarderweek“ mit Termin aus `einstellungen.csv`.
 2. `deals.csv` aktualisieren.
 3. In `einstellungen.csv` den Termin danach auf das Folgejahr setzen.
-
-Kalendereinträge: Für die Woche 2026 liegen fertige Kalenderdateien im Ordner `cal/`. Für neue Programme erzeugt die App den Eintrag selbst. Bitte einmal auf einem iPhone testen.
+4. `lifte.csv` mit dem offiziellen Bulletin abgleichen.

@@ -4,22 +4,20 @@ Interaktive 3D-Karte mit Programm und Event-Orten für die Ski & Boarderweek (12
 Dazu ein 3D-Pistenplan mit Pisten, Liften und Hütten rund um Val Thorens und das Bergwetter für die Woche.
 Die Seite läuft mit echter Uhrzeit, echter Wettervorhersage und echtem Standort. Vor der Woche zeigt sie hinter dem ersten Tor „Noch“ einen Countdown mit Neuigkeiten, Checkliste und dem Hauptact jedes Tages (Vorführung: `?demo=vorher`). Nach der Woche zeigt sie den nächsten Termin (11.–18.12.2027), „Jetzt buchen“, Instagram, den WhatsApp-Kanal und eine Demo. Mit `?demo` in der Adresse läuft die Woche 2026 als Vorführung, so als wäre gerade Mittwoch, 16.12., mit Beispielwetter und Beispielstandort; unter Info, „Demo-Uhrzeit“ lässt sich die Uhrzeit ändern.
 
-Für Gäste: Erinnerungen pro Event (Meldung in der App rechtzeitig vorher, dazu ein Kalendereintrag mit Alarm aus dem Ordner `cal/`), der Einstieg „Ankommen“ mit dem Anreisetag in vier Schritten samt Skipass-Abholung und einer Checkliste vor der Reise (direkt erreichbar über `#start`), und der WhatsApp-Kanal im Menü und am Ende jedes Tagesprogramms.
+Die App hat zwei Schwerpunkte: Ski und Snowboard fahren und die Veranstaltungen. Jede Ansicht zeigt dafür nur das Nötigste.
 
-Vorgemerkte Events stehen gesammelt unter „Mein Plan“, alle Bar-Angebote unter „Après-Ski-Deals“.
-
-- **Mein Plan:** vorgemerkte Events und eigene Termine (Treffpunkt, Skikurs, Essen) mit Ort auf der Karte. Der Plan lässt sich als Link an Freunde schicken oder als Bild im Hochformat speichern. Im Link steckt der Plan selbst, es gibt keinen Server und kein Konto dahinter.
-- **Ganze Woche:** alle Events mit Suche nach Titel, DJ, Ort, Piste, Lift oder Hütte und mit Filtern.
-- **Hier treffen:** auf jeder Orts-, Hütten- und Liftseite, erzeugt einen Treffpunkt mit Uhrzeit zum Verschicken.
-- **Losgehen:** Erinnerungen kommen so früh, dass der Weg vom Hotel reicht, mindestens 15 Minuten vorher.
+- **Programm:** der Tag als Liste, im Kopf steht, was gerade läuft. Die Event-Seite zeigt Uhrzeit, Ort, den Fußweg vom eigenen Hotel und das Line-up.
+- **Event-Erinnerungen:** ein Schalter für alle Events (im Start-Assistenten und unter Info). Die Meldung kommt 15 Minuten vor Beginn, auch bei geschlossener App.
+- **Pistenplan mit Liftzeiten:** erste und letzte Fahrt jedes Lifts, oben die Zeile „Lifte laufen bis …“. Quelle und Pflege siehe unten.
+- **Menü:** Pistenplan, Wetter, Suche (ganze Woche mit Filtern), Deals, Mein Hotel, Info.
 - **Notfall:** 112 und Pistenrettung, dazu der eigene Standort mit Koordinaten, Höhe, nächster Piste und nächstem Lift. Geht auch ohne Netz.
-- **Bergwetter:** die nächsten 24 Stunden und ein Tipp für den Tag, Link zur Lawinenwarnung von Météo-France.
-- **Darstellung (unter Info):** hell, dunkel oder automatisch, dazu größere Schrift.
-- **Nach der Woche:** Rückblick mit Fotos und der eigenen Woche als Bild.
+- **Bergwetter:** die nächsten 24 Stunden und ein Tipp für den Tag, Links zu Webcams und zur Lawinenwarnung von Météo-France.
+- **Info:** Neuigkeiten, Ankommen und Skipass (`#start`), Eventoffice, WhatsApp-Kanal, Aussehen (hell, dunkel, automatisch) und Schriftgröße.
+- **Nach der Woche:** nächster Termin, „Jetzt buchen“ und ein Rückblick mit Fotos.
 
-Direkte Adressen, zum Beispiel für den WhatsApp-Kanal: `#woche`, `#plan`, `#pisten`, `#wetter`, `#start`, `#notfall`, `#info` und `#e29` für ein bestimmtes Event.
+Direkte Adressen, zum Beispiel für den WhatsApp-Kanal: `#suche`, `#deals`, `#pisten`, `#wetter`, `#start`, `#notfall`, `#info` und `#e29` für ein bestimmtes Event.
 
-Beim ersten Öffnen führen kurze Schritte durch den Start: Willkommen, Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren, wenn separat gebucht wurde) und App installieren. Der Hauptact jedes Tages ist in der Liste gelb markiert, im Kopf des Programms steht, was gerade läuft. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
+Beim ersten Öffnen steht das Startbild als Plakat (Snow, Party, Event) und wartet auf „Los geht’s“. Danach folgen zwei kurze Fragen: Hotel wählen (oder die eigene Unterkunft selbst auf der Karte markieren) und Event-Erinnerungen ja oder nein, auf dem iPhone im Browser stattdessen der Hinweis zum Installieren. Wer die App kennt, sieht das Plakat nur noch kurz beim Laden. Die Start-Schritte lassen sich jederzeit über `#assistent` öffnen.
 
 ## Adresse und Veröffentlichung
 
@@ -34,6 +32,7 @@ Die App läuft unter https://boarderweek-app.pages.dev (Cloudflare Pages, verbun
 | `schrift/` | Schriften Barlow und Barlow Condensed (Lizenz OFL) |
 | `img/` | Fotos, Logo, Standbilder der Karte, Vorschaubild beim Teilen (`vorschau.jpg`), Bildschirmfotos für die Installation unter Android (`schirm-*.webp`) |
 | `sw.js` | Offline-Betrieb und Mitteilungen |
+| `functions/api/lifte.js` | Holt die Liftzeiten vom offiziellen Bulletin von Val Thorens (läuft bei Cloudflare Pages, siehe „Liftzeiten“) |
 | `team.html` | Meldungen senden und Tabellen prüfen |
 
 Die App lädt keine Skripte und keine Schriften von fremden Servern. `_headers` erlaubt das auch nicht (Content-Security-Policy). Wer später einen fremden Dienst einbindet, muss ihn dort eintragen.
@@ -60,10 +59,20 @@ Nutzungszahlen (GoatCounter, ohne Cookies) und die Feedback-Karte am Abreisetag 
 
 ## Mitteilungen
 
-Wer in der App Mitteilungen erlaubt, bekommt Erinnerungen rechtzeitig vor seinen Events und Nachrichten vom Team, auch bei geschlossener App (iPhone: installierte App, ab iOS 16.4). Dahinter steht ein kleiner Push-Dienst bei Cloudflare, Quellcode und Aufbau in [`push/`](push/README.md). Das Team sendet über `team.html` (dort lassen sich auch die Tabellen auf Tippfehler prüfen), wahlweise als Mitteilung, als Neuigkeit in der App oder beides; das Passwort dafür wird einmal im Cloudflare-Dashboard festgelegt (siehe [`daten/ANLEITUNG.md`](daten/ANLEITUNG.md)).
+Wer in der App die Event-Erinnerungen einschaltet, bekommt 15 Minuten vor jedem Event eine Meldung und dazu die Nachrichten vom Team, auch bei geschlossener App (iPhone: installierte App, ab iOS 16.4). Dahinter steht ein kleiner Push-Dienst bei Cloudflare, Quellcode und Aufbau in [`push/`](push/README.md). Das Team sendet über `team.html` (dort lassen sich auch die Tabellen auf Tippfehler prüfen), wahlweise als Mitteilung, als Neuigkeit in der App oder beides; das Passwort dafür wird einmal im Cloudflare-Dashboard festgelegt (siehe [`daten/ANLEITUNG.md`](daten/ANLEITUNG.md)).
+
+## Liftzeiten
+
+Die App zeigt für jeden Lift in Val Thorens und Orelle die erste und letzte Fahrt. Zwei Quellen, in dieser Reihenfolge:
+
+1. `api/lifte` (Datei `functions/api/lifte.js`): liest das offizielle Bulletin des Skigebiets (Lumiplan, `bulletinv3.lumiplan.pro`, Station `val-thorens`) und gibt Name, Art, Öffnung, Schluss und Status zurück. Die App fragt höchstens alle 10 Minuten, Cloudflare hält die Antwort ebenso lange vor. Läuft nur bei Cloudflare Pages.
+2. `daten/lifte.csv`: die Grundlage, wenn das Bulletin nicht erreichbar ist (und für die alte Adresse bei GitHub Pages). Vor der Woche einmal mit dem Bulletin abgleichen, Spalten siehe [`daten/ANLEITUNG.md`](daten/ANLEITUNG.md).
+
+Die Zeiten sind die geplanten Zeiten des Betreibers. Bei Wind oder Lawinengefahr gelten die Anzeigen am Lift.
 
 Läuft als Web-App: auf dem iPhone in Safari über „Zum Home-Bildschirm“ installierbar.
 
 Kartengrundlage: Höhendaten (Terrain Tiles) und © OpenStreetMap-Mitwirkende. Pisten, Lifte und Hütten sind Näherungen, am Berg gelten Beschilderung und offizieller Pistenplan.
 Bergwetter: Vorhersage von MET Norway (api.met.no), Lizenz CC BY 4.0, in der App zusammengefasst.
+Liftzeiten: Bulletin der Bergbahnen Val Thorens / Orelle (Lumiplan).
 Fotos (Ordner `img/`): Ski & Boarderweek / E&P Reisen und Events.

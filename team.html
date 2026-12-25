@@ -218,7 +218,7 @@ $('#hist').onclick = async e => {
 $('#testBtn').onclick = async () => {
   const p = payload(); if (!p.title || !p.body) return show('#sendMsg', 'Bitte Titel und Text eingeben.', false);
   let me = null; try { me = JSON.parse(localStorage.getItem('sbw26.push') || 'null'); } catch(e){}
-  if (!me || !me.endpoint) return show('#sendMsg', 'Auf diesem Gerät sind keine Mitteilungen eingeschaltet. Öffne die Ski- & Boarderweek-App hier im selben Browser und schalte unter Info die Mitteilungen ein.', false);
+  if (!me || !me.endpoint) return show('#sendMsg', 'Auf diesem Gerät sind keine Mitteilungen eingeschaltet. Öffne die Ski- & Boarderweek-App hier im selben Browser und schalte unter Info die Event-Erinnerungen ein.', false);
   const r = await api('/send', { method:'POST', body:JSON.stringify({ ...p, test:me.endpoint }) });
   show('#sendMsg', r.ok ? 'Test gesendet. Er sollte gleich auf diesem Gerät erscheinen.' : (r.d.error || 'Test ging nicht'), r.ok);
 };
