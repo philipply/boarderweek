@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Ski- &amp; Boarderweek">
-<script>(function(){var d=document.documentElement,q=location.search,seen=false;window.__ls0=Date.now();try{seen=!!localStorage.getItem('sbw26.introSeen')&&!/[?&]demo\b/.test(q)}catch(e){}if(seen)d.classList.add('seen');if(/[?&]start=plakat\b/.test(q))return;d.classList.add('ls');if(seen||/[?&]start=kurz\b/.test(q))d.classList.add('ls-q');setTimeout(function(){var w=document.querySelector('.ls-w');if(w)w.classList.add('go')},1500)})()</script>
+<script>(function(){var d=document.documentElement,q=location.search,seen=false;window.__ls0=Date.now();try{seen=!!localStorage.getItem('sbw26.introSeen')&&!/[?&]demo\b/.test(q)}catch(e){}if(seen)d.classList.add('seen');if(/[?&]start=plakat\b/.test(q))return;d.classList.add('ls');if(/[?&]slider=gondel\b/.test(q))d.classList.add('ls-gd');if(seen||/[?&]start=kurz\b/.test(q))d.classList.add('ls-q');setTimeout(function(){var w=document.querySelector('.ls-w');if(w)w.classList.add('go')},1500)})()</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Ski- &amp; Boarderweek · Val Thorens</title>
@@ -122,7 +122,7 @@ button.chk-h{width:100%;text-align:left}
 .news p{margin:4px 0 0;font:500 calc(14.5px*var(--fs))/1.4 var(--body);color:var(--ink2)}
 .news .act{display:inline-flex;align-items:center;min-height:40px;margin:0 0 -6px;font:700 calc(14px*var(--fs))/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .more{display:block;width:100%;padding:13px 0;border-bottom:1px solid var(--rule);font:700 calc(14px*var(--fs))/1 var(--body);text-align:left;text-decoration:underline;text-underline-offset:3px}
-.demo-tag{position:absolute;left:104px;top:calc(var(--st) + 19px);z-index:11;padding:4px 7px 3px;background:var(--blk);color:var(--onblk);font:800 italic calc(12px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.5px;pointer-events:none}
+
 .ev .t .soon.run{color:#C41C14;font-weight:700}
 .ev .t .soon.run::before{content:'';display:inline-block;width:7px;height:7px;margin:0 5px 0 0;border-radius:50%;background:var(--red);vertical-align:1px}
 .ev .t .chg,.when .chg{display:inline-block;margin-left:8px;padding:3px 5px 2px;background:var(--blk);color:var(--onblk);font:800 italic calc(11.5px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;vertical-align:3px}
@@ -530,14 +530,14 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 html:not(.ls) .ls-w,.ls .intro>.ib,.ls .ibrow,.ls .intro-base,.ls .intro-sky,.ls .intro-logo,.ls .slogan,.ls .intro-foot,.ls .intro::before{display:none}
 .ls-bg i{position:absolute;inset:0;background:linear-gradient(#fff 40%,#EDF2F8);clip-path:polygon(0 0,100% 0,100% calc(50% - var(--s)/2),0 calc(50% + var(--s)/2));transition:transform .8s cubic-bezier(.7,0,.25,1)}
 .ls-bg i + i{clip-path:polygon(0 calc(50% + var(--s)/2 - 1px),100% calc(50% - var(--s)/2 - 1px),100% 100%,0 100%)}
-.ls-bg i::after{content:'';position:absolute;left:0;right:0;bottom:0;height:52%;background:url(img/vtsnow.webp) 50% 60%/cover no-repeat;opacity:.42;-webkit-mask-image:linear-gradient(transparent,#000 64%);mask-image:linear-gradient(transparent,#000 64%)}
+.ls-bg i::after{content:'';position:absolute;left:0;right:0;bottom:calc(var(--sb) + 8%);height:52%;background:url(img/vtsnow.webp) 40% 72%/cover no-repeat;opacity:.5;-webkit-mask-image:linear-gradient(transparent,#000 50%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 50%,#000 84%,transparent)}
+.ls-bg{position:absolute;inset:0;transform-origin:50% 42%}
 .ls-fl{position:absolute;inset:-12% -22%;transform:rotate(9deg);opacity:.75;pointer-events:none;transition:opacity .3s}
 .ls-fl::before,.ls-fl::after{content:'';position:absolute;inset:-260px 0 0;will-change:transform;
   background-image:radial-gradient(circle at 22px 31px,#B4C7E4 1.3px,transparent 2px),radial-gradient(circle at 97px 12px,rgba(180,199,228,.8) 1px,transparent 1.7px),radial-gradient(circle at 151px 77px,#B4C7E4 1.5px,transparent 2.2px),radial-gradient(circle at 61px 122px,rgba(180,199,228,.7) 1px,transparent 1.6px),radial-gradient(circle at 181px 161px,rgba(180,199,228,.85) 1.3px,transparent 2px),radial-gradient(circle at 118px 188px,#B4C7E4 1px,transparent 1.6px);
   background-size:200px 200px;animation:snow 11s linear infinite}
 .ls-fl::after{background-size:260px 260px;opacity:.75;animation:snow2 7.5s linear infinite}
-.ls-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--st) + 10px) 0 calc(var(--sb) + 132px);transition:opacity .3s,transform .5s}
-.ls-q .ls-in{padding-bottom:calc(var(--sb) + 96px)}
+.ls-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:calc(var(--st) + 5vh);transition:opacity .3s,transform .5s}   /* oben, damit das Dorf frei bleibt */
 /* Der Schatten kommt erst, wenn das Logo steht: Ein Filter über lauter bewegten Teilen kostet auf älteren Handys Bilder. */
 .ls-logo{width:var(--lw);animation:lsShadow .5s ease-out calc(var(--k)*1750ms) forwards}
 @keyframes lsShadow{from{filter:drop-shadow(0 8px 16px rgba(20,40,80,0))}to{filter:drop-shadow(0 8px 16px rgba(20,40,80,.16))}}
@@ -552,22 +552,32 @@ html:not(.ls) .ls-w,.ls .intro>.ib,.ls .ibrow,.ls .intro-base,.ls .intro-sky,.ls
 .ls-q .ls-tags b{animation-duration:.3s;animation-delay:230ms}
 .ls-q .ls-tags b:nth-child(2){animation-delay:280ms}
 .ls-q .ls-tags b:nth-child(3){animation-delay:330ms}
-.ls-w .ls-date{margin:30px 0 0;text-align:center;white-space:nowrap;font:700 16px/1.25 var(--body);color:#111;opacity:0;animation:fade .5s calc(var(--k)*1900ms) forwards}
-.ls-w .ls-date small{display:block;font:700 11.5px/1.5 var(--body);letter-spacing:.7px;text-transform:uppercase;opacity:.6}
+.ls-w .ls-date{margin:26px 0 0;text-align:center;white-space:nowrap;font:700 16px/1.25 var(--body);color:#111;opacity:0;animation:fade .5s calc(var(--k)*1900ms) forwards}
+.ls-w .ls-date small{display:block;margin-bottom:3px;font:800 italic 22px/1 var(--cond);letter-spacing:.2px;text-transform:uppercase;opacity:1}
 .ls-q .ls-date,.ls-q .ls-slide{display:none}
-/* Schieber: schwarze Bahn, gelber Knopf. Ziehen bis ans Ende öffnet die App. */
-.ls-slide{--w:min(310px,82vw);position:absolute;left:calc(50% - var(--w)/2);bottom:calc(var(--sb) + 36px);width:var(--w);height:60px;border-radius:30px;background:#111;color:#fff;box-shadow:0 10px 26px rgba(17,24,39,.3);overflow:hidden;touch-action:none;cursor:grab;animation:lsUp .5s cubic-bezier(.2,.9,.3,1) calc(var(--k)*1700ms) backwards;transition:opacity .25s,transform .5s}
+/* Schieber: Durchziehen öffnet die App. Zwei Varianten, gezeichnet auf eine Leinwand (.ls-cv), die nur läuft, solange sich etwas bewegt:
+   Standard: Ein Snowboarder fährt auf der schwarzen Bahn in Schwüngen nach rechts, zieht eine Carving-Spur und wirbelt Schnee auf.
+   ?slider=gondel (html.ls-gd): Eine Gondel fährt am Seil über dem Schnee bergauf, schwingt nach, das Seil gibt unter ihr nach, Schnee fällt von Dach und Seil. */
+.ls-slide{--w:min(330px,86vw);position:absolute;left:calc(50% - var(--w)/2);bottom:calc(var(--sb) + 30px);width:var(--w);height:64px;border-radius:32px;background:#111;color:#fff;box-shadow:0 10px 26px rgba(17,24,39,.3);touch-action:none;cursor:grab;animation:lsUp .5s cubic-bezier(.2,.9,.3,1) calc(var(--k)*1700ms) backwards;transition:opacity .25s,transform .5s}
 @keyframes lsUp{from{opacity:0;transform:translateY(46px)}}
-.ls-slide span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:44px;font:800 italic 20px/1 var(--cond);letter-spacing:.7px;text-transform:uppercase;white-space:nowrap;
-  background:linear-gradient(100deg,rgba(255,255,255,.5) 38%,#fff 50%,rgba(255,255,255,.5) 62%) 0 0/240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lsShine 2.6s linear infinite}
+.ls-slide span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-left:70px;font:800 italic 20px/1 var(--cond);letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;
+  background:linear-gradient(100deg,rgba(255,255,255,.72) 38%,#fff 50%,rgba(255,255,255,.72) 62%) 0 0/240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lsShine 2.6s linear infinite}
 @keyframes lsShine{from{background-position:130% 0}to{background-position:-110% 0}}
-.ls-fill{position:absolute;left:0;top:0;bottom:0;width:60px;border-radius:30px;background:rgba(255,194,14,.28);opacity:0}
-.ls-knob{position:absolute;left:5px;top:5px;width:50px;height:50px;border-radius:50%;background:var(--yellow);color:#111;display:grid;place-items:center;will-change:transform}
-.ls-knob svg{width:26px;height:26px;animation:lsNudge 2.6s ease-in-out infinite}
-.ls-slide.drag .ls-knob svg,.ls-slide.done .ls-knob svg{animation:none}
-.ls-slide.hint .ls-knob{animation:lsHint .5s ease-out}
-@keyframes lsNudge{0%,55%,100%{transform:none}70%{transform:translateX(5px)}85%{transform:translateX(-1px)}}
-@keyframes lsHint{35%{transform:translate3d(38px,0,0)}}
+.ls-cv{position:absolute;pointer-events:none}
+.ls-knob{position:absolute;left:6px;top:-14px;width:68px;height:68px;will-change:transform}
+.ls-ride{display:block;height:100%;animation:lsNudge 2.6s ease-in-out infinite}
+.ls-knob svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 84%;will-change:transform}
+.ls-slide.drag .ls-ride,.ls-slide.done .ls-ride{animation:none}
+.ls-knob .ls-go,.ls-gd .ls-knob .ls-rd{display:none}
+@keyframes lsNudge{0%,50%,100%{transform:none}66%{transform:translate(9px,-2px) rotate(-4deg)}84%{transform:translate(-1px,0)}}
+.ls-gd .ls-slide{bottom:calc(var(--sb) + 16px);height:122px;border-radius:0;background:none;box-shadow:none}
+.ls-gd .ls-slide span{inset:auto 0 auto 60px;top:calc(82px - var(--w)*.069);height:26px;padding:0;transform:rotate(-6.84deg) skewX(-5deg);
+  background-image:linear-gradient(100deg,rgba(17,17,17,.62) 38%,#111 50%,rgba(17,17,17,.62) 62%)}
+.ls-gd .ls-knob{left:0;top:0;width:52px;height:62px}
+.ls-gd .ls-knob .ls-go{display:block;transform-origin:50% 6%}
+.ls-gd .ls-ride{transform-origin:50% 6%;animation:lsSway 3.2s ease-in-out infinite!important}
+@keyframes lsSway{0%,100%{transform:rotate(2.4deg)}50%{transform:rotate(-2.4deg)}}
+.ls-sn{transform-box:fill-box;transform-origin:50% 100%}
 /* Das nachgebaute Logo */
 .lg{display:block;width:100%;height:auto;overflow:visible}
 .lg-sh{transform-origin:308.5px 205px;animation:lgDrop calc(var(--k)*560ms) cubic-bezier(.3,1.4,.5,1) calc(var(--k)*60ms) backwards}
@@ -595,10 +605,9 @@ html:not(.ls) .ls-w,.ls .intro>.ib,.ls .ibrow,.ls .intro-base,.ls .intro-sky,.ls
 .ls .intro.out .ls-in{opacity:0;transform:translateY(-24px) scale(.96)}
 .ls .intro.out .ls-slide{opacity:0;transform:translateY(30px)}
 .ls .intro.out .ls-fl{opacity:0}
-@media (max-height:600px){ .ls-in{padding-bottom:calc(var(--sb) + 104px)} .ls-slide{bottom:calc(var(--sb) + 22px);height:54px} .ls-fill{width:54px} .ls-knob{width:44px;height:44px} .ls-tags{margin-top:14px} .ls-w .ls-date{margin-top:20px} }
-@media (orientation:landscape) and (max-height:520px){ .ls-w{--lw:min(50vw,44vh)} .ls-in{padding:calc(var(--st) + 6px) 0 calc(var(--sb) + 76px)} .ls-q .ls-in{padding-bottom:calc(var(--sb) + 20px)} .ls-tags{margin-top:8px;gap:6px} .ls-w .ls-date{margin-top:12px;font-size:13px} .ls-w .ls-date small{font-size:10px}
-  .ls-slide{--w:min(260px,60vw);bottom:calc(var(--sb) + 14px);height:46px} .ls-slide span{font-size:16px;padding-left:36px} .ls-fill{width:46px} .ls-knob{left:4px;top:4px;width:38px;height:38px} .ls-knob svg{width:20px;height:20px} }
-@media (prefers-reduced-motion:reduce){ .lg *,.ls-logo,.ls-tags b,.ls-w .ls-date,.ls-slide,.ls-slide span,.ls-knob svg{animation:none!important} .ls-logo{filter:drop-shadow(0 8px 16px rgba(20,40,80,.16))} .ls-w .ls-date{opacity:1} .lg-pf,.ls-fl{display:none} }
+@media (max-height:600px){ .ls-slide{bottom:calc(var(--sb) + 18px)} .ls-gd .ls-slide{bottom:calc(var(--sb) + 4px)} .ls-tags{margin-top:14px} .ls-w .ls-date{margin-top:18px} }
+@media (orientation:landscape) and (max-height:520px){ .ls-w{--lw:min(50vw,40vh)} .ls-in{padding-top:calc(var(--st) + 8px)} .ls-tags{margin-top:8px;gap:6px} .ls-w .ls-date{margin-top:12px;font-size:13px} .ls-w .ls-date small{font-size:15px} .ls-slide{bottom:calc(var(--sb) + 10px)} .ls-gd .ls-slide{bottom:calc(var(--sb) - 6px)} }
+@media (prefers-reduced-motion:reduce){ .lg *,.ls-logo,.ls-tags b,.ls-w .ls-date,.ls-slide,.ls-slide span,.ls-ride{animation:none!important} .ls-logo{filter:drop-shadow(0 8px 16px rgba(20,40,80,.16))} .ls-w .ls-date{opacity:1} .lg-pf,.ls-fl{display:none} }
 
 /* Hinweis: Als App installieren */
 .inst{position:absolute;inset:0;z-index:95;display:flex;align-items:flex-end;justify-content:center;padding:0 12px calc(var(--sb) + 14px);background:rgba(8,10,28,.62);animation:fade .25s forwards;opacity:0}
@@ -973,7 +982,7 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
         <div class="ls-tags" aria-label="Snow. Party. Event."><b>Snow.</b><b>Party.</b><b>Event.</b></div>
         <p class="dates ls-date"><small>Val Thorens</small>12.–19. Dezember 2026</p>
       </div>
-      <div class="ls-slide" id="lsSlide" role="slider" tabindex="0" aria-label="Schieben, um die App zu öffnen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i class="ls-fill"></i><span>Schieben und los</span><b class="ls-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></b></div>
+      <div class="ls-slide" id="lsSlide" role="slider" tabindex="0" aria-label="Schieben, um die App zu öffnen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Schiebe zum Starten</span><canvas class="ls-cv" aria-hidden="true"></canvas><b class="ls-knob" aria-hidden="true"><i class="ls-ride"><svg class="ls-rd" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M14 26.5 21.5 21l9.5 1.6" stroke="#D99B00" stroke-width="6.2"/><circle cx="13.4" cy="27.2" r="3.3" fill="#E4211B"/><path d="M5 53.4q3.2 4.4 8.6 3.9l35-3.4q6.4-.7 9.2-5.9" stroke="#fff" stroke-width="4.4"/><path d="M50.4 53.5q4.8-1.1 7.4-5.5" stroke="#E4211B" stroke-width="4.4"/><path d="M19.8 53.4l-.2-3.6M43.4 51.2l-1.2-3.6" stroke="#8D97A8" stroke-width="7.4"/><path d="M29.5 38.6 20.2 42l-.8 7" stroke="#C3CDDB" stroke-width="7.6"/><path d="M30.5 38.4l9.7 1.4 2 7" stroke="#EDF2F8" stroke-width="7.8"/><path d="M30.2 36.8 34.6 23.6" stroke="#FFC20E" stroke-width="11.6"/><path d="M26.4 38.8q4 1.8 8.6.6" stroke="#D99B00" stroke-width="2.4"/><path d="M36 23.4l8.2 6.4 7-2.4" stroke="#FFC20E" stroke-width="6.2"/><circle cx="51.8" cy="27.2" r="3.3" fill="#E4211B"/><circle cx="38.6" cy="12.6" r="7.6" fill="#E4211B"/><path d="M31.4 10.2a7.6 7.6 0 0 1 10-4.6" stroke="#fff" stroke-opacity=".45" stroke-width="1.6"/><path d="M39.2 13.2h7" stroke="#111" stroke-width="5.4"/><path d="M40.4 12.4h4.6" stroke="#8FD0FF" stroke-width="2.2"/></svg><svg class="ls-go" viewBox="0 0 62 74" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M31 5v15" stroke="#1B1D22" stroke-width="3.2"/><path d="M22 5h18" stroke="#1B1D22" stroke-width="4"/><circle cx="23.5" cy="4.6" r="3.4" fill="#1B1D22"/><circle cx="38.5" cy="4.6" r="3.4" fill="#1B1D22"/><circle cx="23.5" cy="4.6" r="1.2" fill="#fff"/><circle cx="38.5" cy="4.6" r="1.2" fill="#fff"/><path d="M20 22q11-5 22 0" stroke="#1B1D22" stroke-width="3"/><path d="M13 24h36q6 0 7.4 6l2.2 16q.6 5-1.6 11.4Q54.4 66 47 66H15q-7.4 0-10-8.6Q2.8 51 3.4 46l2.2-16Q7 24 13 24z" fill="#FFC20E"/><path d="M4 47h54q.4 5-1.4 10.4Q54.2 66 47 66H15q-7.2 0-9.6-8.6Q3.6 52 4 47z" fill="#F0B000"/><path d="M12.6 29h15.2v17H8.2l1.7-13.6Q10.3 29 12.6 29zM34.2 29h15.2q2.3 0 2.7 3.4L53.8 46H34.2z" fill="#1B1D22"/><path d="M15 46v-5.5a4 4 0 0 1 8 0V46zM38 46v-4.5a4 4 0 0 1 8 0V46z" fill="#5C6677"/><circle cx="19" cy="35.5" r="2.8" fill="#E4211B"/><circle cx="42" cy="36.5" r="2.8" fill="#fff"/><path d="M12 44l6-14M37 44l6-14" stroke="#fff" stroke-opacity=".28" stroke-width="2.6"/><path d="M31 25v40" stroke="#1B1D22" stroke-width="1.6"/><path d="M28.2 51v5M33.8 51v5" stroke="#1B1D22" stroke-width="1.6"/><path class="ls-sn" d="M11 25q1-5.5 7-5 3-4 8-1.5 4-3 9-.5 5-2.5 8 1.5 7-.5 8 5.5-10 2-20 .6T11 25z" fill="#fff" stroke="#C9D8EE" stroke-width="1"/></svg></i></b></div>
     </div>
   </div>
   <div id="inst" hidden></div>
@@ -3881,9 +3890,9 @@ function start(){
   addEventListener('pointerdown', () => document.documentElement.classList.add('touch'), true);
   addEventListener('keydown', e => { if (/^(Tab|Arrow|Enter| $)/.test(e.key)) document.documentElement.classList.remove('touch'); }, true);
   for (const el of [app, document.scrollingElement]) el && el.addEventListener('scroll', () => { el.scrollTop = 0; el.scrollLeft = 0; });
-  { const [a, b] = DEMO ? ['Demo · Val Thorens', `${WEEK_LABEL} ${WEEK_YEAR}`] : offSeason() ? (NEXT.start ? ['Nächste Woche', NEXT.label] : ['', 'Val Thorens']) : ['Val Thorens', `${WEEK_LABEL} ${WEEK_YEAR}`];
+  { const [a, b] = offSeason() ? (NEXT.start ? ['Val Thorens', NEXT.label] : ['', 'Val Thorens']) : ['Val Thorens', `${WEEK_LABEL} ${WEEK_YEAR}`];
     document.querySelectorAll('#intro .dates').forEach(el => { el.innerHTML = (a ? `<small>${esc(a)}</small>` : '') + esc(b); }); }
-  if (DEMO) $('.top').insertAdjacentHTML('beforeend', '<span class="demo-tag" role="note" aria-label="Demo-Modus: Woche 2026">Demo 2026</span>');
+
   applySeason(); pushCheck();
   addEventListener('hashchange', () => { if (!$('#pick').hidden) back(); goHash(location.hash); });
   addEventListener('online', netPaint); addEventListener('offline', netPaint); netPaint();
@@ -3918,21 +3927,66 @@ function start(){
      Beim ersten Start und in der Demo etwas länger, weil das Plakat erst einfliegt. Tippen oder Enter überspringt die Wartezeit. */
   const introSeen = store.get('introSeen', false); store.set('introSeen', true);
   /* Start mit dem Logo (html.ls): Beim ersten Start und in der Demo wartet unten ein Schieber, sonst öffnet sich die App gleich nach dem Logo von selbst.
-     Der Schieber lässt sich überall auf der Bahn greifen. Loslassen vor dem Ende schnellt zurück, ein bloßes Antippen zeigt kurz, wohin es geht, beim zweiten Antippen fährt der Knopf von selbst durch. */
+     Der Schieber lässt sich überall auf der Bahn greifen. Loslassen vor dem Ende fährt zurück, ein bloßes Antippen zeigt kurz, wohin es geht, beim zweiten Antippen fährt er von selbst durch.
+     Figur und Schnee folgen dem Finger (x) mit einer kleinen Feder (X): Daraus ergeben sich Tempo, Schwung und Schneemenge. */
   const lsSlide = () => {
-    const S = $('#lsSlide'), K = S.querySelector('.ls-knob'), F = S.querySelector('.ls-fill'), T = S.querySelector('span');
-    let x = 0, max = 1, id = null, x0 = 0, moved = 0, taps = 0, done = false, ready = false;
-    const set = (v, soft) => { x = clamp(v, 0, max); K.style.transition = F.style.transition = soft ? 'transform .28s cubic-bezier(.2,.9,.3,1),width .28s cubic-bezier(.2,.9,.3,1),opacity .28s' : 'none';
-      K.style.transform = `translate3d(${x}px,0,0)`; F.style.width = x + K.offsetWidth + 2 * K.offsetLeft + 'px'; F.style.opacity = Math.min(1, x / 14); T.style.opacity = 1 - Math.min(1, x / (max * .55)); S.setAttribute('aria-valuenow', Math.round(100 * x / max)); };
-    const finish = () => { if (done) return; done = true; S.classList.add('done'); set(max, true); if (navigator.vibrate) navigator.vibrate(12); setTimeout(enter, 240); };
-    const size = () => { max = Math.max(1, S.clientWidth - K.offsetWidth - 2 * K.offsetLeft); };
-    S.addEventListener('pointerdown', e => { if (done || id !== null) return; size(); id = e.pointerId; try { S.setPointerCapture(id); } catch(err){} x0 = e.clientX - x; moved = 0; S.classList.add('drag'); S.classList.remove('hint'); e.preventDefault(); });
+    const S = $('#lsSlide'), K = S.querySelector('.ls-knob'), T = S.querySelector('span'), C = S.querySelector('.ls-cv'), B = $('.ls-bg'), g = C.getContext('2d');
+    const gondel = document.documentElement.classList.contains('ls-gd'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, fig = K.querySelector(gondel ? '.ls-go' : '.ls-rd'), cap = K.querySelector('.ls-sn');
+    const UP = 90, SLOPE = .12, ROPE = 66, BLUE = ['#fff', '#D3E1F5', '#AFC7EA'];   // Platz über der Bahn, Steigung und Höhe des Seils, Schneefarben
+    let x = 0, X = 0, V = 0, max = 1, W = 1, H = 1, off = 0, cw = 1, ch = 1, th = 0, om = 0, far = 0, shed = 0, last = 0, raf = 0, follow = 26;
+    let id = null, x0 = 0, moved = 0, taps = 0, done = false, ready = false; const parts = [];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const puff = document.createElement('canvas'); puff.width = puff.height = 48; { const q = puff.getContext('2d'), l = q.createRadialGradient(24, 24, 0, 24, 24, 24); l.addColorStop(0, 'rgba(236,243,252,.95)'); l.addColorStop(.45, 'rgba(226,236,249,.5)'); l.addColorStop(1, 'rgba(215,228,246,0)'); q.fillStyle = l; q.fillRect(0, 0, 48, 48); }
+    const size = () => { W = S.clientWidth; H = S.clientHeight; off = S.offsetLeft; max = Math.max(1, W - K.offsetWidth - 2 * K.offsetLeft); cw = innerWidth; ch = innerHeight - S.offsetTop + UP;
+      const d = Math.min(2, devicePixelRatio || 1); C.width = cw * d; C.height = ch * d; C.style.cssText = `left:${-off}px;top:${-UP}px;width:${cw}px;height:${ch}px`; g.setTransform(d, 0, 0, d, off * d, UP * d); };
+    const flake = (px, py, vx, vy, r, life, puff) => { if (parts.length < 260) parts.push({ x:px, y:py, vx, vy, r, life, t:0, puff, c:BLUE[Math.random() * 3 | 0] }); };
+    // Snowboarder: zwei ganze Schwünge bis zum Ende der Bahn
+    const bend = () => 2 * Math.PI / (max / 2), carve = px => 44 + 7 * Math.sin(px * bend());
+    const spray = (n, boost) => { const y = carve(X) + 3, bx = X + (V >= 0 ? 26 : 62), turn = Math.cos(X * bend());
+      for (; n > 0; n--) { if (n < 1 && Math.random() > n) break; const k = Math.random(); if (k < .4) flake(bx + rnd(-6, 8), y - 1, -V * rnd(.04, .18), -rnd(6, 52), rnd(6, 11), rnd(.45, .9), true);
+        else flake(bx + rnd(-3, 8), y, -V * rnd(.08, .45) + rnd(-20, 20), -rnd(30, 150) * boost * (.75 + .35 * Math.abs(turn)), rnd(.8, 2.7), rnd(.4, .85)); } };
+    const drawPiste = () => {
+      const x0 = 36, x1 = X + 40; if (X > 1) { const path = o => { g.beginPath(); for (let q = 0; q <= X + 4; q += 4) { const c = Math.min(q, X); g.lineTo(x0 + c + (x1 - x0 - X) * (X ? c / X : 0), carve(c) + 4 + o); } };
+        const fade = (a, b) => { const l = g.createLinearGradient(x0, 0, x1, 0); l.addColorStop(0, `rgba(255,255,255,${a})`); l.addColorStop(1, `rgba(255,255,255,${b})`); return l; };
+        g.lineCap = g.lineJoin = 'round'; g.lineWidth = 10; g.strokeStyle = fade(.05, .24); path(0); g.stroke(); g.lineWidth = 2.6; g.strokeStyle = fade(.3, 1); path(-3.4); g.stroke(); g.lineWidth = 1.5; g.strokeStyle = fade(.18, .7); path(3.4); g.stroke(); } };
+    // Gondel: Seil zwischen zwei Stützen, gibt unter der Kabine nach
+    const cab = () => X + K.offsetWidth / 2, rope = px => ROPE - SLOPE * px, sag = () => 2 + 7 * Math.sin(Math.PI * clamp(cab() / W, 0, 1));
+    const drawRope = () => { const l = -11, r = W + 11, c = cab(), cy = rope(c) + sag();
+      g.strokeStyle = g.fillStyle = '#2A2F3A'; for (const q of [l, r]) { const y = rope(q); g.beginPath(); g.moveTo(q - 2, y); g.lineTo(q + 2, y); g.lineTo(q + 4, ch - UP); g.lineTo(q - 4, ch - UP); g.fill(); g.lineCap = 'round'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(q - 8, y + 3.4 + 8 * SLOPE); g.lineTo(q + 8, y + 3.4 - 8 * SLOPE); g.stroke(); }
+      g.lineWidth = 2.4; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-off - 4, rope(-off - 4)); g.lineTo(l, rope(l)); g.lineTo(c, cy); g.lineTo(r, rope(r)); g.lineTo(cw - off + 4, rope(cw - off + 4)); g.stroke();
+      if (X > 1) { g.strokeStyle = '#E4211B'; g.lineWidth = 3.8; g.beginPath(); g.moveTo(l, rope(l)); g.lineTo(c, cy); g.stroke(); }
+      const f0 = Math.max(far + 40, c + 10), on = q => cy + (rope(r) - cy) * clamp((q - c) / (r - c), 0, 1) - 2.2;   // Schnee auf dem Seil, bis die Rollen ihn herunterschieben
+      if (f0 < r - 12){ g.lineCap = 'round'; for (const [col, w, up] of [['#B9CDEB', 4.2, 0], ['#fff', 2.6, .7]]){ g.strokeStyle = g.fillStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(f0, on(f0) - up); g.lineTo(r - 10, on(r - 10) - up); g.stroke(); for (let q = 46, i = 0; q < r - 12; q += 11 + i * 5 % 7, i++) if (q > f0) { g.beginPath(); g.ellipse(q, on(q) - up, w * 1.5 + i % 3, w * .5 + .6 + (i * 3 % 4) * .4, -.12, 0, 7); g.fill(); } } } };
+    const draw = () => {
+      g.clearRect(-off, -UP, cw, ch); const p = X / max; if (gondel) drawRope(); else drawPiste();
+      for (const q of parts) { const a = 1 - q.t / q.life; if (q.puff){ const r = q.r * (1 + 1.5 * (1 - a)); g.globalAlpha = .62 * a; g.drawImage(puff, q.x - r, q.y - r, 2 * r, 2 * r); continue; }
+        g.globalAlpha = Math.min(1, a * 1.8); g.fillStyle = q.c; g.beginPath(); g.arc(q.x, q.y, q.r, 0, 7); g.fill(); } g.globalAlpha = 1;
+      if (gondel) { K.style.transform = `translate3d(${X}px,${rope(cab()) + sag() - 3.9}px,0)`; fig.style.transform = `rotate(${th}rad)`; cap.style.transform = `scale(${1 - .3 * shed},${1 - shed})`; B.style.transform = `scale(${1 + .07 * p})`; }
+      else { K.style.transform = `translate3d(${X}px,${X > .5 ? carve(X) - 44 : 0}px,0)`; fig.style.transform = `rotate(${th}rad)`; }
+      T.style.opacity = 1 - Math.min(1, X / (max * .5)); };
+    const tick = t => { raf = 0; if (!S.isConnected) return; const dt = Math.min(.034, (t - (last || t - 16)) / 1000); last = t;
+      const px = X, pv = V; X = calm ? x : X + (x - X) * (1 - Math.exp(-dt * follow)); if (Math.abs(x - X) < .15) X = x; V = dt ? (X - px) / dt : 0; const acc = dt ? (V - pv) / dt : 0;
+      if (!calm && gondel) { om += (-46 * th - 3 * om + clamp(acc, -5e3, 5e3) * .011) * dt; th = clamp(th + om * dt, -.46, .46);
+        const c = cab(), y = rope(c) + sag(); if (X > far) { let n = (X - far) * .55; for (; n > 0; n--) if (n >= 1 || Math.random() < n) flake(c + rnd(8, 20), y - 2, rnd(-14, 26), rnd(-46, 6), rnd(.8, 2.1), rnd(.6, 1.1)); far = X; }
+        if (Math.abs(om) > .9 && shed < .92) { const e = Math.min(.92 - shed, Math.abs(om) * dt * .32); shed += e; for (let n = e * 95; n > 0; n--) if (n >= 1 || Math.random() < n) flake(c + rnd(-17, 17), y + 17, -Math.sign(om) * rnd(4, 40) + V * .25, rnd(-34, 12), rnd(1, 2.8), rnd(.7, 1.2)); } }
+      else if (!calm) { const v = Math.abs(V); if (v > 26 && X > 2) spray(Math.min(12, v * dt * .8), Math.min(1.25, .45 + v / 700)); th += ((X > .5 ? -.34 * Math.cos(X * bend()) * Math.min(1, X / 20) * (done && X > max - 4 ? 0 : 1) - Math.min(.2, v / 3200) * Math.sign(V) : 0) - th) * (1 - Math.exp(-dt * 14)); }
+      for (let i = parts.length - 1; i >= 0; i--) { const q = parts[i]; q.t += dt; if (q.t >= q.life) { parts.splice(i, 1); continue; } q.vy += (q.puff ? -8 : 300) * dt; q.vx *= 1 - (q.puff ? 2.4 : 1.1) * dt; q.x += q.vx * dt; q.y += q.vy * dt; }
+      draw(); if (id !== null || X !== x || parts.length || Math.abs(th) > .004 || Math.abs(om) > .02) go(); else last = 0; };
+    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    const set = (v, f) => { x = clamp(v, 0, max); follow = f || 26; S.setAttribute('aria-valuenow', Math.round(100 * x / max)); go(); };
+    const finish = () => { if (done) return; done = true; S.classList.remove('hint'); S.classList.add('done'); const rest = max - X; set(max, 15);
+      const wait = calm ? 60 : Math.min(420, 60 + rest * 1.5);   // erst ankommen, dann der Abschluss: Schneefahne beim Abbremsen, die Gondel schwingt an der Station aus
+      setTimeout(() => { if (navigator.vibrate) navigator.vibrate(14); if (calm) return; if (gondel) { om -= 4.2; for (let i = 0; i < 34; i++) flake(cab() + rnd(-20, 20), rope(cab()) + rnd(6, 20), rnd(-70, 90), rnd(-90, 10), rnd(1, 3), rnd(.6, 1)); }
+        else for (let i = 0; i < 90; i++) flake(X + rnd(38, 66), carve(X) + 5, rnd(-50, 210), -rnd(40, 330) * Math.random(), i % 4 ? rnd(1, 3.4) : rnd(10, 18), rnd(.45, .95), !(i % 4)); go(); }, wait);
+      setTimeout(enter, wait + (calm ? 60 : gondel ? 380 : 300)); };
+    S.addEventListener('pointerdown', e => { if (done || id !== null) return; id = e.pointerId; try { S.setPointerCapture(id); } catch(err){} x0 = e.clientX - x; moved = 0; S.classList.add('drag'); go(); e.preventDefault(); });
     S.addEventListener('pointermove', e => { if (e.pointerId !== id) return; moved = Math.max(moved, Math.abs(e.clientX - x0 - x), x); set(e.clientX - x0); });
-    const up = e => { if (e.pointerId !== id) return; id = null; S.classList.remove('drag'); if (x > max * .8) return finish(); set(0, true); if (ready) mapGo();
-      if (moved < 6) { if (++taps > 1) return finish(); S.classList.remove('hint'); void S.offsetWidth; S.classList.add('hint'); } };
+    const up = e => { if (e.pointerId !== id) return; id = null; S.classList.remove('drag'); if (x > max * .8) return finish(); if (ready) mapGo();
+      if (moved < 6) { if (++taps > 1) return finish(); set(46, 12); setTimeout(() => { if (id === null && !done) set(0, 9); }, 330); } else set(0, 9); };
     S.addEventListener('pointerup', up); S.addEventListener('pointercancel', up);
-    S.addEventListener('keydown', e => { if (['ArrowRight', 'End', 'Enter', ' '].includes(e.key)) { e.preventDefault(); e.stopPropagation(); size(); finish(); } });
-    setTimeout(() => { ready = true; if (id === null) mapGo(); }, matchMedia('(prefers-reduced-motion:reduce)').matches ? 200 : 2350);   // das Logo steht: jetzt darf die Karte entstehen, nur nicht mitten in einem Zug am Schieber
+    S.addEventListener('keydown', e => { if (['ArrowRight', 'End', 'Enter', ' '].includes(e.key)) { e.preventDefault(); e.stopPropagation(); finish(); } });
+    size(); draw(); addEventListener('resize', () => { if (!S.isConnected || done) return; size(); x = X = 0; draw(); });
+    setTimeout(() => { ready = true; if (id === null) mapGo(); }, calm ? 200 : 2350);   // das Logo steht: jetzt darf die Karte entstehen, nur nicht mitten in einem Zug am Schieber
   };
   { const I = $('#intro'), R = document.documentElement.classList, ls = R.contains('ls');
     if (ls && !R.contains('ls-q')) { mapGate = new Promise(r => { mapGo = r; }); lsSlide(); requestAnimationFrame(() => $('.ls-w').classList.add('go')); }
