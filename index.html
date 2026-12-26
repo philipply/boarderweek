@@ -34,7 +34,7 @@
 @font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/barlow-latin-700-normal.woff2) format('woff2')}
 :root{
   --ink:#111; --ink2:#46464A; --muted:#6A6965; --paper:#F8F6F0; --paper2:#EFEBE1; --rule:#D9D3C4;
-  --card:#fff; --blk:#111; --onblk:#fff; --press:rgba(17,17,17,.06); --fs:1;
+  --card:#fff; --blk:#111; --onblk:#fff; --press:rgba(17,17,17,.06); --lila:#8E2DE2; --fs:1;
   --yellow:#FFC20E; --orange:#FF7A1A; --red:#E2231A; --blue:#1F6FD1; --green:#1C9C57; --party:#8E2DE2;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
   --cond:'Barlow Condensed',system-ui,sans-serif; --body:'Barlow',system-ui,-apple-system,sans-serif;
@@ -378,6 +378,37 @@ button.nb::after{content:'';position:absolute;inset:-4px -8px -5px}
 .ev.past{opacity:.45}
 .evh{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font:800 italic calc(24px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;color:var(--ink)}
 .evh::after{content:'';flex:1;height:4px;background:var(--ink);transform:skewX(-30deg)}
+/* Tagesprogramm als Abfahrt, verwandt mit dem Rückblick zwischen zwei Wochen: Die Piste schwingt links von Foto zu Foto,
+   rechts steht alles in einer Spalte, damit man Uhrzeiten und Titel in einem Zug von oben nach unten liest. */
+.abf{position:relative;padding:12px 0 30px}
+.abf > svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;pointer-events:none}
+.abf .t1{stroke:#B7C9E6;stroke-width:11}.abf .t2{stroke:var(--paper);stroke-width:6.5}
+.dark .abf .t1{stroke:#47527F}
+.abf.zieh path{stroke-dasharray:1 1.1;animation:abf .9s cubic-bezier(.35,0,.2,1) backwards}
+@keyframes abf{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.hp{position:relative;display:grid;grid-template-columns:114px minmax(0,1fr);gap:13px;align-items:center;width:100%;padding:8px 0;text-align:left}
+.hp .sp{display:flex;align-items:center;justify-content:center;width:78px;aspect-ratio:4/3;background:#222 center/cover no-repeat;border:3px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(17,24,39,.14),0 6px 14px rgba(17,24,39,.17);transform:rotate(-2.4deg);transition:scale .15s}
+.hp:nth-of-type(even) .sp{margin-left:36px;transform:rotate(2.2deg)}
+.hp:active .sp{scale:.95}
+.dark .hp .sp{border-color:#E9E6DD}
+.hp .sp.em{background:linear-gradient(#DCE8F7,#C3D5EE);font:normal 27px/1 var(--body)}
+.dark .hp .sp.em{background:linear-gradient(#3A4674,#2B355C)}
+.hp .z{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;min-height:calc(18px*var(--fs))}
+.hp time{font:800 italic calc(18px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.2px;color:var(--lila)}
+.hp time s{margin-left:7px;color:var(--muted);text-decoration-thickness:1.5px}
+.hp .z em{display:inline-flex;align-items:center;gap:5px;font:700 calc(12.5px*var(--fs))/1 var(--body);font-style:normal;color:var(--muted)}
+.hp .z .on{color:#C41C14}.dark .hp .z .on{color:#FF8A80}
+.hp .z .eq{height:10px}.hp .z .eq b{width:2.5px}
+.hp .z .chg{padding:3px 5px 2px;background:var(--blk);color:var(--onblk);font:800 italic calc(11.5px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px}
+.hp .z .chg.upd{background:#D01F17;color:#fff}
+.hp .n{display:block;margin-top:3px;font:800 italic calc(21px*var(--fs))/1.08 var(--cond);overflow-wrap:break-word}
+.hp .n span{background-repeat:no-repeat}
+.hp.hi .n span{background-image:linear-gradient(transparent 56%,var(--yellow) 56%,var(--yellow) 92%,transparent 92%)}.dark .hp.hi .n span{background-image:linear-gradient(transparent 80%,var(--yellow) 80%,var(--yellow) 92%,transparent 92%)}
+.hp small{display:block;margin-top:3px;font:500 calc(14px*var(--fs))/1.35 var(--body);color:var(--ink2)}
+.hp small b{display:block;font-weight:700;color:var(--ink)}
+.hp.aus :is(time,.n){color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}.hp.aus .sp{filter:grayscale(1) contrast(.55) brightness(1.3)}.dark .hp.aus .sp{filter:grayscale(1) brightness(.6)}
+@media (max-width:350px){ .hp{grid-template-columns:86px minmax(0,1fr);gap:11px} .hp .sp{width:64px} .hp:nth-of-type(even) .sp{margin-left:22px} }
+@media (prefers-reduced-motion:reduce){ .abf.zieh path{animation:none} }
 .ev.hi .t b{background:linear-gradient(transparent 54%,var(--yellow) 54%,var(--yellow) 92%,transparent 92%)}
 .ev .t .soon{margin-left:8px;font:600 calc(12.5px*var(--fs))/1 var(--body);font-style:normal;color:var(--muted);white-space:nowrap}
 .stamp{display:inline-block;margin-left:8px;padding:2px 6px 1px;border:1.5px solid var(--red);color:var(--red);font:800 italic calc(13px*var(--fs))/1 var(--cond);text-transform:uppercase;vertical-align:3px}
@@ -957,7 +988,7 @@ button.fact{width:100%;text-align:left}
 .polaroid:active{transform:rotate(2deg) scale(.95)}
 
 /* ================= Abend-Aussehen ================= */
-html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:#1D2340;--rule:#333B5E;--card:#232A4A;--blk:#F3F1EA;--onblk:#111;--press:rgba(255,255,255,.07);
+html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:#1D2340;--rule:#333B5E;--card:#232A4A;--blk:#F3F1EA;--onblk:#111;--press:rgba(255,255,255,.07);--lila:#C796F1;
   --party:#B26BF5;--sh:0 1px 2px rgba(0,0,0,.3),0 5px 16px rgba(0,0,0,.28);color-scheme:dark}
 #plabels,#pins,#intro{--ink:#111;--blk:#111;--onblk:#fff;color:#111}
 .dark .pass,.dark .pick,.dark .inst-card,.dark .placecard{color:var(--ink)}
@@ -2587,6 +2618,32 @@ function dayHead(){
   head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); { const c = $('#wxChip'); if (c) c.onclick = openWeather; }
   { const nl = $('#led'); if (nl) nl.onclick = () => { if (sheetState === 'peek' || sheetState === 'mini') snap('mid'); body.scrollTo({ top:0, behavior:reduce() ? 'auto' : 'smooth' }); }; }
 }
+/* Jedes Foto nur einmal am Tag: Teilen sich zwei Events eins, behält es das wichtigere, das andere bekommt ein freies aus seiner Kategorie. Service hat kein Foto, sondern sein Emoji. */
+const PIC_ALT = { sport:['hobby', 'freestyle', 'fcontest'], action:['volley', 'contest', 'testarea'], party:['apres', 'snowbase', 'club'], chill:['vtday', 'vtnight'] };
+function dayPics(evs){
+  const out = new Map(), used = new Set(), L = byPrio(evs.filter(e => e.cat !== 'orga')), late = [];
+  L.sort((a, b) => /testarea/i.test(b.title) - /testarea/i.test(a.title));
+  for (const e of L){ const p = photoFor(e); if (used.has(p)) late.push(e); else { used.add(p); out.set(e, p); } }
+  for (const e of late){ const p = (PIC_ALT[e.cat] || []).find(x => !used.has(x)) || photoFor(e); used.add(p); out.set(e, p); }
+  return out;
+}
+function stopHTML(e, pic){
+  const st = e.aus ? 'aus' : status(e), dt = e.s - now(), live = st === 'live', soon = st === 'next' && dt > 0 && dt < 120, late = e.upd && !e.aus && e.t !== e.o.t && st !== 'past', hi = dayTop(e.d) === e && e.d !== 7;
+  const note = [live ? 'Läuft gerade' : '', hi ? 'Hauptact des Tages' : ''].filter(Boolean).join(', ');
+  return `<button class="hp ${e.aus ? 'aus' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''}>${pic ? `<span class="sp" style="background-image:url(${IMG[pic]})"></span>` : `<span class="sp em" aria-hidden="true">${e.emo}</span>`}
+    <span><span class="z"><time>${e.from ? 'ab ' : ''}${e.t} Uhr${late ? `<s aria-label="statt ${e.o.t}">${e.o.t}</s>` : ''}</time>${live ? `<em class="on">${EQ}läuft</em>` : soon ? `<em>${inText(dt)}</em>` : ''}${e.chg && st !== 'past' ? `<em class="chg ${e.upd ? 'upd' : ''}">${e.chg}</em>` : ''}</span>
+    <b class="n"><span>${esc(e.title)}</span></b><small>${e.note ? `<b>${esc(e.note)}</b>` : ''}${[e.where, e.lineup.join(', ')].filter(Boolean).map(esc).join('<br>')}</small></span></button>`;
+}
+/* Die Piste: startet unter der Überschrift, läuft hinter jedem Foto durch und zieht nach dem letzten Event ins Tal aus */
+let abfDay = null;
+function dayTrack(){
+  const R = body.querySelector('.abf'); if (!R || !R.offsetWidth) return;
+  const S = [...R.querySelectorAll('.sp')], pts = [[S[0].offsetWidth * .92, 0], ...S.map(x => [x.offsetLeft + x.offsetWidth / 2, x.offsetParent.offsetTop + x.offsetTop + x.offsetHeight / 2])], [lx] = pts[pts.length - 1];
+  pts.push([lx + (S.length % 2 ? 26 : -26), R.offsetHeight - 8]);
+  let d = `M${pts[0].map(Math.round)}`; for (let i = 1; i < pts.length; i++){ const [a, b] = pts[i - 1], [c, e] = pts[i], m = (e - b) * .56; d += `C${[a, b + m, c, e - m, c, e].map(Math.round)}`; }
+  R.querySelectorAll('path').forEach(x => x.setAttribute('d', d));
+}
+const abfRO = new ResizeObserver(dayTrack);
 function renderDay(){
   if (offSeason()) return renderSeason();
   if (state.day === PRE){ if (isPre()) return renderPre(); state.day = 0; renderGates(); }
@@ -2596,10 +2653,10 @@ function renderDay(){
   const rest = d === td ? evs.filter(e => status(e) !== 'past') : evs;   // was heute vorbei ist, steht nur noch in der Suche
   let html = d === 0 && (DEMO || now() < 1440) ? `<button class="go-sign start" id="toStart" aria-label="Ankommen: dein Anreisetag in vier Schritten">${ic('flagi')}So startest du</button>` : '';
   html += '<h3 class="evh">Events</h3>';
-  if (rest.length) html += rest.map(e => rowHTML(e)).join('');
+  if (rest.length){ const P = dayPics(rest); html += `<div class="abf${abfDay !== d && !reduce() ? ' zieh' : ''}"><svg aria-hidden="true"><path class="t1" pathLength="1"/><path class="t2" pathLength="1"/></svg>${rest.map(e => stopHTML(e, P.get(e))).join('')}</div>`; }
   else { const nx = EVENTS.find(e => e.d === d + 1); html += `<div class="nothing"><p>Für heute ist alles gelaufen.${nx ? ` Morgen geht es um ${nx.t} Uhr weiter.` : ''}</p>${nx ? '<button class="btn" id="tmrw">Programm für morgen</button>' : ''}</div>`; }
   if (d === 7 && (d === td || DEMO)) html += fbHTML();
-  body.innerHTML = html; bindFb();
+  body.innerHTML = html; abfDay = d; bindFb(); abfRO.disconnect(); { const R = body.querySelector('.abf'); if (R) abfRO.observe(R); }
   body.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
   const tm = $('#tmrw'); if (tm) tm.onclick = () => setDay(d + 1);
   const ts = $('#toStart'); if (ts) ts.onclick = () => openStart();
