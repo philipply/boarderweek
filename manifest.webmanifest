@@ -84,21 +84,21 @@
   "screenshots": [
     {
       "src": "img/schirm-tag.webp",
-      "sizes": "585x1266",
+      "sizes": "1170x2532",
       "type": "image/webp",
       "form_factor": "narrow",
       "label": "Heute auf der 3D-Karte"
     },
     {
       "src": "img/schirm-woche.webp",
-      "sizes": "585x1266",
+      "sizes": "1170x2532",
       "type": "image/webp",
       "form_factor": "narrow",
       "label": "Die ganze Woche mit Suche"
     },
     {
       "src": "img/schirm-pisten.webp",
-      "sizes": "585x1266",
+      "sizes": "1170x2532",
       "type": "image/webp",
       "form_factor": "narrow",
       "label": "3D-Pistenplan mit Liften und Hütten"
