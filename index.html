@@ -279,7 +279,8 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .eq b:nth-child(1){animation-duration:.62s}.eq b:nth-child(2){animation-duration:.88s;animation-delay:-.5s}.eq b:nth-child(3){animation-duration:.54s;animation-delay:-.2s}.eq b:nth-child(4){animation-duration:.76s;animation-delay:-.9s}
 @keyframes eq{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
 .ev .t .soon.run.v::before{display:none}.ev .t .soon.run .eq{height:10px;margin-right:5px;vertical-align:-1px}.ev .t .soon.run .eq b{width:2.5px}
-/* Kopf der Startansicht: groß steht, was gerade läuft, und auf der Fahne wo, in Form und Farbe wie die Fahnen auf der Karte. Den Tag zeigen schon die Tore oben. */
+/* Kopf der Startansicht: groß steht, was gerade läuft, darunter wo und bis wann. Laufen mehrere Events, bekommt jedes eine gleiche Zeile mit Bild.
+   Das Zeichen vor dem Ort trägt die Farbe der Fahne auf der Karte. Den Tag zeigen schon die Tore oben. */
 .nk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
 .nl{display:flex;align-items:center;gap:8px;min-width:0;font:800 italic calc(18px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;color:var(--ink2)}
 .nl.on{color:var(--red)}.dark .nl.on{color:#FF6B60}.nl .eq{height:15px;flex:none}
@@ -288,18 +289,21 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 button.nb::after{content:'';position:absolute;inset:-4px -8px -5px}
 .nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:1px 3px 0 0;font:800 italic calc(34px*var(--fs))/.98 var(--cond);letter-spacing:-.2px;overflow-wrap:anywhere}
 .nt.lang{font-size:calc(28px*var(--fs))}
-.np{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:8px;font:600 calc(14.5px*var(--fs))/1.2 var(--body);color:var(--ink2)}
-.nf{position:relative;display:inline-flex;align-items:center;min-width:0;max-width:100%;padding-left:3px}
-.nf::before{content:'';position:absolute;left:0;top:-3px;bottom:-7px;width:3px;border-radius:2px;background:repeating-linear-gradient(var(--c) 0 7px,#fff 7px 11px);box-shadow:0 0 0 .5px rgba(0,0,0,.3)}
-.nf span{display:flex;align-items:center;gap:6px;min-width:0;height:calc(27px*var(--fs));padding:0 19px 0 8px;background:var(--c);color:var(--cf);font:800 italic calc(17px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.2px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%)}
-.nf b{min-width:0;padding:1px 2px 0 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:inherit}
-.nf svg{flex:none;width:15px;height:15px}
-.nx{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin-top:11px;padding:0;text-align:left;font:800 italic calc(19px*var(--fs))/1.1 var(--cond);color:var(--ink)}
-.nx::after{content:'';position:absolute;inset:-6px -8px}
-.nx > b{flex:0 1 auto;font:inherit;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:2px}
-.nx .nf{flex:0 1 auto;min-width:40%}.nx .nf::before{bottom:-3px;top:-2px}.nx .nf span{height:calc(22px*var(--fs));font-size:calc(14px*var(--fs));padding:0 15px 0 7px}.nx .nf svg{width:12px;height:12px}
-.nx.w{color:var(--ink2);font-size:calc(16px*var(--fs))}
-.nm + .nx{margin-top:15px}
+.np{display:flex;flex-wrap:wrap;align-items:center;gap:3px 11px;margin-top:9px;font:600 calc(15px*var(--fs))/1.2 var(--body);color:var(--ink2)}
+.nw{display:flex;align-items:center;gap:7px;min-width:0;color:var(--ink);font-weight:700;font-size:calc(16.5px*var(--fs))}
+.nw i{display:grid;place-items:center;flex:none;width:21px;height:21px;border-radius:50%;background:var(--c);color:var(--cf)}
+.nw svg{width:13px;height:13px}
+.nrs{margin-top:5px}
+.nr{display:grid;grid-template-columns:62px minmax(0,1fr);gap:0 14px;align-items:center;width:calc(100% + 16px);margin:0 -8px;padding:8px;color:var(--ink);text-align:left}
+.nr + .nr{border-top:1px solid var(--rule)}
+.nr:last-child{padding-bottom:0}
+.nr .nph{width:62px;height:49px;border:2.5px solid #fff;border-radius:3px;background:center/cover no-repeat;box-shadow:0 1px 2px rgba(17,24,39,.14),0 3px 9px rgba(17,24,39,.14);transform:rotate(-1.6deg)}
+.nr:nth-child(even) .nph{transform:rotate(1.6deg)}.dark .nr .nph{border-color:#E9E6DD}
+.nr:active .nph{transform:scale(.95)}
+.nr .nt{font-size:calc(25px*var(--fs));line-height:1}.nr .nt.lang{font-size:calc(22px*var(--fs))}
+.nr .np{justify-content:space-between;margin-top:5px;font-size:calc(14px*var(--fs))}.nr .nw{font-size:calc(15px*var(--fs))}.nr .nw i{width:19px;height:19px}.nr .nw svg{width:12px;height:12px}
+.nmore{position:relative;display:block;margin-top:9px;padding:0;font:700 calc(14px*var(--fs))/1.2 var(--body);color:var(--ink2);text-decoration:underline;text-underline-offset:3px}
+.nmore::after{content:'';position:absolute;inset:-10px -12px}
 
 /* ---------- Liftpass (Programm) ---------- */
 .passwrap{position:absolute;left:8px;right:8px;bottom:0;z-index:20;height:calc(100% - var(--st) - 134px);will-change:transform;transform:translateY(100%)}
@@ -2538,17 +2542,18 @@ function rowHTML(e, { past = false, sub = null } = {}){
   const hi = !past && dayTop(e.d) === e && e.d !== 7, live = st === 'live' && !past, note = [live ? 'Läuft gerade' : '', hi ? 'Hauptact des Tages' : ''].filter(Boolean).join(', ');
   return `<button class="ev ${past ? 'past' : ''} ${e.aus ? 'aus' : ''} ${live ? 'live' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''}><time>${e.from ? '<small>ab</small>' : ''}${e.t}${late ? `<s aria-label="statt ${e.o.t}">${e.o.t}</s>` : ''}</time><i class="emo" aria-hidden="true">${e.emo}</i><span class="t"><b>${esc(e.title)}</b>${e.chg && !past ? `<em class="chg ${e.upd ? 'upd' : ''}">${e.chg}</em>` : ''}${live ? `<em class="soon run v">${EQ}läuft</em>` : soon ? `<em class="soon">${inText(dt)}</em>` : ''}<small>${s2}</small></span></button>`;
 }
-const flag = e => !e.where ? '' : `<span class="nf" style="${e.cat === 'orga' ? '--c:var(--blk);--cf:var(--onblk)' : cv(CAT[e.cat])}"><span>${ic(CAT[e.cat].icon)}<b>${esc(e.where)}</b></span></span>`;
+const whereHTML = e => !e.where ? '' : `<span class="nw" style="${e.cat === 'orga' ? '--c:var(--blk);--cf:var(--onblk)' : cv(CAT[e.cat])}"><i>${ic(CAT[e.cat].icon)}</i>${esc(e.where)}</span>`;
 /* Läuft etwas, steht es hier mit seinem Ort. Sonst das nächste Event, an anderen Tagen das Highlight. */
 function dayHead(){
   const d = state.day, td = todayIdx(), top = byPrio(EVENTS.filter(e => e.d === d && !e.aus))[0], lives = d === td ? liveNow() : [], nx = nowNext(lives), pre = isPre() && d === 0 && teaser(), n = now(); ledKey = nowKey(liveNow());
-  const main = lives[0] || nx || (d === 7 ? null : top), pic = main || top, more = lives.slice(1, lives.length > 3 ? 2 : 3), rest = lives.length - 1 - more.length;
+  const main = lives[0] || nx || (d === 7 ? null : top), pic = main || top, show = lives.length > (AH && AH < 700 ? 2 : 3) ? 2 : lives.length, rest = lives.length - show;
   const lab = lives.length ? `${EQ}Jetzt` : nx ? (nx.s - n <= 60 ? 'Gleich' : 'Als Nächstes') : pre ? pre.t : d === 7 ? 'Abreisetag' : main ? `Highlight am ${DAY_LONG[d]}` : DAY_LONG[d];
-  const when = !main ? '' : lives.length ? (main.e ? `bis ${main.e}` : `seit ${main.t}`) : nx && nx.s - n <= 60 ? inText(nx.s - n) : `${nx && nx.d !== td ? 'morgen ' : ''}${main.from ? 'ab ' : ''}${main.t} Uhr`;
-  const title = main ? main.title : d === 7 ? 'Gute Heimfahrt!' : 'Noch kein Programm', nt = `<b class="nt ${title.length > 17 ? 'lang' : ''}">${esc(title)}</b>`;
+  const till = e => e.e ? `bis ${e.e}` : `seit ${e.t}`, when = !main ? '' : lives.length ? till(main) : nx && nx.s - n <= 60 ? inText(nx.s - n) : `${nx && nx.d !== td ? 'morgen ' : ''}${main.from ? 'ab ' : ''}${main.t} Uhr`;
+  const big = t => `<b class="nt ${t.length > 17 ? 'lang' : ''}">${esc(t)}</b>`, at = (e, w) => `<span class="np">${whereHTML(e)}<span>${w}</span></span>`, img = e => `style="background-image:url(${IMG[photoFor(e)]})"`;
   head.innerHTML = `<div class="nowh"><div class="nk"><span class="nl ${lives.length ? 'on' : ''}">${lab}</span><span id="wxSlot" data-d="${d}">${wxChip(d)}</span></div>
-    <div class="nm">${main ? `<button class="nb" data-id="${main.id}">${nt}<span class="np">${flag(main)}<span>${when}</span></span></button>` : `<div class="nb">${nt}</div>`}${pic ? `<button class="polaroid" data-id="${pic.id}" style="background-image:url(${IMG[photoFor(pic)]})" tabindex="-1" aria-hidden="true"></button>` : ''}</div>
-    ${more.map(e => `<button class="nx" data-id="${e.id}"><b>${esc(e.title)}</b>${flag(e)}</button>`).join('')}${rest > 0 ? `<button class="nx w" id="led"><b>und ${rest} weitere</b></button>` : ''}</div>`;
+    ${show > 1 ? `<div class="nrs">${lives.slice(0, show).map(e => `<button class="nr" data-id="${e.id}"><i class="nph" ${img(e)}></i><span>${big(e.title)}${at(e, till(e))}</span></button>`).join('')}</div>`
+      : `<div class="nm">${main ? `<button class="nb" data-id="${main.id}">${big(main.title)}${at(main, when)}</button>` : `<div class="nb">${big(d === 7 ? 'Gute Heimfahrt!' : 'Noch kein Programm')}</div>`}${pic ? `<button class="polaroid" data-id="${pic.id}" ${img(pic)} tabindex="-1" aria-hidden="true"></button>` : ''}</div>`}
+    ${rest > 0 ? `<button class="nmore" id="led">${rest === 1 ? 'Und 1 weiteres Event' : `Und ${rest} weitere Events`}</button>` : ''}</div>`;
   head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); { const c = $('#wxChip'); if (c) c.onclick = openWeather; }
   { const nl = $('#led'); if (nl) nl.onclick = () => { if (sheetState === 'peek' || sheetState === 'mini') snap('mid'); body.scrollTo({ top:0, behavior:reduce() ? 'auto' : 'smooth' }); }; }
 }
