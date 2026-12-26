@@ -865,10 +865,11 @@ button.fact{width:100%;text-align:left}
 .season{position:absolute;inset:0;z-index:8;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--paper);visibility:hidden}
 #app.wait .season{visibility:visible}
 #app.wait :is(.passwrap,.centre,#pins,.sunglow,.shade-top,.mapnote,#scene){visibility:hidden}
+#app.wait .top{grid-template-columns:auto 1fr auto;column-gap:10px}#app.wait .logo{order:-1}   /* Logo links, in der Mitte hängt der Pass */
 #app.wait :is(.logo,.signs){transition:opacity .25s,transform .25s}
 #app.wait.sn-low .logo{opacity:0}
 #app.wait.sn-down:not(.menu) .signs{opacity:0;transform:translateY(-14px);pointer-events:none}   /* beim Lesen aus dem Weg, beim Zurückblättern wieder da */
-.sn-hero{position:relative;padding:calc(var(--st) + 50px) 22px 26px}
+.sn-hero{position:relative;padding:0 22px 26px}
 .sn-hero:last-child{min-height:100%}   /* ohne Rückblick füllt der Himmel die Seite */
 .sn-bg{position:absolute;inset:0;overflow:hidden;background:#2F6FB4 url(img/warten-tag.webp) 76% 100%/cover no-repeat}
 .dark .sn-bg{background:#1B1A2B url(img/warten-nacht.webp) 46% 100%/cover no-repeat}
@@ -878,12 +879,12 @@ button.fact{width:100%;text-align:left}
 .season .ls-fl{position:absolute!important;opacity:.55}
 .season .ls-fl::before,.season .ls-fl::after{filter:brightness(1.6)}
 #app.sn-low .season .ls-fl::before,#app.sn-low .season .ls-fl::after{animation-play-state:paused}
-/* Der Skipass für die nächste Woche hängt am Band unter dem Logo. Sein Strichcode hat einen Strich pro Woche, vergangene Wochen sind rot. */
-.cp-hang{display:flex;flex-direction:column;align-items:center;width:min(100%,330px);margin:0 auto;transform-origin:50% -40px;animation:cpSway 7s ease-in-out infinite}
+/* Der Skipass für die nächste Woche hängt an einem Band, das von oben hereinkommt. Sein Strichcode hat einen Strich pro Woche, vergangene Wochen sind rot. */
+.cp-hang{display:flex;flex-direction:column;align-items:center;width:min(100%,330px);margin:0 auto;transform-origin:50% 0;animation:cpSway 7s ease-in-out infinite}
 @keyframes cpSway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
 .cp-hang.go{animation:cpDrop 1.9s cubic-bezier(.3,.1,.3,1) both,cpSway 7s 1.9s ease-in-out infinite}
 @keyframes cpDrop{0%{transform:translateY(-110%) rotate(-7deg)}38%{transform:rotate(5deg)}60%{transform:rotate(-3.4deg)}80%{transform:rotate(1.6deg)}100%{transform:rotate(-.9deg)}}
-.cp-band{width:24px;height:62px;margin-bottom:-13px;background:linear-gradient(90deg,var(--red) 0 34%,#fff 34% 40%,var(--red) 40% 60%,#fff 60% 66%,var(--red) 66%);box-shadow:0 3px 8px rgba(10,30,70,.3);z-index:1;clip-path:polygon(0 0,100% 0,100% 88%,72% 100%,28% 100%,0 88%)}
+.cp-band{width:24px;height:calc(var(--st) + 101px);margin:-10px 0 -13px;background:linear-gradient(90deg,var(--red) 0 34%,#fff 34% 40%,var(--red) 40% 60%,#fff 60% 66%,var(--red) 66%);box-shadow:0 3px 8px rgba(10,30,70,.3);z-index:1;clip-path:polygon(0 0,100% 0,100% 88%,72% 100%,28% 100%,0 88%)}
 .cp-card{position:relative;width:100%;color:var(--ink);filter:drop-shadow(0 2px 4px rgba(10,30,70,.22)) drop-shadow(0 16px 30px rgba(10,30,70,.34))}
 .cp-top{border-radius:14px 14px 0 0;overflow:hidden;background:var(--paper);-webkit-mask:radial-gradient(circle 9px at 0 100%,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 100%,#0000 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 100%,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 100%,#0000 97%,#000) 100% 0/51% 100% no-repeat}
 .cp-ph{position:relative;height:clamp(96px,17vh,150px);background:center 62%/cover no-repeat}
@@ -901,10 +902,15 @@ button.fact{width:100%;text-align:left}
 .cp-stub{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;border-radius:0 0 14px 14px;background:var(--yellow);color:#111;font:800 italic calc(25px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;text-decoration:none;-webkit-mask:radial-gradient(circle 9px at 0 0,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 0,#0000 97%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle 9px at 0 0,#0000 97%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle 9px at 100% 0,#0000 97%,#000) 100% 0/51% 100% no-repeat}
 .cp-stub svg{width:22px;height:22px}.cp-stub:active{filter:brightness(.95)}
 .cp-card::after{content:'';position:absolute;left:14px;right:14px;bottom:63px;height:2px;background:repeating-linear-gradient(90deg,rgba(17,17,17,.42) 0 6px,#0000 6px 12px)}
-@media (max-height:700px){ .cp-band{height:44px} }
 .sn-rec{padding:10px 22px calc(34px + var(--sb));max-width:560px;margin:0 auto}
 .sn-rec > h2{margin:0;font:800 italic calc(44px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:-.3px}
-.sn-rec .stats{margin:14px 0 0}
+/* Die Acts der Woche laufen auf einem Band durch, gemacht wie das Band am Skipass */
+.acts{position:relative;left:50%;width:100vw;margin:0 0 -30px -50vw;padding:17px 0 42px;overflow:hidden;pointer-events:none}
+.acts p{height:42px;margin:0 -3vw;overflow:hidden;transform:rotate(-1.7deg);color:#fff;background:linear-gradient(var(--red) 2.6px,#fff 3.4px 4.2px,var(--red) 5px calc(100% - 5px),#fff calc(100% - 4.2px) calc(100% - 3.4px),var(--red) calc(100% - 2.6px));box-shadow:0 2px 5px rgba(17,24,39,.16),0 8px 20px rgba(17,24,39,.16)}
+.acts p > b{display:flex;align-items:center;width:max-content;height:100%;animation:acts calc(var(--n)*7.5s) linear infinite}
+@keyframes acts{to{transform:translateX(-50%)}}
+.acts span{display:flex;align-items:center;font:800 italic 20px/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.acts span::after{content:'';width:3px;height:15px;margin:0 15px 0 17px;background:var(--yellow);transform:skewX(-12deg)}
 .run{position:relative;margin:6px 0 0;padding:26px 0 0}
 .run > svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round}
 .run .t1{stroke:#B7C9E6;stroke-width:11}.run .t2{stroke:var(--paper);stroke-width:6.5}
@@ -928,7 +934,7 @@ button.fact{width:100%;text-align:left}
 .sn-end .row{text-align:left}
 @media (max-width:350px){ .stop b{font-size:21px} .cp-cd b{font-size:28px} .cp-in h1{font-size:30px} }
 @media (min-width:760px){ .sn-bg{background-position:50% 74%} .dark .sn-bg{background-position:50% 60%} .cp-hang{width:350px} }
-@media (prefers-reduced-motion:reduce){ .stop > *{transition:none} .cp-hang{animation:none!important} .season .ls-fl{display:none} }
+@media (prefers-reduced-motion:reduce){ .stop > *{transition:none} .cp-hang,.acts p > b{animation:none!important} .season .ls-fl{display:none} }
 /* Einstellungen */
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font:700 calc(15.5px*var(--fs))/1.2 var(--body)}
 .seg{display:flex;gap:4px;padding:0 4px}
@@ -2636,11 +2642,11 @@ function passHTML(soon, end0){
 function renderSeason(){
   head.innerHTML = body.innerHTML = '';
   const soon = snLeft() != null, tops = now() >= WEEK_END ? snTops() : [], fresh = now() < WEEK_END + 21 * 1440 && EVENTS.length;
-  const acts = new Set(EVENTS.flatMap(e => e.lineup)).size, party = EVENTS.filter(e => e.cat === 'party').length, places = new Set(EVENTS.filter(e => e.L).map(e => e.L.key)).size;
+  const acts = [...new Set(EVENTS.filter(e => !e.aus).flatMap(e => e.lineup))], band = acts.map(a => `<span>${esc(a)}</span>`).join('');   // viermal hintereinander, damit das Band auch auf breiten Bildschirmen nie leerläuft
   const end0 = EVENTS.length ? START_UTC + WEEK_END * 6e4 : NEXT.start - 365 * 864e5;
   const book = `<a class="go-sign" href="${NEXT.url}" target="_blank" rel="noopener">${ic('ticket')}Jetzt buchen</a>`;
   const html = passHTML(soon, end0) + `
-    ${tops.length ? `<section class="sn-rec"><h2>Das war ${WEEK_YEAR}</h2><div class="stats">${stat(party, 'Partys')}${acts ? stat(acts, 'DJs und Acts') : ''}${stat(places, 'Orte')}</div>
+    ${tops.length ? `<section class="sn-rec"><h2>Das war ${WEEK_YEAR}</h2>${acts.length ? `<div class="acts" role="img" aria-label="Line-up ${WEEK_YEAR}: ${esc(acts.join(', '))}"><p aria-hidden="true"><b style="--n:${acts.length}">${band.repeat(4)}</b></p></div>` : ''}
     <div class="run"><svg aria-hidden="true"><path class="t1"/><path class="t2"/></svg>${tops.map(e => `<button class="stop" data-id="${e.id}" style="${cv(CAT[e.cat])}"><span class="sp" style="background-image:url(${IMG[photoFor(e)]})"></span><span><time>${DAY_LONG[e.d]}</time><b>${esc(e.title)}</b><small>${esc(e.lineup.length ? e.lineup.join(', ') : e.where)}</small></span></button>`).join('')}
     <div class="sn-end" id="snEnd">${soon ? `<p>Nächster Halt</p><h2>Val Thorens ${NEXT.year}</h2>` : '<p>Nächstes Jahr wieder dabei?</p>'}${book}
     ${fresh ? fbHTML() : ''}

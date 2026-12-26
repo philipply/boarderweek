@@ -15,7 +15,7 @@ Die App hat zwei Schwerpunkte: Ski und Snowboard fahren und die Veranstaltungen.
 - **Notfall:** 112 und Pistenrettung, dazu der eigene Standort mit Koordinaten, Höhe, nächster Piste und nächstem Lift. Geht auch ohne Netz.
 - **Bergwetter:** die nächsten 24 Stunden und ein Tipp für den Tag, Links zu Webcams und zur Lawinenwarnung von Météo-France.
 - **Info:** Ankommen und Skipass (`#start`), Eventoffice, WhatsApp-Kanal, Aussehen (hell, dunkel, automatisch) und Schriftgröße.
-- **Zwischen zwei Wochen:** eigene Seite mit einem Skipass für die nächste Woche, der am Band unter dem Logo hängt: Termin, Countdown und „Jetzt buchen“. Der Strichcode hat einen Strich pro Woche, vergangene Wochen werden rot. Darunter der Rückblick auf die letzte Woche als Abfahrt von Tag zu Tag. Die 3D-Karte lädt dort erst, wenn sie jemand braucht (Event antippen, Pistenplan).
+- **Zwischen zwei Wochen:** eigene Seite mit einem Skipass für die nächste Woche, der an einem Band von oben hängt: Termin, Countdown und „Jetzt buchen“. Der Strichcode hat einen Strich pro Woche, vergangene Wochen werden rot. Darunter läuft ein Band mit den DJs und Acts der letzten Woche durch (aus der Spalte Line-up), dann folgt der Rückblick als Abfahrt von Tag zu Tag. Die 3D-Karte lädt dort erst, wenn sie jemand braucht (Event antippen, Pistenplan).
 
 Direkte Adressen, zum Beispiel für den WhatsApp-Kanal: `#suche`, `#deals`, `#pisten`, `#wetter`, `#start`, `#notfall`, `#info`, `#updates` und `#e29` für ein bestimmtes Event.
 
