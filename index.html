@@ -191,70 +191,31 @@ button.chk-h{width:100%;text-align:left}
 #btnCenter svg{width:30px;height:30px}
 #needle{transform-box:view-box;transform-origin:12px 12px}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* Menü. Auswahl: ?menue=1 Wegweiser, 2 Abfahrt, 3 Kacheln */
+/* Menü: eine Abfahrt. Vom Logo schwingt eine Skispur durch den Schnee von Punkt zu Punkt. */
 .scrim{position:absolute;inset:0;z-index:30;background:rgba(8,12,30,.55);opacity:0;pointer-events:none;transition:opacity .22s}
 #app.menu .scrim{opacity:1;pointer-events:auto}
 #app.menu .top{z-index:32}
 #app.menu :is(#days,#filters,.centre){opacity:0;pointer-events:none}
-.mnu{position:absolute;z-index:31;visibility:hidden;pointer-events:none;transition:visibility 0s .22s}
-#app.menu .mnu{visibility:visible;pointer-events:auto;transition:none}
-.mb{position:relative;display:block;padding:0;color:var(--ink);text-align:left}
-.mb[hidden]{display:none}
-.mc b{font:800 italic 24px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
-.mc small{font:600 14px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mi{display:grid;place-items:center;flex:none}.mi svg{width:23px;height:23px}
-#btnMode{--a:var(--red)}#btnWx{--a:#F4A900}#btnWeek{--a:var(--party)}#btnDeals{--a:var(--green)}#btnHotel{--a:var(--blue)}#btnInfo{--a:#111}
-/* 1: Wegweiser. Gelbe Schilder wie am Wanderweg, mit weiß-rot-weißer Spitze, zeigen abwechselnd nach rechts und links. */
-.m1{left:0;right:0;top:calc(var(--st) + 66px);display:flex;flex-direction:column;gap:9px;width:300px;margin:0 auto;padding-top:24px}
-.m1 .mdeco{position:absolute;left:50%;top:0;bottom:-58px;width:12px;margin-left:-6px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#7C818B,#EEF0F4 34%,#B3B8C1 68%,#777C86);transform:scaleY(0);transform-origin:50% 100%;transition:transform .16s ease-in}
-.m1 .mdeco::before{content:'';position:absolute;left:-6px;right:-6px;top:-7px;height:15px;border-radius:9px 9px 5px 5px;background:#fff}
-.m1 .mdeco::after{content:'';position:absolute;left:50%;bottom:-13px;width:150px;height:32px;margin-left:-75px;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,rgba(255,255,255,0))}
-#app.menu .m1 .mdeco{transform:none;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
-.m1 .mb{width:272px;opacity:0;transform:rotate(var(--r)) scaleX(.2);filter:drop-shadow(0 3px 5px rgba(8,12,30,.32));transition:transform .15s ease-in,opacity .12s}
-#app.menu .m1 .mb{opacity:1;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.25,1.5,.45,1) calc(var(--i) * 45ms + 70ms),opacity .1s linear calc(var(--i) * 45ms + 70ms)}
-.m1 .mb.l{align-self:flex-end}
-.m1 .mb:active .mc{background:#FFD24A}
-.m1 .mc{position:relative;display:flex;align-items:center;gap:11px;height:51px;padding:0 48px 0 15px;background:var(--yellow);color:#111;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
-.m1 .mc::after{content:'';position:absolute;right:0;top:0;bottom:0;width:36px;background:linear-gradient(90deg,#fff 6px,#D3221A 6px 22px,#fff 22px)}
-.m1 .l .mc{padding:0 15px 0 48px;clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%)}
-.m1 .l .mc::after{right:auto;left:0;background:linear-gradient(270deg,#fff 6px,#D3221A 6px 22px,#fff 22px)}
-.m1 .mc small{flex:1 1 0;min-width:0;text-align:right;color:#3A3526}
-.m1 .mc .home svg{width:26px;height:26px}
-/* 2: Abfahrt. Eine Spur schwingt von Punkt zu Punkt durch den Schnee. */
-.m2{inset:0;display:flex;flex-direction:column;padding:calc(var(--st) + 82px) 20px 24px 0;overflow:hidden;color:var(--ink);background:linear-gradient(rgba(248,246,240,.8),rgba(248,246,240,.94) 40%),url(img/vtsnow.webp) center/cover;opacity:0;transition:opacity .2s,visibility 0s .22s}
-.dark .m2{background:linear-gradient(rgba(17,22,48,.74),rgba(17,22,48,.95) 45%),url(img/warten-nacht.webp) center/cover}
-#app.menu .m2{opacity:1;transition:opacity .22s}
-.m2 .mtrack{position:absolute;left:0;top:calc(var(--st) + 82px);width:130px;overflow:visible;fill:none;stroke-linecap:round;clip-path:inset(-200px -300px 100% -20px);transition:clip-path .1s .2s}
-#app.menu .m2 .mtrack{clip-path:inset(-200px -300px -900px -20px);transition:clip-path .85s cubic-bezier(.35,.1,.4,1) .06s}
+.mnu{position:absolute;inset:0;z-index:31;display:flex;flex-direction:column;padding:calc(var(--st) + 82px) 20px 24px 0;overflow:hidden;color:var(--ink);background:linear-gradient(rgba(248,246,240,.8),rgba(248,246,240,.94) 40%),url(img/vtsnow.webp) center/cover;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .22s}
+.dark .mnu{background:linear-gradient(rgba(17,22,48,.74),rgba(17,22,48,.95) 45%),url(img/warten-nacht.webp) center/cover}
+#app.menu .mnu{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s}
+.mtrack{position:absolute;left:0;top:calc(var(--st) + 82px);width:130px;overflow:visible;fill:none;stroke-linecap:round;clip-path:inset(-200px -300px 100% -20px);transition:clip-path .1s .2s}
+#app.menu .mtrack{clip-path:inset(-200px -300px -900px -20px);transition:clip-path .85s cubic-bezier(.35,.1,.4,1) .06s}
 .mtrack .w{stroke:#C3CCDC;stroke-width:13}.mtrack .n{stroke:#F6F5F1;stroke-width:7.5}
 .dark .mtrack .w{stroke:#66719B}.dark .mtrack .n{stroke:#1B2244}
-.m2 .mb{flex:0 0 var(--mh);height:var(--mh);opacity:0;transform:translateX(-16px);transition:none}
-#app.menu .m2 .mb{opacity:1;transform:none;transition:transform .4s cubic-bezier(.2,.9,.3,1) calc(var(--i) * 75ms + 90ms),opacity .2s linear calc(var(--i) * 75ms + 90ms)}
-.m2 .mb:active .mi{transform:scale(.92)}
-.m2 .mc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:17px;height:100%;padding-left:26px}
-.m2 .mb.l .mc{padding-left:64px}
-.m2 .mi{grid-row:1/3;width:52px;height:52px;border-radius:50%;background:var(--a);color:#fff;border:3px solid #fff;box-shadow:0 2px 7px rgba(17,24,39,.28);transition:transform .12s}
-.m2 #btnWx .mi{color:#111}.dark .m2 #btnInfo{--a:#fff}.dark .m2 #btnInfo .mi{color:#111}
-.m2 .mc b{align-self:end;font-size:33px;line-height:.98}
-.m2 .mc small{align-self:start;margin-top:3px;font-size:14.5px;color:var(--ink2)}
-.m2 .mc.nosub b{grid-row:1/3;align-self:center}
-/* 3: Kacheln mit Bild und dem, was gerade gilt */
-.m3{left:10px;right:10px;top:calc(var(--st) + 70px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;max-width:430px;margin:0 auto}
-.m3 .mb{grid-column:span 2;opacity:0;transform:translateY(-14px) scale(.96);transition:transform .14s ease-in,opacity .12s}
-#app.menu .m3 .mb{opacity:1;transform:none;transition:transform .36s cubic-bezier(.2,1.1,.35,1) calc(var(--i) * 34ms),opacity .14s linear calc(var(--i) * 34ms)}
-#app.menu .m3 .mb:active{transform:scale(.97);transition-duration:.12s;transition-delay:0s}
-.m3 .mc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:84px;padding:11px 12px;overflow:hidden;background:var(--card);box-shadow:0 4px 14px rgba(8,12,30,.28)}
-.m3 .mc::before{content:'';position:absolute;left:0;top:0;width:34px;height:7px;background:var(--a);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
-.m3 .mc b{position:relative;font-size:21px}.m3 .mc small{position:relative;margin-top:4px;color:var(--ink2)}
-.m3 .mi{position:absolute;right:11px;top:11px}
-.m3 .s small{display:none}.m3 .s .mi{right:auto;left:11px;top:17px}
-.m3 #btnMode{grid-column:1/-1}.m3 #btnMode .mc{height:136px;padding:14px 15px;color:#fff;background:linear-gradient(rgba(10,18,44,.04) 30%,rgba(10,18,44,.78)),url(img/vtday.webp) 50% 42%/cover}
-.m3 #btnMode b{font-size:36px}.m3 #btnMode small{color:#fff;font-size:15px}.m3 #btnMode .mi{top:14px;right:14px}
-.m3 #btnWx,.m3 #btnHotel{grid-column:span 3}.m3 :is(#btnWx,#btnHotel) .mc{height:104px}.m3 :is(#btnWx,#btnHotel) b{font-size:25px}
-.m3 #btnWx .mc{background:linear-gradient(160deg,#3E8FE0,#9CCBF3);color:#fff}.m3 #btnWx small{color:#fff}.m3 .mi .wxi,.m3 .mi.home svg{width:42px;height:42px}
-.dark .m3 #btnWx .mc{background:linear-gradient(160deg,#1C3E78,#3E6FB0)}.dark .m3 #btnInfo{--a:#fff}
-.m3.two .s{grid-column:span 3}.m3.off #btnInfo{grid-column:1/-1}
-@media (min-width:900px){ .m1{left:auto;right:26px} .m2{left:auto;width:420px} .m3{left:auto;right:10px;width:400px} }
+.mb{position:relative;display:block;flex:0 0 var(--mh);height:var(--mh);padding:0;color:var(--ink);text-align:left;opacity:0;transform:translateX(-16px)}
+.mb[hidden]{display:none}
+#app.menu .mb{opacity:1;transform:none;transition:transform .4s cubic-bezier(.2,.9,.3,1) calc(var(--i) * 75ms + 90ms),opacity .2s linear calc(var(--i) * 75ms + 90ms)}
+.mc{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:17px;height:100%;padding-left:26px}
+.mb.l .mc{padding-left:64px}
+.mi{grid-row:1/3;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--a);color:#fff;border:3px solid #fff;box-shadow:0 2px 7px rgba(17,24,39,.28);transition:transform .12s}
+.mi svg{width:24px;height:24px}
+.mb:active .mi{transform:scale(.92)}
+.mc b{align-self:end;font:800 italic 34px/.98 var(--cond);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.mc small{align-self:start;margin-top:3px;font:600 14.5px/1.2 var(--body);color:var(--ink2)}
+#btnWeek{--a:var(--party)}#btnMode{--a:var(--red)}#btnWx{--a:#F4A900}#btnDeals{--a:var(--green)}#btnInfo{--a:#111}
+#btnWx .mi{color:#111}.dark #btnInfo{--a:#fff}.dark #btnInfo .mi{color:#111}
+@media (min-width:900px){ .mnu{left:auto;width:420px} }
 #btnLoc.busy svg{animation:spin 1s linear infinite}
 @keyframes signNudge{0%,80%,100%{transform:none}86%{transform:translateX(-5px)}93%{transform:translateX(2px)}}
 #btnMenu.hint{animation:signNudge 4.4s ease-in-out 2}
@@ -1033,13 +994,12 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
   <div id="pick" hidden></div>
   <div class="scrim" id="scrim"></div>
   <nav class="mnu" id="menu" aria-label="Menü" inert>
-    <i class="mdeco" aria-hidden="true"></i>
+    <svg class="mtrack" aria-hidden="true"><path class="w"/><path class="n"/></svg>
+    <button class="mb" id="btnWeek"></button>
     <button class="mb" id="btnMode"></button>
     <button class="mb" id="btnWx"></button>
-    <button class="mb" id="btnHotel"></button>
-    <button class="mb s" id="btnWeek"></button>
-    <button class="mb s" id="btnDeals"></button>
-    <button class="mb s" id="btnInfo"></button>
+    <button class="mb" id="btnDeals"></button>
+    <button class="mb" id="btnInfo"></button>
   </nav>
   <div class="intro" id="intro">
     <div class="ls-w">
@@ -2900,6 +2860,7 @@ function renderInfo(){
     <button class="row" id="toSos">${ic('pin')}<div><b>Notfall am Berg</b><small>Pistenrettung und dein Standort</small></div>${ic('chev')}</button>
     <div class="sec">${off ? 'Kontakt' : 'Vor Ort'}</div>
     ${off ? '' : `<button class="row" id="toStart">${ic('flagi')}<div><b>Ankommen und Skipass</b><small>Dein Anreisetag in vier Schritten</small></div>${ic('chev')}</button>
+    <button class="row" id="toHotel">${ic('bed')}<div><b>${state.hotel ? 'Dein Hotel' : 'Hotel wählen'}</b><small>${state.hotel ? esc(LOC[state.hotel].name) : 'Dann siehst du alle Wege ab deiner Tür'}</small></div>${ic('chev')}</button>
     <button class="row" data-p="forum">${ic('info')}<div><b>Eventoffice</b><small>${officeTxt()}</small></div>${ic('chev')}</button>`}
     <a class="row" href="${WA}" target="_blank" rel="noopener">${ic('chat')}<div><b>WhatsApp-Kanal</b><small>Neuigkeiten vom Team</small></div>${ic('chev')}</a>
     <div class="sec">App</div>
@@ -2917,6 +2878,7 @@ function renderInfo(){
     <div class="orga"><span class="fine">Veranstalter</span><img src="img/ep-reisen.webp" alt="E&amp;P Reisen und Events" width="313" height="96" loading="lazy"></div>
     <p class="fine credit">Karte © OpenStreetMap, Gebäude © IGN (BD TOPO) · Wetter MET Norway · Fotos Ski- & Boarderweek / E&P Reisen</p>`;
   bindBack(); bindRemRow();
+  { const h = $('#toHotel'); if (h) h.onclick = openHotel; }
   body.querySelectorAll('[data-look]').forEach(b => b.onclick = () => { look = b.dataset.look; store.set('look', look); paintLook(); render('none', true); if (look === 'auto') toast('Hell am Tag, dunkel am Abend'); });
   body.querySelectorAll('[data-big]').forEach(b => b.onclick = () => { big = b.dataset.big === '1'; store.set('big', big); paintLook(); render('none', true); });
   const ir = $('#instRow'); if (ir) ir.onclick = () => { instShown = false; openInstall(); };
@@ -3780,32 +3742,32 @@ function renderDemo(){
 }
 
 /* ================= Menü ================= */
-let menuOpen = false; const MV = new URLSearchParams(location.search).get('menue') || '1';   // nur zur Auswahl
+let menuOpen = false;
 function menuPaint(){
   if (!$('#btnMenu')) return;
-  const plan = state.mode === 'plan', H = state.hotel, cur = wxCur(), mini = sheetState === 'mini';
+  const plan = state.mode === 'plan';
   const nu = updNew().length;
   $('#btnMenu').innerHTML = `${ic(menuOpen ? 'x' : 'menu')}Menü`;
   $('#btnMenu').setAttribute('aria-label', menuOpen ? 'Menü schließen' : 'Menü öffnen');
   { const b = $('#btnBell'); b.hidden = offSeason() && !newsList().length; b.classList.toggle('new', nu > 0); b.setAttribute('aria-label', nu ? `Updates vom Team, ${nu} neu` : 'Updates vom Team'); const h = `${ic('bell')}${nu ? `<b>${nu}</b>` : ''}`; if (b.dataset.h !== h){ b.dataset.h = h; b.innerHTML = h; } }
-  const off = offSeason(), put = (id, show, icon, label, sub = '', cls = '') => { const b = $(id); b.hidden = !show; b.innerHTML = `<span class="mc ${sub ? '' : 'nosub'}"><i class="mi ${cls}">${icon}</i><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</span>`; };
-  const L = liftT.list.filter(x => LIFT_ART[x.art.toLowerCase()] !== 'drag'), z = L.length && Math.max(...L.map(x => hm(x.z)));
-  put('#btnMode', true, ic(plan ? 'village' : 'mtn'), plan ? 'Dorfplan' : 'Pistenplan', plan ? 'zurück ins Dorf' : !off && z && dayMin() < z ? `Lifte bis ${hhmm(z)}` : MV === '1' ? '' : 'Pisten, Lifte und Hütten');
-  put('#btnWx', !off, cur && MV === '3' ? wxIcon(cur.v.sym ?? cur.v.s) : ic('sun'), 'Wetter', cur ? `${MV === '1' ? '' : 'Gerade '}${fmtT(cur.v.T)}` : '');
-  put('#btnWeek', !off, ic('search'), 'Suche', MV === '2' ? 'Events, Orte und Hütten' : ''); put('#btnDeals', !off && DEALS.length, ic('ticket'), 'Deals', MV === '2' ? `${DEALS.length} für Gäste der Woche` : '');
-  put('#btnHotel', !off, H ? home(true, 26) : ic('bed'), H ? 'Dein Hotel' : 'Hotel wählen', H && MV !== '1' ? esc(LOC[H].name) : '', H ? 'home' : ''); put('#btnInfo', true, ic('info'), 'Info', MV === '2' ? 'Service und Notfall' : '');
-  const M = $('#menu'), vis = [...M.querySelectorAll('.mb')].filter(b => !b.hidden), TILT = [-1.3, .9, -.6, 1.5, -1.1, .7]; M.className = `mnu m${MV} ${off ? 'off' : ''} ${DEALS.length ? '' : 'two'}`;
-  vis.forEach((b, i) => { b.style.cssText = `--i:${i};--r:${TILT[i]}deg`; b.classList.toggle('l', i % 2 === 1); });
-  if (MV === '2'){ const h = Math.min(82, Math.floor((app.clientHeight - 110) / vis.length)), X = i => i % 2 ? 93 : 55, MX = M.clientWidth / 2; M.style.setProperty('--mh', h + 'px');   // die Spur kommt vom Logo und läuft durch die Mitte der Punkte
-    const d = `M${MX} ${wide() ? -140 : -46}C${MX} 14 ${X(0)} -34 ${X(0)} ${h / 2}` + vis.slice(1).map((_, k) => { const i = k + 1, y = (i + .5) * h; return `C${X(k)} ${y - h * .5} ${X(i)} ${y - h * .5} ${X(i)} ${y}`; }).join('') + `c0 ${h * .7} -26 ${h * .9} -26 ${app.clientHeight - h * vis.length}`;
-    let t = M.querySelector('.mtrack'); if (!t){ M.insertAdjacentHTML('afterbegin', '<svg class="mtrack" aria-hidden="true"><path class="w"/><path class="n"/></svg>'); t = M.querySelector('.mtrack'); } t.setAttribute('height', h * vis.length); t.querySelectorAll('path').forEach(q => q.setAttribute('d', d)); }
+  const off = offSeason(), put = (id, show, icon, label, sub) => { const b = $(id); b.hidden = !show; b.innerHTML = `<span class="mc"><i class="mi">${ic(icon)}</i><b>${label}</b><small>${sub}</small></span>`; };
+  put('#btnWeek', !off, 'search', 'Suche', 'Events, Orte und Hütten');
+  put('#btnMode', true, plan ? 'village' : 'mtn', plan ? 'Dorfplan' : 'Pistenplan', plan ? 'Zurück ins Dorf' : 'Pisten, Lifte und Hütten');
+  put('#btnWx', !off, 'sun', 'Wetter', 'Aktuelles Bergwetter &amp; Vorhersage');
+  put('#btnDeals', !off && DEALS.length > 0, 'ticket', 'Deals', 'Exklusive E&amp;P-Deals');
+  put('#btnInfo', true, 'info', 'Info', 'Service und Notfall');
+  const M = $('#menu'), vis = [...M.querySelectorAll('.mb')].filter(b => !b.hidden), h = Math.min(88, Math.floor((app.clientHeight - 110) / vis.length)), X = i => i % 2 ? 94 : 56, mx = M.clientWidth / 2;
+  M.style.setProperty('--mh', h + 'px'); vis.forEach((b, i) => { b.style.setProperty('--i', i); b.classList.toggle('l', i % 2 === 1); });
+  // Die Spur kommt vom Logo und läuft durch die Mitte der Punkte
+  const d = `M${mx} ${wide() ? -140 : -46}C${mx} 14 ${X(0)} -34 ${X(0)} ${h / 2}` + vis.slice(1).map((_, k) => { const y = (k + 1.5) * h; return `C${X(k)} ${y - h / 2} ${X(k + 1)} ${y - h / 2} ${X(k + 1)} ${y}`; }).join('') + `c0 ${h * .7} -26 ${h * .9} -26 ${app.clientHeight - h * vis.length}`, t = M.querySelector('.mtrack');
+  t.setAttribute('height', h * vis.length); t.querySelectorAll('path').forEach(q => q.setAttribute('d', d));
 }
 function menuHint(){ const b = $('#btnMenu'); if (!b || menuOpen || store.get('menuSeen', false) || !mayHint('menu')) return; b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint'); }
 function setMenu(on){
   if (on === menuOpen) return;
   menuOpen = on; app.classList.toggle('menu', on); $('#menu').inert = !on;
   const b = $('#btnMenu'); b.setAttribute('aria-expanded', on); b.classList.remove('hint'); menuPaint();
-  if (on){ store.set('menuSeen', true); setTimeout(() => { if (menuOpen) $('#btnMode').focus({ preventScroll:true }); }, 80); }
+  if (on){ store.set('menuSeen', true); setTimeout(() => { if (menuOpen) $('#menu .mb:not([hidden])').focus({ preventScroll:true }); }, 80); }
 }
 
 /* Teilen über das Handy, sonst in die Zwischenablage */
@@ -4154,7 +4116,7 @@ function start(){
   if (store.get('pulled', false)) app.classList.add('pulled');
   $('#btnMenu').onclick = () => setMenu(!menuOpen); $('#btnBell').onclick = () => { if (menuOpen) setMenu(false); if (state.view && state.view.type === 'updates') back(); else openUpdates(); }; $('#scrim').onclick = () => setMenu(false);
   const act = (id, fn) => { $(id).onclick = () => { setMenu(false); fn(); }; };
-  act('#btnMode', () => { setMode(state.mode === 'plan' ? 'village' : 'plan'); if (sheetState !== 'mini') snap('peek'); }); act('#btnWx', openWeather);  act('#btnWeek', () => openWeek()); act('#btnDeals', openDeals); act('#btnHotel', openHotel);
+  act('#btnMode', () => { setMode(state.mode === 'plan' ? 'village' : 'plan'); if (sheetState !== 'mini') snap('peek'); }); act('#btnWx', openWeather);  act('#btnWeek', () => openWeek()); act('#btnDeals', openDeals);
   $('#btnLoc').innerHTML = ic('centre'); $('#btnLoc').onclick = locate; act('#btnInfo', openInfo);
   $('#btnCenter').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".3"/><g id="needle"><path d="M12 2.6l3.3 9.4H8.7z" fill="#E2231A"/><path d="M12 21.4l3.3-9.4H8.7z" fill="currentColor"/></g></svg>';
   $('#btnCenter').onclick = () => state.mode === 'plan' ? flyPlan() : fit(dayLocs());
