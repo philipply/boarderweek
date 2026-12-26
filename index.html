@@ -73,7 +73,7 @@ html.ios-app{height:auto;min-height:min(100lvh,calc(100% + env(safe-area-inset-t
 .shade-top{position:absolute;left:0;right:0;top:0;height:calc(var(--st) + 150px);pointer-events:none;z-index:3;background:linear-gradient(rgba(10,14,34,.55),rgba(10,14,34,0));opacity:.16;transition:opacity 1.2s}
 #app.night .shade-top{opacity:1}
 .booting .top,.booting .gates,.booting .centre,.booting #pins{opacity:0;pointer-events:none}
-.booting .post,.booting .scrim{display:none}
+.booting .mnu,.booting .scrim{display:none}
 .booting .passwrap{transform:translateY(110%)!important}
 .top,.gates,.centre,#pins{transition:opacity .6s}
 
@@ -89,7 +89,8 @@ html.ios-app{height:auto;min-height:min(100lvh,calc(100% + env(safe-area-inset-t
 .sign.bell{padding:0 7px 0 12px;background:var(--card);color:var(--ink)}
 .sign.bell::after{left:auto;right:-14px;border-right:0;border-left:14px solid var(--card)}
 .sign.bell svg{width:21px;height:21px;transform-origin:50% 8%}
-.sign.bell b{position:absolute;left:-5px;top:-7px;z-index:1;display:grid;place-items:center;min-width:20px;height:20px;padding:1px 5px 0;border-radius:10px;background:#D01F17;color:#fff;font:800 italic 14px/1 var(--cond)}
+.sign.bell b{margin-left:-1px;font:800 italic 20px/1 var(--cond);letter-spacing:0}
+.sign.bell.new{background:#D01F17;color:#fff}.sign.bell.new::after{border-left-color:#D01F17}
 .sign.bell.new svg{animation:bellRing 4s ease-in-out infinite}
 .sign.bell.new::before{content:'';position:absolute;left:23px;top:19px;width:38px;height:38px;margin:-19px;border:2.5px solid #D01F17;border-radius:50%;opacity:0;animation:bellWave 4s ease-out infinite;pointer-events:none}
 @keyframes bellRing{0%,30%,100%{transform:none}3%{transform:rotate(17deg)}7%{transform:rotate(-15deg)}11%{transform:rotate(12deg)}15%{transform:rotate(-9deg)}19%{transform:rotate(6deg)}24%{transform:rotate(-3deg)}}
@@ -140,7 +141,7 @@ button.chk-h{width:100%;text-align:left}
 .news .chg{display:inline-block;margin-left:8px;padding:3px 5px 2px;background:var(--blk);color:var(--onblk);font:800 italic calc(11.5px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;vertical-align:1px}
 .news > small .chg{margin:0 8px 0 0}.news > small i{margin-left:8px;font-style:normal;color:#C41C14}
 .news > b{display:block;margin-top:7px;font:800 italic calc(20px*var(--fs))/1.15 var(--cond)}
-.news p{margin:4px 0 0;font:500 calc(14.5px*var(--fs))/1.4 var(--body);color:var(--ink2)}
+.news p{white-space:pre-line;margin:4px 0 0;font:500 calc(14.5px*var(--fs))/1.4 var(--body);color:var(--ink2)}
 .news .act{display:inline-flex;align-items:center;min-height:40px;margin:0 0 -6px;font:700 calc(14px*var(--fs))/1 var(--body);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .more{display:block;width:100%;padding:13px 0;border-bottom:1px solid var(--rule);font:700 calc(14px*var(--fs))/1 var(--body);text-align:left;text-decoration:underline;text-underline-offset:3px}
 
@@ -153,74 +154,30 @@ button.chk-h{width:100%;text-align:left}
 .ev time s{display:block;margin-top:2px;font:600 calc(12.5px*var(--fs))/1.2 var(--body);color:var(--muted)}
 .ev.aus time,.ev.aus .t b{text-decoration:line-through;text-decoration-thickness:2px;color:var(--muted)}.ev.aus .emo{filter:grayscale(1);opacity:.5}
 .when.aus b{text-decoration:line-through;text-decoration-thickness:3px;color:var(--muted)}.when s{display:block;color:var(--muted)}
-/* Updates vom Team: Hinweis im Kopf der Startansicht, Kasten am Event, Zahl im Menü */
-/* Hinweis im Kopf der Startansicht. Auswahl: ?hinweis=1 Zettel mit Rotstift, 2 Gondel, 3 umgehängtes Schild */
-.ub{position:relative;display:block;width:100%;margin:0 0 14px;text-align:left;color:var(--ink)}
-.ub .uk{display:flex;align-items:center;gap:7px;font:700 calc(12.5px*var(--fs))/1 var(--body);color:#C41C14}
-.dark .ub .uk{color:#FF8A80}
-.ub.info .uk{color:var(--ink2)!important}
-.ub .ut{display:block;font:800 italic calc(22px*var(--fs))/1.08 var(--cond);letter-spacing:.1px;overflow-wrap:anywhere}
-.ub .um{flex:none;margin-left:auto;padding:3px 6px 1px;background:var(--blk);color:var(--onblk);font:800 italic calc(14px*var(--fs))/1 var(--cond);transform:skewX(-8deg)}
-.ub:active{transform:scale(.985)}
-/* 1: Ein Zettel klebt auf dem Ticket, der Rotstift streicht das Alte durch und kringelt das Neue ein */
-.ub1{width:calc(100% - 4px);margin:9px 2px 17px;padding:14px 14px 11px;background:#FFFDF6;color:#111;transform:rotate(-1.1deg);box-shadow:0 1px 2px rgba(17,24,39,.14),0 6px 16px rgba(17,24,39,.17);animation:zIn .5s cubic-bezier(.3,1.4,.5,1) backwards}
+/* Updates vom Team: Die Glocke oben links meldet sie, am Event klebt ein Zettel. Bei Änderungen streicht der Rotstift das Alte durch und kringelt das Neue ein,
+   Überschrift und Text schreibt das Team frei. Roter Klebestreifen: Änderung, gelber: Info. */
+.zet{position:relative;margin:21px 2px 22px;padding:18px 17px 16px;background:#FFFDF6;color:#111;transform:rotate(-1.1deg);box-shadow:0 1px 2px rgba(17,24,39,.14),0 6px 16px rgba(17,24,39,.17);animation:zIn .5s cubic-bezier(.3,1.4,.5,1) backwards}
+.zet + .zet{margin-top:29px;transform:rotate(.7deg);animation-delay:.12s}
+.zet.still,.zet.still svg{animation:none}
 @keyframes zIn{from{opacity:0;transform:rotate(4deg) translateY(-16px) scale(1.06)}}
-.ub1:active{transform:rotate(-1.1deg) scale(.985)}
-.ub1::before,.ub1::after{content:'';position:absolute;top:-8px;width:58px;height:17px;background:rgba(255,194,14,.78);box-shadow:0 1px 2px rgba(17,24,39,.12);clip-path:polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)}
-.ub1::before{left:16px;transform:rotate(-5deg)}.ub1::after{right:18px;transform:rotate(4deg)}
-.ub1 .uk,.dark .ub1 .uk{color:#C41C14}.ub1.info .uk{color:#5C594E!important}
-.ub1 .ut{margin-top:4px;line-height:1.36}
-.ub1 .um{background:#111;color:#fff}
-.ub1 s,.ub1 u{position:relative;display:inline-block;max-width:100%;text-decoration:none;line-height:1.1}
-.ub1 s{margin:0 9px 0 5px;color:#77736A}.ub1 .ul{display:block}.ub1 .ul s,.ub1.big s{margin-left:3px}
-.ub1 u{padding:0 7px}
-.ub1 svg.rs{position:absolute;overflow:visible;fill:none;stroke:#E0261C;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.ub1 s .rs{left:-4px;top:8%;width:calc(100% + 8px);height:92%;stroke-width:2.6}
-.ub1 u .rs{left:-3px;top:-12%;width:calc(100% + 6px);height:124%;stroke-width:2.4}
-.ub1 .rs path{vector-effect:non-scaling-stroke}
-.ub1 .rs{animation:penIn .42s cubic-bezier(.4,0,.3,1) .55s backwards}
-.ub1 u .rs{animation-duration:.75s;animation-delay:1s}
+.zet::before,.zet::after{content:'';position:absolute;top:-9px;width:62px;height:18px;background:rgba(255,194,14,.8);box-shadow:0 1px 2px rgba(17,24,39,.12);clip-path:polygon(0 0,3% 25%,0 50%,3% 75%,0 100%,100% 100%,97% 75%,100% 50%,97% 25%,100% 0)}
+.zet.chgd::before,.zet.chgd::after{background:rgba(214,34,25,.9)}
+.zet::before{left:16px;transform:rotate(-5deg)}.zet::after{right:18px;transform:rotate(4deg)}
+.zk{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font:700 calc(14px*var(--fs))/1.2 var(--body);color:#5C594E}
+.zk small{flex:none;font:500 calc(12.5px*var(--fs))/1.2 var(--body);color:#6A6965}
+.chgd .zk b{color:#C41C14}
+.zh{display:block;margin-top:7px;font:800 italic calc(25px*var(--fs))/1.08 var(--cond);letter-spacing:.1px;overflow-wrap:anywhere}
+.zl{display:block;margin-top:7px;font:800 italic calc(31px*var(--fs))/1.36 var(--cond);letter-spacing:.1px;overflow-wrap:anywhere}
+.zl + .zl{margin-top:0}.zl.lang{font-size:calc(25px*var(--fs))}
+.zl s,.zl u{position:relative;display:inline-block;max-width:100%;text-decoration:none;line-height:1.1}
+.zl s{margin:0 9px 0 3px;color:#77736A}.zl u{padding:0 7px}
+.zl svg{position:absolute;overflow:visible;fill:none;stroke:#E0261C;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;animation:penIn .42s cubic-bezier(.4,0,.3,1) .55s backwards}
+.zl svg path{vector-effect:non-scaling-stroke}
+.zl s svg{left:-4px;top:8%;width:calc(100% + 8px);height:92%;stroke-width:3.4}
+.zl u svg{left:-3px;top:-12%;width:calc(100% + 6px);height:124%;stroke-width:3;animation-duration:.75s;animation-delay:1s}
 @keyframes penIn{from{clip-path:inset(-30% 104% -30% -4%)}to{clip-path:inset(-30% -4%)}}
-/* 2: Die Gondel bringt die Nachricht am Seil über dem Banner */
-.ub2{min-height:66px;margin:-4px 0 12px;padding:18px 0 0 66px}
-.ub2::before{content:'';position:absolute;left:-18px;right:-18px;top:6px;height:2.5px;background:var(--ink);transform:rotate(-1.6deg)}
-.ub2 .ug{position:absolute;left:2px;top:5px;width:50px;height:60px;animation:ugIn 1.3s cubic-bezier(.2,.75,.25,1) backwards}
-@keyframes ugIn{from{transform:translate(-86px,2.4px)}}
-.ub2 .ug i{display:block;height:100%;transform-origin:50% 6%;animation:lsSway 3s ease-in-out infinite}
-.dark .ub2 .ug{filter:drop-shadow(0 0 1.2px rgba(255,255,255,.85))}
-.ub2 .ug svg{display:block;width:100%;height:100%;overflow:visible}
-.ub2 .ut{margin-top:3px}
-.ub2 .uk,.ub2 .ut{animation:ubTx .5s ease-out .5s backwards}.ub2 .ut{animation-delay:.62s}
-@keyframes ubTx{from{opacity:0;transform:translateX(-14px)}}
-/* 3: Das alte Schild hängt schief, das neue zeigt den Weg */
-.ub3{margin:0 0 15px}
-.ub3 .us{display:flex;align-items:center;margin-top:9px}
-.ub3 .uo{position:relative;flex:0 1 auto;min-width:0;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 13px 6px 11px;background:#D5D2C8;color:#6A6965;font:800 italic calc(18px*var(--fs))/1 var(--cond);text-decoration:line-through;text-decoration-thickness:2px;transform-origin:9px 8px;transform:rotate(9deg);animation:uoFall 1.5s cubic-bezier(.3,1.2,.5,1) .35s backwards}
-@keyframes uoFall{0%{transform:none}30%{transform:rotate(21deg)}50%{transform:rotate(2deg)}70%{transform:rotate(14deg)}85%{transform:rotate(7deg)}}
-.ub3 .un{position:relative;flex:1;min-width:0;margin-left:-3px;padding:11px 26px 9px 15px;background:var(--yellow);color:#111;font:800 italic calc(22px*var(--fs))/1.02 var(--cond);text-transform:uppercase;letter-spacing:.2px;clip-path:polygon(0 0,calc(100% - 17px) 0,100% 50%,calc(100% - 17px) 100%,0 100%);animation:unIn .55s cubic-bezier(.25,1.35,.4,1) .9s backwards}
-@keyframes unIn{from{opacity:0;transform:translateX(46px)}}
-.ub3 .uk{font:800 italic calc(18px*var(--fs))/1 var(--cond);color:var(--ink)!important}
-.ub .up{display:block;margin-top:9px;font:500 calc(15px*var(--fs))/1.4 var(--body);color:var(--ink2)}
-.ub.big .uk{font-size:calc(14px*var(--fs))}
-.ub1.big{margin:20px 2px 20px;padding:19px 17px 16px}
-.ub1.big .ut{margin-top:7px;font-size:calc(31px*var(--fs))}
-.ub1.big .up{color:#46464A}
-.ub1.lang:not(.big) .ut{font-size:calc(19px*var(--fs))}.ub.big.lang .ut{font-size:calc(25px*var(--fs))}.ub3.big.lang .un{font-size:calc(25px*var(--fs))}
-.ub1.big s .rs{stroke-width:3.4}.ub1.big u .rs{stroke-width:3}
-.ub2.big{min-height:104px;margin:8px 0 14px;padding:28px 0 0 92px}
-.ub2.big .ug{width:74px;height:89px;top:9px;left:0}
-.ub2.big::before{top:10px;height:3px}
-.ub2.big .ut{font-size:calc(34px*var(--fs));line-height:1.04}.ub2.big.lang .ut{font-size:calc(26px*var(--fs))}
-.ub2 .uw{display:block;margin-top:5px;font:600 calc(15px*var(--fs))/1.3 var(--body);color:var(--muted)}
-.ub3.big{margin:18px 0 18px}
-.ub3.big .us{margin-top:12px}
-.ub3.big .un{padding:17px 34px 14px 18px;font-size:calc(30px*var(--fs))}
-.ub3.big .uo{padding:11px 15px 9px 13px;font-size:calc(22px*var(--fs))}
-.ub3.big .up{margin-top:16px}
-.ub3 .us.st{flex-wrap:wrap}.ub3 .us.st .uo{max-width:88%;transform:rotate(2.5deg);margin-left:3px}.ub3 .us.st .un{flex:1 0 100%;margin:-3px 0 0}
-.ub3 .uk em{color:#C41C14}.dark .ub3 .uk em{color:#FF8A80}
+.zt{margin:8px 0 0;font:500 calc(15.5px*var(--fs))/1.42 var(--body);color:#38383B;white-space:pre-line;overflow-wrap:anywhere}
 .updrem{margin-top:18px}
-.psign b.num{min-width:24px;padding:4px 6px 2px;background:#D01F17;color:#fff;font-size:16px;line-height:1;text-align:center}
 .alert.upd{background:#D01F17;color:#fff}.alert.upd .alert-x{border-left-color:rgba(255,255,255,.3)}
 .alert.upd small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .board.here{margin:16px 0 6px}
@@ -234,24 +191,70 @@ button.chk-h{width:100%;text-align:left}
 #btnCenter svg{width:30px;height:30px}
 #needle{transform-box:view-box;transform-origin:12px 12px}
 @keyframes spin{to{transform:rotate(360deg)}}
-/* Umschalter Dorf / Pisten */
-/* Wegweiser: ein Schild oben rechts, das alle Funktionen als Schilderstapel ausklappt */
-.scrim{position:absolute;inset:0;z-index:30;background:rgba(8,12,30,.5);opacity:0;pointer-events:none;transition:opacity .22s}
+/* Menü. Auswahl: ?menue=1 Wegweiser, 2 Abfahrt, 3 Kacheln */
+.scrim{position:absolute;inset:0;z-index:30;background:rgba(8,12,30,.55);opacity:0;pointer-events:none;transition:opacity .22s}
 #app.menu .scrim{opacity:1;pointer-events:auto}
 #app.menu .top{z-index:32}
-.post{position:absolute;right:10px;top:calc(var(--st) + 54px);z-index:31;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:186px;pointer-events:none}
-.post::before{content:none}
-#app.menu .post{pointer-events:auto}
-#app.menu .post::before{transform:scaleY(1);transition:transform .3s}
-.psign{position:relative;display:flex;align-items:center;gap:10px;height:44px;padding:0 14px 0 12px;background:var(--card);color:var(--ink);font:800 italic 19px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;filter:drop-shadow(0 2px 6px rgba(8,12,30,.3));opacity:0;transform:translateX(40px);transition:transform .15s ease-in,opacity .12s}
-.psign::after{content:'';position:absolute;left:-14px;top:0;border-right:14px solid var(--a,var(--card));border-top:22px solid transparent;border-bottom:22px solid transparent}
-#app.menu .psign{opacity:1;transform:none;transition:transform .32s cubic-bezier(.2,.9,.25,1) calc(var(--i) * 32ms),opacity .14s linear calc(var(--i) * 32ms)}
-.psign:active{filter:brightness(.9)}
-.psign svg{width:20px;height:20px;flex:none}
-.psign b{margin-left:auto;font:inherit;color:var(--ink2)}
-.psign.gold{background:var(--yellow);--ink:#111;--ink2:#46464A;--muted:#5C594E;color:#111}.psign.gold::after{border-right-color:var(--yellow)}
-
-.psign.on{background:var(--blue);color:#fff}.psign.on::after{border-right-color:var(--blue)}
+#app.menu :is(#days,#filters,.centre){opacity:0;pointer-events:none}
+.mnu{position:absolute;z-index:31;visibility:hidden;pointer-events:none;transition:visibility 0s .22s}
+#app.menu .mnu{visibility:visible;pointer-events:auto;transition:none}
+.mb{position:relative;display:block;padding:0;color:var(--ink);text-align:left}
+.mb[hidden]{display:none}
+.mc b{font:800 italic 24px/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.mc small{font:600 14px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi{display:grid;place-items:center;flex:none}.mi svg{width:23px;height:23px}
+#btnMode{--a:var(--red)}#btnWx{--a:#F4A900}#btnWeek{--a:var(--party)}#btnDeals{--a:var(--green)}#btnHotel{--a:var(--blue)}#btnInfo{--a:#111}
+/* 1: Wegweiser. Gelbe Schilder wie am Wanderweg, mit weiß-rot-weißer Spitze, zeigen abwechselnd nach rechts und links. */
+.m1{left:0;right:0;top:calc(var(--st) + 66px);display:flex;flex-direction:column;gap:9px;width:300px;margin:0 auto;padding-top:24px}
+.m1 .mdeco{position:absolute;left:50%;top:0;bottom:-58px;width:12px;margin-left:-6px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#7C818B,#EEF0F4 34%,#B3B8C1 68%,#777C86);transform:scaleY(0);transform-origin:50% 100%;transition:transform .16s ease-in}
+.m1 .mdeco::before{content:'';position:absolute;left:-6px;right:-6px;top:-7px;height:15px;border-radius:9px 9px 5px 5px;background:#fff}
+.m1 .mdeco::after{content:'';position:absolute;left:50%;bottom:-13px;width:150px;height:32px;margin-left:-75px;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,rgba(255,255,255,0))}
+#app.menu .m1 .mdeco{transform:none;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.m1 .mb{width:272px;opacity:0;transform:rotate(var(--r)) scaleX(.2);filter:drop-shadow(0 3px 5px rgba(8,12,30,.32));transition:transform .15s ease-in,opacity .12s}
+#app.menu .m1 .mb{opacity:1;transform:rotate(var(--r));transition:transform .42s cubic-bezier(.25,1.5,.45,1) calc(var(--i) * 45ms + 70ms),opacity .1s linear calc(var(--i) * 45ms + 70ms)}
+.m1 .mb.l{align-self:flex-end}
+.m1 .mb:active .mc{background:#FFD24A}
+.m1 .mc{position:relative;display:flex;align-items:center;gap:11px;height:51px;padding:0 48px 0 15px;background:var(--yellow);color:#111;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+.m1 .mc::after{content:'';position:absolute;right:0;top:0;bottom:0;width:36px;background:linear-gradient(90deg,#fff 6px,#D3221A 6px 22px,#fff 22px)}
+.m1 .l .mc{padding:0 15px 0 48px;clip-path:polygon(22px 0,100% 0,100% 100%,22px 100%,0 50%)}
+.m1 .l .mc::after{right:auto;left:0;background:linear-gradient(270deg,#fff 6px,#D3221A 6px 22px,#fff 22px)}
+.m1 .mc small{flex:1 1 0;min-width:0;text-align:right;color:#3A3526}
+.m1 .mc .home svg{width:26px;height:26px}
+/* 2: Abfahrt. Eine Spur schwingt von Punkt zu Punkt durch den Schnee. */
+.m2{inset:0;display:flex;flex-direction:column;padding:calc(var(--st) + 82px) 20px 24px 0;overflow:hidden;color:var(--ink);background:linear-gradient(rgba(248,246,240,.8),rgba(248,246,240,.94) 40%),url(img/vtsnow.webp) center/cover;opacity:0;transition:opacity .2s,visibility 0s .22s}
+.dark .m2{background:linear-gradient(rgba(17,22,48,.74),rgba(17,22,48,.95) 45%),url(img/warten-nacht.webp) center/cover}
+#app.menu .m2{opacity:1;transition:opacity .22s}
+.m2 .mtrack{position:absolute;left:0;top:calc(var(--st) + 82px);width:130px;overflow:visible;fill:none;stroke-linecap:round;clip-path:inset(-200px -300px 100% -20px);transition:clip-path .1s .2s}
+#app.menu .m2 .mtrack{clip-path:inset(-200px -300px -900px -20px);transition:clip-path .85s cubic-bezier(.35,.1,.4,1) .06s}
+.mtrack .w{stroke:#C3CCDC;stroke-width:13}.mtrack .n{stroke:#F6F5F1;stroke-width:7.5}
+.dark .mtrack .w{stroke:#66719B}.dark .mtrack .n{stroke:#1B2244}
+.m2 .mb{flex:0 0 var(--mh);height:var(--mh);opacity:0;transform:translateX(-16px);transition:none}
+#app.menu .m2 .mb{opacity:1;transform:none;transition:transform .4s cubic-bezier(.2,.9,.3,1) calc(var(--i) * 75ms + 90ms),opacity .2s linear calc(var(--i) * 75ms + 90ms)}
+.m2 .mb:active .mi{transform:scale(.92)}
+.m2 .mc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;align-items:center;column-gap:17px;height:100%;padding-left:26px}
+.m2 .mb.l .mc{padding-left:64px}
+.m2 .mi{grid-row:1/3;width:52px;height:52px;border-radius:50%;background:var(--a);color:#fff;border:3px solid #fff;box-shadow:0 2px 7px rgba(17,24,39,.28);transition:transform .12s}
+.m2 #btnWx .mi{color:#111}.dark .m2 #btnInfo{--a:#fff}.dark .m2 #btnInfo .mi{color:#111}
+.m2 .mc b{align-self:end;font-size:33px;line-height:.98}
+.m2 .mc small{align-self:start;margin-top:3px;font-size:14.5px;color:var(--ink2)}
+.m2 .mc.nosub b{grid-row:1/3;align-self:center}
+/* 3: Kacheln mit Bild und dem, was gerade gilt */
+.m3{left:10px;right:10px;top:calc(var(--st) + 70px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;max-width:430px;margin:0 auto}
+.m3 .mb{grid-column:span 2;opacity:0;transform:translateY(-14px) scale(.96);transition:transform .14s ease-in,opacity .12s}
+#app.menu .m3 .mb{opacity:1;transform:none;transition:transform .36s cubic-bezier(.2,1.1,.35,1) calc(var(--i) * 34ms),opacity .14s linear calc(var(--i) * 34ms)}
+#app.menu .m3 .mb:active{transform:scale(.97);transition-duration:.12s;transition-delay:0s}
+.m3 .mc{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:84px;padding:11px 12px;overflow:hidden;background:var(--card);box-shadow:0 4px 14px rgba(8,12,30,.28)}
+.m3 .mc::before{content:'';position:absolute;left:0;top:0;width:34px;height:7px;background:var(--a);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+.m3 .mc b{position:relative;font-size:21px}.m3 .mc small{position:relative;margin-top:4px;color:var(--ink2)}
+.m3 .mi{position:absolute;right:11px;top:11px}
+.m3 .s small{display:none}.m3 .s .mi{right:auto;left:11px;top:17px}
+.m3 #btnMode{grid-column:1/-1}.m3 #btnMode .mc{height:136px;padding:14px 15px;color:#fff;background:linear-gradient(rgba(10,18,44,.04) 30%,rgba(10,18,44,.78)),url(img/vtday.webp) 50% 42%/cover}
+.m3 #btnMode b{font-size:36px}.m3 #btnMode small{color:#fff;font-size:15px}.m3 #btnMode .mi{top:14px;right:14px}
+.m3 #btnWx,.m3 #btnHotel{grid-column:span 3}.m3 :is(#btnWx,#btnHotel) .mc{height:104px}.m3 :is(#btnWx,#btnHotel) b{font-size:25px}
+.m3 #btnWx .mc{background:linear-gradient(160deg,#3E8FE0,#9CCBF3);color:#fff}.m3 #btnWx small{color:#fff}.m3 .mi .wxi,.m3 .mi.home svg{width:42px;height:42px}
+.dark .m3 #btnWx .mc{background:linear-gradient(160deg,#1C3E78,#3E6FB0)}.dark .m3 #btnInfo{--a:#fff}
+.m3.two .s{grid-column:span 3}.m3.off #btnInfo{grid-column:1/-1}
+@media (min-width:900px){ .m1{left:auto;right:26px} .m2{left:auto;width:420px} .m3{left:auto;right:10px;width:400px} }
 #btnLoc.busy svg{animation:spin 1s linear infinite}
 @keyframes signNudge{0%,80%,100%{transform:none}86%{transform:translateX(-5px)}93%{transform:translateX(2px)}}
 #btnMenu.hint{animation:signNudge 4.4s ease-in-out 2}
@@ -307,30 +310,35 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .stats b{display:block;font:800 italic calc(28px*var(--fs))/1 var(--cond)}
 .stats small{display:block;margin-top:4px;font:600 calc(12.5px*var(--fs))/1.2 var(--body);color:var(--muted)}
 
-/* ---------- LED-Laufband ---------- */
 @keyframes blink{50%{opacity:.35}}
 .wafoot{border-bottom:0}
-.nowl{display:flex;align-items:flex-start;gap:7px;max-width:100%;margin-top:9px;padding:3px 0;min-height:26px;font:600 calc(13.5px*var(--fs))/1.3 var(--body);color:var(--ink2);text-align:left}
-.nowl i{flex:0 0 8px;width:8px;height:8px;margin-top:5px;border-radius:50%;background:var(--ink2)}
-/* Läuft gerade. Auswahl: ?jetzt=1 Equalizer, 2 Carving-Spur, 3 Schild */
+/* Läuft gerade: kleiner Equalizer */
 .eq{display:inline-flex;align-items:flex-end;gap:2px;height:13px;transform:skewX(-8deg)}
 .eq b{display:block;width:3px;height:100%;background:var(--red);transform-origin:50% 100%;animation:eq 1.1s ease-in-out infinite alternate}
 .eq b:nth-child(1){animation-duration:.62s}.eq b:nth-child(2){animation-duration:.88s;animation-delay:-.5s}.eq b:nth-child(3){animation-duration:.54s;animation-delay:-.2s}.eq b:nth-child(4){animation-duration:.76s;animation-delay:-.9s}
 @keyframes eq{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
-.cs{display:inline-block;width:30px;height:14px;overflow:visible;fill:none;stroke-linecap:round}
-.cs .a{stroke:var(--rule);stroke-width:2.6}.cs .b{stroke:var(--red);stroke-width:2.8;stroke-dasharray:.34 1;animation:cs 1.9s cubic-bezier(.5,.1,.5,.9) infinite}
-@keyframes cs{from{stroke-dashoffset:.34}to{stroke-dashoffset:-1}}
-.js{position:relative;display:inline-block;overflow:hidden;padding:4px 8px 2px;background:var(--yellow);color:#111;font:800 italic calc(16px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;transform:skewX(-8deg)}
-.js::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.85) 50%,transparent 70%);transform:translateX(-100%);animation:js 3.2s ease-in-out infinite}
-@keyframes js{0%,45%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}
-.nowl .sym{flex:none;display:flex;align-items:center;height:18px}
-.nowl .sym .js{margin:-1px 1px 0 0}
 .ev .t .soon.run.v::before{display:none}.ev .t .soon.run .eq{height:10px;margin-right:5px;vertical-align:-1px}.ev .t .soon.run .eq b{width:2.5px}
-.ev .t .soon.run .cs{position:static;display:inline-block;width:22px;height:10px;margin:0 5px 0 0;vertical-align:-1px}
-.ev .t .soon.run .js{font-size:calc(12.5px*var(--fs));padding:3px 6px 1px;vertical-align:1px}
-.nowl > .nt{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.nowl b{font-weight:700;color:var(--ink)}
-.nowl > svg{flex:0 0 14px;width:14px;height:14px;margin:2px 0 0 -2px}
+/* Kopf der Startansicht: groß steht, was gerade läuft, und auf der Fahne wo, in Form und Farbe wie die Fahnen auf der Karte. Den Tag zeigen schon die Tore oben. */
+.nk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
+.nl{display:flex;align-items:center;gap:8px;min-width:0;font:800 italic calc(18px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;color:var(--ink2)}
+.nl.on{color:var(--red)}.dark .nl.on{color:#FF6B60}.nl .eq{height:15px;flex:none}
+.nm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:3px}
+.nb{position:relative;display:block;min-width:0;padding:0;text-align:left;color:var(--ink)}
+button.nb::after{content:'';position:absolute;inset:-4px -8px -5px}
+.nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;padding:1px 3px 0 0;font:800 italic calc(34px*var(--fs))/.98 var(--cond);letter-spacing:-.2px;overflow-wrap:anywhere}
+.nt.lang{font-size:calc(28px*var(--fs))}
+.np{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:8px;font:600 calc(14.5px*var(--fs))/1.2 var(--body);color:var(--ink2)}
+.nf{position:relative;display:inline-flex;align-items:center;min-width:0;max-width:100%;padding-left:3px}
+.nf::before{content:'';position:absolute;left:0;top:-3px;bottom:-7px;width:3px;border-radius:2px;background:repeating-linear-gradient(var(--c) 0 7px,#fff 7px 11px);box-shadow:0 0 0 .5px rgba(0,0,0,.3)}
+.nf span{display:flex;align-items:center;gap:6px;min-width:0;height:calc(27px*var(--fs));padding:0 19px 0 8px;background:var(--c);color:var(--cf);font:800 italic calc(17px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.2px;clip-path:polygon(0 0,100% 0,calc(100% - 10px) 50%,100% 100%,0 100%)}
+.nf b{min-width:0;padding:1px 2px 0 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:inherit}
+.nf svg{flex:none;width:15px;height:15px}
+.nx{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin-top:11px;padding:0;text-align:left;font:800 italic calc(19px*var(--fs))/1.1 var(--cond);color:var(--ink)}
+.nx::after{content:'';position:absolute;inset:-6px -8px}
+.nx > b{flex:0 1 auto;font:inherit;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:2px}
+.nx .nf{flex:0 1 auto;min-width:40%}.nx .nf::before{bottom:-3px;top:-2px}.nx .nf span{height:calc(22px*var(--fs));font-size:calc(14px*var(--fs));padding:0 15px 0 7px}.nx .nf svg{width:12px;height:12px}
+.nx.w{color:var(--ink2);font-size:calc(16px*var(--fs))}
+.nm + .nx{margin-top:15px}
 
 /* ---------- Liftpass (Programm) ---------- */
 .passwrap{position:absolute;left:8px;right:8px;bottom:0;z-index:20;height:calc(100% - var(--st) - 134px);will-change:transform;transform:translateY(100%)}
@@ -359,17 +367,17 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .day-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
 .day-h .dname{font:800 italic calc(17px*var(--fs))/1 var(--cond);text-transform:uppercase;color:var(--ink2);letter-spacing:.4px}
 .day-h .ddate{font:800 italic calc(50px*var(--fs))/.86 var(--cond);letter-spacing:-.5px;margin-top:3px}
-.drow{display:flex;align-items:flex-end;gap:11px;min-width:0}
 .wxi{display:block;overflow:visible}
-.wx{display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;padding:0 0 2px;text-align:left}
-.wx .wxi{width:32px;height:32px;flex:none}
+.wx{position:relative;display:flex;align-items:center;gap:6px;flex:none;padding:0;text-align:left}
+.wx::after{content:'';position:absolute;inset:-9px -10px -8px}
+.wx .wxi{width:27px;height:27px;flex:none}
 .wx .fl{display:inline-block;width:11px;height:11px;margin-right:3px;vertical-align:-1px}
-.wx b{display:block;font:800 italic calc(20px*var(--fs))/1 var(--cond);white-space:nowrap}
-@media (max-width:365px){ .day-h .ddate{font-size:44px} .wx .wxi{width:27px;height:27px} .drow{gap:8px} }
-@media (max-width:339px){ .wx small{display:none} .day-h .polaroid{width:74px;height:60px} }
+.wx span{display:flex;align-items:baseline;gap:8px}
+.wx b{font:800 italic calc(19px*var(--fs))/1 var(--cond);white-space:nowrap}
+@media (max-width:365px){ .day-h .ddate{font-size:44px} .nt{font-size:calc(30px*var(--fs))} .nt.lang{font-size:calc(26px*var(--fs))} .nl{font-size:calc(15.5px*var(--fs))} :is(.day-h,.nm) .polaroid{width:78px;height:63px} }
 .day-h > div{min-width:0}
 .wx b i,.wxrow .tt i{font-style:inherit;font-weight:700;color:var(--muted)}
-.wx small{display:block;margin-top:3px;font:600 calc(11.5px*var(--fs))/1.15 var(--body);color:var(--ink2);white-space:nowrap}
+.wx small{font:600 calc(12px*var(--fs))/1.15 var(--body);color:var(--ink2);white-space:nowrap}
 .wxnow{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:10px 0 2px}
 .wxnow .wxi{width:78px;height:78px}
 .wxnow .t{font:800 italic calc(66px*var(--fs))/.85 var(--cond)}
@@ -851,9 +859,6 @@ select:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
 .ihead h2{position:relative;padding:0 52px 0 19px}
 .ihead h2::before{content:'';position:absolute;left:3px;top:.06em;height:.82em;width:9px;background:var(--area,var(--blk));transform:skewX(-8deg)}
 .ihead p{padding-right:52px}
-.psign{padding-left:10px}
-.psign svg{box-sizing:content-box}
-#btnMode{--a:var(--red)}#btnWeek{--a:var(--party)}#btnDeals{--a:var(--green)}#btnWx{--a:var(--yellow)}#btnHotel{--a:var(--blue)}#btnInfo{--a:var(--blk)}
 /* Zeile mit Glocke */
 .sec.wday{font-size:calc(19px*var(--fs));color:var(--ink);margin-top:24px}
 .pbody > .sec.wday:first-child{margin-top:12px}
@@ -972,7 +977,6 @@ button.fact{width:100%;text-align:left}
 .booting .nettag,.booting .fresh,.placing .nettag,.placing .fresh{display:none}
 .toast.act{display:flex;align-items:center;gap:14px;pointer-events:auto}
 .toast button{min-height:32px;padding:0 10px;background:var(--yellow);color:#111;font:inherit;font-size:16px}
-.nowl{position:relative}.nowl::after{content:'';position:absolute;inset:-8px -6px -10px}
 
 .ev.wk .th{width:64px;height:48px;transform:rotate(2.5deg);border:2px solid var(--card);box-shadow:var(--sh)}
 .ev.wk:nth-of-type(even) .th{transform:rotate(-2.5deg)}
@@ -995,9 +999,9 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
 .dark .sosb.alt{border-color:var(--ink2)}
 .dark .fhead .ico{background:#0B0F1F}
 .dark .fhead .dname{color:color-mix(in srgb,var(--c,var(--ink2)) 55%,#fff)}
-.pass,.gate,.centre,.psign,.chip{transition-property:transform,background-color,color,opacity}
+.pass,.gate,.centre,.chip{transition-property:transform,background-color,color,opacity}
 @media (min-width:760px){ .fresh,.nettag{left:231px} .hours,.recap{scrollbar-width:thin} }
-@media (prefers-reduced-motion:reduce){ .alert-go svg,.ub,.ub *,.eq b,.cs .b,.js::after,.sign.bell svg,.sign.bell::before{animation:none!important} .eq b:nth-child(odd){transform:scaleY(.55)} }
+@media (prefers-reduced-motion:reduce){ .alert-go svg,.zet,.zl svg,.eq b,.sign.bell svg,.sign.bell::before{animation:none!important} .eq b:nth-child(odd){transform:scaleY(.55)} }
 </style>
 </head>
 <body>
@@ -1028,13 +1032,14 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
   </section></div>
   <div id="pick" hidden></div>
   <div class="scrim" id="scrim"></div>
-  <nav class="post" id="menu" aria-label="Menü" inert>
-    <button class="psign dark" id="btnMode" style="--i:0"></button>
-    <button class="psign" id="btnWx" style="--i:2"></button>
-    <button class="psign" id="btnWeek" style="--i:3"></button>
-    <button class="psign" id="btnDeals" style="--i:4"></button>
-    <button class="psign" id="btnHotel" style="--i:5"></button>
-    <button class="psign" id="btnInfo" style="--i:6"></button>
+  <nav class="mnu" id="menu" aria-label="Menü" inert>
+    <i class="mdeco" aria-hidden="true"></i>
+    <button class="mb" id="btnMode"></button>
+    <button class="mb" id="btnWx"></button>
+    <button class="mb" id="btnHotel"></button>
+    <button class="mb s" id="btnWeek"></button>
+    <button class="mb s" id="btnDeals"></button>
+    <button class="mb s" id="btnInfo"></button>
   </nav>
   <div class="intro" id="intro">
     <div class="ls-w">
@@ -1372,40 +1377,41 @@ function updApply(){
 }
 updApply(); let newsN = newsList().length;
 /* Ungelesen: was seit dem letzten Blick in „Updates“ kam und noch zählt. Eine Änderung zählt, bis das Event vorbei ist, eine Info anderthalb Tage. */
-let updSeen = DEMO ? 0 : store.get('updSeen', 0); const updDone = new Set(DEMO ? [] : store.get('updDone', [])), updKey = x => `${x.at}|${x.title}`;   // updDone: einzeln über den Hinweis geöffnet
-const updNew = () => newsList().filter(x => { if (x.at <= updSeen || updDone.has(updKey(x))) return false; const u = updOf(x.url); return u && u.chg ? !!u.e.upd && now() < Math.max(u.e.en, u.e.o.en) : nowAbs() - x.at < 36 * 3600e3; }).sort((a, b) => isChg(b) - isChg(a) || b.at - a.at);   // Änderungen vor Infos
+let updSeen = DEMO ? 0 : store.get('updSeen', 0); const updDone = new Set(DEMO ? [] : store.get('updDone', [])), updKey = x => `${x.at}|${x.title}`;   // updDone: einzeln am Event gelesen
+const updNew = () => newsList().filter(x => { if (x.at <= updSeen || updDone.has(updKey(x))) return false; const u = updOf(x.url); return u && u.chg ? x === lastChg(u.e) && now() < Math.max(u.e.en, u.e.o.en) : nowAbs() - x.at < 36 * 3600e3; }).sort((a, b) => isChg(b) - isChg(a) || b.at - a.at);   // Änderungen vor Infos
+const lastChg = e => newsList().find(x => { const u = updOf(x.url); return u && u.chg && u.e === e; });   // zu jedem Event zählt die neueste Änderung
 const isChg = x => { const u = updOf(x.url); return !!u && u.chg; };
 function updRead(){ const l = newsList(); if (!l.length || l[0].at <= updSeen) return; updSeen = l[0].at; if (!DEMO) store.set('updSeen', updSeen); menuPaint(); }
 const updTag = x => { const u = updOf(x.url); return !u || !u.chg ? 'Info' : u.e.upd ? u.e.chg : 'Änderung'; };
+function whenTxt(at){
+  const t = new Date(at), z = { timeZone:'Europe/Paris' }, day = o => new Date(o).toLocaleDateString('de-DE', z);
+  return day(at) === day(nowAbs()) ? `Heute, ${t.toLocaleTimeString('de-DE', { ...z, hour:'2-digit', minute:'2-digit' })} Uhr` : t.toLocaleDateString('de-DE', { ...z, weekday:'short', day:'numeric', month:'numeric' });
+}
 function newsHTML(x){
-  const u = updOf(x.url), ev = u && u.e, fresh = x.at > newsMark && nowAbs() - x.at < 36 * 3600e3, t = new Date(x.at), z = { timeZone:'Europe/Paris' }, day = o => new Date(o).toLocaleDateString('de-DE', z);
-  const when = day(x.at) === day(nowAbs()) ? `Heute, ${t.toLocaleTimeString('de-DE', { ...z, hour:'2-digit', minute:'2-digit' })} Uhr` : t.toLocaleDateString('de-DE', { ...z, weekday:'short', day:'numeric', month:'numeric' });
+  const u = updOf(x.url), ev = u && u.e, fresh = x.at > newsMark && !updDone.has(updKey(x)) && nowAbs() - x.at < 36 * 3600e3, when = whenTxt(x.at);
   return `<div class="news"><small><em class="chg ${u && u.chg ? 'upd' : ''}">${updTag(x)}</em>${when}${fresh ? '<i>neu</i>' : ''}</small><b>${esc(x.title)}</b>${x.body ? `<p>${esc(x.body)}</p>` : ''}${ev ? `<button class="act" data-id="${ev.id}">Zum Event</button>` : /^https:\/\//.test(x.url) ? `<a class="act" href="${esc(x.url)}" target="_blank" rel="noopener">Mehr dazu</a>` : ''}</div>`;
 }
 let newsMark = 0;   // was beim Öffnen von „Updates“ ungelesen war, trägt dort „neu“
-/* Hinweis im Kopf der Startansicht, solange es Ungelesenes gibt. Eine einzelne Änderung führt direkt zum Event, sonst zur Liste. */
-const TRY = new URLSearchParams(location.search), HINT = TRY.get('hinweis') || '1', NOWV = TRY.get('jetzt') || '1';   // nur zur Auswahl
-/* Was sich geändert hat, in Worten: altes und neues Ende der Änderung. Bei Hinweisen ohne Änderung nur der Titel. */
-function evWords(e){
-  if (e.aus) return { k:'Absage', aus:1, t:e.title, l:[[`${DAY_SHORT[e.o.d]} ${e.o.t} Uhr`, 'Fällt aus']] };
-  const p = e.upd.place, z = e.upd.time, day = e.d !== e.o.d;
-  const w = (o, end) => `${day ? `${DAY_SHORT[o.d]} ` : ''}${day || e.t !== e.o.t ? `${o.t} Uhr` : `bis ${end || 'offen'}`}`;
-  return { k:p && z ? 'Neue Zeit, neuer Ort' : z ? 'Neue Zeit' : 'Neuer Ort', t:e.title, l:[...(z ? [[w(e.o, e.o.e), w(e, e.e)]] : []), ...(p ? [[e.o.where, e.where]] : [])] };
+/* Der Zettel am Event: die neueste Änderung (altes und neues Ende rechnet die App aus) und dazu Infos des Teams aus den letzten sieben Tagen.
+   Schreibt das Team eine eigene Überschrift oder einen eigenen Text, steht genau das da. Nur die Sätze, die team.html von selbst baut, fallen weg, denn sie wiederholen den Zettel. */
+const AUTO_H = /(: neue Zeit, neuer Ort|: neuer Ort|: neue Zeit|: jetzt .+ Uhr|: Ende offen| fällt aus| findet doch statt)$/, AUTO_T = /\s*(?:Neu: |Geplant war )?(?:Mo|Di|Mi|Do|Fr|Sa|So) \d\d:\d\d(?:–\d\d:\d\d)? Uhr, [^\n]*$/;
+const eventNotes = e => { if (offSeason()) return []; const c = lastChg(e); return newsList().filter(x => { const u = updOf(x.url); return u && u.e === e && (u.chg ? x === c && (e.upd || nowAbs() - x.at < 36 * 3600e3) : nowAbs() - x.at < 7 * 864e5); }).sort((a, b) => isChg(b) - isChg(a) || b.at - a.at); };
+function noteWords(e, x){
+  const chg = isChg(x), h = x.title.trim(), own = !e.title.startsWith(h.replace(/…$/, '')) && !(chg && AUTO_H.test(h) && h.startsWith(e.title.slice(0, 12))), txt = (chg ? x.body.replace(AUTO_T, '') : x.body).trim(), w = { k:'Info vom Team', h:own ? h : '', txt, l:[] };
+  if (!chg) return w;
+  if (!e.upd) return { ...w, h:w.h || 'Findet wie geplant statt' };
+  if (e.aus) return { ...w, k:'Absage', l:[[`${DAY_SHORT[e.o.d]} ${e.o.t} Uhr`, 'Fällt aus']] };
+  const p = e.upd.place, z = e.upd.time, day = e.d !== e.o.d, t = (o, end) => `${day ? `${DAY_SHORT[o.d]} ` : ''}${day || e.t !== e.o.t ? `${o.t} Uhr` : `bis ${end || 'offen'}`}`;
+  return { ...w, k:p && z ? 'Neue Zeit, neuer Ort' : z ? 'Neue Zeit' : 'Neuer Ort', l:[...(z ? [[t(e.o, e.o.e), t(e, e.e)]] : []), ...(p ? [[e.o.where, e.where]] : [])] };
 }
-const updWords = x => { const u = updOf(x.url); return u && u.chg && u.e.upd ? evWords(u.e) : { k:'Info vom Team', t:x.title }; };
-/* Eine Zeichnung für beide Stellen: klein als Hinweis im Banner (Knopf), groß oben im Event */
-function updArt(w, more, big){
-  const L = (w.l || []).map(x => x.map(esc)), T = big ? 'div' : 'button', two = L.length > 1, len = Math.max(0, ...L.flat().map(x => x.length)), txt = big && big.txt ? `<span class="up">${esc(big.txt)}</span>` : '';
-  const open = `<${T} class="ub ub${HINT} ${L.length ? '' : 'info'} ${big ? 'big' : ''} ${len > 13 ? 'lang' : ''}" ${big ? 'role="note"' : 'id="updbar"'}>`, t = big ? '' : `${esc(w.t)}${L.length ? ':' : ''}`;
-  const m = more ? `<i class="um" aria-label="und ${more} weitere">+${more}</i>` : '', k = `<span class="uk">${w.k}${m}</span>`;
-  if (HINT === '2') return `${open}<span class="ug"><i>${CABIN}</i></span>${k}<span class="ut">${t}${two && t ? '<br>' : ' '}${L.map(x => x[1]).join(two ? '<br>' : '')}</span>${big && L.length ? `<span class="uw">${w.aus ? 'Geplant war' : 'statt'} ${L.map(x => x[0]).join(', ')}</span>` : ''}${txt}</${T}>`;
-  if (HINT === '3') return `${open}<span class="uk">${L.length && !big ? `${esc(w.t)} <em>${w.k}</em>` : `<em>${w.k}</em>`}${m}</span>${(L.length ? L : [['', esc(w.t)]]).map(([o, n]) => `<span class="us ${o.length + n.length > (big ? 19 : 22) ? 'st' : ''}">${o ? `<span class="uo">${o}</span>` : ''}<span class="un">${n}</span></span>`).join('')}${txt}</${T}>`;
-  const pen = d => `<svg class="rs" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
-  return `${open}${k}<span class="ut">${t} ${L.map(([o, n]) => `<span class="${two || o.length + n.length > 22 ? 'ul' : ''}"><s>${o}${pen('M1 24C22 17 40 25 62 18S90 17 99 13')}</s> <u>${n}${pen('M30 4C10 5 1 12 2 21c1 11 24 17 52 16 26-1 45-8 45-18C99 8 72 1 42 3 30 4 20 7 13 11')}</u></span>`).join('')}</span>${txt}</${T}>`;
+let noteView = null;   // beim Auffrischen derselben Ansicht klebt der Zettel schon, dann ohne Animation
+function noteHTML(e, x, still){
+  const w = noteWords(e, x), lang = Math.max(0, ...w.l.flat().map(t => t.length)) > 13 ? 'lang' : '', pen = d => `<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
+  return `<div class="zet ${w.l.length ? 'chgd' : ''} ${still ? 'still' : ''}" role="note"><div class="zk"><b>${w.k}</b><small>${whenTxt(x.at)}</small></div>${w.h ? `<b class="zh">${esc(w.h)}</b>` : ''}${w.l.map(([o, n]) => `<span class="zl ${lang}"><s>${esc(o)}${pen('M1 24C22 17 40 25 62 18S90 17 99 13')}</s> <u>${esc(n)}${pen('M30 4C10 5 1 12 2 21c1 11 24 17 52 16 26-1 45-8 45-18C99 8 72 1 42 3 30 4 20 7 13 11')}</u></span>`).join('')}${w.txt ? `<p class="zt">${esc(w.txt)}</p>` : ''}</div>`;
 }
-const updBar = () => { const l = offSeason() ? [] : updNew().filter(isChg); return l.length ? updArt(updWords(l[0]), l.length - 1) : ''; };
-function bindUpdBar(){ const b = $('#updbar'); if (b) b.onclick = () => updOpen(updNew().filter(isChg)); }
-function updOpen(l){ const u = l.length === 1 && updOf(l[0].url); if (u && u.chg){ openEvent(u.e.id); updDone.add(updKey(l[0])); if (!DEMO) store.set('updDone', [...updDone].slice(-40)); menuPaint(); } else openUpdates(); }
+/* Am Event gelesen: zählt an der Glocke nicht mehr mit */
+function noteRead(l){ const n = l.filter(x => x.at > updSeen && !updDone.has(updKey(x))); if (!n.length) return; for (const x of n) updDone.add(updKey(x)); if (!DEMO) store.set('updDone', [...updDone].slice(-40)); menuPaint(); }
+function updOpen(l){ const u = l.length === 1 && updOf(l[0].url); if (u) openEvent(u.e.id); else openUpdates(); }
 /* Neue Meldungen da: Bei offener App erscheint oben ein Schild, dazu ziehen Liste, Karte, Menü und Erinnerungen nach. */
 function newsRefresh(prog, add = []){
   newsN = newsList().length;
@@ -2570,16 +2576,21 @@ function rowHTML(e, { past = false, sub = null } = {}){
   const st = e.aus ? 'aus' : status(e), dt = e.s - now(), soon = st === 'next' && dt > 0 && dt < 120, late = e.upd && !e.aus && e.t !== e.o.t && !past;
   const s2 = sub ?? (e.note ? `<b class="note">${esc(e.note)}</b>` : '') + [e.where, e.lineup.length ? e.lineup.join(', ') : ''].filter(Boolean).map(esc).join('<br>');
   const hi = !past && dayTop(e.d) === e && e.d !== 7, live = st === 'live' && !past, note = [live ? 'Läuft gerade' : '', hi ? 'Hauptact des Tages' : ''].filter(Boolean).join(', ');
-  return `<button class="ev ${past ? 'past' : ''} ${e.aus ? 'aus' : ''} ${live ? 'live' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''}><time>${e.from ? '<small>ab</small>' : ''}${e.t}${late ? `<s aria-label="statt ${e.o.t}">${e.o.t}</s>` : ''}</time><i class="emo" aria-hidden="true">${e.emo}</i><span class="t"><b>${esc(e.title)}</b>${e.chg && !past ? `<em class="chg ${e.upd ? 'upd' : ''}">${e.chg}</em>` : ''}${live ? `<em class="soon run v">${NOWV === '3' ? '<span class="js">läuft</span>' : NOWSYM[NOWV] + 'läuft'}</em>` : soon ? `<em class="soon">${inText(dt)}</em>` : ''}<small>${s2}</small></span></button>`;
+  return `<button class="ev ${past ? 'past' : ''} ${e.aus ? 'aus' : ''} ${live ? 'live' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''}><time>${e.from ? '<small>ab</small>' : ''}${e.t}${late ? `<s aria-label="statt ${e.o.t}">${e.o.t}</s>` : ''}</time><i class="emo" aria-hidden="true">${e.emo}</i><span class="t"><b>${esc(e.title)}</b>${e.chg && !past ? `<em class="chg ${e.upd ? 'upd' : ''}">${e.chg}</em>` : ''}${live ? `<em class="soon run v">${EQ}läuft</em>` : soon ? `<em class="soon">${inText(dt)}</em>` : ''}<small>${s2}</small></span></button>`;
 }
+const flag = e => !e.where ? '' : `<span class="nf" style="${e.cat === 'orga' ? '--c:var(--blk);--cf:var(--onblk)' : cv(CAT[e.cat])}"><span>${ic(CAT[e.cat].icon)}<b>${esc(e.where)}</b></span></span>`;
+/* Läuft etwas, steht es hier mit seinem Ort. Sonst das nächste Event, an anderen Tagen das Highlight. */
 function dayHead(){
-  const d = state.day, td = todayIdx(), evs = EVENTS.filter(e => e.d === d), top = byPrio(evs.filter(e => !e.aus))[0], lives = d === td ? liveNow() : [], pic = lives[0] || top;
-  const pre = isPre() && d === 0 && teaser();
-  const note = pre ? `<div class="hl"><b>${pre.t}</b></div>` : !top ? '<div class="hl">Noch kein Programm eingetragen</div>' : d === 7 ? '<div class="hl"><b>Abreisetag.</b> Gute Heimfahrt!</div>' : '';
-  head.innerHTML = `${updBar()}<div class="day-h"><div><div class="dname">${d === td ? 'Heute, ' : ''}${DAY_LONG[d]}</div><div class="drow"><div class="ddate">${dm(d)}</div><span id="wxSlot" data-d="${d}">${wxChip(d)}</span></div>${nowLine(lives)}${note}</div>
-    ${pic ? `<button class="polaroid" data-id="${pic.id}" style="background-image:url(${IMG[photoFor(pic)]})" aria-label="${lives[0] ? 'Läuft gerade' : 'Hauptact'}: ${esc(pic.title)}"></button>` : ''}</div>`;
-  bindUpdBar(); head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); { const c = $('#wxChip'); if (c) c.onclick = openWeather; }
-  { const nl = $('#led'); if (nl) nl.onclick = () => { if (lives.length === 1) return openEvent(lives[0].id); if (sheetState === 'peek' || sheetState === 'mini') snap('mid'); body.scrollTo({ top:0, behavior:reduce() ? 'auto' : 'smooth' }); }; }
+  const d = state.day, td = todayIdx(), top = byPrio(EVENTS.filter(e => e.d === d && !e.aus))[0], lives = d === td ? liveNow() : [], nx = nowNext(lives), pre = isPre() && d === 0 && teaser(), n = now(); ledKey = nowKey(liveNow());
+  const main = lives[0] || nx || (d === 7 ? null : top), pic = main || top, more = lives.slice(1, lives.length > 3 ? 2 : 3), rest = lives.length - 1 - more.length;
+  const lab = lives.length ? `${EQ}Jetzt` : nx ? (nx.s - n <= 60 ? 'Gleich' : 'Als Nächstes') : pre ? pre.t : d === 7 ? 'Abreisetag' : main ? `Highlight am ${DAY_LONG[d]}` : DAY_LONG[d];
+  const when = !main ? '' : lives.length ? (main.e ? `bis ${main.e}` : `seit ${main.t}`) : nx && nx.s - n <= 60 ? inText(nx.s - n) : `${nx && nx.d !== td ? 'morgen ' : ''}${main.from ? 'ab ' : ''}${main.t} Uhr`;
+  const title = main ? main.title : d === 7 ? 'Gute Heimfahrt!' : 'Noch kein Programm', nt = `<b class="nt ${title.length > 17 ? 'lang' : ''}">${esc(title)}</b>`;
+  head.innerHTML = `<div class="nowh"><div class="nk"><span class="nl ${lives.length ? 'on' : ''}">${lab}</span><span id="wxSlot" data-d="${d}">${wxChip(d)}</span></div>
+    <div class="nm">${main ? `<button class="nb" data-id="${main.id}">${nt}<span class="np">${flag(main)}<span>${when}</span></span></button>` : `<div class="nb">${nt}</div>`}${pic ? `<button class="polaroid" data-id="${pic.id}" style="background-image:url(${IMG[photoFor(pic)]})" tabindex="-1" aria-hidden="true"></button>` : ''}</div>
+    ${more.map(e => `<button class="nx" data-id="${e.id}"><b>${esc(e.title)}</b>${flag(e)}</button>`).join('')}${rest > 0 ? `<button class="nx w" id="led"><b>und ${rest} weitere</b></button>` : ''}</div>`;
+  head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); { const c = $('#wxChip'); if (c) c.onclick = openWeather; }
+  { const nl = $('#led'); if (nl) nl.onclick = () => { if (sheetState === 'peek' || sheetState === 'mini') snap('mid'); body.scrollTo({ top:0, behavior:reduce() ? 'auto' : 'smooth' }); }; }
 }
 function renderDay(){
   if (offSeason()) return renderSeason();
@@ -2672,9 +2683,9 @@ const cdLabel = () => { const [d, h, m] = cdParts(); return `Noch ${d} ${d === 1
 const wkHTML = e => `<button class="ev wk" data-id="${e.id}"><time><small>${DAY_SHORT[e.d]}</small>${dNum(e.d)}.</time><i class="emo" aria-hidden="true">${e.emo}</i><span class="t"><b>${esc(e.title)}</b><small>${e.from ? 'ab ' : ''}${e.t} Uhr · ${esc(e.where)}${e.lineup.length ? `<br>${e.lineup.map(esc).join(', ')}` : ''}</small></span><i class="th" style="background-image:url(${IMG[photoFor(e)]})"></i></button>`;
 function renderPre(){
   const hl = byPrio(EVENTS.filter(e => e.d < 7))[0], ci = ev0('Check-In | Event');
-  head.innerHTML = `${updBar()}<div class="day-h"><div><div class="dname">Noch bis Val Thorens</div><div class="cd" id="cd" role="timer" aria-label="${cdLabel()}">${cdHTML()}</div>
+  head.innerHTML = `<div class="day-h"><div><div class="dname">Noch bis Val Thorens</div><div class="cd" id="cd" role="timer" aria-label="${cdLabel()}">${cdHTML()}</div>
     <div class="hl"><b>${DAY_LONG[0]}, ${dm(0)}:</b> Anreise${ci ? `, Check-In ab ${hr(ci.t)} Uhr${ci.L ? ` im ${esc(ci.L.name)}` : ''}` : ''}</div></div>
-    ${hl ? `<button class="polaroid" data-id="${hl.id}" style="background-image:url(${IMG[photoFor(hl)]})" aria-label="Highlight der Woche: ${esc(hl.title)}"></button>` : ''}</div>`; bindUpdBar();
+    ${hl ? `<button class="polaroid" data-id="${hl.id}" style="background-image:url(${IMG[photoFor(hl)]})" aria-label="Highlight der Woche: ${esc(hl.title)}"></button>` : ''}</div>`;
   head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id));
   const news = newsList(), items = CHK.filter(c => !c.show || c.show()), open = items.filter(c => !chkDone(c)), nd = items.length - open.length;
   let html = '';
@@ -2842,9 +2853,9 @@ function renderUpdates(){
 function openWeather(){ if (state.view && state.view.type === 'weather') return; show({ type:'weather' }, { snapTo:'open', replace:state.view && state.view.type === 'info' }); wxLoad(); }
 
 function renderEvent(){
-  const e = EVENTS.find(x => x.id === state.view.id), c = CAT[e.cat], st = e.aus ? 'aus' : status(e), L = e.L, U = e.upd, span = x => `${x.t}${x.e ? `–${x.e}` : ''}`;
+  const e = EVENTS.find(x => x.id === state.view.id), c = CAT[e.cat], st = e.aus ? 'aus' : status(e), L = e.L, U = e.upd, notes = eventNotes(e), still = noteView === state.view, span = x => `${x.t}${x.e ? `–${x.e}` : ''}`;
   head.innerHTML = `<div class="photo" style="background-image:url(${IMG[photoFor(e)]})">${backBtn()}<div class="ptitle"><span class="tagsign" style="${cv(c)}">${c.label}</span><h1>${esc(e.title)}</h1></div></div>`;
-  body.innerHTML = `${U ? updArt(evWords(e), 0, { txt:(U.txt || '').replace(/\s*(Neu: |Geplant war ).*$/, '') }) : ''}<div class="when ${e.aus ? 'aus' : ''}"><b>${e.from ? 'ab ' : ''}${span(e)}</b><span>${DAY_LONG[e.d]}, ${dm(e.d)}${e.chg && !U ? `<em class="chg">${e.chg}</em>` : ''}${st === 'live' ? '<i>Läuft gerade</i>' : st === 'past' ? '<i>Schon vorbei</i>' : st === 'next' && e.d === todayIdx() ? `<i>Startet ${inText(e.s - now())}</i>` : ''}</span></div>
+  body.innerHTML = `${notes.map(x => noteHTML(e, x, still)).join('')}<div class="when ${e.aus ? 'aus' : ''}"><b>${e.from ? 'ab ' : ''}${span(e)}</b><span>${DAY_LONG[e.d]}, ${dm(e.d)}${e.chg && !U ? `<em class="chg">${e.chg}</em>` : ''}${st === 'live' ? '<i>Läuft gerade</i>' : st === 'past' ? '<i>Schon vorbei</i>' : st === 'next' && e.d === todayIdx() ? `<i>Startet ${inText(e.s - now())}</i>` : ''}</span></div>
     <div class="evkey"><div class="ek">${ic('pin')}<div><b>${esc(e.where)}</b>${L && L.sub ? `<small>${esc(L.sub)}</small>` : ''}</div></div>${L && !e.aus ? walkCell(L) : ''}</div>
     ${e.note ? fact('info', `<b class="note">${esc(e.note)}</b>`) : ''}
     ${L && !e.aus && !offSeason() ? routeBtn(L) : ''}
@@ -2852,6 +2863,7 @@ function renderEvent(){
     ${e.info.map(t => fact('dot', esc(t))).join('')}`;
   bindBack();
   { const ah = $('#askHotel'); if (ah) ah.onclick = () => openPicker(); }
+  noteView = state.view; noteRead(notes);
 }
 function renderPlace(){
   const L = LOC[state.view.key], pre = state.day === PRE, td = state.day === todayIdx(), evs = EVENTS.filter(e => e.L === L && (pre ? e.d < 7 : e.d === state.day)), top = byPrio(evs)[0];
@@ -3121,24 +3133,19 @@ function afterHotel(){
   markHotel(); rebuildPins(true); if (state.view) render('none', true);
 }
 
-/* LED-Laufband */
 let ledKey = '\n';
-/* Was gerade läuft: eine Zeile im Kopf des heutigen Programms */
+/* Was gerade läuft */
 const liveNow = () => { const n = now(); return byPrio(EVENTS.filter(e => e.s <= n && n < e.en && !e.aus)); };
 /* Läuft gerade nichts, steht dort das nächste Event */
 function nextUp(){ const n = now(), L = EVENTS.filter(e => e.s > n && e.s - n < 12 * 60 && e.cat !== 'orga' && !e.aus); return L[0] || null; }
 const nextTxt = e => { const m = Math.ceil(e.s - now()); return m > 60 ? `${e.from ? 'ab ' : ''}${e.t}` : inText(m); };
 const nowNext = L => L.length || state.day !== todayIdx() ? null : nextUp();
 const nowKey = L => { const x = nowNext(L); return x ? `${x.id}|${nextTxt(x)}` : L.map(e => e.id).join(','); };
-const NOWSYM = { 1:'<span class="eq"><b></b><b></b><b></b><b></b></span>', 2:'<svg class="cs" viewBox="0 0 30 14"><path class="a" d="M1 11C6 11 6 3 11 3S16 11 20 11 24 3 29 3"/><path class="b" pathLength="1" d="M1 11C6 11 6 3 11 3S16 11 20 11 24 3 29 3"/></svg>', 3:'' };
-function nowLine(lives){
-  ledKey = nowKey(liveNow());
-  if (lives.length){ const t = esc(lives.map(e => e.title).join(', ')); return `<button class="nowl live" id="led" aria-label="Läuft gerade: ${t}. Antippen für Details"><span class="sym" aria-hidden="true">${NOWV === '3' ? '<span class="js">Jetzt</span>' : NOWSYM[NOWV]}</span><span class="nt">${NOWV === '3' ? '' : '<b>Jetzt:</b> '}${t}</span>${ic('chev')}</button>`; }
-  const x = nowNext(lives); return x ? `<button class="nowl nextl" data-id="${x.id}" aria-label="Als Nächstes: ${esc(x.title)}, ${nextTxt(x)}"><i></i><span class="nt"><b>${x.s - now() <= 60 ? 'Gleich' : 'Als Nächstes'}:</b> ${esc(x.title)}, ${nextTxt(x)}</span>${ic('chev')}</button>` : '';
-}
+const EQ = '<span class="eq" aria-hidden="true"><b></b><b></b><b></b><b></b></span>';
+/* Der Kopf zieht nach, sobald etwas beginnt oder endet */
 function led(){
   if (offSeason() || state.day === PRE || nowKey(liveNow()) === ledKey) return;
-  if (state.view || !$('.day-h')){ ledKey = '\n'; return; }
+  if (state.view || !$('.nowh')){ ledKey = '\n'; return; }
   const h0 = head.offsetHeight; dayHead(); if (head.offsetHeight !== h0 && sheetState === 'peek' && !inGesture()) snap('peek');
 }
 function sync(){ if (!AH) measure(); const tight = AH - sheetVis < btnTop[0] + 66; $('#btnCenter').classList.toggle('hide', tight || !userMoved); $('#btnLoc').classList.toggle('hide', AH - sheetVis < btnTop[1] + 58); setOffset(false); }
@@ -3772,8 +3779,8 @@ function renderDemo(){
   $('#toWiz').onclick = () => { dropNav(); state.view = null; render('none'); snap('peek'); openWizard(); };
 }
 
-/* ================= Menü: der Wegweiser oben rechts ================= */
-let menuOpen = false;
+/* ================= Menü ================= */
+let menuOpen = false; const MV = new URLSearchParams(location.search).get('menue') || '1';   // nur zur Auswahl
 function menuPaint(){
   if (!$('#btnMenu')) return;
   const plan = state.mode === 'plan', H = state.hotel, cur = wxCur(), mini = sheetState === 'mini';
@@ -3781,11 +3788,17 @@ function menuPaint(){
   $('#btnMenu').innerHTML = `${ic(menuOpen ? 'x' : 'menu')}Menü`;
   $('#btnMenu').setAttribute('aria-label', menuOpen ? 'Menü schließen' : 'Menü öffnen');
   { const b = $('#btnBell'); b.hidden = offSeason() && !newsList().length; b.classList.toggle('new', nu > 0); b.setAttribute('aria-label', nu ? `Updates vom Team, ${nu} neu` : 'Updates vom Team'); const h = `${ic('bell')}${nu ? `<b>${nu}</b>` : ''}`; if (b.dataset.h !== h){ b.dataset.h = h; b.innerHTML = h; } }
-  $('#btnMode').innerHTML = `${ic(plan ? 'village' : 'mtn')}${plan ? 'Dorfplan' : 'Pistenplan'}`;
-  { const off = offSeason(); $('#btnWeek').hidden = off; $('#btnDeals').hidden = off || !DEALS.length; $('#btnWeek').innerHTML = `${ic('search')}Suche`; $('#btnDeals').innerHTML = `${ic('ticket')}Deals`; }
-  $('#btnWx').innerHTML = `${ic('sun')}Wetter${cur ? `<b>${fmtT(cur.v.T)}</b>` : ''}`; $('#btnWx').hidden = offSeason();
-  $('#btnHotel').hidden = offSeason(); $('#btnHotel').innerHTML = `${H ? home(true, 21) : ic('bed')}${H ? 'Dein Hotel' : 'Hotel wählen'}`;
-  $('#btnInfo').innerHTML = `${ic('info')}Info`;
+  const off = offSeason(), put = (id, show, icon, label, sub = '', cls = '') => { const b = $(id); b.hidden = !show; b.innerHTML = `<span class="mc ${sub ? '' : 'nosub'}"><i class="mi ${cls}">${icon}</i><b>${label}</b>${sub ? `<small>${sub}</small>` : ''}</span>`; };
+  const L = liftT.list.filter(x => LIFT_ART[x.art.toLowerCase()] !== 'drag'), z = L.length && Math.max(...L.map(x => hm(x.z)));
+  put('#btnMode', true, ic(plan ? 'village' : 'mtn'), plan ? 'Dorfplan' : 'Pistenplan', plan ? 'zurück ins Dorf' : !off && z && dayMin() < z ? `Lifte bis ${hhmm(z)}` : MV === '1' ? '' : 'Pisten, Lifte und Hütten');
+  put('#btnWx', !off, cur && MV === '3' ? wxIcon(cur.v.sym ?? cur.v.s) : ic('sun'), 'Wetter', cur ? `${MV === '1' ? '' : 'Gerade '}${fmtT(cur.v.T)}` : '');
+  put('#btnWeek', !off, ic('search'), 'Suche', MV === '2' ? 'Events, Orte und Hütten' : ''); put('#btnDeals', !off && DEALS.length, ic('ticket'), 'Deals', MV === '2' ? `${DEALS.length} für Gäste der Woche` : '');
+  put('#btnHotel', !off, H ? home(true, 26) : ic('bed'), H ? 'Dein Hotel' : 'Hotel wählen', H && MV !== '1' ? esc(LOC[H].name) : '', H ? 'home' : ''); put('#btnInfo', true, ic('info'), 'Info', MV === '2' ? 'Service und Notfall' : '');
+  const M = $('#menu'), vis = [...M.querySelectorAll('.mb')].filter(b => !b.hidden), TILT = [-1.3, .9, -.6, 1.5, -1.1, .7]; M.className = `mnu m${MV} ${off ? 'off' : ''} ${DEALS.length ? '' : 'two'}`;
+  vis.forEach((b, i) => { b.style.cssText = `--i:${i};--r:${TILT[i]}deg`; b.classList.toggle('l', i % 2 === 1); });
+  if (MV === '2'){ const h = Math.min(82, Math.floor((app.clientHeight - 110) / vis.length)), X = i => i % 2 ? 93 : 55, MX = M.clientWidth / 2; M.style.setProperty('--mh', h + 'px');   // die Spur kommt vom Logo und läuft durch die Mitte der Punkte
+    const d = `M${MX} ${wide() ? -140 : -46}C${MX} 14 ${X(0)} -34 ${X(0)} ${h / 2}` + vis.slice(1).map((_, k) => { const i = k + 1, y = (i + .5) * h; return `C${X(k)} ${y - h * .5} ${X(i)} ${y - h * .5} ${X(i)} ${y}`; }).join('') + `c0 ${h * .7} -26 ${h * .9} -26 ${app.clientHeight - h * vis.length}`;
+    let t = M.querySelector('.mtrack'); if (!t){ M.insertAdjacentHTML('afterbegin', '<svg class="mtrack" aria-hidden="true"><path class="w"/><path class="n"/></svg>'); t = M.querySelector('.mtrack'); } t.setAttribute('height', h * vis.length); t.querySelectorAll('path').forEach(q => q.setAttribute('d', d)); }
 }
 function menuHint(){ const b = $('#btnMenu'); if (!b || menuOpen || store.get('menuSeen', false) || !mayHint('menu')) return; b.classList.remove('hint'); void b.offsetWidth; b.classList.add('hint'); }
 function setMenu(on){
@@ -4002,7 +4015,7 @@ function wxIcon(code){
 function wxChip(d){
   const w = wxDay(d); if (!w) return '';
   const cm = Math.round(w.snow), tx = wxText(w.sym);
-  return `<button class="wx" id="wxChip" aria-label="Wetter am ${DAY_LONG[d]}: ${tx}, ${Math.round(w.tmax)} bis ${Math.round(w.tmin)} Grad${cm >= 1 ? `, etwa ${cm} Zentimeter Neuschnee` : ''}. Zum Bergwetter">${wxIcon(w.sym)}<span><b>${fmtT(w.tmax)}<i>/${fmtT(w.tmin)}</i></b><small>${cm >= 1 ? `<svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1.7 3.5l8.6 5M10.3 3.5l-8.6 5" stroke="#3E83EA" stroke-width="1.7" stroke-linecap="round"/></svg>ca. ${cm} cm` : tx}</small></span></button>`;
+  return `<button class="wx" id="wxChip" aria-label="Wetter am ${DAY_LONG[d]}: ${tx}, ${Math.round(w.tmax)} bis ${Math.round(w.tmin)} Grad${cm >= 1 ? `, etwa ${cm} Zentimeter Neuschnee` : ''}. Zum Bergwetter">${wxIcon(w.sym)}<span>${cm >= 1 ? `<small><svg class="fl" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1.7 3.5l8.6 5M10.3 3.5l-8.6 5" stroke="#3E83EA" stroke-width="1.7" stroke-linecap="round"/></svg>${cm} cm</small>` : ''}<b>${fmtT(w.tmax)}<i>/${fmtT(w.tmin)}</i></b></span></button>`;
 }
 function wxPaint(){
   if (inGesture()){ setTimeout(wxPaint, 1200); return; }
@@ -4118,7 +4131,7 @@ const HASH = { '#updates':() => openUpdates(), '#pisten':() => setMode('plan'), 
 const knownHash = h => !!HASH[h] || /^#e\d+(&|$)/.test(h);
 function goHash(h){
   if (HASH[h]) return HASH[h]();
-  const u = updOf(h); if (u){ openEvent(u.e.id); if (u.chg) updRead(); }
+  const u = updOf(h); if (u) openEvent(u.e.id);
 }
 function start(){
   if (matchMedia('(hover:none) and (pointer:coarse)').matches) document.documentElement.classList.add('touch');   // Handy: gelber Fokusrahmen erst, wenn wirklich eine Tastatur benutzt wird

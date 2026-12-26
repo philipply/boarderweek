@@ -9,8 +9,8 @@ Die App hat zwei Schwerpunkte: Ski und Snowboard fahren und die Veranstaltungen.
 - **Programm:** der Tag als Liste, im Kopf steht, was gerade läuft. Die Event-Seite zeigt Uhrzeit, Ort, den Fußweg vom eigenen Hotel und das Line-up.
 - **Event-Erinnerungen:** ein Schalter für alle Events (im Start-Wizard und unter Info). Die Meldung kommt 15 Minuten vor Beginn, auch bei geschlossener App.
 - **Pistenplan mit Liftzeiten:** erste und letzte Fahrt jedes Lifts, oben die Zeile „Lifte laufen bis …“. Quelle und Pflege siehe unten.
-- **Updates:** kurzfristige Änderungen und Infos vom Team. Eine Änderung (Uhrzeit, Ort, Tag, Absage) wirkt sofort im Programm, auf der Karte und bei den Erinnerungen; am Event steht, was vorher galt. Ungelesenes steht als Hinweis auf der Startansicht und als Zahl im Menü. Bei offener App erscheint es als Schild am oberen Rand.
-- **Menü:** Pistenplan, Updates, Wetter, Suche (ganze Woche mit Filtern), Deals, Mein Hotel, Info.
+- **Updates:** kurzfristige Änderungen und Infos vom Team. Eine Änderung (Uhrzeit, Ort, Tag, Absage) wirkt sofort im Programm, auf der Karte und bei den Erinnerungen; am Event klebt ein Zettel, auf dem das Alte durchgestrichen und das Neue eingekringelt ist, dazu Überschrift und Text frei vom Team. Ungelesenes meldet die Glocke oben links: Sie wird rot, läutet und zeigt die Anzahl. Ein Tipp darauf öffnet die Liste. Was am Event gelesen ist, zählt nicht mehr mit. Bei offener App erscheint eine neue Meldung zusätzlich als Schild am oberen Rand.
+- **Menü:** Pistenplan, Wetter, Suche (ganze Woche mit Filtern), Deals, Mein Hotel, Info.
 - **Notfall:** 112 und Pistenrettung, dazu der eigene Standort mit Koordinaten, Höhe, nächster Piste und nächstem Lift. Geht auch ohne Netz.
 - **Bergwetter:** die nächsten 24 Stunden und ein Tipp für den Tag, Links zu Webcams und zur Lawinenwarnung von Météo-France.
 - **Info:** Ankommen und Skipass (`#start`), Eventoffice, WhatsApp-Kanal, Aussehen (hell, dunkel, automatisch) und Schriftgröße.

@@ -65,6 +65,7 @@ dialog::backdrop{background:rgba(10,12,18,.55)}dialog[open]{animation:up .24s cu
 @media(min-width:600px){dialog{margin:auto;border-radius:18px}}@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 dialog h2{margin:0;font-size:26px}dialog .btn{margin-top:12px}dialog .sub{margin-top:8px}
 .note{display:flex;gap:12px;margin:16px 0 4px;padding:13px 14px;border-radius:16px;background:#fff;box-shadow:0 3px 14px rgba(17,24,39,.13)}.note img{flex:none;width:40px;height:40px;border-radius:9px}.note b{display:block;line-height:1.25}.note p{margin:2px 0 0;line-height:1.35;color:var(--ink2);overflow-wrap:anywhere}
+.note > div{flex:1;min-width:0}.note :is(input,textarea){height:auto;padding:3px 0;border:0;border-bottom:1.5px dashed #B9B3A4;background:none;font-size:16px;line-height:1.35}.note input{font-weight:700;text-overflow:ellipsis}.note textarea{margin-top:3px;overflow:hidden}.note :is(input,textarea):focus{border-bottom-style:solid;border-color:var(--ink)}
 .sw{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px 0 4px;font-weight:700;cursor:pointer}.sw small{display:block}
 .sw input{position:relative;flex:none;width:54px;height:30px;padding:0;border:0;border-radius:15px;background:#C9C4B6;transition:background .16s;cursor:pointer}.sw input::after{content:'';position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .16s}.sw input:checked{background:var(--green)}.sw input:checked::after{transform:translateX(24px)}
 /* Tabellen prüfen */
@@ -118,8 +119,8 @@ dialog h2{margin:0;font-size:26px}dialog .btn{margin-top:12px}dialog .sub{margin
       <select id="ort"></select>
       <div id="fFrei" hidden><label for="frei">Name des Ortes</label><input id="frei" maxlength="60" autocomplete="off" placeholder="Bar an der Talstation"></div>
     </div>
-    <label for="grund">Hinweis für die Gäste <small>(optional)</small></label>
-    <input id="grund" maxlength="110" autocomplete="off" placeholder="Wegen Wind">
+    <label for="grund">Text für die Gäste <small>(optional)</small></label>
+    <textarea id="grund" maxlength="140" placeholder="Zum Beispiel: Wegen Wind ziehen wir nach drinnen um."></textarea>
   </section>
 
   <section id="vInfo" hidden>
@@ -144,8 +145,9 @@ dialog h2{margin:0;font-size:26px}dialog .btn{margin-top:12px}dialog .sub{margin
 
 <dialog id="send" aria-labelledby="sendH">
   <div id="sendAsk">
-    <h2 id="sendH">So kommt es an</h2>
-    <div class="note"><img src="icon-192.png" alt=""><div><b id="pT"></b><p id="pB"></p></div></div>
+    <h2 id="sendH" tabindex="-1" autofocus style="outline:0">So kommt es an</h2>
+    <p class="sub">Überschrift und Text kannst du hier noch frei ändern.</p>
+    <div class="note"><img src="icon-192.png" alt=""><div><input id="pT" maxlength="60" autocomplete="off" aria-label="Überschrift"><textarea id="pB" maxlength="240" rows="2" aria-label="Text"></textarea></div></div>
     <label class="sw" id="swPush"><span>Mitteilung aufs Handy<small id="pushN"></small></span><input type="checkbox" role="switch" id="optPush" checked></label>
     <p class="err" id="sendErr" role="alert"></p>
     <button class="btn go" id="sendBtn">An alle senden</button>
@@ -368,14 +370,17 @@ const payload = m => ({ title:m.title, body:m.body, url:m.url, push:$('#optPush'
 let msg = null, sent = null;
 $('#dockBtn').onclick = () => {
   if (view === 'home'){ location.hash = '#info'; return; }
-  msg = message(); if (!msg) return; sent = null; $('#pT').textContent = msg.title; $('#pB').textContent = msg.body; $('#sendErr').textContent = '';
-  $('#pushN').textContent = PROBE ? 'im Probelauf ohne Wirkung' : `an ${devs(subs)}`; $('#optPush').checked = true; sendLabel(); $('#sendAsk').hidden = false; $('#sendOk').hidden = true; $('#send').showModal();
+  msg = message(); if (!msg) return; sent = null; $('#pT').value = msg.title; $('#pB').value = msg.body; $('#sendErr').textContent = '';
+  $('#pushN').textContent = PROBE ? 'im Probelauf ohne Wirkung' : `an ${devs(subs)}`; $('#optPush').checked = true; sendLabel(); $('#sendAsk').hidden = false; $('#sendOk').hidden = true; $('#send').showModal(); grow();
 };
-function sendLabel(){ $('#sendBtn').textContent = $('#optPush').checked ? 'An alle senden' : 'Nur in der App zeigen'; $('#sendBtn').disabled = false; }
+/* In der Vorschau lassen sich Überschrift und Text frei ändern; was am Programm neu ist, steckt im Link und bleibt davon unberührt */
+function grow(){ const t = $('#pB'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function sendLabel(){ $('#sendBtn').textContent = $('#optPush').checked ? 'An alle senden' : 'Nur in der App zeigen'; $('#sendBtn').disabled = !($('#pT').value.trim() && $('#pB').value.trim()); }
+$('#pT').oninput = sendLabel; $('#pB').oninput = () => { grow(); sendLabel(); };
 $('#optPush').onchange = sendLabel;
 $('#sendBtn').onclick = async () => {
   if (msg.url.length > 300){ $('#sendErr').textContent = 'Der Ortsname ist zu lang.'; return; }
-  const p = payload(msg); $('#sendBtn').disabled = true; $('#sendBtn').textContent = 'Wird gesendet …'; $('#sendErr').textContent = '';
+  Object.assign(msg, { title:$('#pT').value.trim(), body:$('#pB').value.trim() }); const p = payload(msg); $('#sendBtn').disabled = true; $('#sendBtn').textContent = 'Wird gesendet …'; $('#sendErr').textContent = '';
   const r = await post('/send', p); sendLabel();
   if (!r.ok){ $('#sendErr').textContent = r.status ? r.d.error || 'Das Senden ging nicht.' : 'Keine Verbindung. Schau auf der Startseite nach, ob es angekommen ist, bevor du noch einmal sendest.'; return; }
   sent = msg; $('#okH').textContent = msg.next ? 'Programm geändert' : 'Info ist in der App'; $('#okTxt').textContent = PROBE ? 'Im Probelauf sieht das nur dieses Gerät.' : p.push ? `Die Mitteilung geht an ${devs(r.d.targets)}.` : 'Ohne Mitteilung aufs Handy.';

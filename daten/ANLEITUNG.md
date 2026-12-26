@@ -116,8 +116,8 @@ Wer in der App die Event-Erinnerungen eingeschaltet hat (ein Schalter für alle 
 
 1. https://boarderweek-app.pages.dev/team.html öffnen und mit dem Team-Passwort anmelden.
 2. Tag wählen und das Event antippen.
-3. „Zeit“, „Ort“ oder „Fällt aus“ antippen und das Neue eintragen. Verschiebt ihr den Beginn, wandert das Ende mit. Ein Hinweis ist freiwillig („Wegen Wind“). Nur ein Hinweis ohne Änderung geht auch, dann bekommt das Event eine Info.
-4. „Weiter“ zeigt die fertige Mitteilung, Titel und Text entstehen von selbst.
+3. „Zeit“, „Ort“ oder „Fällt aus“ antippen und das Neue eintragen. Verschiebt ihr den Beginn, wandert das Ende mit. Ein Text für die Gäste ist freiwillig („Wegen Wind ziehen wir um“). Nur ein Text ohne Änderung geht auch, dann bekommt das Event eine Info.
+4. „Weiter“ zeigt die fertige Mitteilung. Überschrift und Text entstehen von selbst, ihr könnt beide dort antippen und frei umschreiben. An Uhrzeit und Ort im Programm ändert das nichts.
 5. „An alle senden“. Ist „Mitteilung aufs Handy“ aus, ändert sich nur das Programm in der App.
 
 Die Änderung gilt sofort in Programm, Karte, Suche und Erinnerungen, die alte Angabe steht durchgestrichen daneben. `programm.csv` muss dafür niemand anfassen. Wer sie trotzdem anpasst, nimmt die Änderung danach auf der Team-Seite zurück.
