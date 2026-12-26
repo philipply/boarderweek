@@ -34,7 +34,7 @@
 @font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(schrift/barlow-latin-700-normal.woff2) format('woff2')}
 :root{
   --ink:#111; --ink2:#46464A; --muted:#6A6965; --paper:#F8F6F0; --paper2:#EFEBE1; --rule:#D9D3C4;
-  --card:#fff; --blk:#111; --onblk:#fff; --press:rgba(17,17,17,.06); --lila:#8E2DE2; --fs:1;
+  --card:#fff; --blk:#111; --onblk:#fff; --press:rgba(17,17,17,.06); --fs:1;
   --yellow:#FFC20E; --orange:#FF7A1A; --red:#E2231A; --blue:#1F6FD1; --green:#1C9C57; --party:#8E2DE2;
   --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
   --cond:'Barlow Condensed',system-ui,sans-serif; --body:'Barlow',system-ui,-apple-system,sans-serif;
@@ -378,28 +378,26 @@ button.nb::after{content:'';position:absolute;inset:-4px -8px -5px}
 .ev.past{opacity:.45}
 .evh{display:flex;align-items:center;gap:12px;margin:14px 0 4px;font:800 italic calc(24px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.3px;color:var(--ink)}
 .evh::after{content:'';flex:1;height:4px;background:var(--ink);transform:skewX(-30deg)}
-/* Tagesprogramm als Abfahrt, verwandt mit dem Rückblick zwischen zwei Wochen: Die Piste schwingt links von Foto zu Foto,
+/* Tagesprogramm als Abfahrt, verwandt mit dem Rückblick zwischen zwei Wochen: Die Piste schwingt links von Emoji zu Emoji,
    rechts steht alles in einer Spalte, damit man Uhrzeiten und Titel in einem Zug von oben nach unten liest. */
-.abf{position:relative;padding:12px 0 30px}
+.abf{position:relative;padding:8px 0 30px}
 .abf > svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke-linecap:round;pointer-events:none}
 .abf .t1{stroke:#B7C9E6;stroke-width:11}.abf .t2{stroke:var(--paper);stroke-width:6.5}
 .dark .abf .t1{stroke:#47527F}
 .abf.zieh > svg path{stroke-dasharray:1 1.1;animation:abf .9s cubic-bezier(.35,0,.2,1) backwards}
 @keyframes abf{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.hp{position:relative;display:grid;grid-template-columns:106px minmax(0,1fr) 24px;gap:10px;align-items:center;width:100%;padding:8px 0;text-align:left}
-.hp .sp{display:flex;align-items:center;justify-content:center;width:78px;aspect-ratio:4/3;background:#222 center/cover no-repeat;border:3px solid #fff;border-radius:3px;box-shadow:0 1px 3px rgba(17,24,39,.14),0 6px 14px rgba(17,24,39,.17);transform:rotate(-2.4deg);transition:scale .15s}
-.hp:nth-of-type(even) .sp{margin-left:28px;transform:rotate(2.2deg)}
-/* Der Pfeil sagt: Hier geht es weiter. Schräg geschnitten wie die Tage oben, beim Antippen wird er gelb und rückt vor. */
-.hp .go{display:flex;align-items:center;justify-content:center;width:24px;height:32px;background:color-mix(in srgb,var(--lila) 15%,transparent);color:var(--lila);clip-path:polygon(18% 0,100% 0,82% 100%,0 100%);transition:translate .15s,background .15s}
+.hp{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) 24px;gap:12px;align-items:center;width:100%;padding:7px 0;text-align:left}
+.hp .sp{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--paper);font:normal 24px/1 var(--body);transition:scale .15s}
+.hp:nth-of-type(even) .sp{margin-left:26px}
+/* Der Pfeil sagt: Hier geht es weiter. Schräg geschnitten wie die Tage oben, beim Antippen rückt er vor. Gelb ist die einzige Akzentfarbe der Liste; als Schrift trägt Gelb nur auf dunklem Grund, hell ist die Uhrzeit schwarz. */
+.hp .go{display:flex;align-items:center;justify-content:center;width:24px;height:32px;background:var(--yellow);color:#111;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%);transition:translate .15s,background .15s}
 .hp .go svg{width:17px;height:17px;stroke-width:3.2}
 .hp::before{content:'';position:absolute;inset:2px -10px;border-radius:8px;background:var(--press);opacity:0;transition:opacity .15s;pointer-events:none}
 .hp:active::before{opacity:1}
-.hp:active .sp{scale:.95}.hp:active .go{translate:4px;background:var(--yellow);color:#111}
-.dark .hp .sp{border-color:#E9E6DD}
-.hp .sp.em{background:linear-gradient(#DCE8F7,#C3D5EE);font:normal 27px/1 var(--body)}
-.dark .hp .sp.em{background:linear-gradient(#3A4674,#2B355C)}
+.hp:active .sp{scale:.95}.hp:active .go{translate:4px}
 .hp .z{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;min-height:calc(18px*var(--fs))}
-.hp time{font:800 italic calc(18px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.2px;color:var(--lila)}
+.hp time{font:800 italic calc(18px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
+.dark .hp time{color:var(--yellow)}
 .hp time s{margin-left:7px;color:var(--muted);text-decoration-thickness:1.5px}
 .hp .z em{display:inline-flex;align-items:center;gap:5px;font:700 calc(12.5px*var(--fs))/1 var(--body);font-style:normal;color:var(--muted)}
 .hp .z .on{color:#C41C14}.dark .hp .z .on{color:#FF8A80}
@@ -411,32 +409,8 @@ button.nb::after{content:'';position:absolute;inset:-4px -8px -5px}
 .hp.hi .n span{background-image:linear-gradient(transparent 56%,var(--yellow) 56%,var(--yellow) 92%,transparent 92%)}.dark .hp.hi .n span{background-image:linear-gradient(transparent 80%,var(--yellow) 80%,var(--yellow) 92%,transparent 92%)}
 .hp small{display:block;margin-top:3px;font:500 calc(14px*var(--fs))/1.35 var(--body);color:var(--ink2)}
 .hp small b{display:block;font-weight:700;color:var(--ink)}
-.hp.aus :is(time,.n){color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}.hp.aus .sp{filter:grayscale(1) contrast(.55) brightness(1.3)}.dark .hp.aus .sp{filter:grayscale(1) brightness(.6)}
-/* Drei ruhige Fassungen zur Auswahl (?liste=1 bis 3): Symbol der Kategorie, reine Zeitachse, Emoji */
-.abf:is(.l1,.l2,.l3){padding:8px 0 30px}
-.abf:is(.l1,.l3) .hp{grid-template-columns:62px minmax(0,1fr) 24px;gap:12px;padding:7px 0}
-.abf:is(.l1,.l3) .sp{width:32px;aspect-ratio:auto;height:32px;border:0;border-radius:0;transform:none;box-shadow:none;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%)}
-.abf:is(.l1,.l3) .hp:nth-of-type(even) .sp{margin-left:28px;transform:none}
-.abf.l1 .sp{background:var(--c);color:var(--cf)}
-.abf.l1 .sp svg{width:18px;height:18px}
-.abf.l3 .sp,.dark .abf.l3 .sp{width:36px;height:36px;border-radius:50%;background:var(--paper);clip-path:none;font:normal 24px/1 var(--body)}
-.abf.l3 .hp:nth-of-type(even) .sp{margin-left:26px}
-.abf.l2 .hp{grid-template-columns:calc(50px*var(--fs)) 34px minmax(0,1fr) 24px;gap:9px;align-items:start;padding:9px 0}
-.abf.l2 .hp.zu{padding-top:3px}.abf.l2 .go{align-self:center}
-.abf.l2 .t1{stroke-width:10}.abf.l2 .t2{stroke-width:6}
-.abf.l2 .sp{width:14px;height:14px;aspect-ratio:auto;margin:calc(12px*var(--fs) - 7px) 0 0 3px;border:3.5px solid var(--lila);border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px var(--paper);transform:none}
-.abf.l2 .hp:nth-of-type(even) .sp{margin-left:17px;transform:none}
-.abf.l2 .hi .sp{background:var(--yellow)}
-.abf.l2 .hp.aus .sp{border-color:var(--muted)}
-.abf.l2 .uz{display:flex;flex-direction:column;gap:4px;padding-top:1px}
-.abf.l2 .uz time{font-size:calc(21px*var(--fs))}.abf.l2 .uz time s{display:block;margin:3px 0 0;font-size:.72em}.abf.l2 .uz{position:relative}.abf.l2 .uz small{position:absolute;left:1px;bottom:100%;margin:0;font-size:calc(12px*var(--fs));line-height:1;color:var(--muted)}
-.abf.l2 .zu time{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.abf.l2 .uz em{display:inline-flex;align-items:center;gap:4px;font:700 calc(12px*var(--fs))/1 var(--body);font-style:normal;color:var(--muted);white-space:nowrap}
-.abf.l2 .uz em.on{color:#C41C14}.dark .abf.l2 .uz em.on{color:#FF8A80}
-.abf.l2 .n{margin-top:0}
-.abf.l2 .n .chg{display:inline-block;margin-left:8px;padding:3px 5px 2px;background:var(--blk);color:var(--onblk);font:800 italic calc(11.5px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;vertical-align:3px}.abf.l2 .n .chg.upd{background:#D01F17;color:#fff}
-.abf.l2 .aus .n{text-decoration:none}.abf.l2 .aus .n span{text-decoration:line-through;text-decoration-thickness:2px}
-@media (max-width:350px){ .hp{grid-template-columns:78px minmax(0,1fr) 22px;gap:8px} .hp .sp{width:62px} .hp:nth-of-type(even) .sp{margin-left:16px} }
+.hp.aus :is(time,.n){color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}.hp.aus .go{background:var(--press);color:var(--muted)}.hp.aus .sp{filter:grayscale(1)}
+@media (max-width:350px){ .hp{grid-template-columns:52px minmax(0,1fr) 22px;gap:9px} .hp:nth-of-type(even) .sp{margin-left:16px} }
 @media (prefers-reduced-motion:reduce){ .abf.zieh > svg path{animation:none} }
 .ev.hi .t b{background:linear-gradient(transparent 54%,var(--yellow) 54%,var(--yellow) 92%,transparent 92%)}
 .ev .t .soon{margin-left:8px;font:600 calc(12.5px*var(--fs))/1 var(--body);font-style:normal;color:var(--muted);white-space:nowrap}
@@ -595,6 +569,10 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 /* Der Schatten kommt erst, wenn das Logo steht: Ein Filter über lauter bewegten Teilen kostet auf älteren Handys Bilder. */
 .ls-logo{width:var(--lw);animation:lsShadow .5s ease-out calc(var(--k)*1750ms) forwards}
 @keyframes lsShadow{from{filter:drop-shadow(0 8px 16px rgba(20,40,80,0))}to{filter:drop-shadow(0 8px 16px rgba(20,40,80,.16))}}
+.ls-help{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 118px);z-index:90;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 24px;text-align:center;color:#111}
+.ls-help[hidden]{display:none}
+.ls-help p{margin:0;font:600 15px/1.35 var(--body)}
+.ls-help button{height:48px;padding:0 26px;background:var(--yellow);color:#111;font:800 italic 20px/1 var(--cond);text-transform:uppercase;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%)}
 .ls-q .ls-logo{filter:drop-shadow(0 8px 16px rgba(20,40,80,.16));animation:lsPop .45s cubic-bezier(.3,1.45,.5,1) backwards}
 @keyframes lsPop{from{opacity:0;transform:translateY(18px) scale(.7)}}
 .ls-q .lg *{animation:none}
@@ -1017,7 +995,7 @@ button.fact{width:100%;text-align:left}
 .polaroid:active{transform:rotate(2deg) scale(.95)}
 
 /* ================= Abend-Aussehen ================= */
-html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:#1D2340;--rule:#333B5E;--card:#232A4A;--blk:#F3F1EA;--onblk:#111;--press:rgba(255,255,255,.07);--lila:#C796F1;
+html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:#1D2340;--rule:#333B5E;--card:#232A4A;--blk:#F3F1EA;--onblk:#111;--press:rgba(255,255,255,.07);
   --party:#B26BF5;--sh:0 1px 2px rgba(0,0,0,.3),0 5px 16px rgba(0,0,0,.28);color-scheme:dark}
 #plabels,#pins,#intro{--ink:#111;--blk:#111;--onblk:#fff;color:#111}
 .dark .pass,.dark .pick,.dark .inst-card,.dark .placecard{color:var(--ink)}
@@ -1085,6 +1063,7 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
       <div class="ls-slide" id="lsSlide" role="slider" tabindex="0" aria-label="Schieben, um die App zu öffnen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Schiebe zum Starten</span><canvas class="ls-cv" aria-hidden="true"></canvas><b class="ls-knob" aria-hidden="true"><i class="ls-ride"><svg class="ls-go" viewBox="0 0 62 74" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M31 5v15" stroke="#1B1D22" stroke-width="3.2"/><path d="M22 5h18" stroke="#1B1D22" stroke-width="4"/><circle cx="23.5" cy="4.6" r="3.4" fill="#1B1D22"/><circle cx="38.5" cy="4.6" r="3.4" fill="#1B1D22"/><circle cx="23.5" cy="4.6" r="1.2" fill="#fff"/><circle cx="38.5" cy="4.6" r="1.2" fill="#fff"/><path d="M20 22q11-5 22 0" stroke="#1B1D22" stroke-width="3"/><path d="M13 24h36q6 0 7.4 6l2.2 16q.6 5-1.6 11.4Q54.4 66 47 66H15q-7.4 0-10-8.6Q2.8 51 3.4 46l2.2-16Q7 24 13 24z" fill="#FFC20E"/><path d="M4 47h54q.4 5-1.4 10.4Q54.2 66 47 66H15q-7.2 0-9.6-8.6Q3.6 52 4 47z" fill="#F0B000"/><path d="M12.6 29h15.2v17H8.2l1.7-13.6Q10.3 29 12.6 29zM34.2 29h15.2q2.3 0 2.7 3.4L53.8 46H34.2z" fill="#1B1D22"/><path d="M15 46v-5.5a4 4 0 0 1 8 0V46zM38 46v-4.5a4 4 0 0 1 8 0V46z" fill="#5C6677"/><circle cx="19" cy="35.5" r="2.8" fill="#E4211B"/><circle cx="42" cy="36.5" r="2.8" fill="#fff"/><path d="M12 44l6-14M37 44l6-14" stroke="#fff" stroke-opacity=".28" stroke-width="2.6"/><path d="M31 25v40" stroke="#1B1D22" stroke-width="1.6"/><path d="M28.2 51v5M33.8 51v5" stroke="#1B1D22" stroke-width="1.6"/><path class="ls-sn" d="M11 25q1-5.5 7-5 3-4 8-1.5 4-3 9-.5 5-2.5 8 1.5 7-.5 8 5.5-10 2-20 .6T11 25z" fill="#fff" stroke="#C9D8EE" stroke-width="1"/></svg></i></b></div>
     </div>
   </div>
+  <div class="ls-help" id="lsHelp" role="alert" hidden><p>Der Start dauert länger als sonst.</p><button>Neu laden</button></div>
   <div id="inst" hidden></div>
   <div id="alert" hidden role="alert"></div>
   <div id="place" hidden></div>
@@ -1092,6 +1071,10 @@ html.dark{--ink:#F3F1EA;--ink2:#CDD0DE;--muted:#A9AEC2;--paper:#141930;--paper2:
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </div>
 
+<script>/* Steht die App nach neun Sekunden noch nicht oder bricht das Programm mit einem Fehler ab, erscheint auf dem Startbild ein Knopf zum Neuladen */
+(function(){ var h = document.getElementById('lsHelp'), show = function(){ if (!window.__bw) h.hidden = false; }, bad = function(){ setTimeout(show, 1500); };
+  addEventListener('error', function(e){ if (e.message) bad(); }); addEventListener('unhandledrejection', bad); setTimeout(show, 9000);
+  h.querySelector('button').onclick = function(){ location.reload(); }; })();</script>
 <script type="module">
 /* Das Programm steht zuerst. Die 3D-Karte (Ordner karte/: three.js, Gelände, Gebäude, Pisten) kommt danach mit loadMap() dazu.
    Klappt das nicht, läuft die App ohne Karte weiter. */
@@ -1181,11 +1164,21 @@ function parseCSV(text){
 let frisch = null, onFrisch = app => { frisch = !!app || !!frisch; };
 if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev => { if (ev.data && ev.data.type === 'frisch') onFrisch(ev.data.app); });
 const LOADED = new Map();   // Tabellen, wie sie beim Start geladen wurden (Vergleich in checkFresh)
-async function getCSV(url){ try { const r = await fetch(url, { cache:'no-cache' }); if (!r.ok) return null; const text = await r.text(); LOADED.set(url, text); return { rows:parseCSV(text), mod:r.headers.get('last-modified') }; } catch(err){ return null; } }
+/* Der Start darf nie an einer einzelnen Datei hängen (schlechtes Netz am Berg, oder das iPhone hat den Service Worker schlafen gelegt): Nach 3,5 Sekunden gilt die gespeicherte Fassung,
+   die liest die App selbst aus dem Cache. Gibt es keine, wartet sie noch einmal und öffnet dann ohne. Kommt später doch etwas Neueres an, bietet sie „Laden“ an. */
+const soon = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+const readRes = async r => r && r.ok ? { text:await r.text(), mod:r.headers.get('last-modified') } : null;
+const kept = async url => { try { return window.caches ? await readRes(await caches.match(new URL(url, location.href).href)) : null; } catch(err){ return null; } };
+async function getText(url){
+  const net = fetch(url, { cache:'no-cache' }).then(readRes).catch(() => null), x = await soon(net, 3500); if (x) return x;
+  const hit = await soon(kept(url), 800); if (!hit) return (await soon(net, 6000)) || null;
+  net.then(n => { if (n && n.text !== hit.text) onFrisch(false); }); return hit;
+}
+async function getCSV(url){ const x = await getText(url); if (!x) return null; LOADED.set(url, x.text); return { rows:parseCSV(x.text), mod:x.mod }; }
 const pDate = v => { let m = String(v || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/); if (m) return [+m[1], +m[2], +m[3]]; m = String(v || '').match(/^(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})$/); return m ? [m[3].length === 2 ? 2000 + +m[3] : +m[3], +m[2], +m[1]] : null; };
 const parisMid = ([y, mo, d]) => { let t = Date.UTC(y, mo - 1, d) - 3600e3; for (let k = 0; k < 2; k++){ const h = +new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Paris', hour:'2-digit', hourCycle:'h23' }).format(new Date(t)); if (h) t -= (h > 12 ? h - 24 : h) * 3600e3; } return t; };
 const [SETDATA, PROG0, DEALS0, NEWS0, STAND0] = await Promise.all([...['einstellungen.csv', 'programm.csv', 'deals.csv', 'neuigkeiten.csv'].map(f => getCSV(DATA_DIR + f)),
-  DATA_DIR === 'daten/' ? fetch('daten/stand.txt', { cache:'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => '') : '']);   // stand.txt schreibt der Build bei Cloudflare Pages
+  DATA_DIR === 'daten/' ? soon(fetch('daten/stand.txt', { cache:'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''), 2500).then(t => t || '') : '']);   // stand.txt schreibt der Build bei Cloudflare Pages
 const SET = {}; for (const r of SETDATA ? SETDATA.rows : []) SET[(r.eintrag || '').toLowerCase()] = r.wert || '';
 const PROG = SET['programm-link'] && DATA_DIR === 'daten/' ? (await getCSV(SET['programm-link'])) || PROG0 : PROG0;
 const DEALDATA = SET['deals-link'] && DATA_DIR === 'daten/' ? (await getCSV(SET['deals-link'])) || DEALS0 : DEALS0;
@@ -2647,27 +2640,15 @@ function dayHead(){
   head.querySelectorAll('[data-id]').forEach(b => b.onclick = () => openEvent(+b.dataset.id)); { const c = $('#wxChip'); if (c) c.onclick = openWeather; }
   { const nl = $('#led'); if (nl) nl.onclick = () => { if (sheetState === 'peek' || sheetState === 'mini') snap('mid'); body.scrollTo({ top:0, behavior:reduce() ? 'auto' : 'smooth' }); }; }
 }
-/* Jedes Foto nur einmal am Tag: Teilen sich zwei Events eins, behält es das wichtigere, das andere bekommt ein freies aus seiner Kategorie. Service hat kein Foto, sondern sein Emoji. */
-const PIC_ALT = { sport:['hobby', 'freestyle', 'fcontest'], action:['volley', 'contest', 'testarea'], party:['apres', 'snowbase', 'club'], chill:['vtday', 'vtnight'] };
-function dayPics(evs){
-  const out = new Map(), used = new Set(), L = byPrio(evs.filter(e => e.cat !== 'orga')), late = [];
-  L.sort((a, b) => /testarea/i.test(b.title) - /testarea/i.test(a.title));
-  for (const e of L){ const p = photoFor(e); if (used.has(p)) late.push(e); else { used.add(p); out.set(e, p); } }
-  for (const e of late){ const p = (PIC_ALT[e.cat] || []).find(x => !used.has(x)) || photoFor(e); used.add(p); out.set(e, p); }
-  return out;
-}
-const LISTE = +((location.search.match(/[?&]liste=([1-3])/) || [])[1] || 2);
-function stopHTML(e, pic, prev){
+/* Eine Zeile im Tagesprogramm */
+function stopHTML(e){
   const st = e.aus ? 'aus' : status(e), dt = e.s - now(), live = st === 'live', soon = st === 'next' && dt > 0 && dt < 120, late = e.upd && !e.aus && e.t !== e.o.t && st !== 'past', hi = dayTop(e.d) === e && e.d !== 7;
   const note = [live ? 'Läuft gerade' : '', hi ? 'Hauptact des Tages' : ''].filter(Boolean).join(', ');
-  if (LISTE === 2){ const zu = prev && prev.s === e.s && !late && !prev.aus && !e.aus; return `<button class="hp ${e.aus ? 'aus' : ''} ${hi ? 'hi' : ''} ${zu ? 'zu' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''}>
-    <span class="uz">${e.from ? '<small>ab</small>' : ''}<time>${e.t}${late ? `<s aria-label="statt ${e.o.t}">${e.o.t}</s>` : ''}</time>${live ? `<em class="on">${EQ}läuft</em>` : soon ? `<em>${inText(dt)}</em>` : ''}</span><span class="sp" aria-hidden="true"></span>
-    <span><b class="n"><span>${esc(e.title)}</span>${e.chg && st !== 'past' ? `<em class="chg ${e.upd ? 'upd' : ''}">${e.chg}</em>` : ''}</b><small>${e.note ? `<b>${esc(e.note)}</b>` : ''}${[e.where, e.lineup.join(', ')].filter(Boolean).map(esc).join('<br>')}</small></span><i class="go" aria-hidden="true">${ic('chev')}</i></button>`; }
-  return `<button class="hp ${e.aus ? 'aus' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''} style="${e.cat === 'orga' ? '--c:var(--blk);--cf:var(--onblk)' : cv(CAT[e.cat])}"><span class="sp" aria-hidden="true">${LISTE === 1 ? ic(CAT[e.cat].icon) : e.emo}</span>
+  return `<button class="hp ${e.aus ? 'aus' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''}><span class="sp" aria-hidden="true">${e.emo}</span>
     <span><span class="z"><time>${e.from ? 'ab ' : ''}${e.t} Uhr${late ? `<s aria-label="statt ${e.o.t}">${e.o.t}</s>` : ''}</time>${live ? `<em class="on">${EQ}läuft</em>` : soon ? `<em>${inText(dt)}</em>` : ''}${e.chg && st !== 'past' ? `<em class="chg ${e.upd ? 'upd' : ''}">${e.chg}</em>` : ''}</span>
     <b class="n"><span>${esc(e.title)}</span></b><small>${e.note ? `<b>${esc(e.note)}</b>` : ''}${[e.where, e.lineup.join(', ')].filter(Boolean).map(esc).join('<br>')}</small></span><i class="go" aria-hidden="true">${ic('chev')}</i></button>`;
 }
-/* Die Piste: startet unter der Überschrift, läuft hinter jedem Foto durch und zieht nach dem letzten Event ins Tal aus */
+/* Die Piste: startet unter der Überschrift, macht an jedem Emoji Halt und zieht nach dem letzten Event ins Tal aus */
 let abfDay = null;
 function dayTrack(){
   const R = body.querySelector('.abf'); if (!R || !R.offsetWidth) return;
@@ -2686,7 +2667,7 @@ function renderDay(){
   const rest = d === td ? evs.filter(e => status(e) !== 'past') : evs;   // was heute vorbei ist, steht nur noch in der Suche
   let html = d === 0 && (DEMO || now() < 1440) ? `<button class="go-sign start" id="toStart" aria-label="Ankommen: dein Anreisetag in vier Schritten">${ic('flagi')}So startest du</button>` : '';
   html += '<h3 class="evh">Events</h3>';
-  if (rest.length){ const P = dayPics(rest); html += `<div class="abf l${LISTE}${abfDay !== d && !reduce() ? ' zieh' : ''}"><svg aria-hidden="true"><path class="t1" pathLength="1"/><path class="t2" pathLength="1"/></svg>${rest.map((e, i) => stopHTML(e, P.get(e), rest[i - 1])).join('')}</div>`; }
+  if (rest.length){ html += `<div class="abf${abfDay !== d && !reduce() ? ' zieh' : ''}"><svg aria-hidden="true"><path class="t1" pathLength="1"/><path class="t2" pathLength="1"/></svg>${rest.map(stopHTML).join('')}</div>`; }
   else { const nx = EVENTS.find(e => e.d === d + 1); html += `<div class="nothing"><p>Für heute ist alles gelaufen.${nx ? ` Morgen geht es um ${nx.t} Uhr weiter.` : ''}</p>${nx ? '<button class="btn" id="tmrw">Programm für morgen</button>' : ''}</div>`; }
   if (d === 7 && (d === td || DEMO)) html += fbHTML();
   body.innerHTML = html; abfDay = d; bindFb(); abfRO.disconnect(); { const R = body.querySelector('.abf'); if (R) abfRO.observe(R); }
@@ -4255,8 +4236,8 @@ function start(){
     const i = $('#intro'); if (!i || i.classList.contains('out')) return;
     mapGo();
     const wizard = !(location.hash.length > 1 && knownHash(location.hash)) && !offSeason() && EVENTS.length && store.get('asked', 0) !== START_UTC;   // einmal pro Woche: Das Hotel vom letzten Jahr stimmt selten noch
-    app.classList.add('opening'); if (wizard){ openWizard(); $('#pick').classList.add('now'); }   // liegt schon unter dem Start, der löst sich direkt in ihn auf
-    { const a = $('.ls-logo'), z = $(wizard ? '.pick-logo' : '.logo').getBoundingClientRect();   // gleiche Zeichnung, gleiche linke obere Ecke: nur schieben und verkleinern
+    app.classList.add('opening'); if (wizard) try { openWizard(); $('#pick').classList.add('now'); } catch(err){ console.error(err); $('#pick').hidden = true; }   // liegt schon unter dem Start, der löst sich direkt in ihn auf
+    { const a = $('.ls-logo'), z = ($('#pick').hidden ? $('.logo') : $('.pick-logo')).getBoundingClientRect();   // gleiche Zeichnung, gleiche linke obere Ecke: nur schieben und verkleinern
       a.style.setProperty('--to', `translate3d(${z.left - a.offsetLeft}px,${z.top - a.offsetTop}px,0) scale(${z.width / a.offsetWidth})`); }
     i.classList.add('out'); app.classList.remove('booting'); setTimeout(() => i.remove(), 1000); setTimeout(() => app.classList.remove('opening'), 1300);
     snap(rest()); entered = true; curtainT = performance.now(); if (glOK){ mapStart(true); mapNow = true; } if (mapOn) mapIn(); if (snOn()) snGo(); setTimeout(nudge, 2600);
@@ -4361,6 +4342,7 @@ function start(){
     if (Date.now() - hiddenAt > 30 * 60e3 && 'serviceWorker' in navigator) navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {});
   });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (PL.length) measureLabels(); });
+  $('#lsHelp').hidden = true;
   window.__bw = { state, nav, back, meshH, openInstall, refresh, jump:(m, l = true) => demoJump(m, l), get clock(){ return DAY_SHORT[clamp(dayOf(now()), 0, 7)] + ' ' + hhmm(now()); }, get scene(){ return scene; }, get sun(){ return sun; }, setClock:m => { simMin = m; }, setMode, openPiste, openLift, openHut, planTap, flt, PL, ALLP, locate, get planT(){ return planT; }, LIFTS, RIGS, get cats(){ return cats; }, openEvent, openPlace, openHotel, setDay, snap, enter, openPicker, openStart, setRemAll, remCheck, remGroups, EVENTS, openWizard, openWeek, openSos, openUpdates, updNew, newsList, loadNews, checkFresh, offerFresh, placeTap, fromDisp, toDisp, LOC, dayTop, BLD, get sheet(){ return { state:sheetState, vis:sheetVis, scroll:body.scrollTop }; }, get camera(){ return camera; }, get controls(){ return controls; }, get THREE(){ return THREE; }, get map(){ return mapState; }, loadMap, whenMap,
     setSim:m => { simMin = m; updApply(); const t = todayIdx(); if (t >= 0) state.day = t; renderGates(); rebuildPins(true); render(); led(); lightMin = null; applyTime(); listSig = sigNow(); } };
 }
