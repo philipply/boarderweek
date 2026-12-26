@@ -2383,7 +2383,16 @@ function fit(locs){
   const span = Math.max(Math.max(...xs) - Math.min(...xs), (Math.max(...zs) - Math.min(...zs)) * 1.2) + 440;
   flyTo(new THREE.Vector3(cx, meshH(cx, cz), cz), clamp(span / 2 / Math.tan(hfov() / 2), 700, 2600));
 }
-const dayLocs = () => { const s = offSeason() ? [] : dayEvs().filter(e => e.L).map(e => e.L); if (state.hotel) s.push(LOC[state.hotel]); return s; };
+/* Welche Events auf der Dorfkarte stehen: heute nur, was gerade läuft, sonst das nächste, passend zum Banner. Dazu das Event oder der Ort, den man gerade offen hat.
+   An anderen Tagen und im Pistenplan stehen alle Events des Tages. */
+function mapEvs(){
+  if (offSeason()) return [];
+  if (state.mode === 'plan' || state.day === PRE || state.day !== todayIdx()) return dayEvs();
+  const v = state.view, l = liveNow(), nx = l.length ? null : nextUp(); if (nx) l.push(nx);
+  if (v) for (const e of dayEvs()) if (!l.includes(e) && (v.type === 'event' ? e.id === v.id : v.type === 'place' && e.L && e.L.key === v.key)) l.push(e);
+  return l;
+}
+const dayLocs = () => { const s = mapEvs().filter(e => e.L).map(e => e.L); if (state.hotel) s.push(LOC[state.hotel]); return s; };
 function resize(){
   if (!glOK) return;
   const W = app.clientWidth, H = app.clientHeight;
@@ -2400,24 +2409,25 @@ function setOffset(nowFlag){
 let pins = [], pinSig = '';
 function anchor(L){ const [X, Z] = toDisp(L.px ?? L.x, L.pz ?? L.z), g = meshH(X, Z); return new THREE.Vector3(X, Math.max(g, L.bld != null ? BLD[L.bld].top : g) + 1, Z); }
 function rebuildPins(plant){
-  const sig = [state.mode, state.day, state.hotel, offSeason(), ...dayEvs().map(e => status(e) + e.aus)].join('|');
+  const sig = [state.mode, state.day, state.hotel, offSeason(), ...mapEvs().map(e => e.id + status(e) + e.aus)].join('|');
   if (!plant && sig === pinSig) return; pinSig = sig;
-  const box = $('#pins'); box.innerHTML = ''; pins = [];
+  const box = $('#pins'), had = new Set(pins.map(p => p.key)); box.innerHTML = ''; pins = [];
   if (!glOK) return;
   const groups = new Map();
-  for (const e of offSeason() ? [] : dayEvs().filter(e => e.L && !e.aus && (state.mode !== 'plan' || e.L.ski))){ if (!groups.has(e.L.key)) groups.set(e.L.key, []); groups.get(e.L.key).push(e); }
+  for (const e of mapEvs().filter(e => e.L && !e.aus && (state.mode !== 'plan' || e.L.ski))){ if (!groups.has(e.L.key)) groups.set(e.L.key, []); groups.get(e.L.key).push(e); }
+  const nowMap = state.mode !== 'plan' && state.day !== PRE && state.day === todayIdx();   // heute zählt der Name des Events mehr als das Schild „Dein Hotel“
   let i = 0;
   for (const [key, evs] of groups){
     const L = LOC[key], st = evs.map(status), live = byPrio(evs.filter((e, k) => st[k] === 'live'))[0];
     const lead = live || evs.find((e, k) => st[k] === 'next') || byPrio(evs)[0], c = CAT[lead.cat];
     const el = document.createElement('div');
     const hi = state.day !== 7 && evs.includes(dayTop(state.day));
-    el.className = `pin flag ${plant ? 'plant' : ''} ${live ? 'live' : ''} ${st.every(s => s === 'past') ? 'past' : ''}`; el.style.cssText = cv(c);
-    el.innerHTML = `<span class="fx" style="--i:${i++}"><i class="base"></i><i class="pole"></i>${hi ? STAR('topstar') : ''}<span class="cloth">${ic(c.icon)}<b>${esc(L.name)}</b><small>${evs.length > 1 ? `${evs.length}×` : state.day === PRE ? DAY_SHORT[lead.d] : lead.t}</small></span></span>`;
+    el.className = `pin flag ${plant || !had.has(key) ? 'plant' : ''} ${live ? 'live' : ''} ${st.every(s => s === 'past') ? 'past' : ''}`; el.style.cssText = cv(c);
+    el.innerHTML = `<span class="fx" style="--i:${i++}"><i class="base"></i><i class="pole"></i>${hi ? STAR('topstar') : ''}<span class="cloth">${ic(c.icon)}<b>${esc(L.name)}</b><small>${evs.length > 1 ? `${evs.length}×` : state.day === PRE ? DAY_SHORT[lead.d] : live ? '' : lead.t}</small></span></span>`;
     el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `${L.name}: ${evs.map(e => e.title).join(', ')}${hi ? ', Highlight des Tages' : ''}`);
     const go = () => evs.length === 1 ? openEvent(evs[0].id, 'pin') : openPlace(key, 'pin');
     el.onclick = e => { e.stopPropagation(); go(); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } };
-    box.appendChild(el); pins.push({ el, key, pos:anchor(L), prio:live ? 3 : 2, w:0 });
+    box.appendChild(el); pins.push({ el, key, pos:anchor(L), prio:nowMap ? 5 : live ? 3 : 2, w:0 });
   }
   if (state.hotel){
     const L = LOC[state.hotel], el = document.createElement('div');
@@ -2441,7 +2451,7 @@ function placePins(){
   list.sort((a, b) => (b.key === state.sel) - (a.key === state.sel) || b.prio - a.prio);
   for (const p of list){
     if (p.me){ /* nur Position */ }
-    else if (p.hotel){ const plan = state.mode === 'plan'; p.el.classList.toggle('nolbl', plan); taken.push([p.x - 17, p.y - 37, p.x + (plan ? 17 : 74), p.y + 2]); }
+    else if (p.hotel){ const g = p.nol ? 8 : -3, nol = state.mode === 'plan' || taken.some(b => p.x + 13 - g < b[2] && p.x + 74 + g > b[0] && p.y - 21 - g < b[3] && p.y - 4 + g > b[1]); if (p.nol !== nol){ p.nol = nol; p.el.classList.toggle('nolbl', nol); } taken.push([p.x - 17, p.y - 37, p.x + (nol ? 17 : 74), p.y + 2]); }
     else {
       if (!p.w) p.w = p.el.querySelector('.cloth').offsetWidth;
       const box = [p.x, p.y - 52, p.x + p.w + 2, p.y - 20], g = p.small ? 12 : -5;   // einmal klein, braucht es erst wieder Luft; einmal groß, muss es richtig überlappen
@@ -4207,7 +4217,7 @@ function start(){
     simMin = null; demoBase = min; demoT0 = Date.now(); lastToday = todayIdx(); updApply(); newsN = newsList().length;
     const t = todayIdx(); state.day = t >= 0 ? t : isPre() ? PRE : state.day;
     if (leave){ if (state.mode === 'plan') setMode('village'); setDay(state.day); snap('peek'); const liveL = EVENTS.filter(e => e.d === state.day && e.L && !e.aus && status(e) === 'live').map(e => e.L); if (liveL.length) fit(liveL); } else { renderGates(); rebuildPins(true); }
-    led(); wxPaint(); if (!leave && !state.view) render('none', true); listSig = sigNow(); remReset(); remCheck(); menuPaint();
+    led(); rebuildPins(false); wxPaint(); if (!leave && !state.view) render('none', true); listSig = sigNow(); remReset(); remCheck(); menuPaint();
     if (reduce() || !glOK){ lightMin = null; applyTime(); } else lightAnim = true;
   };
   let listSig = '', refreshT = 0;
