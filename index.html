@@ -240,12 +240,13 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 .pl.off{opacity:0}
 #app.plan .pl:not(.off)[role]{pointer-events:auto;cursor:pointer}
 .pl span{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px}
-.pl b{font:800 italic 13px/1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
-.pl.lift span{transform:translate(-50%,-50%);height:19px;padding:0 6px 0 5px;background:var(--ink);color:#fff;box-shadow:2px 2px 0 rgba(0,0,0,.22)}
+.pl b{font:800 italic 14px/1 var(--cond);letter-spacing:.1px}
+.pl:is(.lift,.hut) :is(b,svg){transform:skewX(8deg)}
+.pl.lift span{transform:translate(-50%,-50%) skewX(-8deg);height:20px;padding:0 7px 0 6px;background:#1C1F26;color:#fff;box-shadow:0 1px 3px rgba(17,24,39,.3)}
 .pl.lift svg{width:12px;height:12px;color:var(--yellow)}
 .pl.lift.sel span{background:var(--yellow);color:var(--ink)}.pl.lift.sel svg{color:var(--ink)}
-.pl.hut span{transform:translate(-50%,-100%);height:23px;margin-top:-7px;padding:0 7px 0 5px;background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 1px 4px rgba(17,24,39,.25)}
-.pl.hut span::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-1px;width:2px;height:7px;background:var(--ink)}
+.pl.hut span{transform:translate(-50%,-100%) skewX(-8deg);height:23px;margin-top:-7px;padding:0 8px 0 7px;background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(17,24,39,.2),0 3px 10px rgba(17,24,39,.2)}
+.pl.hut span::after{content:'';position:absolute;left:50%;bottom:-7px;width:1.5px;height:7px;background:var(--ink)}
 .pl.hut svg{width:13px;height:13px}
 .pl.hut.sel span{background:var(--yellow)}
 .pl.peak span{transform:translate(-50%,-100%);color:var(--ink);text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 6px #fff}
@@ -280,7 +281,7 @@ i.s0{border-radius:50%}i.s2{clip-path:polygon(50% 0,100% 100%,0 100%)}i.s3{trans
 @keyframes eq{from{transform:scaleY(.22)}to{transform:scaleY(1)}}
 .ev .t .soon.run.v::before{display:none}.ev .t .soon.run .eq{height:10px;margin-right:5px;vertical-align:-1px}.ev .t .soon.run .eq b{width:2.5px}
 /* Kopf der Startansicht: groß steht, was gerade läuft, darunter wo und bis wann. Laufen mehrere Events, bekommt jedes eine gleiche Zeile mit Bild.
-   Das Zeichen vor dem Ort trägt die Farbe der Fahne auf der Karte. Den Tag zeigen schon die Tore oben. */
+   Das Zeichen vor dem Ort trägt die Farbe des Schilds auf der Karte. Den Tag zeigen schon die Tore oben. */
 .nk{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:28px}
 .nl{display:flex;align-items:center;gap:8px;min-width:0;font:800 italic calc(18px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;color:var(--ink2)}
 .nl.on{color:var(--red)}.dark .nl.on{color:#FF6B60}.nl .eq{height:15px;flex:none}
@@ -394,7 +395,7 @@ button.nb::after{content:'';position:absolute;inset:-4px -8px -5px}
 .photo .back{position:absolute;left:12px;top:28px;z-index:2;background:rgba(0,0,0,.66);color:#fff}
 .back.ink{position:absolute;left:-8px;top:-8px;color:var(--ink)}
 .hhead{position:relative;display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;padding-top:40px}
-.hfob svg{display:block;width:46px;height:55px;overflow:visible;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.2))}
+.hfob .hsign{width:46px;height:46px}.hfob .hsign svg{width:26px;height:26px}
 .hhead .dname{font:800 italic calc(15px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px;color:var(--ink2)}
 .hhead h2{margin:4px 0 0;font:800 italic clamp(28px,8vw,36px)/.95 var(--cond)}
 .ptitle{position:absolute;left:18px;right:18px;bottom:14px;z-index:2}
@@ -481,79 +482,30 @@ button.nb::after{content:'';position:absolute;inset:-4px -8px -5px}
 .demo select{font:700 calc(15px*var(--fs)) var(--body);padding:4px 6px;margin-right:8px}
 .demo input{width:100%;accent-color:var(--red)}
 
-/* ---------- Kartenmarker: Pistenstangen mit Fahne ---------- */
-.pin{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform;cursor:pointer}
+/* ---------- Kartenmarker: Schilder am Slalomtor, schräg wie die Tage oben ---------- */
+.pin{--tx:#16181D;--pl:#fff;--ps:#16181D;position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;transition:opacity .3s;will-change:transform}
+.dark #pins .pin{--tx:#F6F4EC;--pl:#1D2340}.night .pin{--ps:#F6F4EC}
 .pin.hidden{display:none}
 .pin .fx{position:absolute;left:0;top:0;transform-origin:0 0;transition:transform .12s}
-.pin.plant .fx{animation:plant .55s cubic-bezier(.2,1.35,.4,1) backwards;animation-delay:calc(var(--i,0) * 60ms + 80ms)}
-@keyframes plant{from{transform:scale(.3,0);opacity:0}}
-.pin:active .fx{transform:scale(.9)}
-#pins .pin{transition:opacity .3s;will-change:transform}
-#pins.focus .pin.flag:not(.sel){opacity:.42}
-.flag .base{position:absolute;left:-9px;top:-4px;width:18px;height:7px;border-radius:50%;background:rgba(20,30,60,.28)}
-.flag .pole{position:absolute;left:-1.5px;top:-46px;width:3px;height:46px;background:repeating-linear-gradient(var(--c) 0 9px,#fff 9px 14px);box-shadow:0 0 0 1px rgba(0,0,0,.28)}
-.flag .cloth{position:absolute;left:1px;top:-46px;display:flex;align-items:center;gap:5px;height:25px;padding:0 16px 0 6px;background:var(--c);color:var(--cf);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);transform-origin:0 50%;white-space:nowrap}
-.flag .cloth svg{width:13px;height:13px;flex:0 0 13px}
-.flag .cloth b{font:800 italic 13.5px/1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
-.flag .cloth small{font:700 10.5px/1 var(--body);opacity:.85}
-.flag.mini .cloth b,.flag.mini .cloth small{display:none}
-.flag.mini .cloth{padding-right:14px}
-.flag.past{opacity:.5}
-.flag.live .base::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--c);opacity:0;animation:ringp 2.6s ease-out infinite}
-.flag.sel .cloth{box-shadow:none;filter:brightness(1.08)}
-.flag.sel{z-index:999!important}
-.night .flag .cloth{filter:drop-shadow(0 0 6px var(--c))}
-@keyframes wave{0%,100%{transform:skewY(0)}50%{transform:skewY(-2.2deg)}}
-@keyframes ringp{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.55,5);opacity:0}}
-.key{pointer-events:auto}
-.key svg{position:absolute;left:-16px;top:-35px;width:32px;height:38px;overflow:visible;filter:drop-shadow(1.5px 2px 0 rgba(0,0,0,.26))}
-.key .lbl{position:absolute;left:13px;top:-20px;white-space:nowrap;padding:2px 6px 1px 5px;background:var(--red);color:#fff;font:800 italic 11.5px/1 var(--cond);text-transform:uppercase;letter-spacing:.2px;box-shadow:1.5px 1.5px 0 var(--ink)}
-.key.nolbl .lbl{display:none}
-
-/* ---------- Kartenmarker neu. Auswahl: ?marken=1 Slalomtor, 2 Wegweiser, 3 Skipass ---------- */
-.mkr{--tx:#16181D;--pl:#fff;--ps:#16181D}
-.dark #pins .mkr{--tx:#F6F4EC;--pl:#1D2340}.night .mkr{--ps:#F6F4EC}
-.mkr.plant .fx{animation:mkIn .45s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0)*50ms + 80ms)}
+.pin:active .fx{transform:scale(.94)}
+.pin.plant .fx{animation:mkIn .45s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i,0)*50ms + 80ms)}
 @keyframes mkIn{from{opacity:0;transform:translateY(9px)}}
-.mkr.past{opacity:.5}.mkr.sel{z-index:999!important}
-.mkr svg,.mkr.key svg{position:static;display:block;width:14px;height:14px;filter:none}
-.mkr .gd{position:absolute;left:-4.5px;top:-4.5px;width:9px;height:9px;border:2px solid #fff;border-radius:50%;background:var(--c);box-shadow:0 1px 3px rgba(17,24,39,.45)}
-.mkr.live .gd::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:var(--c);opacity:0;animation:mkPing 2.8s ease-out infinite}
+#pins.focus .tor:not(.sel){opacity:.42}
+.tor.past{opacity:.5}.tor.sel{z-index:999!important}
+.pin .gd{position:absolute;left:-4.5px;top:-4.5px;width:9px;height:9px;border:2px solid #fff;border-radius:50%;background:var(--c);box-shadow:0 1px 3px rgba(17,24,39,.45)}
+.pin.live .gd::after{content:'';position:absolute;inset:-2px;border-radius:50%;background:var(--c);opacity:0;animation:mkPing 2.8s ease-out infinite}
 @keyframes mkPing{0%{transform:scale(1);opacity:.5}70%,100%{transform:scale(3.4);opacity:0}}
-.mkr .nd{position:absolute;left:-.75px;top:-24px;width:1.5px;height:21px;background:var(--ps)}
-.mkr .mt{position:absolute;left:0;display:flex;align-items:stretch;height:27px;white-space:nowrap;color:var(--tx);background:var(--pl)}
-.mkr .dk{display:grid;place-items:center;flex:none;width:27px;background:var(--c);color:var(--cf)}
-.mkr .tx{display:flex;align-items:center;gap:7px;padding:0 10px 0 8px}
-.mkr .tx b{font:800 italic 16px/1 var(--cond);letter-spacing:.1px}
-.mkr .tx small{margin-top:1px;font:600 11.5px/1 var(--body);opacity:.72}
-.mkr.mini .tx,.mkr.kurz .tx small{display:none}
-/* 1: Slalomtor, schräg wie die Tage oben */
-.m1 .mt{top:-50px;transform:skewX(-8deg);box-shadow:0 1px 2px rgba(17,24,39,.22),0 4px 12px rgba(17,24,39,.2)}
-.m1 .dk svg,.m1 .tx{transform:skewX(8deg)}
-/* 2: Wegweiser, die Spitze zeigt genau auf den Ort */
-.m2 .nd{display:none}
-.m2 .fx{filter:drop-shadow(0 1px 1px rgba(17,24,39,.25)) drop-shadow(0 3px 5px rgba(17,24,39,.2))}
-.m2 .mt{left:7px;top:-13.5px;clip-path:polygon(0 50%,11px 0,100% 0,100% 100%,11px 100%)}
-.m2 .dk{width:35px;padding-left:8px;box-sizing:border-box}
-.m2.fl .mt{left:auto;right:7px;flex-direction:row-reverse;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
-.m2.fl .dk{padding:0 8px 0 0}.m2.fl .tx{padding:0 8px 0 10px}
-/* 3: Skipass, unten eingerissen wie das Banner */
-.m3 .fx{filter:drop-shadow(0 1px 1px rgba(17,24,39,.22)) drop-shadow(0 3px 6px rgba(17,24,39,.2))}
-.m3 .mt{top:-52px;height:29px;border-radius:3px;overflow:hidden;-webkit-mask:radial-gradient(circle 3.5px at 28px 0,#0000 94%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 3.5px at 28px 100%,#0000 94%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle 3.5px at 28px 0,#0000 94%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 3.5px at 28px 100%,#0000 94%,#000) 0 100%/100% 51% no-repeat}
-.m3 .dk{position:relative;width:29px}.m3 .tx{padding-left:9px}
-.m3 .dk::after{content:'';position:absolute;right:0;top:5.5px;bottom:5.5px;width:2px;background:repeating-linear-gradient(var(--pl) 0 2px,#0000 2px 4px)}
-.m3.mini .mt{-webkit-mask:none;mask:none}.m3.mini .dk::after{display:none}
-/* Pistenplan im selben Stil */
-[data-mk] .pl b{font:800 italic 14px/1 var(--cond);text-transform:none;letter-spacing:.1px}
-[data-mk] .pl.lift span{height:20px;padding:0 7px 0 6px;background:#1C1F26;box-shadow:0 1px 3px rgba(17,24,39,.3)}
-[data-mk] .pl.lift.sel span{background:var(--yellow)}
-[data-mk] .pl.hut span{height:23px;padding:0 8px 0 7px;border:0;box-shadow:0 1px 2px rgba(17,24,39,.2),0 3px 10px rgba(17,24,39,.2)}
-[data-mk] .pl.hut span::after{bottom:-7px;width:1.5px;background:#16181D}
-[data-mk="1"] .pl:is(.lift,.hut) :is(b,svg){transform:skewX(8deg)}[data-mk="1"] .pl.lift span{transform:translate(-50%,-50%) skewX(-8deg)}[data-mk="1"] .pl.hut span{transform:translate(-50%,-100%) skewX(-8deg)}
-[data-mk="3"] .pl:is(.lift,.hut) span{border-radius:3px}
-#app.picking .mksw{display:none}
-.mksw{position:absolute;left:10px;top:calc(var(--st) + 122px);z-index:27;display:flex;background:var(--card,#fff);box-shadow:0 1px 2px rgba(17,24,39,.2),0 4px 12px rgba(17,24,39,.2)}
-.mksw button{height:38px;padding:0 11px;font:700 13px/1 var(--body);color:var(--ink)}.mksw button[aria-pressed="true"]{background:var(--yellow);color:#111}
+.pin .nd{position:absolute;left:-.75px;top:-24px;width:1.5px;height:21px;background:var(--ps)}
+.pin .mt{position:absolute;left:0;top:-50px;display:flex;align-items:stretch;height:27px;white-space:nowrap;color:var(--tx);background:var(--pl);transform:skewX(-8deg);box-shadow:0 1px 2px rgba(17,24,39,.22),0 4px 12px rgba(17,24,39,.2)}
+.pin .dk{display:grid;place-items:center;flex:none;width:27px;background:var(--c);color:var(--cf)}
+.pin .dk svg{display:block;width:14px;height:14px;transform:skewX(8deg)}
+.pin .tx{display:flex;align-items:center;gap:7px;padding:0 10px 0 8px;transform:skewX(8deg)}
+.pin .tx b{font:800 italic 16px/1 var(--cond);letter-spacing:.1px}
+.pin .tx small{margin-top:1px;font:600 11.5px/1 var(--body);opacity:.72}
+.pin.mini .tx,.pin.kurz .tx small{display:none}
+/* Zeichen für das eigene Hotel, auch in der Hotelliste */
+.hsign{display:grid;place-items:center;flex:none;width:26px;height:26px;background:var(--red);color:#fff;transform:skewX(-8deg)}
+.hsign svg{display:block;width:15px;height:15px;transform:skewX(8deg)}
 
 /* ---------- Startbild & Hotelfrage ---------- */
 /* Schilder und Seil liegen im selben Winkel (Steigung .12 = 6,84°). */
@@ -730,7 +682,7 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 .hrow b{flex:1;min-width:0;font:700 calc(16.5px*var(--fs))/1.2 var(--body)}
 .hrow span{flex:none;font:600 calc(13px*var(--fs))/1 var(--body);color:var(--muted)}
 .hrow strong{margin-right:3px;font:800 italic calc(24px*var(--fs))/1 var(--cond);color:var(--ink)}
-.hrow > svg{flex:none;width:26px;height:30px;margin:-4px 0;animation:hrIn .45s cubic-bezier(.3,1.7,.5,1)}
+.hrow > .hsign{animation:hrIn .45s cubic-bezier(.3,1.7,.5,1)}
 @keyframes hrIn{from{opacity:0;transform:translateY(-14px) scale(.5)}}
 .hrow.on{background:var(--yellow);box-shadow:none;color:#111;--ink:#111;--muted:#5C594E}
 .hlist.go .hrow{animation:wzIn .42s cubic-bezier(.2,.9,.25,1) calc(var(--i)*32ms) both}
@@ -805,11 +757,10 @@ html:not(.ls-q) .ls-w:not(.go) *{animation-play-state:paused!important}
 .pform .btn{flex:none}
 .placing .passwrap{transform:translateY(110%)!important}
 .placing .top,.placing .gates,.placing .centre,.placing .alert{opacity:0;pointer-events:none}
-.placing #pins .flag{opacity:.6}
+.placing #pins .tor{opacity:.6}
 .placing #pins .pin{pointer-events:none}
-/* Highlight des Tages: Stern statt Farbmarke, Stern an der Fahne */
+/* Highlight des Tages: Stern statt Farbmarke */
 .ev.hi .t b{font-size:calc(21.5px*var(--fs))}
-.flag .topstar{position:absolute;left:-9px;top:-61px;width:18px;height:18px;filter:drop-shadow(0 1px 0 rgba(0,0,0,.3))}
 /* Erinnerungen */
 .rem{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;border-top:1px solid var(--rule);text-align:left}
 .rem > svg{flex:0 0 22px;width:22px;height:22px;transform-origin:50% 10%}
@@ -1320,7 +1271,6 @@ if (state.hotel && !LOC[state.hotel]) state.hotel = null;
 let topMemo = {}; const dayTop = d => (d in topMemo ? topMemo[d] : (topMemo[d] = byPrio(EVENTS.filter(e => e.d === d && !e.aus))[0] || null));
 const preTops = () => [0, 1, 2, 3, 4, 5, 6].map(dayTop).filter(Boolean);
 const dayEvs = () => state.day === PRE ? preTops() : EVENTS.filter(e => e.d === state.day);
-const STAR = cls => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 14.53 9.02 21.51 9.41 16.09 13.83 17.88 20.59 12 16.8 6.12 20.59 7.91 13.83 2.49 9.41 9.47 9.02Z" fill="#FFC20E" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>`;
 { const t = todayIdx(); state.day = t >= 0 ? t : isPre() ? PRE : (now() < 0 ? 0 : 7); }
 /* Was sich seit dem letzten Öffnen geändert hat, bekommt 48 Stunden lang „geändert“ oder „neu“. Beim ersten Öffnen ist alles neu, ohne Markierung. */
 if (!DEMO && PROG && EVENTS.length){
@@ -2452,30 +2402,23 @@ function setOffset(nowFlag){
 
 /* ================= Marker ================= */
 let pins = [], pinSig = '';
-/* Drei Entwürfe zur Auswahl: ?marken=1 Slalomtor, 2 Wegweiser, 3 Skipass. Ohne Angabe die Fahnen. */
-const MKQ = new URLSearchParams(location.search).get('marken'); let MK = MKQ == null ? 0 : clamp(+MKQ || 1, 1, 3);
-const mkHTML = (i, name, sub, icon) => `<span class="fx" style="--i:${i}"><i class="gd"></i><i class="nd"></i><span class="mt"><i class="dk">${ic(icon)}</i><span class="tx"><b>${esc(name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></span></span>`;
-/* Platz, den ein Schild braucht, vom Fußpunkt aus. Tor und Skipass stehen mittig, nach rechts oder nach links versetzt, der Wegweiser zeigt von rechts oder von links auf den Ort. */
-function mkBox(p, c, lv){
-  const w0 = lv === 2 ? [0, 27, 35, 29][MK] : lv ? p.w1 : p.w;
-  if (MK === 2){ const w = w0 + 7; return c ? [p.x - w, p.y - 14, p.x + 5, p.y + 14] : [p.x - 5, p.y - 14, p.x + w, p.y + 14]; }
-  const l = lv === 2 || !c ? -w0 / 2 : c === 1 ? -15 : 15 - w0; return [p.x + l, p.y - 51, p.x + l + w0, p.y - 22];
+function anchor(L){ const [X, Z] = toDisp(L.px ?? L.x, L.pz ?? L.z), g = meshH(X, Z); return new THREE.Vector3(X, Math.max(g, L.bld != null ? BLD[L.bld].top : g) + 1, Z); }
+const pinHTML = (i, name, sub, icon) => `<span class="fx" style="--i:${i}"><i class="gd"></i><i class="nd"></i><span class="mt"><i class="dk">${ic(icon)}</i><span class="tx"><b>${esc(name)}</b>${sub ? `<small>${sub}</small>` : ''}</span></span></span>`;
+/* Platz, den ein Schild braucht, vom Fußpunkt aus. c: 0 mittig auf der Stange, 1 nach rechts, 2 nach links versetzt. lv: 0 Name und Uhrzeit, 1 nur Name, 2 nur Zeichen. */
+function pinBox(p, c, lv){
+  const w = lv === 2 ? 27 : lv ? p.w1 : p.w, l = lv === 2 || !c ? -w / 2 : c === 1 ? -15 : 15 - w;
+  return [p.x + l, p.y - 51, p.x + l + w, p.y - 22];
 }
 const hit4 = (a, b, g) => a[0] - g < b[2] && a[2] + g > b[0] && a[1] - g < b[3] && a[3] + g > b[1];
 /* Bester freier Platz: erst der bisherige, damit beim Bewegen nichts springt, dann die anderen. Wird es eng, fällt erst die Uhrzeit weg, dann der Name. Das Hotel ist immer nur ein Zeichen. */
-function mkSpot(p, taken, feet){
-  const sel = p.key === state.sel, all = MK === 2 ? [0, 1] : [0, 1, 2];
+function pinSpot(p, taken, feet){
+  const sel = p.key === state.sel;
   for (const lv of p.hotel || state.mode === 'plan' && !sel ? [2] : p.w1 < p.w ? [0, 1, 2] : [0, 2]) for (const strict of [true, false]){
-    const cs = lv === 2 && MK !== 2 ? [0] : p.lv === lv ? [p.c, ...all.filter(c => c !== p.c)] : all;
-    for (const c of cs){ const b = mkBox(p, c, lv), g = p.lv === lv && c === p.c ? -3 : 3; if (b[0] < 5 || b[2] > AW - 5 || taken.some(t => hit4(b, t, g)) || strict && feet.some(f => f.p !== p && hit4(b, f.b, g))) continue; return [c, lv]; }
+    const cs = lv === 2 ? [0] : p.lv === lv ? [p.c, ...[0, 1, 2].filter(c => c !== p.c)] : [0, 1, 2];
+    for (const c of cs){ const b = pinBox(p, c, lv), g = p.lv === lv && c === p.c ? -3 : 3; if (b[0] < 5 || b[2] > AW - 5 || taken.some(t => hit4(b, t, g)) || strict && feet.some(f => f.p !== p && hit4(b, f.b, g))) continue; return [c, lv]; }
   }
   return [p.c || 0, p.hotel || !sel ? 2 : 0];
 }
-function mkSwitch(){   // nur zur Auswahl
-  const d = document.createElement('div'); d.className = 'mksw'; d.innerHTML = ['Slalomtor', 'Wegweiser', 'Skipass'].map((n, i) => `<button data-k="${i + 1}" aria-pressed="${MK === i + 1}">${n}</button>`).join(''); app.appendChild(d); app.dataset.mk = MK;
-  d.onclick = e => { const b = e.target.closest('button'); if (!b) return; MK = +b.dataset.k; app.dataset.mk = MK; d.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); rebuildPins(true); if (PL.length){ measureLabels(); placeLabels(); } };
-}
-function anchor(L){ const [X, Z] = toDisp(L.px ?? L.x, L.pz ?? L.z), g = meshH(X, Z); return new THREE.Vector3(X, Math.max(g, L.bld != null ? BLD[L.bld].top : g) + 1, Z); }
 function rebuildPins(plant){
   const sig = [state.mode, state.day, state.hotel, offSeason(), ...mapEvs().map(e => e.id + status(e) + e.aus)].join('|');
   if (!plant && sig === pinSig) return; pinSig = sig;
@@ -2483,69 +2426,58 @@ function rebuildPins(plant){
   if (!glOK) return;
   const groups = new Map();
   for (const e of mapEvs().filter(e => e.L && !e.aus && (state.mode !== 'plan' || e.L.ski))){ if (!groups.has(e.L.key)) groups.set(e.L.key, []); groups.get(e.L.key).push(e); }
-  const nowMap = state.mode !== 'plan' && state.day !== PRE && state.day === todayIdx();   // heute zählt der Name des Events mehr als das Schild „Dein Hotel“
   let i = 0;
   for (const [key, evs] of groups){
     const L = LOC[key], st = evs.map(status), live = byPrio(evs.filter((e, k) => st[k] === 'live'))[0];
     const lead = live || evs.find((e, k) => st[k] === 'next') || byPrio(evs)[0], c = CAT[lead.cat];
     const el = document.createElement('div');
     const hi = state.day !== 7 && evs.includes(dayTop(state.day));
-    el.className = `pin flag ${plant || !had.has(key) ? 'plant' : ''} ${live ? 'live' : ''} ${st.every(s => s === 'past') ? 'past' : ''}`; el.style.cssText = cv(c);
-    el.innerHTML = `<span class="fx" style="--i:${i++}"><i class="base"></i><i class="pole"></i>${hi ? STAR('topstar') : ''}<span class="cloth">${ic(c.icon)}<b>${esc(L.name)}</b><small>${evs.length > 1 ? `${evs.length}×` : state.day === PRE ? DAY_SHORT[lead.d] : live ? '' : lead.t}</small></span></span>`;
-    if (MK){ el.classList.add('mkr', 'm' + MK); el.innerHTML = mkHTML(i, L.name, evs.length > 1 ? `${evs.length} Events` : state.day === PRE ? DAY_SHORT[lead.d] : live ? '' : lead.t, c.icon); }
+    el.className = `pin tor ${plant || !had.has(key) ? 'plant' : ''} ${live ? 'live' : ''} ${st.every(s => s === 'past') ? 'past' : ''}`; el.style.cssText = cv(c);
+    el.innerHTML = pinHTML(i++, L.name, evs.length > 1 ? `${evs.length} Events` : state.day === PRE ? DAY_SHORT[lead.d] : live ? '' : lead.t, c.icon);
     el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `${L.name}: ${evs.map(e => e.title).join(', ')}${hi ? ', Highlight des Tages' : ''}`);
     const go = () => evs.length === 1 ? openEvent(evs[0].id, 'pin') : openPlace(key, 'pin');
     el.onclick = e => { e.stopPropagation(); go(); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } };
-    box.appendChild(el); pins.push({ el, key, pos:anchor(L), prio:(nowMap ? 5 : live ? 3 : 2) + (MK && hi ? .5 : 0), w:0 });
+    box.appendChild(el); pins.push({ el, key, pos:anchor(L), prio:(live ? 3 : 2) + (hi ? .5 : 0), w:0 });
   }
   if (state.hotel){
     const L = LOC[state.hotel], el = document.createElement('div');
     el.className = `pin key ${plant ? 'plant' : ''}`; el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', `Dein Hotel: ${stayName(L)}`);
-    el.innerHTML = `<span class="fx" style="--i:${i}">${HOME_PIN}<span class="lbl">Dein Hotel</span></span>`;
-    if (MK){ el.classList.add('mkr', 'm' + MK); el.style.cssText = '--c:var(--red);--cf:#fff'; el.innerHTML = mkHTML(i, 'Dein Hotel', '', 'hut'); }
+    el.style.cssText = '--c:var(--red);--cf:#fff'; el.innerHTML = pinHTML(i, 'Dein Hotel', '', 'hut');
     el.onclick = e => { e.stopPropagation(); openHotel(); }; el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openHotel(); } };
-    box.appendChild(el); pins.push({ el, key:state.hotel, pos:anchor(L), prio:MK ? 9 : 4, w:0, hotel:true });
+    box.appendChild(el); pins.push({ el, key:state.hotel, pos:anchor(L), prio:9, w:0, hotel:true });
   }
-  for (const p of pins){ const c = p.el.querySelector('.cloth,.mt'); p.w = c ? c.offsetWidth : 0; const t = MK && c && c.querySelector('small'); p.w1 = t ? p.w - t.offsetWidth - 7 : p.w; }
-  addMePin(); markSel(); if (glOK && camera) placePins();   // sofort setzen, sonst blitzen neue Fahnen kurz oben links auf
+  for (const p of pins){ const t = p.el.querySelector('small'); p.w = p.el.querySelector('.mt').offsetWidth; p.w1 = t ? p.w - t.offsetWidth - 7 : p.w; }
+  addMePin(); markSel(); if (glOK && camera) placePins();   // sofort setzen, sonst blitzen neue Schilder kurz oben links auf
 }
-const HOME_PIN = `<svg viewBox="0 0 32 38" aria-hidden="true"><ellipse cx="16" cy="36.4" rx="6.5" ry="2" fill="rgba(20,30,60,.28)"/><path d="M16 3.4 L28.6 14 H26.2 V27 H20.4 L16 35 L11.6 27 H5.8 V14 H3.4 Z" fill="#E2231A" stroke="#111" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke"/><path d="M4.6 12.8 L16 3.2 L27.4 12.8" fill="none" stroke="#111" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.6 12.8 L16 3.2 L27.4 12.8" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="12.2" y="16.6" width="7.6" height="7.6" fill="#FFC20E" stroke="#111" stroke-width="1.5"/><path d="M16 16.6v7.6M12.2 20.4h7.6" stroke="#111" stroke-width="1.2"/></svg>`;
+const HOME_SIGN = `<i class="hsign">${ic('hut')}</i>`;
 const markSel = () => { pins.forEach(p => p.el.classList.toggle('sel', p.key === state.sel)); $('#pins').classList.toggle('focus', !!state.sel); };
 function placePins(){
   const W = AW, H = AH, taken = [], list = [];
   for (const p of pins){
     _v.copy(p.pos).project(camera);
-    const x = (_v.x * .5 + .5) * W, y = (-_v.y * .5 + .5) * H, on = _v.z < 1 && x > -40 && x < W + 40 && y > (pickVis ? 96 : p.me ? 150 : 204) && y < H;
+    const x = (_v.x * .5 + .5) * W, y = (-_v.y * .5 + .5) * H, on = _v.z < 1 && x > -40 && x < W + 40 && y > (pickVis ? 96 : p.me ? 150 : pinTop) && y < H;
     if (p.on !== on){ p.on = on; p.el.classList.toggle('hidden', !on); } if (on){ p.x = x; p.y = y; list.push(p); }
   }
   list.sort((a, b) => (b.key === state.sel) - (a.key === state.sel) || b.prio - a.prio);
-  const feet = MK ? list.filter(p => !p.me).map(p => ({ p, b:[p.x - 5, p.y - (MK === 2 ? 5 : 18), p.x + 5, p.y + 5] })) : null;
+  const feet = list.filter(p => !p.me).map(p => ({ p, b:[p.x - 5, p.y - 18, p.x + 5, p.y + 5] }));   // Stange und Punkt der anderen möglichst frei lassen
   for (const p of list){
-    if (p.me){ /* nur Position */ }
-    else if (MK){
-      const [c, lv] = mkSpot(p, taken, feet), b = mkBox(p, c, lv);
-      if (p.lv !== lv || p.c !== c){ p.lv = lv; p.c = c; p.el.classList.toggle('mini', lv === 2); p.el.classList.toggle('kurz', lv === 1); if (MK === 2) p.el.classList.toggle('fl', c === 1); else p.el.querySelector('.mt').style.transform = `translateX(${Math.round((b[0] - p.x) * 2) / 2}px)${MK === 1 ? ' skewX(-8deg)' : ''}`; }
+    if (!p.me){
+      const [c, lv] = pinSpot(p, taken, feet), b = pinBox(p, c, lv);
+      if (p.lv !== lv || p.c !== c){ p.lv = lv; p.c = c; p.el.classList.toggle('mini', lv === 2); p.el.classList.toggle('kurz', lv === 1); p.el.querySelector('.mt').style.transform = `translateX(${Math.round((b[0] - p.x) * 2) / 2}px) skewX(-8deg)`; }
       taken.push(b);
-    }
-    else if (p.hotel){ const g = p.nol ? 8 : -3, nol = state.mode === 'plan' || taken.some(b => p.x + 13 - g < b[2] && p.x + 74 + g > b[0] && p.y - 21 - g < b[3] && p.y - 4 + g > b[1]); if (p.nol !== nol){ p.nol = nol; p.el.classList.toggle('nolbl', nol); } taken.push([p.x - 17, p.y - 37, p.x + (nol ? 17 : 74), p.y + 2]); }
-    else {
-      if (!p.w) p.w = p.el.querySelector('.cloth').offsetWidth;
-      const box = [p.x, p.y - 52, p.x + p.w + 2, p.y - 20], g = p.small ? 12 : -5;   // einmal klein, braucht es erst wieder Luft; einmal groß, muss es richtig überlappen
-      const free = p.key === state.sel || (state.mode !== 'plan' && !taken.some(b => box[0] - g < b[2] && box[2] + g > b[0] && box[1] - g < b[3] && box[3] + g > b[1]));
-      if (p.small !== !free){ p.small = !free; p.el.classList.toggle('mini', !free); }
-      taken.push(free ? box : [p.x, p.y - 52, p.x + 44, p.y - 20]);
     }
     const mv = Math.abs(p.x - (p.lx ?? 1e9)) + Math.abs(p.y - (p.ly ?? 1e9)) > .06; p.lx = p.x; p.ly = p.y;
     const tf = mv ? `translate3d(${p.x.toFixed(2)}px,${p.y.toFixed(2)}px,0)` : `translate3d(${Math.round(p.x)}px,${Math.round(p.y)}px,0)`; if (tf !== p.tf){ p.tf = tf; p.el.style.transform = tf; }
-    const zi = p.key === state.sel ? 99 : MK && !p.me ? 10 + clamp(Math.round(p.y / 12), 0, 80) : 10 + p.prio; if (zi !== p.zi){ p.zi = zi; p.el.style.zIndex = zi; }
+    const zi = p.key === state.sel ? 99 : p.me ? 15 : 10 + clamp(Math.round(p.y / 12), 0, 80);   // was weiter vorn steht, liegt oben
+    if (zi !== p.zi){ p.zi = zi; p.el.style.zIndex = zi; }
   }
 }
 
 /* ================= Oberfläche ================= */
 const wrap = $('#passwrap'), pass = $('#pass'), head = $('#phead'), body = $('#pbody');
 /* Maße der App: einmal messen (und bei jeder Größenänderung neu) statt in jedem Bild den Browser zu fragen. Jede Frage mitten in einer Bewegung zwingt ihn, die Seite sofort durchzurechnen. */
-let AW = 0, AH = 0, wrapH = 0, btnTop = [0, 0];
-function measure(){ AW = app.clientWidth; AH = app.clientHeight; wrapH = wrap.offsetHeight; btnTop = [$('#btnCenter').offsetTop, $('#btnLoc').offsetTop]; }
+let AW = 0, AH = 0, wrapH = 0, btnTop = [0, 0], pinTop = 204;
+function measure(){ AW = app.clientWidth; AH = app.clientHeight; wrapH = wrap.offsetHeight; pinTop = Math.min(204, $('#days').offsetTop + 111); btnTop = [$('#btnCenter').offsetTop, $('#btnLoc').offsetTop]; }
 let sheetVis = 220, sheetState = 'peek';
 
 /* Navigation: Jeder Schritt in die Tiefe merkt sich Ansicht, Höhe des Liftpasses, Scrollposition und Kamera.
@@ -2927,7 +2859,7 @@ function renderHotel(){
   const H = state.hotel && LOC[state.hotel];
   if (!H){ state.view = null; return renderDay(); }
   const pre = state.day === PRE, td = state.day === todayIdx(), evs = pre ? preTops().filter(e => e.L) : EVENTS.filter(e => e.d === state.day && e.L && !(td && status(e) === 'past'));
-  head.innerHTML = `<div class="hhead">${backBtn(true)}<div class="hfob">${HOME_PIN}</div><div><div class="dname">${esc(H.stay)}</div><h2>${esc(stayName(H))}</h2></div></div>`;
+  head.innerHTML = `<div class="hhead">${backBtn(true)}<div class="hfob">${HOME_SIGN}</div><div><div class="dname">${esc(H.stay)}</div><h2>${esc(stayName(H))}</h2></div></div>`;
   body.innerHTML = `${routeBtn(H, 'Heimweg', 'bed')}
     ${offSeason() ? '' : `<div class="sec">${pre ? 'Highlights' : td ? 'Heute' : DAY_LONG[state.day]} von hier aus</div>
     ${evs.length ? evs.map(e => { const w = walkInfo(H, e.L); return rowHTML(e, { sub:`${pre ? `${DAY_LONG[e.d]} · ` : ''}${esc(e.where)}<br>${w.same ? 'In deinem Hotel' : w.ski ? `Am Berg, ca. ${w.km} km` : `${w.min} Min. zu Fuß`}` }); }).join('') : '<p class="fine">Für heute steht nichts mehr an.</p>'}`}
@@ -3033,7 +2965,7 @@ function pickStay(k, map){
   state.hotel = k; store.set('hotel', k); afterHotel(); buzz(12); PICK.classList.remove('typing'); const q = $('#hq'); q.blur();
   if (map && q.value){ q.value = ''; q.oninput(); }
   PICK.classList.add('has'); $('#hl').classList.remove('go');
-  $('#hl').querySelectorAll('.hrow').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const s = b.querySelector(':scope > svg'); if (on && !s) b.insertAdjacentHTML('afterbegin', HOME_PIN); else if (!on && s) s.remove(); if (on) b.scrollIntoView({ block:'nearest', behavior:reduce() ? 'auto' : 'smooth' }); });
+  $('#hl').querySelectorAll('.hrow').forEach(b => { const on = b.dataset.k === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const s = b.querySelector(':scope > .hsign'); if (on && !s) b.insertAdjacentHTML('afterbegin', HOME_SIGN); else if (!on && s) s.remove(); if (on) b.scrollIntoView({ block:'nearest', behavior:reduce() ? 'auto' : 'smooth' }); });
   if (glOK){ flyLoc(L); setTimeout(() => { const p = pins.find(p => p.hotel); if (p && p.on && state.hotel === k && !PICK.hidden) burst(p.x, p.y - 12, 14); }, 720); }
 }
 function pickTap(cx, cy){   // aufs Haus selbst getippt
@@ -3042,7 +2974,7 @@ function pickTap(cx, cy){   // aufs Haus selbst getippt
 }
 function pickHotel(k){
   const all = stayList(), own = LOC.custom, P = $('#pick');
-  const row = (L, i) => { const on = state.hotel === L.key, w = L.custom ? null : walkInfo(LOC.leboard, L); return `<button class="hrow${on ? ' on' : ''}" data-k="${L.key}" aria-pressed="${on}" style="--i:${Math.min(i, 9)}">${on ? HOME_PIN : ''}<b>${esc(stayName(L))}</b><span>${L.custom ? 'Selbst markiert' : !w ? '' : w.ski ? 'Direkt an der Piste' : `<strong>${w.same ? 0 : w.min}</strong>Min.`}</span></button>`; };
+  const row = (L, i) => { const on = state.hotel === L.key, w = L.custom ? null : walkInfo(LOC.leboard, L); return `<button class="hrow${on ? ' on' : ''}" data-k="${L.key}" aria-pressed="${on}" style="--i:${Math.min(i, 9)}">${on ? HOME_SIGN : ''}<b>${esc(stayName(L))}</b><span>${L.custom ? 'Selbst markiert' : !w ? '' : w.ski ? 'Direkt an der Piste' : `<strong>${w.same ? 0 : w.min}</strong>Min.`}</span></button>`; };
   const list = q => { const it = all.filter(L => stayName(L).toLowerCase().includes(q)); return `${it.length ? '<div class="hcap"><span>Unterkunft</span><span>zum Check-In</span></div>' : ''}${own && !q ? row(own, 0) : ''}${it.map(row).join('')}${it.length ? '' : '<p class="fine">Nichts gefunden. Probier einen Teil des Namens.</p>'}
     <button class="hown" data-own>${own ? 'Eigenen Ort neu markieren' : 'Nicht dabei? Auf der Karte markieren'}</button>${state.hotel && !wiz ? '<button class="hown" data-clear>Hotel entfernen</button>' : ''}`; };
   pickShell(k, 'map', 'Wo schläfst du?', '<div class="stays" id="stays"></div>',
@@ -4211,7 +4143,7 @@ function start(){
   $('#btnLoc').innerHTML = ic('centre'); $('#btnLoc').onclick = locate; act('#btnInfo', openInfo);
   $('#btnCenter').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".3"/><g id="needle"><path d="M12 2.6l3.3 9.4H8.7z" fill="#E2231A"/><path d="M12 21.4l3.3-9.4H8.7z" fill="currentColor"/></g></svg>';
   $('#btnCenter').onclick = () => state.mode === 'plan' ? flyPlan() : fit(dayLocs());
-  $('#filters').inert = true; $('#plabels').inert = true; if (MK) mkSwitch();
+  $('#filters').inert = true; $('#plabels').inert = true;
   renderFilters(); $('#filters').onclick = e => { const b = e.target.closest('.fgate'); if (!b) return; if (b.dataset.back){ setMode('village'); return; } const k = b.dataset.f; flt[k] = !flt[k]; renderFilters(); plKey = ''; };
   $('#days').onclick = e => { const b = e.target.closest('.gate'); if (b) setDay(+b.dataset.d); };
   measure(); applyTime(); renderGates(); render(); led(); resize(); snap(rest()); afterHotel(); wxRemember(); setTimeout(wxLoad, 1200 + Math.random() * 2500);
