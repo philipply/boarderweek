@@ -6,7 +6,7 @@ Die Seite läuft mit echter Uhrzeit, echter Wettervorhersage und echtem Standort
 
 Die App hat zwei Schwerpunkte: Ski und Snowboard fahren und die Veranstaltungen. Jede Ansicht zeigt dafür nur das Nötigste.
 
-- **Programm:** der Tag als Abfahrt, links schwingt die Piste von Emoji zu Emoji, rechts stehen Uhrzeit, Titel und Ort untereinander, der gelbe Pfeil am Rand führt zur Event-Seite. Im Kopf steht, was gerade läuft. Die Event-Seite zeigt Uhrzeit, Ort, den Fußweg vom eigenen Hotel und das Line-up.
+- **Programm:** der Tag als Abfahrt, links schwingt die Piste von Emoji zu Emoji, rechts stehen die Uhrzeit auf einem gelben Schild, Titel und Ort untereinander. Antippen führt zur Event-Seite. Im Kopf steht, was gerade läuft. Die Event-Seite zeigt Uhrzeit, Ort, den Fußweg vom eigenen Hotel und das Line-up.
 - **Event-Erinnerungen:** ein Schalter für alle Events (im Start-Wizard und unter Info). Die Meldung kommt 15 Minuten vor Beginn, auch bei geschlossener App.
 - **Pistenplan mit Liftzeiten:** erste und letzte Fahrt jedes Lifts, oben die Zeile „Lifte laufen bis …“. Quelle und Pflege siehe unten.
 - **Updates:** kurzfristige Änderungen und Infos vom Team. Eine Änderung (Uhrzeit, Ort, Tag, Absage) wirkt sofort im Programm, auf der Karte und bei den Erinnerungen; am Event klebt ein Zettel, auf dem das Alte durchgestrichen und das Neue eingekringelt ist, dazu Überschrift und Text frei vom Team. Ungelesenes meldet die Glocke oben links: Sie wird rot, läutet und zeigt die Anzahl. Ein Tipp darauf öffnet die Liste. Was am Event gelesen ist, zählt nicht mehr mit. Bei offener App erscheint eine neue Meldung zusätzlich als Schild am oberen Rand.

@@ -386,31 +386,31 @@ button.nb::after{content:'';position:absolute;inset:-4px -8px -5px}
 .dark .abf .t1{stroke:#47527F}
 .abf.zieh > svg path{stroke-dasharray:1 1.1;animation:abf .9s cubic-bezier(.35,0,.2,1) backwards}
 @keyframes abf{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-.hp{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) 24px;gap:12px;align-items:center;width:100%;padding:7px 0;text-align:left}
+.hp{position:relative;display:grid;grid-template-columns:62px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;padding:5px 0;text-align:left}
 .hp .sp{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--paper);font:normal 24px/1 var(--body);transition:scale .15s}
 .hp:nth-of-type(even) .sp{margin-left:26px}
-/* Der Pfeil sagt: Hier geht es weiter. Schräg geschnitten wie die Tage oben, beim Antippen rückt er vor. Gelb ist die einzige Akzentfarbe der Liste; als Schrift trägt Gelb nur auf dunklem Grund, hell ist die Uhrzeit schwarz. */
-.hp .go{display:flex;align-items:center;justify-content:center;width:24px;height:32px;background:var(--yellow);color:#111;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%);transition:translate .15s,background .15s}
-.hp .go svg{width:17px;height:17px;stroke-width:3.2}
+/* Gelb ist die einzige Akzentfarbe der Liste und gehört der Uhrzeit: schwarze Schrift auf gelbem Schild, schräg geschnitten wie die Tage oben, so bleibt sie hell wie dunkel gut lesbar.
+   Der Pfeil sagt nur leise, dass es weitergeht, und rückt beim Antippen vor. */
+.hp .go{display:flex;align-items:center;justify-content:flex-end;color:var(--muted);opacity:.75;transition:translate .15s,opacity .15s}
+.hp .go svg{width:19px;height:19px;stroke-width:2.4}
 .hp::before{content:'';position:absolute;inset:2px -10px;border-radius:8px;background:var(--press);opacity:0;transition:opacity .15s;pointer-events:none}
 .hp:active::before{opacity:1}
-.hp:active .sp{scale:.95}.hp:active .go{translate:4px}
+.hp:active .sp{scale:.95}.hp:active .go{translate:4px;opacity:1}
 .hp .z{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;min-height:calc(18px*var(--fs))}
-.hp time{font:800 italic calc(18px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.2px}
-.dark .hp time{color:var(--yellow)}
-.hp time s{margin-left:7px;color:var(--muted);text-decoration-thickness:1.5px}
+.hp time{padding:3px 10px 2px 9px;background:var(--yellow);color:#111;font:800 italic calc(16.5px*var(--fs))/1.1 var(--cond);text-transform:uppercase;letter-spacing:.2px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.hp .z s{margin-left:-2px;font:700 italic calc(16.5px*var(--fs))/1 var(--cond);color:var(--muted);text-decoration-thickness:1.5px}
 .hp .z em{display:inline-flex;align-items:center;gap:5px;font:700 calc(12.5px*var(--fs))/1 var(--body);font-style:normal;color:var(--muted)}
 .hp .z .on{color:#C41C14}.dark .hp .z .on{color:#FF8A80}
 .hp .z .eq{height:10px}.hp .z .eq b{width:2.5px}
 .hp .z .chg{padding:3px 5px 2px;background:var(--blk);color:var(--onblk);font:800 italic calc(11.5px*var(--fs))/1 var(--cond);text-transform:uppercase;letter-spacing:.4px}
 .hp .z .chg.upd{background:#D01F17;color:#fff}
-.hp .n{display:block;margin-top:3px;font:800 italic calc(21px*var(--fs))/1.08 var(--cond);overflow-wrap:break-word}
+.hp .n{display:block;margin-top:5px;font:800 italic calc(21px*var(--fs))/1.08 var(--cond);overflow-wrap:break-word}
 .hp .n span{background-repeat:no-repeat}
 .hp.hi .n span{background-image:linear-gradient(transparent 56%,var(--yellow) 56%,var(--yellow) 92%,transparent 92%)}.dark .hp.hi .n span{background-image:linear-gradient(transparent 80%,var(--yellow) 80%,var(--yellow) 92%,transparent 92%)}
 .hp small{display:block;margin-top:3px;font:500 calc(14px*var(--fs))/1.35 var(--body);color:var(--ink2)}
 .hp small b{display:block;font-weight:700;color:var(--ink)}
-.hp.aus :is(time,.n){color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}.hp.aus .go{background:var(--press);color:var(--muted)}.hp.aus .sp{filter:grayscale(1)}
-@media (max-width:350px){ .hp{grid-template-columns:52px minmax(0,1fr) 22px;gap:9px} .hp:nth-of-type(even) .sp{margin-left:16px} }
+.hp.aus :is(time,.n){color:var(--muted);text-decoration:line-through;text-decoration-thickness:2px}.hp.aus time{background:var(--press)}.hp.aus .sp{filter:grayscale(1)}
+@media (max-width:350px){ .hp{grid-template-columns:52px minmax(0,1fr) 18px;gap:9px} .hp:nth-of-type(even) .sp{margin-left:16px} }
 @media (prefers-reduced-motion:reduce){ .abf.zieh > svg path{animation:none} }
 .ev.hi .t b{background:linear-gradient(transparent 54%,var(--yellow) 54%,var(--yellow) 92%,transparent 92%)}
 .ev .t .soon{margin-left:8px;font:600 calc(12.5px*var(--fs))/1 var(--body);font-style:normal;color:var(--muted);white-space:nowrap}
@@ -2645,7 +2645,7 @@ function stopHTML(e){
   const st = e.aus ? 'aus' : status(e), dt = e.s - now(), live = st === 'live', soon = st === 'next' && dt > 0 && dt < 120, late = e.upd && !e.aus && e.t !== e.o.t && st !== 'past', hi = dayTop(e.d) === e && e.d !== 7;
   const note = [live ? 'Läuft gerade' : '', hi ? 'Hauptact des Tages' : ''].filter(Boolean).join(', ');
   return `<button class="hp ${e.aus ? 'aus' : ''} ${hi ? 'hi' : ''}" data-id="${e.id}"${note ? ` aria-description="${note}"` : ''}><span class="sp" aria-hidden="true">${e.emo}</span>
-    <span><span class="z"><time>${e.from ? 'ab ' : ''}${e.t} Uhr${late ? `<s aria-label="statt ${e.o.t}">${e.o.t}</s>` : ''}</time>${live ? `<em class="on">${EQ}läuft</em>` : soon ? `<em>${inText(dt)}</em>` : ''}${e.chg && st !== 'past' ? `<em class="chg ${e.upd ? 'upd' : ''}">${e.chg}</em>` : ''}</span>
+    <span><span class="z"><time>${e.from ? 'ab ' : ''}${e.t} Uhr</time>${late ? `<s aria-label="statt ${e.o.t}">${e.o.t}</s>` : ''}${live ? `<em class="on">${EQ}läuft</em>` : soon ? `<em>${inText(dt)}</em>` : ''}${e.chg && st !== 'past' ? `<em class="chg ${e.upd ? 'upd' : ''}">${e.chg}</em>` : ''}</span>
     <b class="n"><span>${esc(e.title)}</span></b><small>${e.note ? `<b>${esc(e.note)}</b>` : ''}${[e.where, e.lineup.join(', ')].filter(Boolean).map(esc).join('<br>')}</small></span><i class="go" aria-hidden="true">${ic('chev')}</i></button>`;
 }
 /* Die Piste: startet unter der Überschrift, macht an jedem Emoji Halt und zieht nach dem letzten Event ins Tal aus */
